@@ -259,11 +259,12 @@
         stagePanel.querySelectorAll('.ear-opt').forEach((btn) => {
           btn.addEventListener('click', () => {
             if (btn.dataset.w === earTarget) {
-              window.LabSound.win();
               narratorText.textContent = `Awesome! 就是 ${earTarget}！`;
-              setTimeout(() => {
+              const goNext = () => {
                 earIdx = (earIdx + 1) % EAR_PAIRS.length; earTarget = ''; renderEar();
-              }, 1100);
+              };
+              const willPack = window.LabSound.win({ onClose: goNext });
+              if (!willPack) setTimeout(goNext, 1100);
             } else {
               window.LabSound.bounce();
               narratorText.textContent = `再仔细听听哦，刚才选的是 ${btn.dataset.w}～`;
@@ -307,10 +308,13 @@
         controlPanel.querySelectorAll('.t-opt').forEach((btn) => {
           btn.addEventListener('click', () => {
             if (Number(btn.dataset.v) === q.big) {
-              tPick = q.big; window.LabSound.win(); renderTower();
-              window.LabTTS.play({ text: `${q.big} is one more than ${q.small}.`, lang: 'en' });
+              tPick = q.big; renderTower();
               narratorText.textContent = `太棒了！${q.big} is one more than ${q.small}!`;
-              setTimeout(() => { tIdx = (tIdx + 1) % TOWER_Q.length; tPick = null; renderTower(); }, 1900);
+              const goNext = () => { tIdx = (tIdx + 1) % TOWER_Q.length; tPick = null; renderTower(); };
+              const willPack = window.LabSound.win({ onClose: goNext });
+              window.LabTTS.play({ text: `${q.big} is one more than ${q.small}.`, lang: 'en' }).then(() => {
+                if (!willPack) setTimeout(goNext, 600);
+              });
             } else {
               window.LabSound.bounce();
               narratorText.textContent = `看看左边的金色积木！谁比 ${q.small} 高出 1 块呢？`;

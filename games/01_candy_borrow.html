@@ -419,7 +419,7 @@
             : `直接从散糖里拿走 ${B} 颗，散糖还剩 ${ones - B} 颗。`);
         }
         if (step === 3) {
-          window.LabSound.win();
+          window.LabSound.win({ showCard: false });
           return say(borrow
             ? `把盒里剩下的 ${10 - B} 颗，和原来散着的 ${ones} 颗合起来，一共是 ${A - B} 颗！`
             : `整盒 10 颗加上剩下的 ${ones - B} 颗，一共是 ${A - B} 颗！`);

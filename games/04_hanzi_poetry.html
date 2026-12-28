@@ -185,11 +185,13 @@
           btn.addEventListener('click', () => {
             if (btn.dataset.ch === cur.target) {
               btn.classList.add('found');
-              window.LabSound.win();
-              say(`找对啦！这就是${cur.target}！${cur.sentence}`);
-              setTimeout(() => {
+              const goNext = () => {
                 if (mode === 'hunt') { huntIdx = (huntIdx + 1) % HUNTS.length; renderHunt(); }
-              }, 2200);
+              };
+              const willPack = window.LabSound.win({ onClose: goNext });
+              say(`找对啦！这就是${cur.target}！${cur.sentence}`).then(() => {
+                if (!willPack) setTimeout(goNext, 600);
+              });
             } else {
               btn.classList.add('wrong');
               window.LabSound.bounce();

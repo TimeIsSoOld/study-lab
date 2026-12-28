@@ -1,10 +1,8 @@
 /**
- * 全站中文「点击小喇叭朗读」辅助引擎
- * 不改动任何页面文字排版，仅在关键中文标题、卡片、提示条与 3D 镭射闪卡旁挂载迷你玻璃喇叭按钮，
- * 让不识字的小朋友可以独立点击听读，听懂后再操作。
+ * 全站中文「点击小喇叭朗读」辅助引擎（针对老款 iPad 轻量优化：增量监听、不反复扫描整页 DOM）
  */
 (function () {
-  const SKIP_SELECTOR = '.zh-speak-btn, .blind-mode, [data-no-speak="1"]';
+  const SKIP_SELECTOR = '.zh-speak-btn, .blind-mode, [data-no-speak="1"], .gr-confetti-layer';
 
   const SPEAK_TARGETS = [
     '.topbar-title',
@@ -26,7 +24,8 @@
   ].join(', ');
 
   let activeSpeakBtn = null;
-  let rafPending = false;
+  let pendingRoots = new Set();
+  let rafId = null;
   let observer = null;
 
   function hasChinese(str) {
@@ -35,9 +34,22 @@
 
   function extractCleanChineseText(el) {
     if (!el) return '';
-    const clone = el.cloneNode(true);
-    clone.querySelectorAll('rt, rp, .zh-speak-btn, button, svg, .tab-count').forEach((n) => n.remove());
-    return (clone.textContent || '')
+    // 快速轻量提取文本（避免 cloneNode 触发老款 iPad 大量重排/垃圾回收）
+    let out = '';
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        if (p.closest('rt, rp, .zh-speak-btn, button, svg, .tab-count')) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    while (walker.nextNode()) {
+      out += walker.currentNode.nodeValue || '';
+    }
+    return out
       .replace(/[→←✓✕★☆]/g, '')
       .replace(/\s+/g, ' ')
       .trim();
@@ -85,48 +97,62 @@
     return Boolean(map[stripped]);
   }
 
-  function attachSpeakerButtons(root) {
-    if (!root || !root.querySelectorAll) return;
-    const nodes = root.matches && root.matches(SPEAK_TARGETS)
-      ? [root]
-      : Array.from(root.querySelectorAll(SPEAK_TARGETS));
+  function bindTarget(el) {
+    if (!el || el.dataset.zhSpeakBound === '1') return;
+    if (el.querySelector(':scope > .zh-speak-btn')) return;
+    if (el.closest(SKIP_SELECTOR)) return;
+    const text = extractCleanChineseText(el);
+    if (!text) return;
+    if (!hasChinese(text) && !hasManifestEntry(text)) return;
+    el.dataset.zhSpeakBound = '1';
+    el.appendChild(createSpeakBtn(el));
+  }
 
-    for (const el of nodes) {
-      if (el.querySelector(':scope > .zh-speak-btn')) continue;
-      if (el.closest(SKIP_SELECTOR)) continue;
-      const text = extractCleanChineseText(el);
-      if (!text) continue;
-      if (!hasChinese(text) && !hasManifestEntry(text)) continue;
-      el.dataset.zhSpeakBound = '1';
-      el.appendChild(createSpeakBtn(el));
+  function attachSpeakerButtons(root) {
+    if (!root || root.nodeType !== 1) return;
+    if (root.matches && root.matches(SKIP_SELECTOR)) return;
+    if (root.matches && root.matches(SPEAK_TARGETS)) {
+      bindTarget(root);
+    }
+    const nodes = root.querySelectorAll ? root.querySelectorAll(SPEAK_TARGETS) : [];
+    for (let i = 0; i < nodes.length; i++) {
+      bindTarget(nodes[i]);
     }
   }
 
-  function runFullPass() {
-    rafPending = false;
-    if (!document.body) return;
+  function flushPending() {
+    rafId = null;
+    if (!document.body || !pendingRoots.size) return;
+    const roots = Array.from(pendingRoots);
+    pendingRoots.clear();
     if (observer) observer.disconnect();
     try {
-      attachSpeakerButtons(document.body);
+      for (const r of roots) {
+        if (document.body.contains(r)) attachSpeakerButtons(r);
+      }
     } finally {
       startObserver();
     }
   }
 
-  function schedulePass() {
-    if (rafPending) return;
-    rafPending = true;
-    requestAnimationFrame(runFullPass);
+  function scheduleRoot(root) {
+    if (!root || root.nodeType !== 1) return;
+    if (root.classList && (root.classList.contains('gr-confetti-layer') || root.classList.contains('zh-speak-btn'))) return;
+    pendingRoots.add(root);
+    if (rafId === null) {
+      rafId = requestAnimationFrame(flushPending);
+    }
   }
 
   function startObserver() {
     if (!document.body || typeof MutationObserver === 'undefined') return;
     if (!observer) {
       observer = new MutationObserver((mutations) => {
-        for (const m of mutations) {
-          if (m.addedNodes && m.addedNodes.length) {
-            schedulePass();
-            return;
+        for (let i = 0; i < mutations.length; i++) {
+          const added = mutations[i].addedNodes;
+          for (let j = 0; j < added.length; j++) {
+            const n = added[j];
+            if (n && n.nodeType === 1) scheduleRoot(n);
           }
         }
       });
@@ -134,8 +160,14 @@
     observer.observe(document.body, { childList: true, subtree: true });
   }
 
+  function runInitialPass() {
+    if (!document.body) return;
+    attachSpeakerButtons(document.body);
+    startObserver();
+  }
+
   window.LabPinyin = {
-    refresh: schedulePass,
+    refresh: () => scheduleRoot(document.body),
     speak: (text) => {
       if (!text || !window.LabTTS) return;
       window.LabTTS.play({ text, lang: 'zh' });
@@ -143,8 +175,8 @@
   };
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', runFullPass);
+    document.addEventListener('DOMContentLoaded', runInitialPass);
   } else {
-    runFullPass();
+    runInitialPass();
   }
 })();

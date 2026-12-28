@@ -1,11 +1,16 @@
 /**
  * 轻量 Web Audio API 柔和交互音效 + 暗房聚光 3D 实体镭射卡包拆包系统
- * 1:1 还原抖音视频 7713625999736409344：
- * 暗房聚光灯 → 摇包验包 → 沿锯齿封口撕开 + 宽波浪彩虹瀑布 → 深蓝星轨悬念卡背(带稀有度光晕与彩纸) → 点击3D翻面纯白厚边锐利闪卡
+ * - 几率触发：答对题目约 10 次触发 1~2 次（最少间隔 3 题防刷屏，第 9 题保底触发一次），点「试拆一包」100% 触发
+ * - 绝不抢话：答对题目后自动等待当前语音朗读与业务动画结束再优雅弹出拆包
+ * - 零底图透出：全不透明哑光金属铝箔封袋 + 徽章暗纹，绝不剧透卡面
+ * - 缓慢拆包仪式感：蓄力膨胀 + 激光沿虚线缓慢划开 + 锯齿封口卷飞 + 袋身微震回弹 + 宽波浪彩虹涌出 + 悬念卡背缓缓升起
+ * - 零正面闪烁 + 整张卡背可点击翻面（iPad Safari 3D 渲染与触控深度兼容）
  */
 (function () {
   let ctx = null;
   let muted = localStorage.getItem('lab_sfx_muted') === '1';
+
+  const DROP_COUNTER_KEY = 'lab_win_since_pack_v1';
 
   function ensureCtx() {
     if (muted) return null;
@@ -35,16 +40,40 @@
     osc.stop(now + duration + 0.02);
   }
 
-  // 宽波浪多色彩虹瀑布 SVG（1:1 还原视频 00:05 从封口喷出的波浪彩虹）
+  // 撕开铝箔的清脆渐进音效
+  function playTearSound() {
+    tone(320, 0.0, 0.14, 'triangle', 0.08);
+    tone(440, 0.14, 0.14, 'triangle', 0.10);
+    tone(587.33, 0.28, 0.16, 'sine', 0.11);
+    tone(783.99, 0.44, 0.20, 'sine', 0.12);
+    tone(1046.5, 0.62, 0.28, 'triangle', 0.14);
+  }
+
+  // 几率触发判定：10 次约触发 1~2 次（至少间隔 3 次防刷屏，第 9 次保底）
+  function shouldTriggerLuckyPack() {
+    let count = 0;
+    try {
+      count = Number(localStorage.getItem(DROP_COUNTER_KEY) || 0) || 0;
+    } catch (_) {}
+    count += 1;
+
+    let hit = false;
+    if (count >= 9) {
+      hit = true;
+    } else if (count >= 4) {
+      hit = Math.random() < 0.22;
+    }
+
+    try {
+      localStorage.setItem(DROP_COUNTER_KEY, hit ? '0' : String(count));
+    } catch (_) {}
+    return hit;
+  }
+
+  // 宽波浪多色彩虹瀑布 SVG（无高耗能 SVG feGaussianBlur，适配老款 iPad 满帧流畅）
   const RAINBOW_WAVE_SVG = `
     <svg class="gr-rainbow-wave" viewBox="0 0 680 460" fill="none" aria-hidden="true">
-      <defs>
-        <filter id="rwGlow" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="5" result="b"/>
-          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-      </defs>
-      <g filter="url(#rwGlow)" stroke-linecap="round">
+      <g stroke-linecap="round">
         <path d="M292 458 C272 370 210 310 175 230 C140 150 96 86 58 0" stroke="#F472B6" stroke-width="26"/>
         <path d="M306 458 C288 368 232 308 202 228 C172 148 134 84 102 0" stroke="#FB923C" stroke-width="26"/>
         <path d="M320 458 C306 366 258 306 234 226 C210 146 178 82 152 0" stroke="#FACC15" stroke-width="26"/>
@@ -57,14 +86,24 @@
     </svg>
   `;
 
-  // 深蓝星轨卡背中心星盘线框 SVG（1:1 还原视频 00:07）
+  // 全不透明金属铝箔封袋中央徽章暗纹 SVG（绝不透出卡面立绘）
+  const FOIL_CREST_SVG = `
+    <svg class="gr-pack-crest" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+      <circle cx="90" cy="90" r="68" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" stroke-dasharray="4 5"/>
+      <circle cx="90" cy="90" r="46" stroke="rgba(255,255,255,0.34)" stroke-width="1.6"/>
+      <path d="M90 22 L101 79 L158 90 L101 101 L90 158 L79 101 L22 90 L79 79 Z" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.52)" stroke-width="1.4"/>
+      <circle cx="90" cy="90" r="14" fill="rgba(255,255,255,0.32)"/>
+    </svg>
+  `;
+
+  // 深蓝星轨卡背中心星盘线框 SVG
   const ORB_COMPASS_SVG = `
     <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 180 180" fill="none" aria-hidden="true">
-      <ellipse cx="90" cy="90" rx="74" ry="30" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-      <ellipse cx="90" cy="90" rx="74" ry="30" transform="rotate(60 90 90)" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
-      <ellipse cx="90" cy="90" rx="74" ry="30" transform="rotate(120 90 90)" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
-      <circle cx="90" cy="90" r="56" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 4" stroke-width="1"/>
-      <path d="M90 10 L96 84 L170 90 L96 96 L90 170 L84 96 L10 90 L84 84 Z" stroke="rgba(255,255,255,0.32)" stroke-width="1" fill="rgba(255,255,255,0.04)"/>
+      <ellipse cx="90" cy="90" rx="74" ry="30" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+      <ellipse cx="90" cy="90" rx="74" ry="30" transform="rotate(60 90 90)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+      <ellipse cx="90" cy="90" rx="74" ry="30" transform="rotate(120 90 90)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+      <circle cx="90" cy="90" r="56" stroke="rgba(255,255,255,0.14)" stroke-dasharray="3 4" stroke-width="1"/>
+      <path d="M90 10 L96 84 L170 90 L96 96 L90 170 L84 96 L10 90 L84 84 Z" stroke="rgba(255,255,255,0.34)" stroke-width="1" fill="rgba(255,255,255,0.05)"/>
     </svg>
   `;
 
@@ -80,6 +119,18 @@
     let dragging = false;
     let idleRaf = null;
     let currentOnClose = null;
+    let pendingTimers = [];
+
+    function clearPendingTimers() {
+      for (const id of pendingTimers) clearTimeout(id);
+      pendingTimers = [];
+    }
+
+    function later(fn, ms) {
+      const id = setTimeout(fn, ms);
+      pendingTimers.push(id);
+      return id;
+    }
 
     function albumHref() {
       return /\/games\//.test(location.pathname) ? '../cards.html' : 'cards.html';
@@ -92,7 +143,7 @@
           variant: '棱镜星尘',
           sense: '【金光 SSR 气息】',
           border: 'rgba(250, 204, 21, 0.95)',
-          glow: 'rgba(250, 204, 21, 0.58)',
+          glow: 'rgba(250, 204, 21, 0.56)',
         };
       }
       if (rarity === 'SR') {
@@ -101,7 +152,7 @@
           variant: '逆闪星辉',
           sense: '【幻彩紫光】',
           border: 'rgba(192, 132, 252, 0.92)',
-          glow: 'rgba(192, 132, 252, 0.54)',
+          glow: 'rgba(192, 132, 252, 0.52)',
         };
       }
       return {
@@ -109,7 +160,7 @@
         variant: '全息闪卡',
         sense: '【全息虹彩】',
         border: 'rgba(56, 189, 248, 0.9)',
-        glow: 'rgba(56, 189, 248, 0.50)',
+        glow: 'rgba(56, 189, 248, 0.48)',
       };
     }
 
@@ -124,16 +175,16 @@
       if (!flipper || !isRevealed) return;
       const cx = Math.max(-1, Math.min(1, nx));
       const cy = Math.max(-1, Math.min(1, ny));
-      const ry = cx * 22;
-      const rx = -cy * 16;
-      const bgx = 50 + cx * 55;
-      const bgy = 50 + cy * 55;
-      const hue = Math.round(cx * 72 + cy * 36);
-      const shx = Math.round(-cx * 16);
-      const shy = Math.round(-cy * 10);
+      const ry = cx * 20;
+      const rx = -cy * 15;
+      const bgx = 50 + cx * 52;
+      const bgy = 50 + cy * 52;
+      const hue = Math.round(cx * 64 + cy * 32);
+      const shx = Math.round(-cx * 14);
+      const shy = Math.round(-cy * 9);
       const mag = Math.hypot(cx, cy);
-      const holoOp = mag < 0.04 ? 0 : Math.min(0.82, mag * 0.9);
-      const glareOp = mag < 0.04 ? 0 : Math.min(0.86, mag * 0.95);
+      const holoOp = mag < 0.04 ? 0 : Math.min(0.78, mag * 0.88);
+      const glareOp = mag < 0.04 ? 0 : Math.min(0.82, mag * 0.92);
 
       flipper.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
       flipper.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
@@ -154,7 +205,7 @@
         return;
       }
       const start = performance.now();
-      const duration = 2800;
+      const duration = 2600;
       function tick(now) {
         if (dragging || !isRevealed || !overlay || !overlay.classList.contains('open')) {
           idleRaf = null;
@@ -162,8 +213,8 @@
         }
         const t = Math.min(1, (now - start) / duration);
         const damp = 1 - t * 0.88;
-        const nx = Math.sin(t * Math.PI * 2.0) * 0.64 * damp;
-        const ny = Math.sin(t * Math.PI * 1.4) * 0.24 * damp;
+        const nx = Math.sin(t * Math.PI * 2.0) * 0.6 * damp;
+        const ny = Math.sin(t * Math.PI * 1.4) * 0.22 * damp;
         setTilt(nx, ny, 1);
         if (t < 1) idleRaf = requestAnimationFrame(tick);
         else {
@@ -179,22 +230,23 @@
       layer.className = 'gr-confetti-layer';
       const colors = ['#F472B6', '#FACC15', '#38BDF8', '#4ADE80', '#C084FC', '#FB923C', '#FFFFFF'];
       let html = '';
-      for (let i = 0; i < 28; i++) {
-        const angle = (Math.random() * 360) * (Math.PI / 180);
-        const dist = 110 + Math.random() * 220;
+      // 18 片轻量化彩纸，兼顾惊喜感与老款 iPad 流畅帧率
+      for (let i = 0; i < 18; i++) {
+        const angle = (i * 20 + Math.random() * 14) * (Math.PI / 180);
+        const dist = 110 + Math.random() * 190;
         const tx = Math.round(Math.cos(angle) * dist);
-        const ty = Math.round(Math.sin(angle) * dist + 70);
-        const w = 7 + Math.round(Math.random() * 7);
-        const h = 5 + Math.round(Math.random() * 5);
-        const rot = Math.round(140 + Math.random() * 360);
-        const dur = (1.1 + Math.random() * 0.65).toFixed(2);
+        const ty = Math.round(Math.sin(angle) * dist + 60);
+        const w = 7 + Math.round(Math.random() * 6);
+        const h = 5 + Math.round(Math.random() * 4);
+        const rot = Math.round(140 + Math.random() * 320);
+        const dur = (1.15 + Math.random() * 0.55).toFixed(2);
         const delay = (Math.random() * 0.14).toFixed(2);
         const col = colors[i % colors.length];
         html += `<span class="gr-conf" style="--tx:${tx}px;--ty:${ty}px;--cw:${w}px;--ch:${h}px;--cr:${rot}deg;--cd:${dur}s;--cdelay:${delay}s;--cc:${col};"></span>`;
       }
       layer.innerHTML = html;
       document.body.appendChild(layer);
-      setTimeout(() => layer.remove(), 1900);
+      setTimeout(() => layer.remove(), 1850);
     }
 
     function updateFromClientXY(clientX, clientY, scale) {
@@ -214,7 +266,7 @@
       overlay.setAttribute('aria-label', '暗房聚光 3D 镭射卡包');
       overlay.innerHTML = `
         <div class="gr-studio-head">
-          <span class="gr-step-pill" id="grStepPill">先摇一摇，看看封口透出什么光</span>
+          <span class="gr-step-pill" id="grStepPill">先摇一摇，或沿封口慢慢撕开</span>
           <div class="gr-studio-brand">
             <strong>云书卡包<em>.</em></strong>
             <span>HOLOGRAPHIC / COLLECTION</span>
@@ -288,21 +340,23 @@
 
       isRevealed = !!startFlippedOpen;
 
+      // 关键防穿帮：未翻开时给容器加 is-mystery（正面隐藏且 pointer-events:none），绝不闪烁露图，且整张卡背都能点击翻开！
       scene.innerHTML = `
-        <div class="gr-card-flipper ${startFlippedOpen ? '' : 'drop-in'}" id="grFlipper" style="--flip-y:${startFlippedOpen ? '0deg' : '180deg'};--aura-border:${rt.border};--aura-glow:${rt.glow};">
-          <article class="gr-face gr-face-back" id="grBackFace">
+        <div class="gr-card-flipper ${startFlippedOpen ? 'is-revealed' : 'is-mystery drop-in'}" id="grFlipper" style="--flip-y:${startFlippedOpen ? '0deg' : '180deg'};--aura-border:${rt.border};--aura-glow:${rt.glow};">
+          <article class="gr-face gr-face-back" id="grBackFace" role="button" tabindex="0" aria-label="轻点卡片翻开闪卡">
             <div class="gr-back-frame"></div>
             <div class="gr-back-top">ARCHIVE · S01</div>
             <div class="gr-back-orb-wrap">
               ${ORB_COMPASS_SVG}
               <div class="gr-back-orb"></div>
             </div>
+            <div class="gr-back-tap-pill">✨ 轻点卡片翻开</div>
             <div class="gr-back-bot">YUNSHU COLLECTION</div>
           </article>
 
           <article class="gr-face gr-face-front" data-no-speak="1">
             <div class="gr-art-window">
-              <img class="gr-full-art" src="${imgUrl}" alt="${item.name}" />
+              <img class="gr-full-art" src="${imgUrl}" alt="${item.name}" decoding="async" />
               ${inspectOnly
                 ? `<span class="gr-dup-corner">已收藏 ×${count || 1}</span>`
                 : (isNew ? `<span class="gr-new-corner">NEW</span>` : `<span class="gr-dup-corner">×${count}</span>`)}
@@ -331,14 +385,21 @@
       const backFace = scene.querySelector('#grBackFace');
 
       function doFlipReveal() {
-        if (isRevealed) return;
+        if (isRevealed || !flipper) return;
         isRevealed = true;
         flipper.classList.remove('drop-in');
-        flipper.style.setProperty('--flip-y', '0deg');
+        // 先让正面在 180deg 背面状态下就绪，再于下一帧平滑翻到 0deg（彻底消除 Safari 瞬间露图再翻回）
+        flipper.classList.add('is-revealed');
+        void flipper.offsetWidth;
+        requestAnimationFrame(() => {
+          if (!flipper) return;
+          flipper.classList.remove('is-mystery');
+          flipper.style.setProperty('--flip-y', '0deg');
+        });
         window.LabSound.magic();
         spawnConfetti();
         updateRevealedHUD();
-        setTimeout(playIntroTilt, 860);
+        later(playIntroTilt, 960);
       }
 
       function updateRevealedHUD() {
@@ -353,15 +414,34 @@
 
       if (startFlippedOpen) {
         updateRevealedHUD();
-        setTimeout(playIntroTilt, 260);
+        later(playIntroTilt, 260);
       } else {
-        stepPill.textContent = '点卡片翻开看看是谁';
-        captionEl.textContent = `— 稀有度光晕：${rt.label} · 点击卡背揭晓 —`;
+        stepPill.textContent = '轻点卡片，翻开看看是谁';
+        captionEl.textContent = `— 稀有度光晕：${rt.label} · 点击卡背任意位置揭晓 —`;
         dockEl.innerHTML = `
           <span class="gr-hud-btn" style="cursor:default;">典藏册 ${stats.uniqueCount}/${stats.totalCards}</span>
           <button class="gr-hud-btn primary" id="grFlipNowBtn" type="button">✨ 翻开闪卡</button>
         `;
-        backFace.addEventListener('click', doFlipReveal);
+        // 整张卡背（含容器）响应点击与触控轻点，iPad 轻触 100% 灵敏翻面
+        let tapX = 0;
+        let tapY = 0;
+        const onDown = (e) => {
+          tapX = e.clientX;
+          tapY = e.clientY;
+        };
+        const onUp = (e) => {
+          if (isRevealed) return;
+          if (Math.hypot(e.clientX - tapX, e.clientY - tapY) < 16) {
+            e.preventDefault();
+            doFlipReveal();
+          }
+        };
+        flipper.addEventListener('pointerdown', onDown);
+        flipper.addEventListener('pointerup', onUp);
+        backFace.addEventListener('click', (e) => {
+          e.preventDefault();
+          doFlipReveal();
+        });
         dockEl.querySelector('#grFlipNowBtn').addEventListener('click', doFlipReveal);
       }
     }
@@ -372,32 +452,34 @@
       const { card: item, pack } = drawResult;
       const rt = rarityTheme(item.rarity);
       const stats = window.LabCards.getStats();
-      const coverImg = window.LabCards.resolveImg(pack.cards[0].img);
       const onAlbumPage = /cards\.html/.test(location.pathname);
 
-      stepPill.textContent = '先摇一摇，或沿着封口把它撕开';
-      captionEl.textContent = `— 沿着顶部虚线向右滑开封口 · 内含 1 张${pack.name}闪卡 —`;
+      stepPill.textContent = '先摇一摇，或沿虚线慢慢撕开';
+      captionEl.textContent = `— 沿着顶部虚线向右滑开封口 · 内含 1 张随机${pack.name}闪卡 —`;
 
+      // 全不透明哑光金属铝箔盲袋（绝不放置具体卡面底图，彻底杜绝封面透图）
       scene.innerHTML = `
         <div class="gr-pack-wrap" id="grPackWrap">
           ${RAINBOW_WAVE_SVG}
-          <div class="gr-pack" id="grPack" style="--pack-grad:${pack.foilGrad};">
+          <div class="gr-pack" id="grPack" style="--pack-grad:${pack.foilGrad};--pack-glow:${pack.glow};">
             <div class="gr-pack-flap">
-              <span class="gr-flap-hint">◀ 撕开一点小快乐 →</span>
+              <span class="gr-flap-hint">◀ 向右慢慢撕开封口 →</span>
               <div class="gr-pack-tear-bar" id="grTearBar"></div>
             </div>
             <div class="gr-pack-pouch">
-              <img class="gr-pack-cover" src="${coverImg}" alt="${pack.name}" />
+              <div class="gr-pack-foil-pattern"></div>
+              ${FOIL_CREST_SVG}
               <div class="gr-pack-foil-sheen"></div>
               <div class="gr-pack-inner-border"></div>
               <div class="gr-pack-frame">
                 <div>
                   <div class="gr-pack-title">${pack.name}</div>
-                  <span class="gr-pack-sub-pill">${pack.subtitle} · 典藏</span>
+                  <span class="gr-pack-sub-pill">${pack.subtitle} · 典藏盲袋</span>
                 </div>
+                <div class="gr-pack-center-tag">MYSTERY FOIL PACK</div>
                 <div class="gr-pack-foot-meta">
                   <span>YUNSHU // HOLO</span>
-                  <span>1 张快乐卡片</span>
+                  <span>随机 1 张闪卡</span>
                 </div>
               </div>
             </div>
@@ -409,47 +491,57 @@
       dockEl.innerHTML = `
         ${!onAlbumPage ? `<a class="gr-hud-btn" href="${albumHref()}">典藏册 ${stats.uniqueCount}/${stats.totalCards}</a>` : `<span class="gr-hud-btn" style="cursor:default;">典藏册 ${stats.uniqueCount}/${stats.totalCards}</span>`}
         <button class="gr-hud-btn" id="grShakeBtn" type="button">摇包验包</button>
-        <button class="gr-hud-btn primary" id="grTearBtn" type="button">✂️ 撕开卡包</button>
+        <button class="gr-hud-btn primary" id="grTearBtn" type="button">✂️ 慢慢撕开</button>
       `;
 
       const packWrap = scene.querySelector('#grPackWrap');
       const packEl = scene.querySelector('#grPack');
       let opened = false;
       let startX = 0;
+      let startY = 0;
       let tearingDrag = false;
 
-      // 摇包验包（还原视频 00:01-00:02 封口透光感应！）
+      // 摇包验包
       dockEl.querySelector('#grShakeBtn').addEventListener('click', () => {
         if (opened) return;
         packEl.classList.remove('shaking');
         void packEl.offsetWidth;
         packEl.classList.add('shaking');
         window.LabSound.chime();
-        captionEl.textContent = `— 验包感应：封口透出${rt.sense} · 拖动顶部撕开 —`;
+        captionEl.textContent = `— 验包感应：封口透出${rt.sense} · 向右滑开顶部撕口 —`;
       });
 
-      // 慢节奏拆包流程（对齐视频 00:05 → 00:07：撕口卷飞 + 宽波浪彩虹喷出 → 卡包下落 + 彩纸 + 深蓝星轨悬念卡背登场）
+      // 缓慢四段实体拆包仪式感（总计约 2.35 秒，带包体膨胀回弹 + 渐进划口 + 封口卷飞 + 彩虹涌出）
       function triggerTear() {
         if (opened) return;
         opened = true;
-        stepPill.textContent = '沿着封口，把它撕开';
-        captionEl.textContent = '— 封口撕开，全息虹彩涌出！ —';
-        dockEl.innerHTML = `<span class="gr-hud-btn" style="cursor:default;opacity:0.75;">正在拆包...</span>`;
-        packEl.style.setProperty('--tear-pct', '100%');
-        packWrap.classList.add('phase-tear');
-        window.LabSound.magic();
+        stepPill.textContent = '正在沿着封口慢慢撕开...';
+        captionEl.textContent = '— 滋啦… 封口缓缓拉开，神秘光芒正在聚集！ —';
+        dockEl.innerHTML = `<span class="gr-hud-btn" style="cursor:default;opacity:0.78;">✨ 拆包中...</span>`;
 
-        // 0.85s：卡包优雅向下退场 + 彩纸爆开
-        setTimeout(() => {
+        // 阶段 1 (0ms)：包体蓄力轻膨 + 激光撕条平滑滑到 100%
+        packWrap.classList.add('phase-prepare');
+        packEl.style.setProperty('--tear-pct', '100%');
+        playTearSound();
+
+        // 阶段 2 (650ms)：顶部锯齿封口缓慢向右卷飞 + 包体轻微回弹 + 宽波浪彩虹喷涌
+        later(() => {
+          captionEl.textContent = '— 封口打开，全息虹彩喷涌而出！ —';
+          packWrap.classList.add('phase-tear');
+          window.LabSound.magic();
+        }, 650);
+
+        // 阶段 3 (1650ms)：铝箔袋缓慢沉降退场 + 彩纸爆开
+        later(() => {
           packWrap.classList.add('phase-drop');
           spawnConfetti();
-        }, 850);
+        }, 1650);
 
-        // 1.38s：悬念星轨卡背登场（由孩子亲自点开翻面！）
-        setTimeout(() => {
+        // 阶段 4 (2320ms)：深蓝星轨悬念卡背缓缓升起，等待孩子轻点卡背翻面
+        later(() => {
           renderMysteryAndReveal(drawResult, false);
           window.dispatchEvent(new CustomEvent('lab-card-collected', { detail: drawResult }));
-        }, 1380);
+        }, 2320);
       }
 
       dockEl.querySelector('#grTearBtn').addEventListener('click', triggerTear);
@@ -458,6 +550,7 @@
         if (opened) return;
         tearingDrag = true;
         startX = e.clientX;
+        startY = e.clientY;
         try { packWrap.setPointerCapture(e.pointerId); } catch (_) {}
       });
 
@@ -465,18 +558,22 @@
         if (opened) return;
         if (tearingDrag) {
           const dx = Math.max(0, e.clientX - startX);
-          const pct = Math.min(100, Math.round((dx / 130) * 100));
+          const pct = Math.min(100, Math.round((dx / 150) * 100));
           packEl.style.setProperty('--tear-pct', `${pct}%`);
-          if (pct >= 70) {
+          // 拖动过程中包体有轻微跟手倾斜反馈
+          const tilt = Math.min(4.5, (dx / 150) * 4.5);
+          packEl.style.setProperty('--pry', `${tilt.toFixed(1)}deg`);
+          if (pct >= 72) {
             tearingDrag = false;
+            packEl.style.setProperty('--pry', '0deg');
             triggerTear();
           }
         } else if (e.pointerType === 'mouse') {
           const rect = packWrap.getBoundingClientRect();
           const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
           const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-          packEl.style.setProperty('--pry', `${(nx * 14).toFixed(1)}deg`);
-          packEl.style.setProperty('--prx', `${(-ny * 10).toFixed(1)}deg`);
+          packEl.style.setProperty('--pry', `${(nx * 12).toFixed(1)}deg`);
+          packEl.style.setProperty('--prx', `${(-ny * 9).toFixed(1)}deg`);
         }
       });
 
@@ -490,14 +587,16 @@
       packWrap.addEventListener('pointerup', (e) => {
         if (!tearingDrag || opened) return;
         tearingDrag = false;
-        const dx = Math.abs(e.clientX - startX);
-        if (dx < 16) triggerTear();
+        const dist = Math.hypot(e.clientX - startX, e.clientY - startY);
+        packEl.style.setProperty('--pry', '0deg');
+        if (dist < 16) triggerTear();
         else packEl.style.setProperty('--tear-pct', '0%');
       });
     }
 
     function close() {
       stopIdle();
+      clearPendingTimers();
       if (!overlay) return;
       overlay.classList.remove('open');
       const cb = currentOnClose;
@@ -505,10 +604,15 @@
       if (typeof cb === 'function') cb();
     }
 
+    function isOpen() {
+      return !!(overlay && overlay.classList.contains('open'));
+    }
+
     function show(custom) {
       const now = Date.now();
-      if (!custom?.force && now - lastShowAt < 650) return;
-      if (!custom?.force && document.querySelector('.modal-backdrop.open')) return;
+      if (!custom?.force && now - lastShowAt < 1200) return false;
+      if (!custom?.force && (isOpen() || document.querySelector('.modal-backdrop.open'))) return false;
+      clearPendingTimers();
       lastShowAt = now;
       currentOnClose = custom?.onClose || null;
 
@@ -518,16 +622,18 @@
         renderBoosterPack(result);
       }
       overlay.classList.add('open');
+      return true;
     }
 
     function inspectCard({ card: item, pack, count }) {
+      clearPendingTimers();
       ensureDom();
       currentOnClose = null;
       renderMysteryAndReveal({ card: item, pack, count, isNew: false, inspectOnly: true }, true);
       overlay.classList.add('open');
     }
 
-    return { show, close, inspectCard };
+    return { show, close, inspectCard, isOpen };
   })();
 
   window.LabGlassReward = GlassReward;
@@ -552,14 +658,48 @@
       tone(523.25, 0, 0.14, 'triangle', 0.14);
       tone(659.25, 0.09, 0.18, 'triangle', 0.14);
     },
+    /**
+     * 答对题目欢呼音效 + 几率触发拆包（返回 true 表示本次命中拆包，调用方可等待 onClose 再切下一题）
+     */
     win: (opts) => {
       tone(523.25, 0, 0.13, 'triangle', 0.15);
       tone(659.25, 0.11, 0.13, 'triangle', 0.15);
       tone(783.99, 0.22, 0.15, 'triangle', 0.15);
       tone(1046.5, 0.34, 0.28, 'triangle', 0.16);
-      if (!opts || opts.showCard !== false) {
-        setTimeout(() => GlassReward.show(opts), 220);
+
+      if (opts && opts.showCard === false) return false;
+      if (!window.LabCards) return false;
+
+      // 主动试拆一包（force: true）：100% 立即弹出
+      if (opts && opts.force) {
+        setTimeout(() => GlassReward.show(opts), 180);
+        return true;
       }
+
+      // 答题自然触发：10 次约出 1~2 次，且严格等待当前语音读完、业务动画落定后再弹拆包
+      if (GlassReward.isOpen() || document.querySelector('.modal-backdrop.open')) return false;
+      if (!shouldTriggerLuckyPack()) return false;
+
+      const openAfterVoice = () => {
+        const trigger = () => {
+          setTimeout(() => {
+            if (!GlassReward.isOpen() && !document.querySelector('.modal-backdrop.open')) {
+              GlassReward.show(opts);
+            } else if (opts && typeof opts.onClose === 'function') {
+              opts.onClose();
+            }
+          }, 480);
+        };
+        if (window.LabTTS && typeof window.LabTTS.whenIdle === 'function') {
+          window.LabTTS.whenIdle(trigger, 12000);
+        } else {
+          trigger();
+        }
+      };
+
+      // 先让出 360ms，确保同一事件中紧接着调用的 say()/LabTTS.play() 已进入播报态
+      setTimeout(openAfterVoice, 360);
+      return true;
     },
     bounce: () => {
       tone(280, 0, 0.12, 'sine', 0.12);

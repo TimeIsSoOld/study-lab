@@ -138,18 +138,24 @@ input, textarea {
   font-weight: 400;
 }
 
-/* 顶部磨砂玻璃导航栏 */
+/* 顶部轻量半透导航栏（兼顾 2017 iPad Pro 满帧流畅） */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(252, 248, 242, 0.68);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.72);
-  box-shadow: 0 4px 20px rgba(96, 68, 40, 0.05);
+  background: rgba(252, 248, 242, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 4px 16px rgba(96, 68, 40, 0.05);
   padding: 10px 16px;
   padding-top: max(10px, env(safe-area-inset-top));
+}
+
+/* 消除 iPad / iPhone Safari 按钮点击延迟与灰块闪烁 */
+button, a, [role="button"], select {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .topbar-inner {
@@ -199,9 +205,7 @@ input, textarea {
   min-height: 40px;
   padding: 0 14px;
   border-radius: var(--r-pill);
-  background: var(--glass-bg-strong);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
   color: var(--ink);
@@ -250,9 +254,7 @@ input, textarea {
   padding: 0 12px;
   border-radius: var(--r-pill);
   border: 1px solid var(--glass-border);
-  background: var(--glass-bg-strong);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.92);
   box-shadow: var(--glass-shadow);
   color: var(--ink);
   font-size: 13px;
@@ -292,11 +294,9 @@ select.icon-pill {
   padding-bottom: calc(44px + env(safe-area-inset-bottom));
 }
 
-/* 磨砂玻璃通用卡片 */
+/* 轻量清透通用卡片（移除高耗能 backdrop-filter 以适配老款 iPad 满帧渲染） */
 .card, .stage-panel, .control-panel {
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--glass-border);
   border-radius: var(--r-lg);
   box-shadow: var(--glass-shadow);
@@ -332,9 +332,7 @@ select.icon-pill {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: rgba(236, 228, 216, 0.56);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  background: rgba(236, 228, 216, 0.78);
   padding: 5px;
   border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.65);
@@ -434,9 +432,7 @@ select.icon-pill {
 .btn-eng:active { box-shadow: 0 1px 0 var(--eng-lip), 0 4px 10px rgba(75, 95, 214, 0.22); }
 
 .btn-soft {
-  background: var(--glass-bg-strong);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.92);
   color: var(--ink);
   border-color: var(--glass-border);
   box-shadow: var(--glass-shadow);
@@ -460,8 +456,6 @@ select.icon-pill {
   font-size: 12px;
   font-weight: 800;
   white-space: nowrap;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 .badge-math { background: var(--math-soft); color: var(--math); border: 1px solid var(--math-border); }
 .badge-pinyin { background: var(--pinyin-soft); color: var(--pinyin); border: 1px solid var(--pinyin-border); }
@@ -476,10 +470,10 @@ select.icon-pill {
   right: 0;
   bottom: 0;
   z-index: 45;
-  background: rgba(252, 248, 242, 0.78);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border-top: 1px solid rgba(255, 255, 255, 0.75);
+  background: rgba(252, 248, 242, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.82);
   padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
 }
 
@@ -506,10 +500,8 @@ select.icon-pill {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: linear-gradient(135deg, rgba(255, 251, 240, 0.86) 0%, rgba(255, 244, 222, 0.74) 100%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.82);
+  background: linear-gradient(135deg, rgba(255, 251, 240, 0.96) 0%, rgba(255, 244, 222, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: var(--r-md);
   padding: 11px 15px;
   margin-bottom: 12px;
@@ -543,9 +535,7 @@ select.icon-pill {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: rgba(42, 34, 28, 0.36);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(34, 28, 22, 0.52);
   display: none;
   align-items: center;
   justify-content: center;
@@ -557,10 +547,8 @@ select.icon-pill {
 .modal-card {
   width: 100%;
   max-width: 440px;
-  background: var(--glass-bg-strong);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: #FFFDF9;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
   border-radius: 28px;
   padding: 28px 24px;
   text-align: center;
@@ -579,9 +567,7 @@ select.icon-pill {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--glass-border);
   border-radius: 22px;
   padding: 14px 15px;
@@ -828,11 +814,10 @@ select.icon-pill {
   opacity: 0;
   pointer-events: none;
   z-index: 1;
-  filter: drop-shadow(0 0 28px rgba(255, 196, 120, 0.55));
 }
 
 .gr-pack-wrap.phase-tear .gr-rainbow-wave {
-  animation: rainbowErupt 1.15s cubic-bezier(0.18, 0.88, 0.28, 1) forwards;
+  animation: rainbowErupt 1.38s cubic-bezier(0.18, 0.88, 0.28, 1) forwards;
 }
 
 @keyframes rainbowErupt {
@@ -840,17 +825,17 @@ select.icon-pill {
     opacity: 0;
     transform: translateY(-76%) scaleY(0.06) scaleX(0.24);
   }
-  28% {
-    opacity: 1;
-    transform: translateY(-88%) scaleY(1.06) scaleX(1.02);
+  30% {
+    opacity: 0.95;
+    transform: translateY(-88%) scaleY(1.05) scaleX(1.02);
   }
-  74% {
-    opacity: 0.96;
-    transform: translateY(-92%) scaleY(1.12) scaleX(1.08);
+  75% {
+    opacity: 0.92;
+    transform: translateY(-92%) scaleY(1.1) scaleX(1.06);
   }
   100% {
     opacity: 0;
-    transform: translateY(-102%) scaleY(1.18) scaleX(1.12);
+    transform: translateY(-102%) scaleY(1.16) scaleX(1.1);
   }
 }
 
@@ -861,12 +846,12 @@ select.icon-pill {
   height: 100%;
   transform-style: preserve-3d;
   transform: rotateX(var(--prx, 0deg)) rotateY(var(--pry, 0deg));
-  transition: transform 0.35s var(--spring), opacity 0.45s ease;
-  filter: drop-shadow(0 30px 44px rgba(0, 0, 0, 0.72));
+  transition: transform 0.52s cubic-bezier(0.22, 0.96, 0.32, 1), opacity 0.65s ease;
+  filter: drop-shadow(0 22px 32px rgba(0, 0, 0, 0.62));
 }
 
 .gr-pack.shaking {
-  animation: packInspectShake 0.65s ease-in-out;
+  animation: packInspectShake 0.72s ease-in-out;
 }
 
 @keyframes packInspectShake {
@@ -874,6 +859,27 @@ select.icon-pill {
   20% { transform: rotateZ(-7deg) translateY(-4px) scale(1.02); }
   45% { transform: rotateZ(7deg) translateY(-6px) scale(1.03); }
   70% { transform: rotateZ(-4deg) translateY(-3px) scale(1.01); }
+}
+
+@keyframes packPrepareSwell {
+  0% { transform: scale(1) rotateZ(0deg); }
+  55% { transform: scale(1.04) translateY(-6px) rotateZ(-1.6deg); }
+  100% { transform: scale(1.03) translateY(-4px) rotateZ(0.8deg); }
+}
+
+@keyframes packTearRecoil {
+  0% { transform: scale(1.03) translateY(-4px); }
+  35% { transform: scale(0.97, 1.04) translateY(8px); }
+  70% { transform: scale(1.02, 0.99) translateY(-2px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+.gr-pack-wrap.phase-prepare .gr-pack {
+  animation: packPrepareSwell 0.68s cubic-bezier(0.22, 0.9, 0.3, 1) forwards;
+}
+
+.gr-pack-wrap.phase-tear .gr-pack {
+  animation: packTearRecoil 0.75s cubic-bezier(0.22, 0.96, 0.32, 1) forwards;
 }
 
 .gr-pack-flap {
@@ -900,9 +906,9 @@ select.icon-pill {
   align-items: flex-end;
   justify-content: center;
   padding-bottom: 6px;
-  border-bottom: 1.5px dashed rgba(255, 255, 255, 0.68);
+  border-bottom: 1.5px dashed rgba(255, 255, 255, 0.74);
   transform-origin: right bottom;
-  transition: transform 0.78s cubic-bezier(0.24, 0.82, 0.26, 1), opacity 0.55s ease 0.25s;
+  transition: transform 1.05s cubic-bezier(0.22, 0.84, 0.26, 1), opacity 0.72s ease 0.32s;
 }
 
 .gr-flap-hint {
@@ -917,10 +923,11 @@ select.icon-pill {
   position: absolute;
   left: 0;
   bottom: -1px;
-  height: 3px;
+  height: 3.5px;
   width: var(--tear-pct, 0%);
   background: linear-gradient(90deg, #F472B6, #FDE047, #38BDF8);
   box-shadow: 0 0 12px #FDE047;
+  transition: width 0.58s cubic-bezier(0.22, 0.82, 0.32, 1);
 }
 
 .gr-pack-pouch {
@@ -956,14 +963,44 @@ select.icon-pill {
   pointer-events: none;
 }
 
-.gr-pack-cover {
+/* 全不透明哑光金属铝箔纹理 + 徽章暗纹（绝不透出卡面底图） */
+.gr-pack-foil-pattern {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  opacity: 0.92;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.07) 0px,
+      rgba(255, 255, 255, 0.07) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.22) 0%, transparent 62%);
+}
+
+.gr-pack-crest {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 176px;
+  height: 176px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.gr-pack-center-tag {
+  align-self: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(12, 12, 22, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  font-family: var(--font-hand);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .gr-pack-foil-sheen {
@@ -1037,28 +1074,31 @@ select.icon-pill {
   transition: transform 0.65s var(--ease), opacity 0.52s ease;
 }
 
-/* 阶段 1：锯齿封口向右卷曲撕裂，彩虹波浪喷出 */
+/* 阶段 1：锯齿封口缓慢向右卷曲撕裂，彩虹波浪喷出 */
 .gr-pack-wrap.phase-tear .gr-pack-flap {
-  transform: translate(118%, 22px) rotate(32deg);
+  transform: translate(118%, -18px) rotate(36deg);
   opacity: 0;
 }
 
-/* 阶段 2：卡包向下退出画面，悬念卡背升起 */
+/* 阶段 2：卡包优雅向下沉降退出画面，悬念卡背缓缓升起 */
 .gr-pack-wrap.phase-drop .gr-pack {
-  transform: translateY(150px) scale(0.86);
+  animation: none;
+  transform: translateY(156px) scale(0.86);
   opacity: 0;
+  transition: transform 0.72s cubic-bezier(0.24, 0.8, 0.3, 1), opacity 0.62s ease;
 }
 
 /* ============================================================================
- * 2. 深蓝星轨悬念卡背 + 稀有度彩色外光晕 + 3D 翻面纯白厚边实体闪卡（对齐视频 00:07-00:16）
+ * 2. 深蓝星轨悬念卡背 + 稀有度彩色外光晕 + 3D 翻面纯白厚边实体闪卡（零闪烁、整面可点）
  * ========================================================================== */
 .gr-card-flipper {
   position: relative;
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
   transform: rotateX(var(--rx, 0deg)) rotateY(calc(var(--flip-y, 180deg) + var(--ry, 0deg))) scale(var(--sc, 1));
-  transition: transform 0.85s cubic-bezier(0.22, 1.08, 0.32, 1);
+  transition: transform 0.95s cubic-bezier(0.22, 1.04, 0.32, 1);
   will-change: transform;
 }
 
@@ -1067,13 +1107,13 @@ select.icon-pill {
 }
 
 .gr-card-flipper.drop-in {
-  animation: cardDropIn 0.72s cubic-bezier(0.2, 0.96, 0.28, 1) both;
+  animation: cardDropIn 0.88s cubic-bezier(0.2, 0.96, 0.28, 1) both;
 }
 
 @keyframes cardDropIn {
   0% {
     opacity: 0;
-    transform: translateY(96px) scale(0.74) rotateY(180deg) rotateX(14deg);
+    transform: translateY(96px) scale(0.76) rotateY(180deg) rotateX(12deg);
   }
   100% {
     opacity: 1;
@@ -1090,22 +1130,57 @@ select.icon-pill {
   overflow: hidden;
 }
 
-/* 深蓝星轨悬念卡背（1:1 还原视频 00:07 的 ARCHIVE · S01 神秘星轨球卡背！） */
+/* iPad Safari 3D 严格前后分离：未揭晓时正面完全隐藏并禁拦截点击，彻底消除露图与卡背点不动 */
+.gr-card-flipper.is-mystery {
+  cursor: pointer;
+}
+.gr-card-flipper.is-mystery .gr-face-front {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.gr-card-flipper.is-mystery .gr-face-back {
+  pointer-events: auto;
+}
+.gr-card-flipper.is-revealed .gr-face-front {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+.gr-card-flipper.is-revealed .gr-face-back {
+  pointer-events: none;
+}
+
+/* 深蓝星轨悬念卡背 */
 .gr-face-back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(2px);
   background: radial-gradient(circle at 50% 48%, #202848 0%, #13182E 62%, #0B0E1D 100%);
   border: 2px solid var(--aura-border, rgba(56, 189, 248, 0.88));
   box-shadow:
-    0 0 26px var(--aura-glow, rgba(56, 189, 248, 0.55)),
-    0 24px 48px rgba(0, 0, 0, 0.65),
-    inset 0 0 24px var(--aura-glow, rgba(56, 189, 248, 0.24));
+    0 0 24px var(--aura-glow, rgba(56, 189, 248, 0.55)),
+    0 20px 42px rgba(0, 0, 0, 0.62),
+    inset 0 0 22px var(--aura-glow, rgba(56, 189, 248, 0.24));
   padding: 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.78);
   cursor: pointer;
+}
+
+.gr-back-tap-pill {
+  position: relative;
+  z-index: 2;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 12px;
+  font-weight: 800;
+  color: #FEF08A;
+  letter-spacing: 0.04em;
+  pointer-events: none;
 }
 
 .gr-back-frame {
@@ -1152,8 +1227,9 @@ select.icon-pill {
   50% { transform: scale(1.09); }
 }
 
-/* 纯白厚边框实体闪卡正面（1:1 还原视频 00:09 & 00:16：零雾感、100% 锐利立绘 + 精致白底信息区） */
+/* 纯白厚边框实体闪卡正面 */
 .gr-face-front {
+  transform: rotateY(0deg) translateZ(2px);
   background: #FFFFFF;
   border: 2px solid #FFFFFF;
   box-shadow:

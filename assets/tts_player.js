@@ -1,8 +1,9 @@
 /**
  * 双引擎标准语音播放器：
- * 1. 优先播放预合成离线 MP3（audio/<sheet_id>/<key>.mp3），支持 0.25x ~ 1.0x 无级/四档变速且保持原声调（preservesPitch）
- * 2. 实时输出 onProgress(currentTime, duration) 与 speechSynthesis onBoundary(charIndex)，确保字幕/古诗逐字高亮与声音严格同步
- * 3. 单音轨互斥（连点不打架）+ iOS Safari 手势解锁
+ * 1. 优先播放预合成离线 MP3（audio/<sheet_id>/<key>.mp3），支持 0.25x ~ 1.0x 变速且保持原声调（preservesPitch）
+ * 2. 实时追踪播放状态 isSpeaking() 与 whenIdle()，让拆包等弹窗严格等待语音播完再出现，绝不抢话
+ * 3. 内置符号自然口语化清洗（减号/加号/斜杠/大于小于等），杜绝把减号或斜杠读错
+ * 4. 单音轨互斥（连点不打架）+ iOS/iPadOS Safari 手势解锁
  */
 (function () {
   const RATES = [0.25, 0.5, 0.75, 1.0];
@@ -12,6 +13,38 @@
   let muted = localStorage.getItem('lab_tts_muted') === '1';
   let currentToken = 0;
   let rafId = null;
+  let speaking = false;
+  let idleWaiters = [];
+
+  function flushIdleWaiters() {
+    if (speaking) return;
+    const list = idleWaiters.slice();
+    idleWaiters = [];
+    for (const fn of list) {
+      try { fn(); } catch (_) {}
+    }
+  }
+
+  function setSpeaking(val) {
+    speaking = !!val;
+    if (!speaking) flushIdleWaiters();
+  }
+
+  function whenIdle(cb, maxWaitMs) {
+    if (!speaking) {
+      cb();
+      return;
+    }
+    let called = false;
+    const once = () => {
+      if (called) return;
+      called = true;
+      clearTimeout(timer);
+      cb();
+    };
+    const timer = setTimeout(once, maxWaitMs || 10000);
+    idleWaiters.push(once);
+  }
 
   function getAudioEl() {
     if (!audioEl) {
@@ -46,12 +79,59 @@
         window.speechSynthesis.cancel();
       } catch (_) {}
     }
+    setSpeaking(false);
+  }
+
+  // 符号口语化清洗：杜绝把减号/斜杠/符号读错
+  function normalizeSpokenText(raw, lang) {
+    if (!raw) return '';
+    let s = String(raw)
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '')
+      .replace(/[▶↺↩←]/g, '')
+      .replace(/→/g, '变成')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (lang === 'en') {
+      return s
+        .replace(/(\d+)\s*[-−]\s*(\d+)/g, '$1 minus $2')
+        .replace(/(\d+)\s*\+\s*(\d+)/g, '$1 plus $2')
+        .replace(/\s*\/\s*/g, ', ');
+    }
+
+    s = s
+      .replace(/①/g, '第一，').replace(/②/g, '第二，').replace(/③/g, '第三，')
+      .replace(/“\+”或“-”/g, '加号或减号')
+      .replace(/“\+”/g, '加号').replace(/“-”/g, '减号').replace(/“−”/g, '减号')
+      .replace(/>\s*<\s*=/g, '大于号、小于号、等于号')
+      .replace(/><=/g, '大于、小于、等于')
+      .replace(/(\d{1,2})\/(\d{1,2})\s*[–—-]\s*(\d{1,2})\/(\d{1,2})/g, '$1月$2日到$3月$4日')
+      .replace(/(?<![/\d])(\d{1,2})\/(\d{1,2})(?![/\d])/g, '$1月$2日')
+      .replace(/(\d+)\s*\+\s*(\d+)\s*=\s*(\d+)/g, '$1加$2等于$3')
+      .replace(/(\d+)\s*[-−]\s*(\d+)\s*=\s*(\d+)/g, '$1减$2等于$3')
+      .replace(/(\d+)\s*\+\s*(\d+)/g, '$1加$2')
+      .replace(/(\d+)\s*[-−]\s*(\d+)/g, '$1减$2')
+      .replace(/(\d+)\s*[~～–—]\s*(\d+)/g, '$1到$2')
+      .replace(/□/g, '方框')
+      .replace(/×/g, '乘')
+      .replace(/÷/g, '除以')
+      .replace(/=/g, '等于')
+      .replace(/>/g, '大于')
+      .replace(/</g, '小于')
+      .replace(/\+/g, '加')
+      .replace(/[-−]/g, '减号')
+      .replace(/\s*\/\s*/g, '、')
+      .replace(/\s*&\s*/g, '和')
+      .replace(/\s*[·•|]\s*/g, '，')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return s;
   }
 
   function pickVoice(lang) {
     if (!('speechSynthesis' in window)) return null;
     const voices = window.speechSynthesis.getVoices() || [];
-    const preferEn = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en-us') && /ava|emma|samantha|allison|aria|jenny|natural|enhanced/i.test(v.name));
+    const preferEn = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en-us') && /ana|samantha|ava|emma|allison|aria|jenny|natural|enhanced/i.test(v.name));
     if (lang === 'en') {
       return (
         preferEn ||
@@ -61,7 +141,7 @@
       );
     }
     return (
-      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('zh-cn') && /ava|emma|xiaoxiao|tingting|meijia|natural|enhanced/i.test(v.name)) ||
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('zh-cn') && /xiaoyi|tingting|meijia|natural|enhanced/i.test(v.name)) ||
       voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('zh-cn')) ||
       voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('zh')) ||
       preferEn ||
@@ -70,7 +150,8 @@
   }
 
   function speakFallback(text, lang, token, opts, onEnd) {
-    if (muted || !text) {
+    const clean = normalizeSpokenText(text, lang);
+    if (muted || !clean) {
       if (onEnd) onEnd();
       return;
     }
@@ -80,9 +161,10 @@
     }
     try {
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
+      const u = new SpeechSynthesisUtterance(clean);
       u.lang = lang === 'en' ? 'en-US' : 'zh-CN';
       u.rate = Math.max(0.25, Math.min(1.0, rate));
+      u.pitch = 1.12;
       const voice = pickVoice(lang === 'en' ? 'en' : 'zh');
       if (voice) u.voice = voice;
       u.onboundary = (e) => {
@@ -141,14 +223,21 @@
       return Promise.resolve();
     }
 
+    setSpeaking(true);
     if (o.onStart) o.onStart();
 
     const finalSrc = o.src || resolveNarrationSrc(o.text);
 
     return new Promise((resolve) => {
+      let settled = false;
       const done = () => {
+        if (settled) return;
+        settled = true;
         stopRaf();
-        if (token === currentToken && o.onEnd) o.onEnd();
+        if (token === currentToken) {
+          setSpeaking(false);
+          if (o.onEnd) o.onEnd();
+        }
         resolve();
       };
 
@@ -157,7 +246,7 @@
         el.onended = done;
         el.onerror = () => {
           stopRaf();
-          if (token !== currentToken) return resolve();
+          if (token !== currentToken) return done();
           speakFallback(o.text, o.lang || 'zh', token, o, done);
         };
         el.src = finalSrc;
@@ -178,14 +267,14 @@
           p.then(() => {
             if (token === currentToken) {
               el.playbackRate = rate;
-              rafId = requestAnimationFrame(tick);
+              if (o.onProgress) rafId = requestAnimationFrame(tick);
             }
           }).catch(() => {
             stopRaf();
-            if (token !== currentToken) return resolve();
+            if (token !== currentToken) return done();
             speakFallback(o.text, o.lang || 'zh', token, o, done);
           });
-        } else {
+        } else if (o.onProgress) {
           rafId = requestAnimationFrame(tick);
         }
       } else {
@@ -224,6 +313,9 @@
     RATES,
     play,
     stop,
+    isSpeaking: () => speaking,
+    whenIdle,
+    normalizeSpokenText,
     bindRateControl,
     getRate: () => rate,
     setRate: (r) => {

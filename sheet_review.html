@@ -465,9 +465,9 @@
               } else if (quizTarget) {
                 if (card.id === quizTarget.id) {
                   tile.classList.add('correct');
-                  window.LabSound.win();
                   quizMsg.textContent = `太棒了！就是 ${card.py}（${card.char}）！点下面听下一个~`;
-                  setTimeout(() => nextQuiz(), 1100);
+                  const willPack = window.LabSound.win({ onClose: () => nextQuiz() });
+                  if (!willPack) setTimeout(() => nextQuiz(), 1100);
                 } else {
                   tile.classList.add('wrong');
                   window.LabSound.bounce();

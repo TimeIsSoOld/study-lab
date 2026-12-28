@@ -260,14 +260,15 @@
             if (btn.dataset.py === quizTarget.py) {
               btn.classList.add('ok');
               quizScore += 1;
-              window.LabSound.win();
               narratorText.textContent = `太棒了！就是 ${quizTarget.py}（${quizTarget.char}）！`;
-              setTimeout(() => {
+              const goNext = () => {
                 const others = list.filter((x) => x.py !== quizTarget.py);
                 quizTarget = others[Math.floor(Math.random() * others.length)] || list[0];
                 renderBlind();
                 playSyllable(quizTarget, true);
-              }, 1100);
+              };
+              const willPack = window.LabSound.win({ onClose: goNext });
+              if (!willPack) setTimeout(goNext, 1100);
             } else {
               btn.classList.add('err');
               window.LabSound.bounce();
