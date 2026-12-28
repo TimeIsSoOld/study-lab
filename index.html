@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="云书思维实验室" />
+  <title>虞云书 · 全科互动复看与思维推演实验室</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .hero-banner {
+      background: linear-gradient(135deg, #FFF7EC 0%, #FFFFFF 55%, #F0F8F8 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-title {
+      font-size: 21px;
+      font-weight: 900;
+      margin: 6px 0 4px;
+      letter-spacing: -0.01em;
+    }
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      margin: 0;
+    }
+    .quick-picks {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    /* 一级大模块导航栏 */
+    .hub-nav-wrap {
+      margin: 20px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .group-block {
+      margin-bottom: 20px;
+    }
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px dashed var(--border-strong);
+    }
+    .group-title {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .group-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-3);
+    }
+
+    .sheets-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .sheet-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 15px 16px;
+      text-decoration: none;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s var(--ease), border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+    }
+    .sheet-card:hover {
+      border-color: var(--pinyin);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+    .sheet-card:active { transform: scale(0.98); }
+    .sheet-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ver-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--track);
+      color: var(--ink-2);
+    }
+    .sheet-card-title { font-size: 15.5px; font-weight: 800; }
+    .sheet-card-summary { font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+
+    .labs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .lab-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 16px;
+      text-decoration: none;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease);
+    }
+    .lab-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .lab-card:active { transform: scale(0.98); }
+    .lab-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+    .lab-info { min-width: 0; flex: 1; }
+    .lab-name { font-size: 16px; font-weight: 800; }
+    .lab-desc { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.4; }
+
+    @media (min-width: 640px) {
+      .quick-picks { grid-template-columns: repeat(3, 1fr); }
+      .sheets-grid { grid-template-columns: 1fr 1fr; }
+      .labs-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 960px) {
+      .sheets-grid { grid-template-columns: repeat(3, 1fr); }
+      .labs-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <div>
+          <div class="topbar-title">虞云书 · 互动思维实验室</div>
+          <div class="topbar-sub">全科微练 · 数学专项 · RISE 全部版本 · 5 大互动推演</div>
+        </div>
+      </div>
+      <div class="topbar-tools">
+        <select id="rateSelect" class="icon-pill" aria-label="选择播放倍速"></select>
+        <button id="muteBtn" class="icon-pill" type="button" title="声音开关">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-hub">
+    <section class="hero-banner squircle">
+      <div>
+        <span class="badge badge-gold">护眼约定 · 每次 3～5 分钟 · 支持版本持续迭代</span>
+        <h1 class="hero-title">今天想先复看哪一块？</h1>
+        <p class="hero-desc">按「全科微练 / 数学专项 / RISE 校内英语 / 互动推演」清晰分层，所有历史版本最新倒序可查可复测。</p>
+      </div>
+      <div class="quick-picks">
+        <a class="pick-card squircle" href="sheet_review.html?sheet=sheet_03">
+          <div>
+            <span class="badge badge-pinyin">全科微练 · 刚完成</span>
+            <div class="pick-title">全科第03张</div>
+            <div class="pick-sub">韵母 i · 《江南》 · 13-6 破十</div>
+          </div>
+          <div class="pick-arrow" style="background:var(--pinyin-soft);color:var(--pinyin);">→</div>
+        </a>
+        <a class="pick-card squircle" href="sheet_review.html?sheet=math30_day02">
+          <div>
+            <span class="badge badge-math">数学专项 · 错题复测</span>
+            <div class="pick-title">数学30天 Day02</div>
+            <div class="pick-sub">9加几 · 鳄鱼比大小 · 减法站位</div>
+          </div>
+          <div class="pick-arrow">→</div>
+        </a>
+        <a class="pick-card squircle" href="sheet_review.html?sheet=2026-12-26_rise_u3s">
+          <div>
+            <span class="badge badge-eng">RISE 最新课</span>
+            <div class="pick-title">12/26 · U3 Letter S</div>
+            <div class="pick-sub">cold/give/fly/has + Sue 绘本</div>
+          </div>
+          <div class="pick-arrow" style="background:var(--eng-soft);color:var(--eng);">→</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 一级模块层级导航 -->
+    <div class="hub-nav-wrap">
+      <div id="hubTabs" class="seg-track" role="tablist" aria-label="一级学科模块导航">
+        <button class="seg-btn active" data-cat="all_subject" type="button">📖 全科微练</button>
+        <button class="seg-btn" data-cat="math_special" type="button">📐 数学专项</button>
+        <button class="seg-btn" data-cat="rise" type="button">🔤 RISE 全部版本</button>
+        <button class="seg-btn" data-cat="labs" type="button">🎮 5大推演实验室</button>
+      </div>
+      <span id="hubMeta" class="section-hint"></span>
+    </div>
+
+    <!-- 动态内容区（二级分组 + 卡片列表） -->
+    <div id="hubContent"></div>
+
+    <!-- 5大互动推演专场（在“5大推演实验室”或底部常驻入口可见） -->
+    <section id="labsSection" style="display:none;">
+      <div class="labs-grid">
+        <a class="lab-card squircle" href="games/01_candy_borrow.html">
+          <div class="lab-icon" style="background:var(--math-soft);">🍬</div>
+          <div class="lab-info">
+            <div class="lab-name">糖果盒拆拆乐（破十法）</div>
+            <div class="lab-desc">带配音动画看懂“为什么拆10颗盒” · 退位判断 · 小老师抓错 · 自定义出题</div>
+          </div>
+        </a>
+        <a class="lab-card squircle" href="games/02_box_croc_bridge.html">
+          <div class="lab-icon" style="background:var(--gold-soft);">🐊</div>
+          <div class="lab-info">
+            <div class="lab-name">捉迷藏糖盒 · 鳄鱼嘴 · 凑十桥</div>
+            <div class="lab-desc">逆向求原来倒回还原 · 减法站位防写反 · 鳄鱼大嘴 &gt;&lt;= · 凑十10格阵</div>
+          </div>
+        </a>
+        <a class="lab-card squircle" href="games/03_pinyin_slide.html">
+          <div class="lab-icon" style="background:var(--pinyin-soft);">🛝</div>
+          <div class="lab-info">
+            <div class="lab-name">拼音滑梯 &amp; 小耳朵寻宝</div>
+            <div class="lab-desc">声母小车撞韵母发光拼读 · 一键去图去字听音盲测（覆盖两周全部拼音）</div>
+          </div>
+        </a>
+        <a class="lab-card squircle" href="games/04_hanzi_poetry.html">
+          <div class="lab-icon" style="background:var(--hanzi-soft);">🌿</div>
+          <div class="lab-info">
+            <div class="lab-name">字理小剧场 &amp; 古诗伴读机</div>
+            <div class="lab-desc">木→林/来去合图解 · 古诗逐字高亮伴读 · 去注音短句点字寻宝</div>
+          </div>
+        </a>
+        <a class="lab-card squircle" href="games/05_english_rise.html">
+          <div class="lab-icon" style="background:var(--eng-soft);">🪄</div>
+          <div class="lab-info">
+            <div class="lab-name">Magic E 魔法棒 &amp; 积木塔</div>
+            <div class="lab-desc">短音→+e长音对比 + give失灵徽章 · 听音辨词 · One More Than高塔</div>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/sound.js"></script>
+  <script src="assets/tts_player.js"></script>
+  <script src="data/sheets/index.js"></script>
+  <script>
+    (function () {
+      const rateSelect = document.getElementById('rateSelect');
+      const muteBtn = document.getElementById('muteBtn');
+      window.LabTTS.bindRateControl(rateSelect);
+      function syncMuteUI() {
+        const m = window.LabTTS.isMuted();
+        muteBtn.textContent = m ? '🔇' : '🔊';
+        muteBtn.classList.toggle('active', m);
+      }
+      muteBtn.addEventListener('click', () => {
+        const m = window.LabTTS.toggleMute();
+        window.LabSound.setMuted(m);
+        syncMuteUI();
+      });
+      syncMuteUI();
+
+      const items = window.LAB_SHEETS_INDEX || [];
+      const hubContent = document.getElementById('hubContent');
+      const labsSection = document.getElementById('labsSection');
+      const hubMeta = document.getElementById('hubMeta');
+
+      // 更新一级标签上的数量
+      const countBy = (cat) => items.filter((i) => i.category === cat).length;
+      document.querySelector('[data-cat="all_subject"]').textContent = `📖 全科微练 (${countBy('all_subject')})`;
+      document.querySelector('[data-cat="math_special"]').textContent = `📐 数学专项 (${countBy('math_special')})`;
+      document.querySelector('[data-cat="rise"]').textContent = `🔤 RISE 全部版本 (${countBy('rise')})`;
+
+      let activeCat = localStorage.getItem('lab_hub_cat') || 'all_subject';
+
+      function cardHtml(item) {
+        const badgeCls = item.category === 'rise' ? 'badge-eng'
+          : (item.category === 'math_special' ? 'badge-math' : 'badge-pinyin');
+        return `<a class="sheet-card squircle" href="sheet_review.html?sheet=${encodeURIComponent(item.id)}">
+          <div>
+            <div class="sheet-card-top">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="badge ${badgeCls}">${item.badge}</span>
+                <span class="ver-tag">${item.version}</span>
+              </div>
+              <span style="font-size:12px;color:var(--ink-3);font-weight:700;">${item.status}</span>
+            </div>
+            <div class="sheet-card-title" style="margin-top:8px;">${item.title}</div>
+            <div class="sheet-card-summary" style="margin-top:4px;">${item.summary}</div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ink-3);padding-top:6px;border-top:1px dashed var(--border);">
+            <span>📅 ${item.date}</span>
+            <span style="color:var(--ink);font-weight:800;">进入复看 / 复测 →</span>
+          </div>
+        </a>`;
+      }
+
+      function renderCategory(cat) {
+        activeCat = cat;
+        localStorage.setItem('lab_hub_cat', cat);
+        document.querySelectorAll('#hubTabs .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.cat === cat));
+
+        if (cat === 'labs') {
+          hubContent.innerHTML = '';
+          labsSection.style.display = 'block';
+          hubMeta.textContent = '每场 3～4 关自动护眼提醒';
+          return;
+        }
+
+        labsSection.style.display = 'none';
+        const list = items.filter((i) => i.category === cat);
+
+        if (cat === 'rise') {
+          hubMeta.textContent = '全部历史版本按最新日期倒序排列，随时查阅与复测';
+          hubContent.innerHTML = `
+            <div class="group-block">
+              <div class="group-header">
+                <div class="group-title">🔤 RISE K3134 全部历史版本（最新倒序）</div>
+                <span class="group-count">共 ${list.length} 期</span>
+              </div>
+              <div class="sheets-grid">${list.map(cardHtml).join('')}</div>
+            </div>`;
+          return;
+        }
+
+        if (cat === 'math_special') {
+          hubMeta.textContent = '《数学30天计划》专项复看与错题靶向复测';
+          const doneList = list.filter((i) => i.status.includes('已完成'));
+          const todoList = list.filter((i) => !i.status.includes('已完成'));
+          hubContent.innerHTML = `
+            ${doneList.length ? `
+              <div class="group-block">
+                <div class="group-header">
+                  <div class="group-title">🎯 已完成 · 错题靶向复测（最新倒序）</div>
+                  <span class="group-count">${doneList.length} 天</span>
+                </div>
+                <div class="sheets-grid">${doneList.map(cardHtml).join('')}</div>
+              </div>` : ''}
+            ${todoList.length ? `
+              <div class="group-block">
+                <div class="group-header">
+                  <div class="group-title">📅 后续专项计划 · 课前动画预热</div>
+                  <span class="group-count">${todoList.length} 天</span>
+                </div>
+                <div class="sheets-grid">${todoList.map(cardHtml).join('')}</div>
+              </div>` : ''}
+          `;
+          return;
+        }
+
+        // 全科微练：按 版本/周次 分组（最新迭代版本自动置顶！）
+        hubMeta.textContent = '按版本与周次分组，新生成的 3.0 迭代作业自动置顶显示';
+        const groupOrder = [];
+        const groupMap = new Map();
+        for (const item of list) {
+          const gKey = `${item.version} · ${item.weekLabel}`;
+          if (!groupMap.has(gKey)) {
+            groupMap.set(gKey, []);
+            groupOrder.push(gKey);
+          }
+          groupMap.get(gKey).push(item);
+        }
+        // 同周内按张号升序（01→05、06→10）更符合做题习惯，周次之间保持最新周在前
+        hubContent.innerHTML = groupOrder.map((gKey) => {
+          const arr = groupMap.get(gKey).slice().sort((a, b) => a.id.localeCompare(b.id));
+          return `
+            <div class="group-block">
+              <div class="group-header">
+                <div class="group-title">📂 ${gKey}</div>
+                <span class="group-count">共 ${arr.length} 张</span>
+              </div>
+              <div class="sheets-grid">${arr.map(cardHtml).join('')}</div>
+            </div>`;
+        }).join('');
+      }
+
+      document.querySelectorAll('#hubTabs .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          window.LabSound.pop();
+          renderCategory(btn.dataset.cat);
+        });
+      });
+
+      renderCategory(activeCat);
+    })();
+  </script>
+</body>
+</html>

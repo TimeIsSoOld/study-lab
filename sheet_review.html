@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>作业同步复看台 · 虞云书思维实验室</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .sheet-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .sheet-select {
+      flex: 1;
+      min-width: 200px;
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: var(--r-md);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      font-family: var(--font-ui);
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .tip-strip {
+      background: var(--gold-soft);
+      border: 1px solid rgba(214, 146, 20, 0.25);
+      border-radius: var(--r-md);
+      padding: 11px 14px;
+      font-size: 13px;
+      color: #6B4700;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .panel-section { display: none; }
+    .panel-section.active { display: block; }
+
+    /* 拼音卡片 */
+    .py-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (min-width: 640px) { .py-grid { grid-template-columns: repeat(4, 1fr); } }
+    .py-tile {
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--r-lg);
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.16s var(--ease), border-color 0.16s var(--ease), background 0.16s var(--ease);
+    }
+    .py-tile:active { transform: scale(0.95); }
+    .py-tile.playing { border-color: var(--pinyin); background: var(--pinyin-soft); }
+    .py-tile.correct { border-color: var(--hanzi); background: var(--hanzi-soft); }
+    .py-tile.wrong { border-color: var(--danger); background: var(--danger-soft); animation: shake 0.3s; }
+    .py-big { font-size: 36px; font-weight: 700; color: var(--ink); line-height: 1.15; }
+    .py-parts { font-size: 14px; color: var(--pinyin); font-weight: 700; margin-top: 4px; }
+    .py-hint { font-size: 14px; color: var(--ink-2); margin-top: 8px; font-weight: 700; }
+    .blind-mode .py-parts, .blind-mode .py-hint { visibility: hidden; height: 0; margin: 0; overflow: hidden; }
+
+    /* 识字与古诗 */
+    .hz-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (min-width: 640px) { .hz-grid { grid-template-columns: repeat(3, 1fr); } }
+    .hz-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--r-lg);
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.16s var(--ease);
+    }
+    .hz-card:active { transform: scale(0.97); }
+    .hz-card.playing { border-color: var(--hanzi); background: var(--hanzi-soft); }
+    .hz-box {
+      width: 68px;
+      height: 76px;
+      border-radius: 16px;
+      background: var(--surface-warm);
+      border: 1.5px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hz-char { font-size: 34px; font-weight: 900; line-height: 1.1; }
+    .hz-py { font-size: 13px; color: var(--hanzi); font-weight: 700; }
+    .hide-py .hz-py { opacity: 0; }
+
+    .poem-box {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .poem-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: var(--r-md);
+      cursor: pointer;
+      transition: background 0.16s var(--ease);
+    }
+    .poem-line:hover { background: var(--surface-warm); }
+    .poem-line.active-line { background: var(--hanzi-soft); }
+    .poem-ch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 34px;
+      padding: 2px 3px;
+      border-radius: 8px;
+      transition: background 0.12s, transform 0.12s;
+    }
+    .poem-ch.lit { background: #CBEBD8; transform: scale(1.1); }
+    .poem-ch-py { font-size: 12px; color: var(--ink-3); font-weight: 700; height: 16px; }
+    .poem-ch-txt { font-size: 24px; font-weight: 900; }
+
+    /* 英语 */
+    .magice-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (min-width: 640px) { .magice-grid { grid-template-columns: repeat(3, 1fr); } }
+    .me-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--r-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .me-pair {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .me-word-btn {
+      flex: 1;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-warm);
+      border-radius: var(--r-md);
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      min-height: 78px;
+      transition: all 0.15s var(--ease);
+    }
+    .me-word-btn.long { background: var(--eng-soft); border-color: rgba(70, 88, 209, 0.3); }
+    .me-word-btn.playing { border-color: var(--eng); transform: scale(1.03); }
+    .me-w { font-size: 23px; font-weight: 700; color: var(--ink); }
+    .me-m { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+
+    .sent-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 14px 16px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sent-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .word-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 10px;
+      min-height: 44px;
+      justify-content: center;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-warm);
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s var(--ease);
+    }
+    .word-chip.hl {
+      background: var(--eng-soft);
+      border-color: rgba(70, 88, 209, 0.4);
+      color: var(--eng);
+    }
+    .word-chip.playing {
+      background: var(--eng);
+      color: #fff;
+      border-color: var(--eng);
+      transform: scale(1.05);
+    }
+    .word-chip.playing .ipa, .word-chip.playing .tk-zh { color: rgba(255,255,255,0.88); }
+    .tk-zh { font-size: 11.5px; color: var(--ink-2); font-weight: 600; margin-top: 2px; line-height: 1.2; }
+    .sent-zh {
+      background: var(--surface-warm);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    .hide-zh .tk-zh, .hide-zh .sent-zh, .hide-zh .en-zh-sub { display: none; }
+
+    /* 数学 */
+    .math-oral-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (min-width: 640px) { .math-oral-grid { grid-template-columns: repeat(3, 1fr); } }
+    .oral-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--r-md);
+      padding: 14px 10px;
+      text-decoration: none;
+      color: var(--ink);
+      min-height: 78px;
+      transition: all 0.15s var(--ease);
+    }
+    .oral-tile:hover { border-color: var(--math); background: var(--math-soft); }
+    .oral-expr { font-size: 21px; font-weight: 900; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-btn" href="index.html">← 大厅</a>
+        <div style="min-width:0;">
+          <div id="pageTitle" class="topbar-title">作业同步复看台</div>
+          <div id="pageSub" class="topbar-sub">加载中...</div>
+        </div>
+      </div>
+      <div class="topbar-tools">
+        <select id="rateSelect" class="icon-pill" aria-label="选择播放倍速"></select>
+        <button id="muteBtn" class="icon-pill" type="button">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="sheet-switcher">
+      <select id="sheetSelect" class="sheet-select" aria-label="切换作业单"></select>
+      <div id="tabTrack" class="seg-track" role="tablist"></div>
+    </div>
+
+    <div id="tipStrip" class="tip-strip" style="display:none;"></div>
+
+    <!-- 拼音区 -->
+    <section id="sec-pinyin" class="panel-section"></section>
+    <!-- 识字与古诗区 -->
+    <section id="sec-hanzi" class="panel-section"></section>
+    <!-- 英语区 -->
+    <section id="sec-english" class="panel-section"></section>
+    <!-- 数学区 -->
+    <section id="sec-math" class="panel-section"></section>
+  </main>
+
+  <script src="assets/sound.js"></script>
+  <script src="assets/tts_player.js"></script>
+  <script src="data/sheets/index.js"></script>
+  <script>
+    (function () {
+      const rateSelect = document.getElementById('rateSelect');
+      const muteBtn = document.getElementById('muteBtn');
+      window.LabTTS.bindRateControl(rateSelect);
+      function syncMuteUI() {
+        const m = window.LabTTS.isMuted();
+        muteBtn.textContent = m ? '🔇' : '🔊';
+        muteBtn.classList.toggle('active', m);
+      }
+      muteBtn.addEventListener('click', () => { const m = window.LabTTS.toggleMute(); window.LabSound.setMuted(m); syncMuteUI(); });
+      syncMuteUI();
+
+      const indexList = window.LAB_SHEETS_INDEX || [];
+      const params = new URLSearchParams(location.search);
+      const sheetId = params.get('sheet') || (indexList.find((i) => i.id === 'sheet_03')?.id) || indexList[0]?.id;
+
+      const select = document.getElementById('sheetSelect');
+      const groups = [
+        { key: 'rise', label: '🔤 RISE 校内英语（最新倒序）' },
+        { key: 'math_special', label: '📐 数学30天专项（含错题复测）' },
+        { key: 'all_subject', label: '📖 全科每日微练（按版本/周次）' },
+      ];
+      select.innerHTML = groups.map((g) => {
+        const list = indexList.filter((i) => i.category === g.key);
+        if (!list.length) return '';
+        return `<optgroup label="${g.label}">${list.map((item) =>
+          `<option value="${item.id}" ${item.id === sheetId ? 'selected' : ''}>${item.badge} · ${item.title.replace(/^全科第\d+张\s*·\s*/, '')}</option>`
+        ).join('')}</optgroup>`;
+      }).join('');
+      select.addEventListener('change', () => {
+        location.href = `sheet_review.html?sheet=${encodeURIComponent(select.value)}`;
+      });
+
+      const entry = indexList.find((i) => i.id === sheetId) || indexList[0];
+      if (!entry) return;
+
+      // 动态加载数据包（支持 file:// 协议）
+      const s = document.createElement('script');
+      s.src = entry.file;
+      s.onload = () => initSheet(window.LAB_SHEET_DATA[entry.id]);
+      document.body.appendChild(s);
+
+      function audioPath(sid, key) {
+        return `audio/${sid}/${key}.mp3`;
+      }
+
+      function initSheet(data) {
+        if (!data) return;
+        document.getElementById('pageTitle').textContent = data.title;
+        document.getElementById('pageSub').textContent = `${data.weekLabel} · ${data.status}`;
+        if (data.parentTip) {
+          const tip = document.getElementById('tipStrip');
+          tip.style.display = 'block';
+          tip.textContent = '💡 家长贴士：' + data.parentTip;
+        }
+
+        const tabs = [];
+        if (data.pinyin && data.pinyin.cards && data.pinyin.cards.length) tabs.push({ id: 'pinyin', label: '🗣️ 拼音点读' });
+        if (data.hanzi && ((data.hanzi.chars && data.hanzi.chars.length) || data.hanzi.poem)) tabs.push({ id: 'hanzi', label: '📖 识字与古诗' });
+        if (data.english) tabs.push({ id: 'english', label: '🔤 英语点读' });
+        if (data.math && (data.math.oral.length || data.math.highlights.length)) tabs.push({ id: 'math', label: '📐 数学推演' });
+
+        const tabTrack = document.getElementById('tabTrack');
+        tabTrack.innerHTML = tabs.map((t, idx) =>
+          `<button class="seg-btn ${idx === 0 ? 'active' : ''}" data-tab="${t.id}" type="button">${t.label}</button>`
+        ).join('');
+
+        function switchTab(tid) {
+          window.LabTTS.stop();
+          tabTrack.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tid));
+          document.querySelectorAll('.panel-section').forEach((sec) => sec.classList.toggle('active', sec.id === 'sec-' + tid));
+        }
+
+        tabTrack.querySelectorAll('.seg-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            window.LabSound.pop();
+            switchTab(btn.dataset.tab);
+          });
+        });
+
+        renderPinyin(data);
+        renderHanzi(data);
+        renderEnglish(data);
+        renderMath(data);
+        if (tabs[0]) switchTab(tabs[0].id);
+      }
+
+      // 1. 拼音点读 + 一键去图听音盲测
+      function renderPinyin(data) {
+        const sec = document.getElementById('sec-pinyin');
+        const cards = data.pinyin?.cards || [];
+        if (!cards.length) return;
+        let blind = false;
+        let quizTarget = null;
+
+        sec.innerHTML = `
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <div>
+                <span class="badge badge-pinyin">${data.pinyin.title}</span>
+                <div style="font-size:13.5px;color:var(--ink-2);margin-top:4px;">点音节听标准读音；点「去图盲测」会隐藏汉字并打乱顺序，检验真实拼读！</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="btnPyBlind" class="btn btn-soft btn-sm" type="button">👁️ 一键去图盲测</button>
+                <a class="btn btn-pinyin btn-sm" href="games/03_pinyin_slide.html?sheet=${encodeURIComponent(data.id)}">🛝 拼音滑梯动画</a>
+              </div>
+            </div>
+            <div id="pyQuizBar" class="narrator-bar" style="display:none;margin-top:12px;margin-bottom:0;">
+              <span class="narrator-dot" style="background:var(--pinyin);"></span>
+              <span id="pyQuizMsg" style="flex:1;">听声音，点出正确的拼音卡片！</span>
+              <button id="btnPyReplay" class="btn btn-pinyin btn-sm" type="button">🔊 再听一遍</button>
+            </div>
+            <div id="pyGrid" class="py-grid"></div>
+          </div>
+        `;
+
+        const grid = sec.querySelector('#pyGrid');
+        const btnBlind = sec.querySelector('#btnPyBlind');
+        const quizBar = sec.querySelector('#pyQuizBar');
+        const quizMsg = sec.querySelector('#pyQuizMsg');
+        const btnReplay = sec.querySelector('#btnPyReplay');
+
+        function drawCards(list) {
+          grid.classList.toggle('blind-mode', blind);
+          grid.innerHTML = list.map((c) => `
+            <button class="py-tile squircle" data-id="${c.id}" type="button">
+              <div class="py-big py">${c.py}</div>
+              <div class="py-parts py">${c.sm} + ${c.ym}</div>
+              <div class="py-hint">${c.char}（${c.hint}）</div>
+            </button>
+          `).join('');
+
+          grid.querySelectorAll('.py-tile').forEach((tile) => {
+            const card = cards.find((x) => x.id === tile.dataset.id);
+            tile.addEventListener('click', () => {
+              if (!blind) {
+                grid.querySelectorAll('.py-tile').forEach((t) => t.classList.remove('playing'));
+                tile.classList.add('playing');
+                window.LabTTS.play({
+                  src: audioPath(data.id, card.id),
+                  text: `${card.char}，${card.hint}`,
+                  lang: 'zh',
+                  onEnd: () => tile.classList.remove('playing'),
+                });
+              } else if (quizTarget) {
+                if (card.id === quizTarget.id) {
+                  tile.classList.add('correct');
+                  window.LabSound.win();
+                  quizMsg.textContent = `太棒了！就是 ${card.py}（${card.char}）！点下面听下一个~`;
+                  setTimeout(() => nextQuiz(), 1100);
+                } else {
+                  tile.classList.add('wrong');
+                  window.LabSound.bounce();
+                  quizMsg.textContent = `再仔细听听哦，你点的是 ${card.py}，不是目标音~`;
+                  setTimeout(() => tile.classList.remove('wrong'), 500);
+                }
+              }
+            });
+          });
+        }
+
+        function nextQuiz() {
+          grid.querySelectorAll('.py-tile').forEach((t) => t.classList.remove('correct', 'wrong'));
+          const pool = cards.filter((c) => !quizTarget || c.id !== quizTarget.id);
+          quizTarget = pool[Math.floor(Math.random() * pool.length)] || cards[0];
+          quizMsg.textContent = '小耳朵听好啦，点出听到的拼音卡片！';
+          window.LabTTS.play({ src: audioPath(data.id, quizTarget.id + '_pure'), text: quizTarget.char, lang: 'zh' });
+        }
+
+        btnReplay.addEventListener('click', () => {
+          if (quizTarget) window.LabTTS.play({ src: audioPath(data.id, quizTarget.id + '_pure'), text: quizTarget.char, lang: 'zh' });
+        });
+
+        btnBlind.addEventListener('click', () => {
+          blind = !blind;
+          window.LabSound.pop();
+          btnBlind.textContent = blind ? '✅ 退出盲测（显示汉字）' : '👁️ 一键去图盲测';
+          quizBar.style.display = blind ? 'flex' : 'none';
+          const list = blind ? [...cards].sort(() => Math.random() - 0.5) : cards;
+          drawCards(list);
+          if (blind) nextQuiz();
+        });
+
+        drawCards(cards);
+      }
+
+      // 2. 识字与古诗伴读
+      function renderHanzi(data) {
+        const sec = document.getElementById('sec-hanzi');
+        const chars = data.hanzi?.chars || [];
+        const poem = data.hanzi?.poem;
+        if (!chars.length && !poem) return;
+
+        let hidePy = false;
+        sec.innerHTML = `
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <div>
+                <span class="badge badge-hanzi">字理认字卡（只认不抄写）</span>
+                <div style="font-size:13.5px;color:var(--ink-2);margin-top:4px;">点汉字听标准读音与组词；可一键遮住拼音抽检真实识字。</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="btnHidePy" class="btn btn-soft btn-sm" type="button">🙈 一键遮拼音</button>
+                <a class="btn btn-hanzi btn-sm" href="games/04_hanzi_poetry.html?sheet=${encodeURIComponent(data.id)}">🌿 字理与古诗互动</a>
+              </div>
+            </div>
+            <div id="hzGrid" class="hz-grid"></div>
+          </div>
+          ${poem ? `
+          <div class="poem-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <div>
+                <div style="font-size:17px;font-weight:900;">📜 ${poem.title}</div>
+                <div style="font-size:12.5px;color:var(--ink-3);">点任意一句听标准朗读，或点右侧「全诗伴读」逐字高亮</div>
+              </div>
+              <button id="btnReadPoem" class="btn btn-hanzi btn-sm" type="button">▶ 全诗标准伴读</button>
+            </div>
+            <div id="poemLines"></div>
+            <div style="margin-top:12px;background:var(--hanzi-soft);border-radius:12px;padding:10px 14px;font-size:13.5px;color:#214E36;font-weight:700;">
+              🔍 寻宝任务：${poem.task}
+            </div>
+          </div>` : ''}
+        `;
+
+        const hzGrid = sec.querySelector('#hzGrid');
+        hzGrid.innerHTML = chars.map((c) => `
+          <button class="hz-card squircle" data-id="${c.id}" type="button" style="text-align:left;">
+            <div class="hz-box">
+              <span class="hz-py py">${c.py}</span>
+              <span class="hz-char">${c.ch}</span>
+            </div>
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:14.5px;font-weight:800;">${c.word}</div>
+              <div style="font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.4;">${c.desc}</div>
+            </div>
+          </button>
+        `).join('');
+
+        hzGrid.querySelectorAll('.hz-card').forEach((el) => {
+          const c = chars.find((x) => x.id === el.dataset.id);
+          el.addEventListener('click', () => {
+            hzGrid.querySelectorAll('.hz-card').forEach((x) => x.classList.remove('playing'));
+            el.classList.add('playing');
+            window.LabTTS.play({
+              src: audioPath(data.id, c.id),
+              text: `${c.ch}，${c.word.replace(/·/g, '，')}`,
+              lang: 'zh',
+              onEnd: () => el.classList.remove('playing'),
+            });
+          });
+        });
+
+        sec.querySelector('#btnHidePy').addEventListener('click', (e) => {
+          hidePy = !hidePy;
+          window.LabSound.pop();
+          hzGrid.classList.toggle('hide-py', hidePy);
+          e.target.textContent = hidePy ? '👀 显示拼音' : '🙈 一键遮拼音';
+        });
+
+        if (poem) {
+          const linesEl = sec.querySelector('#poemLines');
+          linesEl.innerHTML = poem.lines.map((line, lIdx) => `
+            <div class="poem-line" data-lidx="${lIdx}">
+              ${line.chars.map((ch, cIdx) => `
+                <div class="poem-ch" data-cidx="${cIdx}">
+                  <span class="poem-ch-py py">${ch.py}</span>
+                  <span class="poem-ch-txt">${ch.ch}</span>
+                </div>
+              `).join('')}
+            </div>
+          `).join('');
+
+          function highlightLine(lIdx, lineObj, doneCb) {
+            linesEl.querySelectorAll('.poem-line').forEach((el) => el.classList.remove('active-line'));
+            linesEl.querySelectorAll('.poem-ch').forEach((el) => el.classList.remove('lit'));
+            const row = linesEl.querySelector(`.poem-line[data-lidx="${lIdx}"]`);
+            if (!row) return;
+            row.classList.add('active-line');
+            const chEls = [...row.querySelectorAll('.poem-ch')];
+            // 只映射非标点发音字，避免标点占格导致错位
+            const spokenEls = chEls.filter((_, idx) => {
+              const ch = lineObj.chars[idx]?.ch || '';
+              return ch && !'，。！？、 '.includes(ch);
+            });
+            let lastLit = -1;
+            const lightIdx = (idx) => {
+              if (idx === lastLit) return;
+              lastLit = idx;
+              chEls.forEach((el) => el.classList.remove('lit'));
+              if (idx >= 0 && idx < spokenEls.length) {
+                spokenEls[idx].classList.add('lit');
+              }
+            };
+
+            // 按真实音频播放进度（currentTime / duration）逐帧同步高亮，任何倍速(0.25x~1.0x)均精准对齐
+            window.LabTTS.play({
+              src: audioPath(data.id, lineObj.id),
+              text: lineObj.text,
+              lang: 'zh',
+              onStart: () => lightIdx(0),
+              onProgress: (cur, dur) => {
+                if (!spokenEls.length || !dur) return;
+                // 扣除 edge-tts MP3 首尾静音缓冲
+                const lead = Math.min(0.08, dur * 0.05);
+                const trail = Math.min(0.18, dur * 0.12);
+                const activeDur = Math.max(0.1, dur - lead - trail);
+                const ratio = Math.max(0, Math.min(0.9999, (cur - lead) / activeDur));
+                lightIdx(Math.floor(ratio * spokenEls.length));
+              },
+              onBoundary: (charIndex) => {
+                // speechSynthesis 兜底时按字符位置精确同步
+                let spokenCount = 0;
+                for (let k = 0; k < Math.min(charIndex, lineObj.chars.length); k++) {
+                  const ch = lineObj.chars[k]?.ch || '';
+                  if (ch && !'，。！？、 '.includes(ch)) spokenCount += 1;
+                }
+                lightIdx(Math.min(spokenCount, spokenEls.length - 1));
+              },
+              onEnd: () => {
+                chEls.forEach((el) => el.classList.remove('lit'));
+                if (doneCb) doneCb();
+              },
+            });
+          }
+
+          linesEl.querySelectorAll('.poem-line').forEach((row) => {
+            const lIdx = Number(row.dataset.lidx);
+            row.addEventListener('click', () => highlightLine(lIdx, poem.lines[lIdx]));
+          });
+
+          sec.querySelector('#btnReadPoem').addEventListener('click', () => {
+            let idx = 0;
+            function next() {
+              if (idx >= poem.lines.length) {
+                window.LabSound.chime();
+                return;
+              }
+              const cur = idx++;
+              highlightLine(cur, poem.lines[cur], next);
+            }
+            next();
+          });
+        }
+      }
+
+      // 3. 英语标准美音点读（Magic E + Sight Words + 逐词/整句）
+      function renderEnglish(data) {
+        const sec = document.getElementById('sec-english');
+        const eng = data.english;
+        if (!eng) return;
+
+        const sightHtml = eng.sightCards && eng.sightCards.length ? `
+          <div class="card" style="margin-bottom:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span class="badge badge-eng">本课核心视觉词 Sight Words</span>
+              <button id="btnToggleZhTop" class="btn btn-soft btn-sm toggle-zh-btn" type="button">🙈 隐藏中文</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:12px;">
+              ${eng.sightCards.map((sc, i) => `
+                <button class="me-word-btn long squircle sight-btn" data-key="sight_${i + 1}" data-word="${sc.word}" type="button">
+                  <div class="me-w eng">${sc.word}</div>
+                  <div class="ipa">${sc.ipa || ''}</div>
+                  ${sc.zh ? `<div class="en-zh-sub" style="font-size:14px;font-weight:800;color:var(--eng);margin-top:3px;">${sc.zh}</div>` : ''}
+                  <div class="me-m">${sc.note}</div>
+                </button>
+              `).join('')}
+            </div>
+            ${eng.sWords && eng.sWords.length ? `
+              <div style="margin-top:14px;font-size:13.5px;font-weight:800;color:var(--ink-2);">字母 Ss 词库（点词听 /s/ 发音位置）：</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+                ${eng.sWords.map((sw, i) => `
+                  <button class="word-chip hl sword-btn" data-key="sword_${i + 1}" data-word="${sw.word}" type="button">
+                    <span class="eng">${sw.word}</span>
+                    ${sw.zh ? `<span class="tk-zh">${sw.zh}</span>` : ''}
+                    <span class="ipa" style="font-size:10.5px;">${sw.pos}</span>
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        ` : '';
+
+        const meHtml = eng.magicE && eng.magicE.length ? `
+          <div class="card" style="margin-bottom:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <div>
+                <span class="badge badge-eng">Magic E 短音 → 长音对比</span>
+                <div style="font-size:13.5px;color:var(--ink-2);margin-top:4px;">点任意单词听地道美音，或点「一键对比听」感受末尾 e 的魔法！</div>
+              </div>
+              <a class="btn btn-eng btn-sm" href="games/05_english_rise.html?tab=magice">🪄 Magic E 魔法棒</a>
+            </div>
+            <div class="magice-grid">
+              ${eng.magicE.map((m, i) => `
+                <div class="me-card squircle">
+                  <div class="me-pair">
+                    <button class="me-word-btn me-play" data-key="me_${i + 1}_short" data-word="${m.shortWord}" type="button">
+                      <div class="me-w eng">${m.shortWord}</div>
+                      <div class="ipa">${m.shortIpa || ''}</div>
+                      <div class="me-m">${m.meaningShort}</div>
+                    </button>
+                    <span style="font-weight:900;color:var(--eng);">→</span>
+                    <button class="me-word-btn long me-play" data-key="me_${i + 1}_long" data-word="${m.longWord}" type="button">
+                      <div class="me-w eng">${m.longWord}</div>
+                      <div class="ipa">${m.longIpa || ''}</div>
+                      <div class="me-m">${m.meaningLong}</div>
+                    </button>
+                  </div>
+                  <button class="btn btn-soft btn-sm me-compare" data-idx="${i}" type="button">✨ 一键对比听：${m.shortWord} → ${m.longWord}</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        const sentHtml = eng.sentences && eng.sentences.length ? `
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span class="badge badge-eng">句子逐词点读 &amp; 整句跟读</span>
+              <button class="btn btn-soft btn-sm toggle-zh-btn" type="button">🙈 隐藏中文</button>
+            </div>
+            <div style="font-size:13.5px;color:var(--ink-2);margin-top:4px;">${eng.sightPrompt || '点任意单词听单读，点「整句美音」听连读！'}</div>
+            ${eng.sentences.map((st) => `
+              <div class="sent-card">
+                <div class="sent-tokens">
+                  ${st.tokens.map((tk) => tk.isBlank
+                    ? `<span style="display:inline-block;min-width:56px;border-bottom:2px solid var(--ink-3);height:26px;margin:0 4px;"></span>`
+                    : `<button class="word-chip ${tk.isHighlight ? 'hl' : ''} tk-btn" data-word="${tk.word}" type="button">
+                         <span class="eng">${tk.raw}</span>
+                         ${tk.ipa ? `<span class="ipa" style="font-size:10.5px;">${tk.ipa}</span>` : ''}
+                         ${tk.zh ? `<span class="tk-zh">${tk.zh}</span>` : ''}
+                       </button>`
+                  ).join('')}
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                  ${st.zh ? `<div class="sent-zh" style="flex:1;min-width:180px;">中文：${st.zh}</div>` : '<span></span>'}
+                  <button class="btn btn-eng btn-sm sent-play" data-key="${st.id}" data-text="${encodeURIComponent(st.plainText)}" type="button">🔊 整句标准美音</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : '';
+
+        sec.innerHTML = sightHtml + meHtml + sentHtml;
+
+        let hideZh = false;
+        sec.querySelectorAll('.toggle-zh-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            hideZh = !hideZh;
+            window.LabSound.pop();
+            sec.classList.toggle('hide-zh', hideZh);
+            sec.querySelectorAll('.toggle-zh-btn').forEach((b) => {
+              b.textContent = hideZh ? '👀 显示中文' : '🙈 隐藏中文';
+            });
+          });
+        });
+
+        sec.querySelectorAll('.me-play, .sight-btn, .sword-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            btn.classList.add('playing');
+            window.LabTTS.play({
+              src: audioPath(data.id, btn.dataset.key),
+              text: btn.dataset.word,
+              lang: 'en',
+              onEnd: () => btn.classList.remove('playing'),
+            });
+          });
+        });
+
+        sec.querySelectorAll('.me-compare').forEach((btn) => {
+          const i = Number(btn.dataset.idx);
+          const m = eng.magicE[i];
+          btn.addEventListener('click', async () => {
+            await window.LabTTS.play({ src: audioPath(data.id, `me_${i + 1}_short`), text: m.shortWord, lang: 'en' });
+            await new Promise((r) => setTimeout(r, 260));
+            window.LabSound.magic();
+            await window.LabTTS.play({ src: audioPath(data.id, `me_${i + 1}_long`), text: m.longWord, lang: 'en' });
+          });
+        });
+
+        sec.querySelectorAll('.tk-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const w = btn.dataset.word;
+            if (!w) return;
+            btn.classList.add('playing');
+            window.LabTTS.play({
+              src: audioPath('words_en', w.toLowerCase()),
+              text: w,
+              lang: 'en',
+              onEnd: () => btn.classList.remove('playing'),
+            });
+          });
+        });
+
+        sec.querySelectorAll('.sent-play').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            window.LabTTS.play({
+              src: audioPath(data.id, btn.dataset.key),
+              text: decodeURIComponent(btn.dataset.text),
+              lang: 'en',
+            });
+          });
+        });
+      }
+
+      // 4. 数学核心推演直达
+      function renderMath(data) {
+        const sec = document.getElementById('sec-math');
+        const m = data.math;
+        if (!m) return;
+
+        sec.innerHTML = `
+          <div class="card">
+            <span class="badge badge-math">本张作业 · 数学动态推演直达</span>
+            <div style="font-size:13.5px;color:var(--ink-2);margin-top:4px;">点下方任意题目，直接打开带配音的动画推演台，帮孩子看懂算理！</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:12px;">
+              ${(m.highlights || []).map((h) => `
+                <a class="pick-card squircle" href="${h.url}">
+                  <div>
+                    <span class="badge badge-math">${h.badge}</span>
+                    <div class="pick-title">${h.title}</div>
+                    <div class="pick-sub">${h.desc}</div>
+                  </div>
+                  <div class="pick-arrow">▶</div>
+                </a>
+              `).join('')}
+            </div>
+            ${m.oral && m.oral.length ? `
+              <div style="margin-top:16px;font-size:14.5px;font-weight:800;">本张口算题（点题进入对应动画演示）：</div>
+              <div class="math-oral-grid">
+                ${m.oral.map((o) => `
+                  <a class="oral-tile squircle" href="${o.labUrl || 'games/01_candy_borrow.html'}">
+                    <span class="oral-expr">${o.expr}</span>
+                    <span class="badge badge-gold">${o.tag || '动手演一遍'}</span>
+                  </a>
+                `).join('')}
+              </div>
+            ` : ''}
+            ${m.wordProblems && m.wordProblems.length ? `
+              <div style="margin-top:16px;font-size:14.5px;font-weight:800;">本张语数联动应用题：</div>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+                ${m.wordProblems.map((wp) => `
+                  <div style="background:var(--surface-warm);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.6;">
+                    ${wp.text}
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+    })();
+  </script>
+</body>
+</html>

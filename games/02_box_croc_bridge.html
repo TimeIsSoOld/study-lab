@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>捉迷藏糖盒 · 鳄鱼嘴 · 凑十桥</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <style>
+    .visual-box {
+      background: var(--surface-warm);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 18px 14px;
+      text-align: center;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .dots-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      max-width: 240px;
+    }
+    .dot-ball {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #FFAE7A, #E0622D);
+      transition: all 0.35s var(--ease);
+    }
+    .dot-ball.green { background: radial-gradient(circle at 30% 30%, #86DCA9, #3B7A57); }
+    .dot-ball.blue { background: radial-gradient(circle at 30% 30%, #8FA2FF, #4658D1); }
+
+    .slot-eq {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 26px;
+      font-weight: 900;
+      margin: 12px 0;
+    }
+    .eq-slot {
+      min-width: 58px;
+      height: 54px;
+      border-radius: 14px;
+      border: 2.5px dashed var(--border-strong);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .eq-slot.filled { border-style: solid; border-color: var(--math); background: var(--math-soft); color: var(--math); }
+    .eq-slot.shake { animation: springBounce 0.4s; border-color: var(--danger); background: var(--danger-soft); }
+
+    .croc-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+    }
+    .croc-side {
+      flex: 1;
+      max-width: 150px;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 14px 10px;
+      font-size: 26px;
+      font-weight: 900;
+    }
+    .croc-mid {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: var(--hanzi-soft);
+      border: 3px solid var(--hanzi);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--hanzi);
+      flex-shrink: 0;
+    }
+    .ten-frame {
+      display: grid;
+      grid-template-columns: repeat(5, 38px);
+      gap: 6px;
+      padding: 10px;
+      background: var(--surface);
+      border: 2.5px solid var(--math);
+      border-radius: 16px;
+    }
+    .tf-cell {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @keyframes springBounce {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      55% { transform: translateX(8px); }
+      80% { transform: translateX(-4px); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-btn" href="../index.html">← 大厅</a>
+        <div style="min-width:0;">
+          <div class="topbar-title">🐊 捉迷藏糖盒 · 鳄鱼嘴 · 凑十桥</div>
+          <div class="topbar-sub">逆向求原来 · 减法总数站最前 · &gt;&lt;= 开口 · 凑十 10 格阵</div>
+        </div>
+      </div>
+      <div class="topbar-tools">
+        <select id="rateSelect" class="icon-pill" aria-label="选择播放倍速"></select>
+        <button id="muteBtn" class="icon-pill" type="button">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div style="margin-bottom:14px;">
+      <div class="seg-track" role="tablist">
+        <button class="seg-btn active" data-tab="box" type="button">📦 捉迷藏糖盒</button>
+        <button class="seg-btn" data-tab="croc" type="button">🐊 鳄鱼比大小</button>
+        <button class="seg-btn" data-tab="bridge" type="button">🌉 凑十能量桥</button>
+      </div>
+    </div>
+
+    <div id="narratorBar" class="narrator-bar">
+      <span class="narrator-dot"></span>
+      <span id="narratorText">选一个实验室开始玩吧！</span>
+    </div>
+
+    <div class="lab-layout">
+      <section class="stage-panel" id="stagePanel"></section>
+      <section class="control-panel" id="controlPanel"></section>
+    </div>
+  </main>
+
+  <script src="../assets/sound.js"></script>
+  <script src="../data/narration_manifest.js"></script>
+  <script src="../assets/tts_player.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      let tab = params.get('tab') || 'box';
+      const muteBtn = document.getElementById('muteBtn');
+      window.LabTTS.bindRateControl(document.getElementById('rateSelect'));
+      const narratorBar = document.getElementById('narratorBar');
+      const narratorText = document.getElementById('narratorText');
+      const stagePanel = document.getElementById('stagePanel');
+      const controlPanel = document.getElementById('controlPanel');
+
+      function syncMute() {
+        const m = window.LabTTS.isMuted();
+        muteBtn.textContent = m ? '🔇' : '🔊';
+        muteBtn.classList.toggle('active', m);
+      }
+      muteBtn.addEventListener('click', () => {
+        const m = window.LabTTS.toggleMute();
+        window.LabSound.setMuted(m);
+        syncMute();
+      });
+      syncMute();
+
+      function say(text) {
+        narratorText.textContent = text;
+        narratorBar.classList.add('speaking');
+        return window.LabTTS.play({
+          text, lang: 'zh',
+          onEnd: () => narratorBar.classList.remove('speaking'),
+        });
+      }
+
+      // ========== 1. 捉迷藏糖盒（逆向求原来 + 减法总数站最前） ==========
+      let boxSub = 'reverse'; // reverse | order
+      let revMerged = false;
+      const revP1 = Number(params.get('part1')) || 6;
+      const revP2 = Number(params.get('part2')) || 7;
+      let orderSlots = [null, null];
+
+      function renderBox() {
+        if (boxSub === 'reverse') {
+          stagePanel.innerHTML = `
+            <div style="display:flex;gap:8px;margin-bottom:12px;">
+              <button class="btn btn-primary btn-sm" id="bSubRev" type="button">逆向求“原来”</button>
+              <button class="btn btn-soft btn-sm" id="bSubOrd" type="button">减法站队（防写反）</button>
+            </div>
+            <div class="visual-box">
+              <div style="font-size:15.5px;font-weight:800;">盘子里拿去 <b>${revP1}</b> 个果子后，还剩 <b>${revP2}</b> 个。原来有几个？</div>
+              ${!revMerged ? `
+                <div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center;">
+                  <div style="background:#FFF;padding:12px;border-radius:16px;border:2px dashed var(--math);">
+                    <div style="font-size:12.5px;font-weight:800;color:var(--math);margin-bottom:6px;">拿走的 ${revP1} 个</div>
+                    <div class="dots-wrap">${'<div class="dot-ball"></div>'.repeat(revP1)}</div>
+                  </div>
+                  <div style="background:#FFF;padding:12px;border-radius:16px;border:2px solid var(--hanzi);">
+                    <div style="font-size:12.5px;font-weight:800;color:var(--hanzi);margin-bottom:6px;">还剩的 ${revP2} 个</div>
+                    <div class="dots-wrap">${'<div class="dot-ball green"></div>'.repeat(revP2)}</div>
+                  </div>
+                </div>
+              ` : `
+                <div style="background:#FFF;padding:16px;border-radius:18px;border:2.5px solid var(--gold);">
+                  <div style="font-size:14px;font-weight:900;color:var(--math);margin-bottom:8px;">✨ 全部倒回盘子里啦！一共 ${revP1 + revP2} 个！</div>
+                  <div class="dots-wrap" style="max-width:300px;">${'<div class="dot-ball"></div>'.repeat(revP1)}${'<div class="dot-ball green"></div>'.repeat(revP2)}</div>
+                </div>
+              `}
+            </div>`;
+          controlPanel.innerHTML = `
+            <div style="text-align:center;">
+              <span class="badge badge-math">逆向思维可视化</span>
+              <p style="font-size:14.5px;font-weight:700;margin:10px 0;">想知道“原来”有多少，点下面把拿走的果子倒回盘子里看看！</p>
+              <button id="btnPourBack" class="btn btn-primary" style="width:100%;" type="button">${revMerged ? '↺ 重新拿走看看' : '↩️ 把拿走的倒回盘子里'}</button>
+              <div style="margin-top:14px;font-size:14px;font-weight:800;">应该用加法还是减法？</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
+                <button class="btn btn-soft" id="btnRevAdd" type="button">${revP1} + ${revP2} = ${revP1 + revP2}</button>
+                <button class="btn btn-soft" id="btnRevSub" type="button">${revP2} - ${revP1} = ${Math.abs(revP2 - revP1)}</button>
+              </div>
+            </div>`;
+          document.getElementById('bSubOrd').addEventListener('click', () => { boxSub = 'order'; orderSlots = [null, null]; window.LabSound.pop(); render(); });
+          document.getElementById('btnPourBack').addEventListener('click', () => {
+            revMerged = !revMerged; window.LabSound.magic();
+            if (revMerged) say(`看！把拿走的 ${revP1} 个倒回剩下的 ${revP2} 个里，合起来就是原来的 ${revP1 + revP2} 个，所以要用加法！`);
+            render();
+          });
+          document.getElementById('btnRevAdd').addEventListener('click', () => {
+            revMerged = true; window.LabSound.win();
+            say(`答对啦！求原来有多少，要把拿走的和剩下的合起来，用加法 ${revP1} 加 ${revP2} 等于 ${revP1 + revP2}！`);
+            render();
+          });
+          document.getElementById('btnRevSub').addEventListener('click', () => {
+            window.LabSound.bounce();
+            say(`咦？原来的果子应该比剩下的多才对呀！点上面把拿走的倒回盘子看看！`);
+          });
+        } else {
+          // 减法站位（攻克 12-26 出现的 5 - 14 = 9 写反问题）
+          stagePanel.innerHTML = `
+            <div style="display:flex;gap:8px;margin-bottom:12px;">
+              <button class="btn btn-soft btn-sm" id="bSubRev" type="button">逆向求“原来”</button>
+              <button class="btn btn-primary btn-sm" id="bSubOrd" type="button">减法站队（防写反）</button>
+            </div>
+            <div class="visual-box">
+              <div style="font-size:15.5px;font-weight:800;">一共有 <b>14</b> 颗糖，外面能看见 <b>5</b> 颗，盒子里藏着几颗？</div>
+              <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;">
+                <div style="background:#FFF;padding:12px;border-radius:14px;border:2px solid var(--hanzi);">
+                  <div style="font-size:12px;font-weight:800;color:var(--hanzi);margin-bottom:6px;">外面 5 颗</div>
+                  <div class="dots-wrap">${'<div class="dot-ball green"></div>'.repeat(5)}</div>
+                </div>
+                <div style="background:#FFF0E8;padding:16px 24px;border-radius:16px;border:2.5px solid var(--math);font-size:22px;font-weight:900;color:var(--math);">
+                  📦 藏着 ? 颗
+                </div>
+              </div>
+              <div style="font-size:13.5px;font-weight:800;color:var(--math);">口诀：减法排队，总数大队长（14）必须站最前面！</div>
+            </div>`;
+          controlPanel.innerHTML = `
+            <div style="text-align:center;">
+              <span class="badge badge-math">点击数字卡片去排队</span>
+              <div class="slot-eq">
+                <span id="slot0" class="eq-slot ${orderSlots[0] !== null ? 'filled' : ''}">${orderSlots[0] ?? '?'}</span>
+                <span>−</span>
+                <span id="slot1" class="eq-slot ${orderSlots[1] !== null ? 'filled' : ''}">${orderSlots[1] ?? '?'}</span>
+                <span>= 9</span>
+              </div>
+              <div style="display:flex;gap:12px;justify-content:center;margin-top:12px;">
+                <button class="btn btn-primary num-pick" data-n="5" type="button" style="min-width:86px;font-size:22px;">5</button>
+                <button class="btn btn-eng num-pick" data-n="14" type="button" style="min-width:86px;font-size:22px;">14</button>
+              </div>
+              <button id="btnResetOrd" class="btn btn-soft btn-sm" style="margin-top:12px;" type="button">重新排队</button>
+            </div>`;
+          document.getElementById('bSubRev').addEventListener('click', () => { boxSub = 'reverse'; window.LabSound.pop(); render(); });
+          document.getElementById('btnResetOrd').addEventListener('click', () => { orderSlots = [null, null]; render(); });
+          controlPanel.querySelectorAll('.num-pick').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const n = Number(btn.dataset.n);
+              if (orderSlots[0] === null) {
+                if (n === 5) {
+                  window.LabSound.bounce();
+                  const s0 = document.getElementById('slot0');
+                  s0.classList.add('shake');
+                  say('哎呀！5 颗糖太小啦，减不了 14 颗！减法算式要把总数大队长 14 放在最前面哦！');
+                  setTimeout(() => s0.classList.remove('shake'), 450);
+                } else {
+                  orderSlots[0] = 14; window.LabSound.chime();
+                  say('对啦！总数大队长 14 站最前面！再点减去的 5！');
+                  render();
+                }
+              } else if (orderSlots[1] === null) {
+                if (n === 5) {
+                  orderSlots[1] = 5; window.LabSound.win();
+                  say('太棒了！14 减 5 等于 9，盒子里藏着 9 颗糖！');
+                  render();
+                } else {
+                  window.LabSound.bounce();
+                }
+              }
+            });
+          });
+        }
+      }
+
+      // ========== 2. 鳄鱼大嘴比大小（> < =） ==========
+      const CROC_Q = [
+        { left: '9 + 4', lv: 13, right: '12', rv: 12 },
+        { left: '9 + 7', lv: 16, right: '16', rv: 16 },
+        { left: '8 + 5', lv: 13, right: '14', rv: 14 },
+        { left: '9 + 8', lv: 17, right: '16', rv: 16 },
+      ];
+      let crocIdx = 0;
+      let crocPicked = '?';
+
+      function renderCroc() {
+        const q = CROC_Q[crocIdx];
+        const expected = q.lv > q.rv ? '>' : (q.lv < q.rv ? '<' : '=');
+        stagePanel.innerHTML = `
+          <div class="visual-box">
+            <div style="font-size:15px;font-weight:800;color:var(--hanzi);">🐊 贪吃鳄鱼大嘴巴，总是张开吃大数；两边一样大就闭嘴变「=」！</div>
+            <div class="croc-stage">
+              <div class="croc-side">
+                <div>${q.left}</div>
+                <div style="font-size:13px;color:var(--ink-3);margin-top:4px;">${crocPicked === expected ? `= ${q.lv}` : '先算一算'}</div>
+              </div>
+              <div class="croc-mid">${crocPicked}</div>
+              <div class="croc-side">
+                <div>${q.right}</div>
+                <div style="font-size:13px;color:var(--ink-3);margin-top:4px;">${crocPicked === expected ? `= ${q.rv}` : '比一比'}</div>
+              </div>
+            </div>
+          </div>`;
+        controlPanel.innerHTML = `
+          <div style="text-align:center;">
+            <span class="badge badge-hanzi">第 ${crocIdx + 1} / ${CROC_Q.length} 题（源自数学错题复测）</span>
+            <p style="font-size:14.5px;font-weight:700;margin:10px 0;">选出正确的鳄鱼嘴巴方向：</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+              <button class="btn btn-hanzi croc-btn" data-s=">" type="button" style="font-size:28px;">&gt;</button>
+              <button class="btn btn-primary croc-btn" data-s="=" type="button" style="font-size:28px;">=</button>
+              <button class="btn btn-eng croc-btn" data-s="<" type="button" style="font-size:28px;">&lt;</button>
+            </div>
+          </div>`;
+        controlPanel.querySelectorAll('.croc-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const sym = btn.dataset.s;
+            if (sym === expected) {
+              crocPicked = sym; window.LabSound.win(); render();
+              say(expected === '='
+                ? `答对了！${q.left} 等于 ${q.lv}，两边一样大，画等号！`
+                : `太棒了！${q.left} 等于 ${q.lv}，鳄鱼大嘴巴张开吃大数 ${Math.max(q.lv, q.rv)}！`);
+              setTimeout(() => {
+                if (tab === 'croc') { crocIdx = (crocIdx + 1) % CROC_Q.length; crocPicked = '?'; render(); }
+              }, 1900);
+            } else {
+              window.LabSound.bounce();
+              say(`先算出 ${q.left} 等于 ${q.lv}，再想想 ${q.lv} 和 ${q.rv} 谁更大？大嘴巴要对着大数哦！`);
+            }
+          });
+        });
+      }
+
+      // ========== 3. 凑十能量桥（10格阵补满10） ==========
+      const BRIDGE_Q = [
+        { a: Number(params.get('a')) || 8, b: Number(params.get('b')) || 7 },
+        { a: 9, b: 2 },
+        { a: 7, b: 4 },
+        { a: 6, b: 8 },
+      ];
+      let brIdx = 0;
+      let brFilled = false;
+
+      function renderBridge() {
+        const q = BRIDGE_Q[brIdx];
+        const big = Math.max(q.a, q.b);
+        const small = Math.min(q.a, q.b);
+        const need = 10 - big;
+        const left = small - need;
+
+        let cells = '';
+        for (let i = 0; i < 10; i++) {
+          let inner = '';
+          if (i < big) inner = '<div class="dot-ball"></div>';
+          else if (brFilled) inner = '<div class="dot-ball blue"></div>';
+          cells += `<div class="tf-cell">${inner}</div>`;
+        }
+        const outsideCount = brFilled ? left : small;
+        stagePanel.innerHTML = `
+          <div class="visual-box">
+            <div style="font-size:24px;font-weight:900;">${q.a} + ${q.b} = <span style="color:var(--math);">${brFilled ? q.a + q.b : '?'}</span></div>
+            <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;">
+              <div>
+                <div style="font-size:12.5px;font-weight:800;color:var(--math);margin-bottom:5px;">10 格能量盒（已有 ${big} 颗，还差 ${need} 颗满十）</div>
+                <div class="ten-frame">${cells}</div>
+              </div>
+              <div style="background:#FFF;padding:12px;border-radius:14px;border:2px dashed var(--eng);min-width:110px;">
+                <div style="font-size:12.5px;font-weight:800;color:var(--eng);margin-bottom:6px;">外面蓝糖：${outsideCount} 颗</div>
+                <div class="dots-wrap">${'<div class="dot-ball blue"></div>'.repeat(Math.max(0, outsideCount))}</div>
+              </div>
+            </div>
+          </div>`;
+        controlPanel.innerHTML = `
+          <div style="text-align:center;">
+            <span class="badge badge-gold">凑十法（看到 ${big} 想到 ${need}）</span>
+            <p style="font-size:14.5px;font-weight:700;margin:10px 0;">
+              ${brFilled ? `满十啦！10 + ${left} = ${q.a + q.b}！` : `把 ${small} 分成 ${need} 和 ${left}，点下面飞进 ${need} 颗补满 10 格盒！`}
+            </p>
+            <button id="btnFillTen" class="btn btn-primary" style="width:100%;" type="button">${brFilled ? '下一题 →' : `✨ 飞进 ${need} 颗补满 10！`}</button>
+          </div>`;
+        document.getElementById('btnFillTen').addEventListener('click', () => {
+          if (!brFilled) {
+            brFilled = true; window.LabSound.win();
+            say(`看到 ${big} 想到 ${need}！补满 10 颗，外面还剩 ${left} 颗，10 加 ${left} 等于 ${q.a + q.b}！`);
+            render();
+          } else {
+            brIdx = (brIdx + 1) % BRIDGE_Q.length; brFilled = false; window.LabSound.pop(); render();
+          }
+        });
+      }
+
+      function render() {
+        document.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+        if (tab === 'box') renderBox();
+        else if (tab === 'croc') renderCroc();
+        else renderBridge();
+      }
+
+      document.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          window.LabTTS.stop();
+          tab = btn.dataset.tab;
+          window.LabSound.pop();
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

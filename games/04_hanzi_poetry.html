@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>字理小剧场 &amp; 去注音短句寻宝</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <style>
+    .hanzi-stage {
+      background: linear-gradient(180deg, #EFF7F2 0%, #FFFFFF 100%);
+      border: 1.5px solid rgba(59, 122, 87, 0.22);
+      border-radius: var(--r-lg);
+      padding: 22px 14px;
+      text-align: center;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .big-char-card {
+      font-size: 72px;
+      font-weight: 900;
+      color: var(--hanzi);
+      line-height: 1.1;
+    }
+    .sentence-hunt {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .hunt-ch {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s var(--ease);
+    }
+    .hunt-ch:active { transform: scale(0.94); }
+    .hunt-ch.found { background: var(--hanzi); color: #fff; border-color: var(--hanzi); transform: scale(1.08); }
+    .hunt-ch.wrong { background: var(--danger-soft); border-color: var(--danger); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-btn" href="../index.html">← 大厅</a>
+        <div style="min-width:0;">
+          <div class="topbar-title">🌿 字理小剧场 &amp; 短句寻宝</div>
+          <div class="topbar-sub">只认不抄写 · 专验「木/共/多/少/来/去/合」去注音认读</div>
+        </div>
+      </div>
+      <div class="topbar-tools">
+        <select id="rateSelect" class="icon-pill" aria-label="选择播放倍速"></select>
+        <button id="muteBtn" class="icon-pill" type="button">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div style="margin-bottom:14px;">
+      <div class="seg-track" role="tablist">
+        <button class="seg-btn active" data-mode="etym" type="button">🎬 字理小剧场</button>
+        <button class="seg-btn" data-mode="hunt" type="button">🔍 去注音短句寻宝</button>
+      </div>
+    </div>
+
+    <div id="narratorBar" class="narrator-bar">
+      <span class="narrator-dot" style="background:var(--hanzi);"></span>
+      <span id="narratorText">看看汉字是怎么变出来的，再进短句里捉迷藏！</span>
+    </div>
+
+    <div class="lab-layout">
+      <section class="stage-panel" id="stagePanel"></section>
+      <section class="control-panel" id="controlPanel"></section>
+    </div>
+  </main>
+
+  <script src="../assets/sound.js"></script>
+  <script src="../data/narration_manifest.js"></script>
+  <script src="../assets/tts_player.js"></script>
+  <script>
+    (function () {
+      const ETYM = [
+        { ch: '林', py: 'lín', emoji: '🌲 + 🌲 → 🌲🌲', story: '两棵“木”靠在一起就是树林的“林”！左边小树收起胳膊（捺变点），才不会撞到右边好朋友！' },
+        { ch: '少', py: 'shǎo', emoji: '小 + 丿', story: '“小”字加一撇就是“少”，和“多”是一对反义词。' },
+        { ch: '左', py: 'zuǒ', emoji: '✋ + 工', story: '“左”下面有个“工”，左手拿工具帮右手！' },
+        { ch: '右', py: 'yòu', emoji: '✋ + 口', story: '“右”下面有个“口”，右手拿筷子往口里送！' },
+        { ch: '合', py: 'hé', emoji: '🤝 合起来', story: '在数学题里看到“合起来”，就是把两部分加在一起！' },
+        { ch: '共', py: 'gòng', emoji: '🧺 一共有', story: '看到“一共”，就是把大家全都合起来数一数！' },
+      ];
+
+      const HUNTS = [
+        { target: '共', sentence: '草地上共有八棵小树。', tip: '在无拼音短句里找出【共】字！' },
+        { target: '木', sentence: '小河边有两块大木头。', tip: '找出【木】字！' },
+        { target: '多', sentence: '白兔比灰兔多三只。', tip: '找出【多】字！' },
+        { target: '少', sentence: '红花比黄花少两朵。', tip: '找出【少】字！' },
+        { target: '剩', sentence: '吃掉五个还剩七个。', tip: '找出数学减法信号字【剩】！' },
+      ];
+
+      let mode = 'etym';
+      let etymIdx = 0;
+      let huntIdx = 0;
+
+      const stagePanel = document.getElementById('stagePanel');
+      const controlPanel = document.getElementById('controlPanel');
+      const narratorText = document.getElementById('narratorText');
+      const muteBtn = document.getElementById('muteBtn');
+      window.LabTTS.bindRateControl(document.getElementById('rateSelect'));
+
+      function syncMute() {
+        const m = window.LabTTS.isMuted();
+        muteBtn.textContent = m ? '🔇' : '🔊';
+        muteBtn.classList.toggle('active', m);
+      }
+      muteBtn.addEventListener('click', () => { const m = window.LabTTS.toggleMute(); window.LabSound.setMuted(m); syncMute(); });
+      syncMute();
+
+      function say(text) {
+        narratorText.textContent = text;
+        return window.LabTTS.play({ text, lang: 'zh' });
+      }
+
+      function renderEtym() {
+        const cur = ETYM[etymIdx];
+        stagePanel.innerHTML = `
+          <div class="hanzi-stage">
+            <div style="font-size:26px;">${cur.emoji}</div>
+            <div class="py" style="font-size:20px;color:var(--hanzi);font-weight:700;">${cur.py}</div>
+            <div class="big-char-card">${cur.ch}</div>
+            <p style="font-size:15px;font-weight:700;color:var(--ink-2);max-width:420px;margin:4px 0 0;">${cur.story}</p>
+          </div>`;
+        controlPanel.innerHTML = `
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <button id="btnSpeakStory" class="btn btn-hanzi" type="button">🔊 听字理小故事</button>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px;">
+              ${ETYM.map((e, i) => `<button class="btn ${i === etymIdx ? 'btn-hanzi' : 'btn-soft'} btn-sm pick-et" data-i="${i}" type="button" style="font-size:20px;">${e.ch}</button>`).join('')}
+            </div>
+          </div>`;
+        document.getElementById('btnSpeakStory').addEventListener('click', () => say(`${cur.ch}。${cur.story}`));
+        controlPanel.querySelectorAll('.pick-et').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            etymIdx = Number(btn.dataset.i); window.LabSound.pop(); renderEtym();
+          });
+        });
+      }
+
+      function renderHunt() {
+        const cur = HUNTS[huntIdx];
+        const chars = [...cur.sentence];
+        stagePanel.innerHTML = `
+          <div class="hanzi-stage">
+            <span class="badge badge-hanzi">去注音陌生短句寻宝（第 ${huntIdx + 1}/${HUNTS.length} 关）</span>
+            <div style="font-size:17px;font-weight:900;color:var(--ink);">${cur.tip}</div>
+            <div class="sentence-hunt">
+              ${chars.map((ch) => `<button class="hunt-ch squircle" data-ch="${ch}" type="button">${ch}</button>`).join('')}
+            </div>
+          </div>`;
+        controlPanel.innerHTML = `
+          <div style="text-align:center;">
+            <button id="btnSayTarget" class="btn btn-hanzi" style="width:100%;" type="button">🔊 听一听要找哪个字</button>
+            <p style="font-size:13.5px;color:var(--ink-2);margin-top:12px;">没有拼音提示，云书能一眼在句子里找出目标字吗？</p>
+            <button id="btnNextHunt" class="btn btn-soft btn-sm" type="button">换一句 →</button>
+          </div>`;
+        document.getElementById('btnSayTarget').addEventListener('click', () => say(`请在句子里找出，${cur.target}！`));
+        document.getElementById('btnNextHunt').addEventListener('click', () => {
+          huntIdx = (huntIdx + 1) % HUNTS.length; window.LabSound.pop(); renderHunt();
+        });
+        stagePanel.querySelectorAll('.hunt-ch').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.ch === cur.target) {
+              btn.classList.add('found');
+              window.LabSound.win();
+              say(`找对啦！这就是${cur.target}！${cur.sentence}`);
+              setTimeout(() => {
+                if (mode === 'hunt') { huntIdx = (huntIdx + 1) % HUNTS.length; renderHunt(); }
+              }, 2200);
+            } else {
+              btn.classList.add('wrong');
+              window.LabSound.bounce();
+              setTimeout(() => btn.classList.remove('wrong'), 400);
+            }
+          });
+        });
+      }
+
+      function render() {
+        document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+        if (mode === 'etym') renderEtym();
+        else renderHunt();
+      }
+      document.querySelectorAll('[data-mode]').forEach((b) => {
+        b.addEventListener('click', () => { mode = b.dataset.mode; window.LabSound.pop(); render(); });
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Magic E 魔法棒 &amp; One More Than 积木塔</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <style>
+    .eng-stage {
+      background: linear-gradient(180deg, #EEF0FE 0%, #FFFFFF 100%);
+      border: 1.5px solid rgba(70, 88, 209, 0.22);
+      border-radius: var(--r-lg);
+      padding: 24px 14px;
+      text-align: center;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .word-letters {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .l-tile {
+      width: 58px;
+      height: 68px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 700;
+      transition: all 0.35s var(--ease);
+    }
+    .l-tile.vowel-lit {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #9F6800;
+      transform: translateY(-6px) scale(1.08);
+    }
+    .l-tile.magic-e {
+      background: var(--eng);
+      color: #fff;
+      border-color: var(--eng);
+      box-shadow: 0 8px 20px rgba(70, 88, 209, 0.32);
+    }
+    .l-tile.broken-e {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .towers-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 36px;
+      min-height: 170px;
+      padding-top: 12px;
+    }
+    .tower-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .block-unit {
+      width: 44px;
+      height: 15px;
+      border-radius: 5px;
+      background: var(--eng);
+    }
+    .block-unit.extra { background: var(--gold); }
+    .block-unit.b2 { background: var(--pinyin); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-btn" href="../index.html">← 大厅</a>
+        <div style="min-width:0;">
+          <div class="topbar-title">🪄 Magic E 魔法棒 &amp; 积木塔</div>
+          <div class="topbar-sub">CVC→CVCe 对比（含 give 失灵徽章）· 听音辨词 · One More Than</div>
+        </div>
+      </div>
+      <div class="topbar-tools">
+        <select id="rateSelect" class="icon-pill" aria-label="选择播放倍速"></select>
+        <button id="muteBtn" class="icon-pill" type="button">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div style="margin-bottom:14px;">
+      <div class="seg-track" role="tablist">
+        <button class="seg-btn active" data-tab="magice" type="button">🪄 Magic E 魔法棒</button>
+        <button class="seg-btn" data-tab="ear" type="button">👂 听美音辨词</button>
+        <button class="seg-btn" data-tab="tower" type="button">🧱 One More Than 积木塔</button>
+      </div>
+    </div>
+
+    <div id="narratorBar" class="narrator-bar">
+      <span class="narrator-dot" style="background:var(--eng);"></span>
+      <span id="narratorText">挥一挥 Magic E 魔法棒，听听元音怎么变声！</span>
+    </div>
+
+    <div class="lab-layout">
+      <section class="stage-panel" id="stagePanel"></section>
+      <section class="control-panel" id="controlPanel"></section>
+    </div>
+  </main>
+
+  <script src="../assets/sound.js"></script>
+  <script src="../data/narration_manifest.js"></script>
+  <script src="../assets/tts_player.js"></script>
+  <script>
+    (function () {
+      const MAGIC_PAIRS = [
+        { short: 'kit', long: 'kite', vowelIdx: 1, sIpa: '/kɪt/', lIpa: '/kaɪt/', sMean: '工具包', lMean: '风筝', broken: false },
+        { short: 'cap', long: 'cape', vowelIdx: 1, sIpa: '/kæp/', lIpa: '/keɪp/', sMean: '帽子', lMean: '斗篷', broken: false },
+        { short: 'pin', long: 'pine', vowelIdx: 1, sIpa: '/pɪn/', lIpa: '/paɪn/', sMean: '大头针', lMean: '松树', broken: false },
+        { short: 'hop', long: 'hope', vowelIdx: 1, sIpa: '/hɑp/', lIpa: '/hoʊp/', sMean: '单脚跳', lMean: '希望', broken: false },
+        { short: 'give', long: 'give', vowelIdx: 1, sIpa: '/ɡɪv/', lIpa: '/ɡɪv/', sMean: '视觉词特例', lMean: '给（魔法失灵！）', broken: true },
+      ];
+
+      const EAR_PAIRS = [
+        { a: 'cap', aZh: '帽子', b: 'cape', bZh: '斗篷' },
+        { a: 'kit', aZh: '工具包', b: 'kite', bZh: '风筝' },
+        { a: 'sam', aZh: '山姆(人名)', b: 'sale', bZh: '特卖' },
+        { a: 'bit', aZh: '一点', b: 'bite', bZh: '咬' },
+      ];
+
+      const TOWER_Q = [
+        { big: 7, small: 6 },
+        { big: 9, small: 8 },
+        { big: 10, small: 9 },
+        { big: 5, small: 4 },
+      ];
+
+      const params = new URLSearchParams(location.search);
+      let tab = params.get('tab') || 'magice';
+      let mIdx = 0;
+      let wandOn = false;
+      let earIdx = 0;
+      let earTarget = 'cape';
+      let tIdx = 0;
+      let tPick = null;
+
+      const stagePanel = document.getElementById('stagePanel');
+      const controlPanel = document.getElementById('controlPanel');
+      const narratorText = document.getElementById('narratorText');
+      const muteBtn = document.getElementById('muteBtn');
+      window.LabTTS.bindRateControl(document.getElementById('rateSelect'));
+      function syncAudioUI() {
+        const m = window.LabTTS.isMuted();
+        muteBtn.textContent = m ? '🔇' : '🔊';
+        muteBtn.classList.toggle('active', m);
+      }
+      muteBtn.addEventListener('click', () => { const m = window.LabTTS.toggleMute(); window.LabSound.setMuted(m); syncAudioUI(); });
+      syncAudioUI();
+
+      function playEn(word) {
+        return window.LabTTS.play({
+          src: `../audio/words_en/${word.toLowerCase()}.mp3`,
+          text: word,
+          lang: 'en',
+        });
+      }
+
+      function renderMagicE() {
+        const p = MAGIC_PAIRS[mIdx];
+        const word = wandOn ? p.long : p.short;
+        const letters = [...word];
+        stagePanel.innerHTML = `
+          <div class="eng-stage">
+            <span class="badge ${p.broken ? 'badge-math' : 'badge-eng'}">
+              ${p.broken ? '⚠️ Sight Word 魔法失灵徽章' : (wandOn ? '✨ 加上沉默 e，元音喊出自己名字！' : '短元音 CVC')}
+            </span>
+            <div class="word-letters">
+              ${letters.map((ch, idx) => {
+                const isV = idx === p.vowelIdx && wandOn && !p.broken;
+                const isE = idx === letters.length - 1 && ch === 'e' && (wandOn || p.broken);
+                return `<div class="l-tile eng ${isV ? 'vowel-lit' : ''} ${isE ? (p.broken ? 'broken-e' : 'magic-e') : ''}">${ch}</div>`;
+              }).join('')}
+            </div>
+            <div class="ipa" style="font-size:20px;">${wandOn ? p.lIpa : p.sIpa}</div>
+            <div style="font-size:15px;font-weight:800;color:var(--ink-2);">${wandOn ? p.lMean : p.sMean}</div>
+          </div>`;
+        controlPanel.innerHTML = `
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <button id="btnWand" class="btn btn-eng" type="button">
+              ${p.broken ? '🔊 听 give（发短音 /ɡɪv/）' : (wandOn ? '↩️ 收回魔法棒（听短音）' : '🪄 挥动 Magic E 魔法棒！')}
+            </button>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:4px;">
+              ${MAGIC_PAIRS.map((x, i) => `<button class="btn ${i === mIdx ? 'btn-eng' : 'btn-soft'} btn-sm eng pick-m" data-i="${i}" type="button">${x.broken ? '⚠️ give' : `${x.short} → ${x.long}`}</button>`).join('')}
+            </div>
+          </div>`;
+        document.getElementById('btnWand').addEventListener('click', () => {
+          if (p.broken) {
+            wandOn = true; window.LabSound.bounce();
+            narratorText.textContent = 'give 是视觉词特例！末尾虽然有 e，但魔法失灵啦，依然发短音 /ɡɪv/！';
+            renderMagicE();
+            playEn('give');
+          } else {
+            wandOn = !wandOn;
+            if (wandOn) { window.LabSound.magic(); narratorText.textContent = `变身！${p.short} 加上 Magic E 变成 ${p.long}！`; }
+            else { window.LabSound.pop(); narratorText.textContent = `变回短音 ${p.short}！`; }
+            renderMagicE();
+            playEn(wandOn ? p.long : p.short);
+          }
+        });
+        controlPanel.querySelectorAll('.pick-m').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            mIdx = Number(btn.dataset.i); wandOn = false; window.LabSound.pop(); renderMagicE();
+          });
+        });
+      }
+
+      function renderEar() {
+        const pair = EAR_PAIRS[earIdx];
+        if (earTarget !== pair.a && earTarget !== pair.b) {
+          earTarget = Math.random() > 0.5 ? pair.b : pair.a;
+        }
+        stagePanel.innerHTML = `
+          <div class="eng-stage">
+            <span class="badge badge-eng">听地道美音 · 辨认 CVC vs CVCe</span>
+            <button id="btnEarPlay" class="btn btn-eng" type="button" style="min-width:190px;">🔊 听一听读的是哪个词</button>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:360px;margin-top:8px;">
+              <button class="btn btn-soft eng ear-opt" data-w="${pair.a}" type="button" style="flex-direction:column;gap:2px;min-height:84px;padding:10px;">
+                <span style="font-size:28px;line-height:1.1;">${pair.a}</span>
+                <span style="font-size:13px;font-family:var(--font-ui);color:var(--ink-2);font-weight:700;">${pair.aZh}</span>
+              </button>
+              <button class="btn btn-soft eng ear-opt" data-w="${pair.b}" type="button" style="flex-direction:column;gap:2px;min-height:84px;padding:10px;">
+                <span style="font-size:28px;line-height:1.1;">${pair.b}</span>
+                <span style="font-size:13px;font-family:var(--font-ui);color:var(--ink-2);font-weight:700;">${pair.bZh}</span>
+              </button>
+            </div>
+          </div>`;
+        controlPanel.innerHTML = `
+          <div style="text-align:center;">
+            <span class="badge badge-gold">专攻 RISE 易混词</span>
+            <p style="font-size:14px;color:var(--ink-2);margin-top:8px;">重点听中间元音是短促的，还是长长的字母名音！</p>
+            <button id="btnNextEar" class="btn btn-soft" style="width:100%;" type="button">换一组词 →</button>
+          </div>`;
+        document.getElementById('btnEarPlay').addEventListener('click', () => playEn(earTarget));
+        document.getElementById('btnNextEar').addEventListener('click', () => {
+          earIdx = (earIdx + 1) % EAR_PAIRS.length; earTarget = ''; renderEar(); playEn(earTarget);
+        });
+        stagePanel.querySelectorAll('.ear-opt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.w === earTarget) {
+              window.LabSound.win();
+              narratorText.textContent = `Awesome! 就是 ${earTarget}！`;
+              setTimeout(() => {
+                earIdx = (earIdx + 1) % EAR_PAIRS.length; earTarget = ''; renderEar();
+              }, 1100);
+            } else {
+              window.LabSound.bounce();
+              narratorText.textContent = `再仔细听听哦，刚才选的是 ${btn.dataset.w}～`;
+            }
+          });
+        });
+      }
+
+      function renderTower() {
+        const q = TOWER_Q[tIdx];
+        stagePanel.innerHTML = `
+          <div class="eng-stage">
+            <span class="badge badge-eng">RISE 数学语序：谁多 1，谁站最前面！</span>
+            <div class="towers-wrap">
+              <div class="tower-col">
+                <div style="font-size:22px;font-weight:900;color:var(--eng);">${q.big}</div>
+                <div class="block-unit extra"></div>
+                ${'<div class="block-unit"></div>'.repeat(q.small)}
+                <div style="font-size:12.5px;font-weight:800;color:var(--gold);">高出 1 块！</div>
+              </div>
+              <div class="tower-col">
+                <div style="font-size:22px;font-weight:900;color:var(--pinyin);">${q.small}</div>
+                ${'<div class="block-unit b2"></div>'.repeat(q.small)}
+                <div style="font-size:12.5px;font-weight:800;color:var(--ink-3);">矮 1 块</div>
+              </div>
+            </div>
+          </div>`;
+        controlPanel.innerHTML = `
+          <div style="text-align:center;">
+            <div class="eng" style="font-size:22px;font-weight:700;line-height:1.6;">
+              <span style="display:inline-block;min-width:46px;border-bottom:3px solid var(--eng);color:var(--eng);">${tPick ?? '?'}</span>
+              is <b>one more than</b> ${q.small}.
+            </div>
+            <div style="font-size:13.5px;color:var(--eng);font-weight:800;margin-top:4px;">中文：${tPick ?? '___'} 比 ${q.small} 多 1。</div>
+            <p style="font-size:13.5px;color:var(--ink-2);margin:8px 0 12px;">谁比 ${q.small} 多 1？点出站最前面的数字！</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <button class="btn btn-eng t-opt" data-v="${q.big}" type="button" style="font-size:24px;">${q.big}</button>
+              <button class="btn btn-soft t-opt" data-v="${q.small - 1}" type="button" style="font-size:24px;">${q.small - 1}</button>
+            </div>
+          </div>`;
+        controlPanel.querySelectorAll('.t-opt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (Number(btn.dataset.v) === q.big) {
+              tPick = q.big; window.LabSound.win(); renderTower();
+              window.LabTTS.play({ text: `${q.big} is one more than ${q.small}.`, lang: 'en' });
+              narratorText.textContent = `太棒了！${q.big} is one more than ${q.small}!`;
+              setTimeout(() => { tIdx = (tIdx + 1) % TOWER_Q.length; tPick = null; renderTower(); }, 1900);
+            } else {
+              window.LabSound.bounce();
+              narratorText.textContent = `看看左边的金色积木！谁比 ${q.small} 高出 1 块呢？`;
+            }
+          });
+        });
+      }
+
+      function render() {
+        document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+        if (tab === 'magice') renderMagicE();
+        else if (tab === 'ear') renderEar();
+        else renderTower();
+      }
+      document.querySelectorAll('[data-tab]').forEach((b) => {
+        b.addEventListener('click', () => { tab = b.dataset.tab; window.LabSound.pop(); render(); });
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
