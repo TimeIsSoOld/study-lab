@@ -148,6 +148,44 @@
     .lab-name { font-size: 16px; font-weight: 800; }
     .lab-desc { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.4; }
 
+    @media (max-width: 639px) {
+      .hero-banner {
+        padding: 14px;
+        gap: 10px;
+      }
+      .hero-title {
+        font-size: 18px;
+        margin: 6px 0 3px;
+      }
+      .hero-desc {
+        font-size: 12.5px;
+        line-height: 1.45;
+      }
+      /* 手机端快捷入口改为横向吸附滑动，首屏直接露出下方模块导航与作业列表 */
+      .quick-picks {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 10px;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+      .quick-picks::-webkit-scrollbar { display: none; }
+      .quick-picks .pick-card {
+        flex: 0 0 80%;
+        scroll-snap-align: start;
+        padding: 12px 14px;
+      }
+      .hub-nav-wrap {
+        margin: 14px 0 10px;
+        gap: 6px;
+      }
+      .sheet-card {
+        padding: 13px 14px;
+      }
+    }
+
     @media (min-width: 640px) {
       .quick-picks { grid-template-columns: repeat(3, 1fr); }
       .sheets-grid { grid-template-columns: 1fr 1fr; }
