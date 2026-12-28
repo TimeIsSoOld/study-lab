@@ -174,9 +174,11 @@
       syncAudioUI();
 
       function playSyllable(item, pure) {
-        const src = item.sheet ? `../audio/${item.sheet}/${item.key}${pure ? '_pure' : ''}.mp3` : '';
+        const src = packKey !== 'exp' && item.sheet
+          ? `../audio/${item.sheet}/${item.key}${pure ? '_pure' : ''}.mp3`
+          : '';
         return window.LabTTS.play({
-          src: packKey === 'exp' ? '' : src,
+          src,
           text: pure ? item.char : `${item.char}，${item.hint}`,
           lang: 'zh',
         });

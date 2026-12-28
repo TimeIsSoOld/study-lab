@@ -319,7 +319,7 @@
               </div>
               <p class="gr-meta-desc">${item.title} · ${item.line}</p>
               <div class="gr-meta-foot">
-                <span>NO. 0${item.num}/005</span>
+                <span>NO. ${String(item.num).padStart(3, '0')}/${String(pack.cards.length).padStart(3, '0')}</span>
                 <span>••• ${rt.label}</span>
               </div>
             </div>

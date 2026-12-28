@@ -51,11 +51,20 @@
   function pickVoice(lang) {
     if (!('speechSynthesis' in window)) return null;
     const voices = window.speechSynthesis.getVoices() || [];
-    const prefix = lang === 'en' ? 'en-US' : 'zh-CN';
+    const preferEn = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en-us') && /ava|emma|samantha|allison|aria|jenny|natural|enhanced/i.test(v.name));
+    if (lang === 'en') {
+      return (
+        preferEn ||
+        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en-us')) ||
+        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en')) ||
+        null
+      );
+    }
     return (
-      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix.toLowerCase()) && /samantha|alex|tingting|xiaoxiao|natural|enhanced/i.test(v.name)) ||
-      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix.toLowerCase())) ||
-      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(lang)) ||
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('zh-cn') && /ava|emma|xiaoxiao|tingting|meijia|natural|enhanced/i.test(v.name)) ||
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('zh-cn')) ||
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('zh')) ||
+      preferEn ||
       null
     );
   }
@@ -99,9 +108,18 @@
     return Math.max(0.25, Math.min(1.0, Math.round(num * 100) / 100));
   }
 
+  function normalizeLookupKey(text) {
+    return (text || '')
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
   function resolveNarrationSrc(text) {
     if (!text || !window.LAB_NARRATION_MAP) return '';
-    const rel = window.LAB_NARRATION_MAP[text];
+    const map = window.LAB_NARRATION_MAP;
+    const trimmed = String(text).replace(/\s+/g, ' ').trim();
+    const rel = map[text] || map[trimmed] || map[normalizeLookupKey(trimmed)];
     if (!rel) return '';
     const inSubdir = /\/games\//.test(location.pathname);
     return (inSubdir ? '../' : '') + rel;

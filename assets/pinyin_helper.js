@@ -36,7 +36,7 @@
   function extractCleanChineseText(el) {
     if (!el) return '';
     const clone = el.cloneNode(true);
-    clone.querySelectorAll('rt, rp, .zh-speak-btn, svg, .tab-count').forEach((n) => n.remove());
+    clone.querySelectorAll('rt, rp, .zh-speak-btn, button, svg, .tab-count').forEach((n) => n.remove());
     return (clone.textContent || '')
       .replace(/[→←✓✕★☆]/g, '')
       .replace(/\s+/g, ' ')
@@ -64,7 +64,7 @@
       if (window.LabTTS && typeof window.LabTTS.play === 'function') {
         window.LabTTS.play({
           text,
-          lang: 'zh',
+          lang: hasChinese(text) ? 'zh' : 'en',
           onEnd: () => {
             btn.classList.remove('speaking');
             if (activeSpeakBtn === btn) activeSpeakBtn = null;
@@ -77,6 +77,14 @@
     return btn;
   }
 
+  function hasManifestEntry(text) {
+    const map = window.LAB_NARRATION_MAP;
+    if (!map || !text) return false;
+    if (map[text]) return true;
+    const stripped = text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').replace(/\s+/g, ' ').trim();
+    return Boolean(map[stripped]);
+  }
+
   function attachSpeakerButtons(root) {
     if (!root || !root.querySelectorAll) return;
     const nodes = root.matches && root.matches(SPEAK_TARGETS)
@@ -84,10 +92,11 @@
       : Array.from(root.querySelectorAll(SPEAK_TARGETS));
 
     for (const el of nodes) {
-      if (el.dataset.zhSpeakBound === '1') continue;
+      if (el.querySelector(':scope > .zh-speak-btn')) continue;
       if (el.closest(SKIP_SELECTOR)) continue;
       const text = extractCleanChineseText(el);
-      if (!hasChinese(text)) continue;
+      if (!text) continue;
+      if (!hasChinese(text) && !hasManifestEntry(text)) continue;
       el.dataset.zhSpeakBound = '1';
       el.appendChild(createSpeakBtn(el));
     }
