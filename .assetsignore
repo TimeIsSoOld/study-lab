@@ -1,0 +1,7 @@
+# 禁止 Cloudflare Workers (--assets=.) 把 Git 仓库元数据和系统隐藏文件打包上传
+# 解决 .git/objects/pack/*.pack 超过 Cloudflare 25 MiB 单文件上限导致部署失败，并防止 /.git 暴露
+.git
+.git/**
+.DS_Store
+node_modules
+node_modules/**
