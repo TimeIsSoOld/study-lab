@@ -609,8 +609,9 @@ select.icon-pill {
   align-items: center;
   justify-content: space-between;
   padding: max(18px, env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));
-  /* 暗房黑曜石背景 + 顶部垂直聚光灯光柱 */
-  background:
+  /* 全不透明暗房黑曜石背景 + 顶部垂直聚光灯光柱（绝不透出背后页面） */
+  background-color: #0A0A0E;
+  background-image:
     radial-gradient(ellipse 36% 72% at 50% 0%, rgba(255, 240, 214, 0.17) 0%, rgba(255, 232, 200, 0.04) 48%, transparent 74%),
     radial-gradient(circle at 50% 48%, rgba(56, 48, 44, 0.42) 0%, #111013 58%, #09090B 100%);
   color: #fff;
@@ -1113,11 +1114,11 @@ select.icon-pill {
 @keyframes cardDropIn {
   0% {
     opacity: 0;
-    transform: translateY(96px) scale(0.76) rotateY(180deg) rotateX(12deg);
+    transform: translateY(96px) scale(0.76) rotateY(0deg) rotateX(12deg);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1) rotateY(180deg) rotateX(0deg);
+    transform: translateY(0) scale(1) rotateY(0deg) rotateX(0deg);
   }
 }
 
@@ -1125,35 +1126,15 @@ select.icon-pill {
   position: absolute;
   inset: 0;
   border-radius: 22px;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
   overflow: hidden;
 }
 
-/* iPad Safari 3D 严格前后分离：未揭晓时正面完全隐藏并禁拦截点击，彻底消除露图与卡背点不动 */
 .gr-card-flipper.is-mystery {
   cursor: pointer;
 }
-.gr-card-flipper.is-mystery .gr-face-front {
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-.gr-card-flipper.is-mystery .gr-face-back {
-  pointer-events: auto;
-}
-.gr-card-flipper.is-revealed .gr-face-front {
-  visibility: visible;
-  opacity: 1;
-  pointer-events: auto;
-}
-.gr-card-flipper.is-revealed .gr-face-back {
-  pointer-events: none;
-}
 
-/* 深蓝星轨悬念卡背 */
+/* 深蓝星轨悬念卡背（正向朝前渲染，彻底告别 Safari 3D 背面穿透） */
 .gr-face-back {
-  transform: rotateY(180deg) translateZ(2px);
   background: radial-gradient(circle at 50% 48%, #202848 0%, #13182E 62%, #0B0E1D 100%);
   border: 2px solid var(--aura-border, rgba(56, 189, 248, 0.88));
   box-shadow:
@@ -1229,7 +1210,6 @@ select.icon-pill {
 
 /* 纯白厚边框实体闪卡正面 */
 .gr-face-front {
-  transform: rotateY(0deg) translateZ(2px);
   background: #FFFFFF;
   border: 2px solid #FFFFFF;
   box-shadow:

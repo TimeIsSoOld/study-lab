@@ -338,69 +338,61 @@
       const stats = window.LabCards.getStats();
       const onAlbumPage = /cards\.html/.test(location.pathname);
 
+      // 提前在后台预解码立绘，确保翻到正面瞬间 100% 清晰无白屏
+      const preImg = new Image();
+      preImg.src = imgUrl;
+
       isRevealed = !!startFlippedOpen;
 
-      // 关键防穿帮：未翻开时给容器加 is-mystery（正面隐藏且 pointer-events:none），绝不闪烁露图，且整张卡背都能点击翻开！
-      scene.innerHTML = `
-        <div class="gr-card-flipper ${startFlippedOpen ? 'is-revealed' : 'is-mystery drop-in'}" id="grFlipper" style="--flip-y:${startFlippedOpen ? '0deg' : '180deg'};--aura-border:${rt.border};--aura-glow:${rt.glow};">
-          <article class="gr-face gr-face-back" id="grBackFace" role="button" tabindex="0" aria-label="轻点卡片翻开闪卡">
-            <div class="gr-back-frame"></div>
-            <div class="gr-back-top">ARCHIVE · S01</div>
-            <div class="gr-back-orb-wrap">
-              ${ORB_COMPASS_SVG}
-              <div class="gr-back-orb"></div>
+      const frontFaceHTML = `
+        <article class="gr-face gr-face-front" data-no-speak="1">
+          <div class="gr-art-window">
+            <img class="gr-full-art" src="${imgUrl}" alt="${item.name}" decoding="async" />
+            ${inspectOnly
+              ? `<span class="gr-dup-corner">已收藏 ×${count || 1}</span>`
+              : (isNew ? `<span class="gr-new-corner">NEW</span>` : `<span class="gr-dup-corner">×${count}</span>`)}
+            <span class="gr-variant-corner">${rt.variant}</span>
+            <div class="gr-foil-clip">
+              <div class="gr-holo-rainbow"></div>
+              <div class="gr-holo-glare"></div>
             </div>
-            <div class="gr-back-tap-pill">✨ 轻点卡片翻开</div>
-            <div class="gr-back-bot">YUNSHU COLLECTION</div>
-          </article>
+          </div>
+          <div class="gr-card-meta">
+            <div class="gr-meta-main">
+              <h3 class="gr-meta-name">${item.name}</h3>
+              <span class="gr-theme-tag">${pack.name}</span>
+            </div>
+            <p class="gr-meta-desc">${item.title} · ${item.line}</p>
+            <div class="gr-meta-foot">
+              <span>NO. ${String(item.num).padStart(3, '0')}/${String(pack.cards.length).padStart(3, '0')}</span>
+              <span>••• ${rt.label}</span>
+            </div>
+          </div>
+        </article>
+      `;
 
-          <article class="gr-face gr-face-front" data-no-speak="1">
-            <div class="gr-art-window">
-              <img class="gr-full-art" src="${imgUrl}" alt="${item.name}" decoding="async" />
-              ${inspectOnly
-                ? `<span class="gr-dup-corner">已收藏 ×${count || 1}</span>`
-                : (isNew ? `<span class="gr-new-corner">NEW</span>` : `<span class="gr-dup-corner">×${count}</span>`)}
-              <span class="gr-variant-corner">${rt.variant}</span>
-              <div class="gr-foil-clip">
-                <div class="gr-holo-rainbow"></div>
-                <div class="gr-holo-glare"></div>
-              </div>
-            </div>
-            <div class="gr-card-meta">
-              <div class="gr-meta-main">
-                <h3 class="gr-meta-name">${item.name}</h3>
-                <span class="gr-theme-tag">${pack.name}</span>
-              </div>
-              <p class="gr-meta-desc">${item.title} · ${item.line}</p>
-              <div class="gr-meta-foot">
-                <span>NO. ${String(item.num).padStart(3, '0')}/${String(pack.cards.length).padStart(3, '0')}</span>
-                <span>••• ${rt.label}</span>
-              </div>
-            </div>
-          </article>
+      const backFaceHTML = `
+        <article class="gr-face gr-face-back" id="grBackFace" role="button" tabindex="0" aria-label="轻点卡片翻开闪卡">
+          <div class="gr-back-frame"></div>
+          <div class="gr-back-top">ARCHIVE · S01</div>
+          <div class="gr-back-orb-wrap">
+            ${ORB_COMPASS_SVG}
+            <div class="gr-back-orb"></div>
+          </div>
+          <div class="gr-back-tap-pill">✨ 轻点卡片翻开</div>
+          <div class="gr-back-bot">YUNSHU COLLECTION</div>
+        </article>
+      `;
+
+      // 彻底零穿帮方案：未翻开前 DOM 中根本不渲染正面卡片，绝不可能在 iOS/iPadOS Safari 上闪出正面！
+      scene.innerHTML = `
+        <div class="gr-card-flipper ${startFlippedOpen ? 'is-revealed' : 'is-mystery drop-in'}" id="grFlipper" style="--flip-y:0deg;--aura-border:${rt.border};--aura-glow:${rt.glow};">
+          ${startFlippedOpen ? frontFaceHTML : backFaceHTML}
         </div>
       `;
 
       flipper = scene.querySelector('#grFlipper');
-      const backFace = scene.querySelector('#grBackFace');
-
-      function doFlipReveal() {
-        if (isRevealed || !flipper) return;
-        isRevealed = true;
-        flipper.classList.remove('drop-in');
-        // 先让正面在 180deg 背面状态下就绪，再于下一帧平滑翻到 0deg（彻底消除 Safari 瞬间露图再翻回）
-        flipper.classList.add('is-revealed');
-        void flipper.offsetWidth;
-        requestAnimationFrame(() => {
-          if (!flipper) return;
-          flipper.classList.remove('is-mystery');
-          flipper.style.setProperty('--flip-y', '0deg');
-        });
-        window.LabSound.magic();
-        spawnConfetti();
-        updateRevealedHUD();
-        later(playIntroTilt, 960);
-      }
+      let flipping = false;
 
       function updateRevealedHUD() {
         stepPill.textContent = '转动卡片，看看镭射反光';
@@ -410,6 +402,37 @@
           <button class="gr-hud-btn primary" id="grDoneBtn" type="button">${inspectOnly ? '返回展示台' : '收入典藏册 · 继续'}</button>
         `;
         dockEl.querySelector('#grDoneBtn').addEventListener('click', close);
+      }
+
+      // 两段式真 3D 翻面（0° → 90° 侧身隐形切换为正面 → -90° → 0° 优雅弹开）：0% 依赖 Safari backface-visibility
+      function doFlipReveal() {
+        if (isRevealed || flipping || !flipper) return;
+        flipping = true;
+        flipper.classList.remove('drop-in');
+        flipper.style.transition = 'transform 0.28s cubic-bezier(0.45, 0, 0.85, 0.45)';
+        flipper.style.setProperty('--flip-y', '90deg');
+
+        later(() => {
+          if (!flipper) return;
+          isRevealed = true;
+          flipper.classList.remove('is-mystery');
+          flipper.classList.add('is-revealed');
+          flipper.style.transition = 'none';
+          flipper.innerHTML = frontFaceHTML;
+          flipper.style.setProperty('--flip-y', '-90deg');
+          void flipper.offsetWidth;
+
+          requestAnimationFrame(() => {
+            if (!flipper) return;
+            flipper.style.transition = 'transform 0.56s cubic-bezier(0.18, 1.08, 0.3, 1)';
+            flipper.style.setProperty('--flip-y', '0deg');
+            window.LabSound.magic();
+            spawnConfetti();
+            updateRevealedHUD();
+            window.dispatchEvent(new CustomEvent('lab-card-collected', { detail: drawResult }));
+            later(playIntroTilt, 720);
+          });
+        }, 280);
       }
 
       if (startFlippedOpen) {
@@ -422,23 +445,21 @@
           <span class="gr-hud-btn" style="cursor:default;">典藏册 ${stats.uniqueCount}/${stats.totalCards}</span>
           <button class="gr-hud-btn primary" id="grFlipNowBtn" type="button">✨ 翻开闪卡</button>
         `;
-        // 整张卡背（含容器）响应点击与触控轻点，iPad 轻触 100% 灵敏翻面
         let tapX = 0;
         let tapY = 0;
-        const onDown = (e) => {
+        flipper.addEventListener('pointerdown', (e) => {
           tapX = e.clientX;
           tapY = e.clientY;
-        };
-        const onUp = (e) => {
-          if (isRevealed) return;
-          if (Math.hypot(e.clientX - tapX, e.clientY - tapY) < 16) {
+        });
+        flipper.addEventListener('pointerup', (e) => {
+          if (isRevealed || flipping) return;
+          if (Math.hypot(e.clientX - tapX, e.clientY - tapY) < 18) {
             e.preventDefault();
             doFlipReveal();
           }
-        };
-        flipper.addEventListener('pointerdown', onDown);
-        flipper.addEventListener('pointerup', onUp);
-        backFace.addEventListener('click', (e) => {
+        });
+        flipper.addEventListener('click', (e) => {
+          if (isRevealed || flipping) return;
           e.preventDefault();
           doFlipReveal();
         });
@@ -511,7 +532,11 @@
         captionEl.textContent = `— 验包感应：封口透出${rt.sense} · 向右滑开顶部撕口 —`;
       });
 
-      // 缓慢四段实体拆包仪式感（总计约 2.35 秒，带包体膨胀回弹 + 渐进划口 + 封口卷飞 + 彩虹涌出）
+      // 提前预加载本次抽中卡图（盲袋不显示它，仅等翻卡瞬间秒出高清图）
+      const preArt = new Image();
+      preArt.src = window.LabCards.resolveImg(item.img);
+
+      // 阶段 4 (2320ms)：深蓝星轨悬念卡背缓缓升起，等待孩子轻点卡背翻面（翻开后再更新展台防剧透）
       function triggerTear() {
         if (opened) return;
         opened = true;
@@ -537,10 +562,9 @@
           spawnConfetti();
         }, 1650);
 
-        // 阶段 4 (2320ms)：深蓝星轨悬念卡背缓缓升起，等待孩子轻点卡背翻面
+        // 阶段 4 (2320ms)：深蓝星轨悬念卡背缓缓升起（仅渲染卡背，彻底零露图）
         later(() => {
           renderMysteryAndReveal(drawResult, false);
-          window.dispatchEvent(new CustomEvent('lab-card-collected', { detail: drawResult }));
         }, 2320);
       }
 
