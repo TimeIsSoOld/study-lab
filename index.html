@@ -9,53 +9,140 @@
   <title>虞云书 · 全科互动复看与思维推演实验室</title>
   <link rel="stylesheet" href="assets/style.css" />
   <style>
+    /* 暖光磨砂玻璃顶部主视觉卡片 */
     .hero-banner {
-      background: linear-gradient(135deg, #FFF7EC 0%, #FFFFFF 55%, #F0F8F8 100%);
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
-      padding: 18px 20px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(142deg, rgba(255, 249, 238, 0.78) 0%, rgba(255, 255, 255, 0.64) 52%, rgba(235, 250, 249, 0.72) 100%);
+      backdrop-filter: blur(26px) saturate(175%);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      border: 1.5px solid rgba(255, 255, 255, 0.84);
+      border-radius: 28px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      box-shadow: var(--shadow-sm);
+      gap: 16px;
+      box-shadow: var(--glass-shadow);
+    }
+    .hero-deco {
+      position: absolute;
+      top: -6px;
+      right: 10px;
+      width: 156px;
+      height: 112px;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
     }
     .hero-title {
-      font-size: 21px;
+      font-size: 23px;
       font-weight: 900;
-      margin: 6px 0 4px;
-      letter-spacing: -0.01em;
+      margin: 10px 0 4px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
     }
     .hero-desc {
       font-size: 13.5px;
       color: var(--ink-2);
       margin: 0;
+      font-weight: 500;
     }
+
+    /* 今日推荐三张磨砂玻璃色块卡 */
     .quick-picks {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
+      gap: 11px;
+    }
+    .pick-card.pick-pinyin {
+      background: linear-gradient(135deg, rgba(232, 249, 248, 0.78) 0%, rgba(255, 255, 255, 0.68) 72%);
+      border-color: rgba(255, 255, 255, 0.86);
+    }
+    .pick-card.pick-math {
+      background: linear-gradient(135deg, rgba(255, 240, 228, 0.78) 0%, rgba(255, 255, 255, 0.68) 72%);
+      border-color: rgba(255, 255, 255, 0.86);
+    }
+    .pick-card.pick-eng {
+      background: linear-gradient(135deg, rgba(238, 241, 255, 0.78) 0%, rgba(255, 255, 255, 0.68) 72%);
+      border-color: rgba(255, 255, 255, 0.86);
+    }
+    .pick-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+    .pick-ico {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pick-ico.ico-pinyin { background: var(--pinyin-soft); color: var(--pinyin); border: 1px solid var(--pinyin-border); }
+    .pick-ico.ico-math { background: var(--math-soft); color: var(--math); border: 1px solid var(--math-border); }
+    .pick-ico.ico-eng { background: var(--eng-soft); color: var(--eng); border: 1px solid var(--eng-border); }
+    .pick-body { min-width: 0; flex: 1; }
+    .pick-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .pick-pinyin .pick-kicker { color: var(--pinyin); }
+    .pick-math .pick-kicker { color: var(--math); }
+    .pick-eng .pick-kicker { color: var(--eng); }
+    .pick-sub {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* 一级大模块导航栏 */
     .hub-nav-wrap {
-      margin: 20px 0 14px;
+      margin: 22px 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
     }
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: rgba(112, 82, 52, 0.09);
+      color: var(--ink-2);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .seg-btn.active .tab-count {
+      background: var(--math-soft);
+      color: var(--math);
+    }
+
     .group-block {
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
     .group-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin: 0 0 10px;
-      padding-bottom: 6px;
-      border-bottom: 1.5px dashed var(--border-strong);
+      margin: 0 0 12px;
+      padding: 0 2px;
     }
     .group-title {
       font-size: 15.5px;
@@ -65,37 +152,67 @@
       align-items: center;
       gap: 8px;
     }
+    .group-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
     .group-count {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--ink-3);
+      background: rgba(112, 82, 52, 0.07);
+      padding: 3px 10px;
+      border-radius: 999px;
     }
 
+    /* 作业复看磨砂玻璃卡片 */
     .sheets-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
+      gap: 12px;
     }
     .sheet-card {
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      padding: 15px 16px;
+      gap: 10px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 16px 16px 14px;
       text-decoration: none;
       color: var(--ink);
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.16s var(--ease), border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.2s var(--spring), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
     }
+    .sheet-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--card-accent, var(--pinyin));
+      opacity: 0.85;
+    }
+    .sheet-card.cat-all_subject { --card-accent: var(--pinyin); }
+    .sheet-card.cat-math_special { --card-accent: var(--math); }
+    .sheet-card.cat-rise { --card-accent: var(--eng); }
     .sheet-card:hover {
-      border-color: var(--pinyin);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-1px);
+      border-color: var(--card-accent);
+      box-shadow: 0 5px 0 rgba(112, 82, 52, 0.09), var(--shadow-md);
+      transform: translateY(-2px);
     }
-    .sheet-card:active { transform: scale(0.98); }
+    .sheet-card:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(112, 82, 52, 0.07);
+    }
     .sheet-card-top {
       display: flex;
       align-items: center;
@@ -106,56 +223,142 @@
     .ver-tag {
       font-size: 11px;
       font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--track);
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
       color: var(--ink-2);
     }
-    .sheet-card-title { font-size: 15.5px; font-weight: 800; }
-    .sheet-card-summary { font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-warm);
+      color: var(--ink-3);
+    }
+    .status-pill.is-done {
+      background: var(--hanzi-soft);
+      color: var(--hanzi);
+    }
+    .sheet-card-title {
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .sheet-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .mini-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: var(--surface-warm);
+      border: 1px solid rgba(112, 82, 52, 0.09);
+      padding: 3px 9px;
+      border-radius: 9px;
+      line-height: 1.35;
+    }
+    .sheet-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(112, 82, 52, 0.14);
+    }
+    .sheet-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-3);
+    }
+    .sheet-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--card-accent);
+      background: var(--surface-warm);
+      padding: 4px 11px;
+      border-radius: 999px;
+      transition: transform 0.15s var(--ease);
+    }
+    .sheet-card:hover .sheet-cta { transform: translateX(2px); }
 
+    /* 5大互动推演卡片 */
     .labs-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
+      gap: 13px;
     }
     .lab-card {
       display: flex;
       align-items: center;
       gap: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
       padding: 16px;
       text-decoration: none;
       color: var(--ink);
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.2s var(--spring), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
     }
-    .lab-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
-    .lab-card:active { transform: scale(0.98); }
+    .lab-card:hover {
+      box-shadow: 0 5px 0 rgba(112, 82, 52, 0.1), var(--shadow-md);
+      transform: translateY(-2px);
+      border-color: var(--lab-accent, var(--math));
+    }
+    .lab-card:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(112, 82, 52, 0.08);
+    }
     .lab-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
       flex-shrink: 0;
+      transition: transform 0.2s var(--ease);
     }
+    .lab-card:hover .lab-icon { transform: rotate(-4deg) scale(1.05); }
     .lab-info { min-width: 0; flex: 1; }
-    .lab-name { font-size: 16px; font-weight: 800; }
-    .lab-desc { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.4; }
+    .lab-name { font-size: 16px; font-weight: 900; color: var(--ink); }
+    .lab-desc { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; line-height: 1.45; }
 
     @media (max-width: 639px) {
       .hero-banner {
-        padding: 14px;
-        gap: 10px;
+        padding: 15px 14px;
+        gap: 12px;
+        border-radius: 22px;
+      }
+      .hero-deco {
+        width: 112px;
+        height: 82px;
+        right: 4px;
+        top: -2px;
+        opacity: 0.72;
       }
       .hero-title {
-        font-size: 18px;
-        margin: 6px 0 3px;
+        font-size: 19px;
+        margin: 8px 0 3px;
       }
       .hero-desc {
         font-size: 12.5px;
@@ -168,21 +371,26 @@
         scroll-snap-type: x mandatory;
         -webkit-overflow-scrolling: touch;
         gap: 10px;
-        padding-bottom: 2px;
+        padding-bottom: 4px;
         scrollbar-width: none;
       }
       .quick-picks::-webkit-scrollbar { display: none; }
       .quick-picks .pick-card {
-        flex: 0 0 80%;
+        flex: 0 0 82%;
         scroll-snap-align: start;
-        padding: 12px 14px;
+        padding: 12px 13px;
+      }
+      .pick-ico {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
       }
       .hub-nav-wrap {
         margin: 14px 0 10px;
         gap: 6px;
       }
       .sheet-card {
-        padding: 13px 14px;
+        padding: 14px 14px 12px;
       }
     }
 
@@ -201,60 +409,118 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>
+            <path d="m12 7 1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2z" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
         <div>
-          <div class="topbar-title">虞云书 · 互动思维实验室</div>
-          <div class="topbar-sub">全科微练 · 数学专项 · RISE 全部版本 · 5 大互动推演</div>
+          <div class="topbar-title">虞云书 · 思维实验室</div>
+          <div class="topbar-sub">全科微练 · 数学专项 · RISE 校内英语 · 5 大互动推演</div>
         </div>
       </div>
       <div class="topbar-tools">
         <select id="rateSelect" class="icon-pill" aria-label="选择播放倍速"></select>
-        <button id="muteBtn" class="icon-pill" type="button" title="声音开关">🔊</button>
+        <button id="muteBtn" class="icon-pill" type="button" title="声音开关" aria-label="声音开关">🔊</button>
       </div>
     </div>
   </header>
 
   <main class="container container-hub">
     <section class="hero-banner squircle">
-      <div>
-        <span class="badge badge-gold">护眼约定 · 每次 3～5 分钟 · 支持版本持续迭代</span>
+      <!-- 绘本风轻插画点缀（星月与小云朵，零外网依赖） -->
+      <svg class="hero-deco" viewBox="0 0 160 110" fill="none" aria-hidden="true">
+        <circle cx="118" cy="36" r="24" fill="#FFE8B6" opacity="0.75"/>
+        <circle cx="118" cy="36" r="15" fill="#FFD37A" opacity="0.8"/>
+        <path d="M86 68c0-8 6.5-14 14.5-14 1.6 0 3.1.3 4.5.8C107.8 49.5 113.4 46 120 46c9.4 0 17 7.2 17 16.2 0 .6 0 1.2-.1 1.8 4.7 1.3 8.1 5.5 8.1 10.5 0 6.1-5 11-11.2 11H97.5C91.1 85.5 86 80.5 86 74.2V68z" fill="#FFFFFF" opacity="0.88"/>
+        <path d="M52 24l2.4 5.2 5.2 2.4-5.2 2.4-2.4 5.2-2.4-5.2-5.2-2.4 5.2-2.4L52 24z" fill="#F2A93B" opacity="0.85"/>
+        <path d="M76 42l1.5 3.3 3.3 1.5-3.3 1.5-1.5 3.3-1.5-3.3-3.3-1.5 3.3-1.5L76 42z" fill="#32A8A8" opacity="0.7"/>
+        <circle cx="38" cy="54" r="4" fill="#F29B72" opacity="0.6"/>
+      </svg>
+
+      <div class="hero-copy">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="badge badge-gold">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>
+            护眼约定 · 每次 3～5 分钟
+          </span>
+          <a id="cardAlbumEntry" class="badge badge-eng" href="cards.html" style="text-decoration:none;cursor:pointer;">
+            🎁 我的卡包 <span id="albumCountBadge">0/25</span> →
+          </a>
+          <button id="previewGlassBtn" class="badge badge-pinyin" type="button" style="cursor:pointer;">
+            ✨ 试拆一包
+          </button>
+        </div>
         <h1 class="hero-title">今天想先复看哪一块？</h1>
-        <p class="hero-desc">按「全科微练 / 数学专项 / RISE 校内英语 / 互动推演」清晰分层，所有历史版本最新倒序可查可复测。</p>
+        <p class="hero-desc">做完纸面再听标准音、看动画推演，答对题目就能拆神秘 3D 镭射卡包！</p>
       </div>
+
       <div class="quick-picks">
-        <a class="pick-card squircle" href="sheet_review.html?sheet=sheet_03">
-          <div>
-            <span class="badge badge-pinyin">全科微练 · 刚完成</span>
-            <div class="pick-title">全科第03张</div>
-            <div class="pick-sub">韵母 i · 《江南》 · 13-6 破十</div>
+        <a class="pick-card pick-pinyin squircle" href="sheet_review.html?sheet=sheet_03">
+          <div class="pick-left">
+            <div class="pick-ico ico-pinyin" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+            </div>
+            <div class="pick-body">
+              <div class="pick-kicker">全科微练 · 刚完成</div>
+              <div class="pick-title">全科第03张</div>
+              <div class="pick-sub">韵母 i · 《江南》 · 13-6 破十</div>
+            </div>
           </div>
           <div class="pick-arrow" style="background:var(--pinyin-soft);color:var(--pinyin);">→</div>
         </a>
-        <a class="pick-card squircle" href="sheet_review.html?sheet=math30_day02">
-          <div>
-            <span class="badge badge-math">数学专项 · 错题复测</span>
-            <div class="pick-title">数学30天 Day02</div>
-            <div class="pick-sub">9加几 · 鳄鱼比大小 · 减法站位</div>
+
+        <a class="pick-card pick-math squircle" href="sheet_review.html?sheet=math30_day02">
+          <div class="pick-left">
+            <div class="pick-ico ico-math" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="2"/>
+                <rect x="14" y="3" width="7" height="7" rx="2"/>
+                <rect x="3" y="14" width="7" height="7" rx="2"/>
+                <path d="M17.5 14v7M14 17.5h7"/>
+              </svg>
+            </div>
+            <div class="pick-body">
+              <div class="pick-kicker">数学专项 · 错题复测</div>
+              <div class="pick-title">数学30天 Day02</div>
+              <div class="pick-sub">9加几 · 鳄鱼比大小 · 减法站位</div>
+            </div>
           </div>
           <div class="pick-arrow">→</div>
         </a>
-        <a class="pick-card squircle" href="sheet_review.html?sheet=2026-12-26_rise_u3s">
-          <div>
-            <span class="badge badge-eng">RISE 最新课</span>
-            <div class="pick-title">12/26 · U3 Letter S</div>
-            <div class="pick-sub">cold/give/fly/has + Sue 绘本</div>
+
+        <a class="pick-card pick-eng squircle" href="sheet_review.html?sheet=2026-12-26_rise_u3s">
+          <div class="pick-left">
+            <div class="pick-ico ico-eng" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19L9 5l5 14"/>
+                <path d="M6 14h6"/>
+                <path d="M17 11c1.5-1.5 4-1 4 1.5s-2.5 3.5-4 2.5"/>
+                <circle cx="19" cy="6" r="1.5" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <div class="pick-body">
+              <div class="pick-kicker">RISE 最新课</div>
+              <div class="pick-title">12/26 · U3 Letter S</div>
+              <div class="pick-sub">cold/give/fly/has + Sue 绘本</div>
+            </div>
           </div>
           <div class="pick-arrow" style="background:var(--eng-soft);color:var(--eng);">→</div>
         </a>
       </div>
     </section>
 
-    <!-- 一级模块层级导航 -->
+    <!-- 一级模块层级导航（自定义双色线性 SVG 图标） -->
     <div class="hub-nav-wrap">
       <div id="hubTabs" class="seg-track" role="tablist" aria-label="一级学科模块导航">
-        <button class="seg-btn active" data-cat="all_subject" type="button">📖 全科微练</button>
-        <button class="seg-btn" data-cat="math_special" type="button">📐 数学专项</button>
-        <button class="seg-btn" data-cat="rise" type="button">🔤 RISE 全部版本</button>
-        <button class="seg-btn" data-cat="labs" type="button">🎮 5大推演实验室</button>
+        <button class="seg-btn active" data-cat="all_subject" type="button"></button>
+        <button class="seg-btn" data-cat="math_special" type="button"></button>
+        <button class="seg-btn" data-cat="rise" type="button"></button>
+        <button class="seg-btn" data-cat="labs" type="button"></button>
       </div>
       <span id="hubMeta" class="section-hint"></span>
     </div>
@@ -262,50 +528,94 @@
     <!-- 动态内容区（二级分组 + 卡片列表） -->
     <div id="hubContent"></div>
 
-    <!-- 5大互动推演专场（在“5大推演实验室”或底部常驻入口可见） -->
+    <!-- 5大互动推演专场 -->
     <section id="labsSection" style="display:none;">
       <div class="labs-grid">
-        <a class="lab-card squircle" href="games/01_candy_borrow.html">
-          <div class="lab-icon" style="background:var(--math-soft);">🍬</div>
+        <a class="lab-card squircle" style="--lab-accent:var(--math);" href="games/01_candy_borrow.html">
+          <div class="lab-icon" style="background:var(--math-soft);color:var(--math);border:1.5px solid var(--math-border);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="6" width="16" height="12" rx="3.5" fill="rgba(224,99,45,0.14)"/>
+              <circle cx="9" cy="12" r="2" fill="currentColor" stroke="none"/>
+              <circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/>
+              <path d="M8 6V4M16 6V4"/>
+            </svg>
+          </div>
           <div class="lab-info">
             <div class="lab-name">糖果盒拆拆乐（破十法）</div>
             <div class="lab-desc">带配音动画看懂“为什么拆10颗盒” · 退位判断 · 小老师抓错 · 自定义出题</div>
           </div>
+          <div class="pick-arrow">→</div>
         </a>
-        <a class="lab-card squircle" href="games/02_box_croc_bridge.html">
-          <div class="lab-icon" style="background:var(--gold-soft);">🐊</div>
+
+        <a class="lab-card squircle" style="--lab-accent:var(--gold);" href="games/02_box_croc_bridge.html">
+          <div class="lab-icon" style="background:var(--gold-soft);color:var(--gold);border:1.5px solid var(--gold-border);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 16c2-6 14-6 16 0" fill="rgba(212,138,18,0.15)"/>
+              <path d="M3 16h18"/>
+              <path d="M8 16v3M16 16v3"/>
+              <path d="M9 8l3 2.5L15 8"/>
+            </svg>
+          </div>
           <div class="lab-info">
             <div class="lab-name">捉迷藏糖盒 · 鳄鱼嘴 · 凑十桥</div>
             <div class="lab-desc">逆向求原来倒回还原 · 减法站位防写反 · 鳄鱼大嘴 &gt;&lt;= · 凑十10格阵</div>
           </div>
+          <div class="pick-arrow" style="background:var(--gold-soft);color:var(--gold);">→</div>
         </a>
-        <a class="lab-card squircle" href="games/03_pinyin_slide.html">
-          <div class="lab-icon" style="background:var(--pinyin-soft);">🛝</div>
+
+        <a class="lab-card squircle" style="--lab-accent:var(--pinyin);" href="games/03_pinyin_slide.html">
+          <div class="lab-icon" style="background:var(--pinyin-soft);color:var(--pinyin);border:1.5px solid var(--pinyin-border);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 18V6l14 12H4z" fill="rgba(15,139,141,0.14)"/>
+              <circle cx="9" cy="7" r="2.2" fill="currentColor" stroke="none"/>
+              <path d="M18 18h2"/>
+            </svg>
+          </div>
           <div class="lab-info">
             <div class="lab-name">拼音滑梯 &amp; 小耳朵寻宝</div>
             <div class="lab-desc">声母小车撞韵母发光拼读 · 一键去图去字听音盲测（覆盖两周全部拼音）</div>
           </div>
+          <div class="pick-arrow" style="background:var(--pinyin-soft);color:var(--pinyin);">→</div>
         </a>
-        <a class="lab-card squircle" href="games/04_hanzi_poetry.html">
-          <div class="lab-icon" style="background:var(--hanzi-soft);">🌿</div>
+
+        <a class="lab-card squircle" style="--lab-accent:var(--hanzi);" href="games/04_hanzi_poetry.html">
+          <div class="lab-icon" style="background:var(--hanzi-soft);color:var(--hanzi);border:1.5px solid var(--hanzi-border);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20V8"/>
+              <path d="M12 13c-4 0-7-2.5-7-6.5 3.8 0 6.5 2 7 6.5z" fill="rgba(59,130,88,0.18)"/>
+              <path d="M12 11c4 0 7-2.5 7-6.5-3.8 0-6.5 2-7 6.5z" fill="rgba(59,130,88,0.18)"/>
+              <path d="M8 20h8"/>
+            </svg>
+          </div>
           <div class="lab-info">
             <div class="lab-name">字理小剧场 &amp; 古诗伴读机</div>
             <div class="lab-desc">木→林/来去合图解 · 古诗逐字高亮伴读 · 去注音短句点字寻宝</div>
           </div>
+          <div class="pick-arrow" style="background:var(--hanzi-soft);color:var(--hanzi);">→</div>
         </a>
-        <a class="lab-card squircle" href="games/05_english_rise.html">
-          <div class="lab-icon" style="background:var(--eng-soft);">🪄</div>
+
+        <a class="lab-card squircle" style="--lab-accent:var(--eng);" href="games/05_english_rise.html">
+          <div class="lab-icon" style="background:var(--eng-soft);color:var(--eng);border:1.5px solid var(--eng-border);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 20L15 9"/>
+              <path d="M15 4l1.2 2.8L19 8l-2.8 1.2L15 12l-1.2-2.8L11 8l2.8-1.2L15 4z" fill="rgba(75,95,214,0.2)"/>
+              <circle cx="19.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
           <div class="lab-info">
             <div class="lab-name">Magic E 魔法棒 &amp; 积木塔</div>
             <div class="lab-desc">短音→+e长音对比 + give失灵徽章 · 听音辨词 · One More Than高塔</div>
           </div>
+          <div class="pick-arrow" style="background:var(--eng-soft);color:var(--eng);">→</div>
         </a>
       </div>
     </section>
   </main>
 
+  <script src="assets/cards_data.js"></script>
   <script src="assets/sound.js"></script>
   <script src="assets/tts_player.js"></script>
+  <script src="assets/pinyin_helper.js"></script>
   <script src="data/sheets/index.js"></script>
   <script>
     (function () {
@@ -329,32 +639,44 @@
       const labsSection = document.getElementById('labsSection');
       const hubMeta = document.getElementById('hubMeta');
 
-      // 更新一级标签上的数量
+      const ICONS = {
+        all_subject: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+        math_special: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><path d="M17.5 14v7M14 17.5h7"/></svg>`,
+        rise: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>`,
+        labs: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.2 6.5L21 11l-6.8 2.5L12 20l-2.2-6.5L3 11l6.8-2.5L12 2z"/></svg>`,
+        cal: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+      };
+
       const countBy = (cat) => items.filter((i) => i.category === cat).length;
-      document.querySelector('[data-cat="all_subject"]').textContent = `📖 全科微练 (${countBy('all_subject')})`;
-      document.querySelector('[data-cat="math_special"]').textContent = `📐 数学专项 (${countBy('math_special')})`;
-      document.querySelector('[data-cat="rise"]').textContent = `🔤 RISE 全部版本 (${countBy('rise')})`;
+      document.querySelector('[data-cat="all_subject"]').innerHTML = `${ICONS.all_subject}<span>全科微练</span><span class="tab-count">${countBy('all_subject')}</span>`;
+      document.querySelector('[data-cat="math_special"]').innerHTML = `${ICONS.math_special}<span>数学专项</span><span class="tab-count">${countBy('math_special')}</span>`;
+      document.querySelector('[data-cat="rise"]').innerHTML = `${ICONS.rise}<span>RISE 英语</span><span class="tab-count">${countBy('rise')}</span>`;
+      document.querySelector('[data-cat="labs"]').innerHTML = `${ICONS.labs}<span>推演实验室</span><span class="tab-count">5</span>`;
 
       let activeCat = localStorage.getItem('lab_hub_cat') || 'all_subject';
 
       function cardHtml(item) {
         const badgeCls = item.category === 'rise' ? 'badge-eng'
           : (item.category === 'math_special' ? 'badge-math' : 'badge-pinyin');
-        return `<a class="sheet-card squircle" href="sheet_review.html?sheet=${encodeURIComponent(item.id)}">
+        const isDone = item.status && (item.status.includes('已完成') || item.status.includes('刚完成'));
+        const tags = (item.summary || '').split(/\s*·\s*/).filter(Boolean).slice(0, 3);
+        return `<a class="sheet-card cat-${item.category} squircle" href="sheet_review.html?sheet=${encodeURIComponent(item.id)}">
           <div>
             <div class="sheet-card-top">
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                 <span class="badge ${badgeCls}">${item.badge}</span>
                 <span class="ver-tag">${item.version}</span>
               </div>
-              <span style="font-size:12px;color:var(--ink-3);font-weight:700;">${item.status}</span>
+              <span class="status-pill ${isDone ? 'is-done' : ''}">${isDone ? '✓ ' : ''}${item.status}</span>
             </div>
-            <div class="sheet-card-title" style="margin-top:8px;">${item.title}</div>
-            <div class="sheet-card-summary" style="margin-top:4px;">${item.summary}</div>
+            <div class="sheet-card-title" style="margin-top:10px;">${item.title}</div>
+            <div class="sheet-tags">
+              ${tags.map((t) => `<span class="mini-tag">${t}</span>`).join('')}
+            </div>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ink-3);padding-top:6px;border-top:1px dashed var(--border);">
-            <span>📅 ${item.date}</span>
-            <span style="color:var(--ink);font-weight:800;">进入复看 / 复测 →</span>
+          <div class="sheet-card-foot">
+            <span class="sheet-date">${ICONS.cal}${item.date}</span>
+            <span class="sheet-cta">进入复看 →</span>
           </div>
         </a>`;
       }
@@ -379,7 +701,7 @@
           hubContent.innerHTML = `
             <div class="group-block">
               <div class="group-header">
-                <div class="group-title">🔤 RISE K3134 全部历史版本（最新倒序）</div>
+                <div class="group-title"><span class="group-dot" style="background:var(--eng);"></span>RISE K3134 全部历史版本（最新倒序）</div>
                 <span class="group-count">共 ${list.length} 期</span>
               </div>
               <div class="sheets-grid">${list.map(cardHtml).join('')}</div>
@@ -395,7 +717,7 @@
             ${doneList.length ? `
               <div class="group-block">
                 <div class="group-header">
-                  <div class="group-title">🎯 已完成 · 错题靶向复测（最新倒序）</div>
+                  <div class="group-title"><span class="group-dot" style="background:var(--math);"></span>已完成 · 错题靶向复测</div>
                   <span class="group-count">${doneList.length} 天</span>
                 </div>
                 <div class="sheets-grid">${doneList.map(cardHtml).join('')}</div>
@@ -403,7 +725,7 @@
             ${todoList.length ? `
               <div class="group-block">
                 <div class="group-header">
-                  <div class="group-title">📅 后续专项计划 · 课前动画预热</div>
+                  <div class="group-title"><span class="group-dot" style="background:var(--gold);"></span>后续专项计划 · 课前动画预热</div>
                   <span class="group-count">${todoList.length} 天</span>
                 </div>
                 <div class="sheets-grid">${todoList.map(cardHtml).join('')}</div>
@@ -412,7 +734,6 @@
           return;
         }
 
-        // 全科微练：按 版本/周次 分组（最新迭代版本自动置顶！）
         hubMeta.textContent = '按版本与周次分组，新生成的 3.0 迭代作业自动置顶显示';
         const groupOrder = [];
         const groupMap = new Map();
@@ -424,13 +745,12 @@
           }
           groupMap.get(gKey).push(item);
         }
-        // 同周内按张号升序（01→05、06→10）更符合做题习惯，周次之间保持最新周在前
         hubContent.innerHTML = groupOrder.map((gKey) => {
           const arr = groupMap.get(gKey).slice().sort((a, b) => a.id.localeCompare(b.id));
           return `
             <div class="group-block">
               <div class="group-header">
-                <div class="group-title">📂 ${gKey}</div>
+                <div class="group-title"><span class="group-dot" style="background:var(--pinyin);"></span>${gKey}</div>
                 <span class="group-count">共 ${arr.length} 张</span>
               </div>
               <div class="sheets-grid">${arr.map(cardHtml).join('')}</div>
@@ -446,6 +766,26 @@
       });
 
       renderCategory(activeCat);
+
+      function syncAlbumBadge() {
+        const el = document.getElementById('albumCountBadge');
+        if (el && window.LabCards) {
+          const st = window.LabCards.getStats();
+          el.textContent = `${st.uniqueCount}/${st.totalCards}`;
+        }
+      }
+      syncAlbumBadge();
+      window.addEventListener('lab-card-collected', syncAlbumBadge);
+
+      const previewBtn = document.getElementById('previewGlassBtn');
+      if (previewBtn && window.LabGlassReward) {
+        previewBtn.addEventListener('click', () => {
+          window.LabSound.win({
+            force: true,
+            onClose: syncAlbumBadge,
+          });
+        });
+      }
     })();
   </script>
 </body>

@@ -35,14 +35,15 @@
       color: var(--ink);
     }
     .tip-strip {
-      background: var(--gold-soft);
-      border: 1px solid rgba(214, 146, 20, 0.25);
-      border-radius: var(--r-md);
-      padding: 11px 14px;
+      background: linear-gradient(135deg, #FFFBF0 0%, #FEF4DA 100%);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 12px 15px;
       font-size: 13px;
       color: #6B4700;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(212, 138, 18, 0.08);
     }
     .panel-section { display: none; }
     .panel-section.active { display: block; }
@@ -57,15 +58,16 @@
     @media (min-width: 640px) { .py-grid { grid-template-columns: repeat(4, 1fr); } }
     .py-tile {
       background: var(--surface);
-      border: 2px solid var(--border-strong);
-      border-radius: var(--r-lg);
+      border: 2px solid var(--pinyin-border);
+      border-radius: 22px;
       padding: 18px 12px;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.16s var(--ease), border-color 0.16s var(--ease), background 0.16s var(--ease);
+      box-shadow: 0 4px 0 rgba(15, 139, 141, 0.14), var(--shadow-sm);
+      transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), border-color 0.14s var(--ease), background 0.14s var(--ease);
     }
-    .py-tile:active { transform: scale(0.95); }
-    .py-tile.playing { border-color: var(--pinyin); background: var(--pinyin-soft); }
+    .py-tile:active { transform: translateY(2.5px); box-shadow: 0 1px 0 rgba(15, 139, 141, 0.14); }
+    .py-tile.playing { border-color: var(--pinyin); background: var(--pinyin-soft); box-shadow: 0 4px 0 var(--pinyin-lip); }
     .py-tile.correct { border-color: var(--hanzi); background: var(--hanzi-soft); }
     .py-tile.wrong { border-color: var(--danger); background: var(--danger-soft); animation: shake 0.3s; }
     .py-big { font-size: 36px; font-weight: 700; color: var(--ink); line-height: 1.15; }
@@ -83,16 +85,17 @@
     @media (min-width: 640px) { .hz-grid { grid-template-columns: repeat(3, 1fr); } }
     .hz-card {
       background: var(--surface);
-      border: 1.5px solid var(--border-strong);
-      border-radius: var(--r-lg);
-      padding: 16px;
+      border: 1.5px solid var(--hanzi-border);
+      border-radius: 22px;
+      padding: 15px;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 14px;
-      transition: all 0.16s var(--ease);
+      box-shadow: 0 4px 0 rgba(59, 130, 88, 0.12), var(--shadow-sm);
+      transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), border-color 0.14s var(--ease), background 0.14s var(--ease);
     }
-    .hz-card:active { transform: scale(0.97); }
+    .hz-card:active { transform: translateY(2.5px); box-shadow: 0 1px 0 rgba(59, 130, 88, 0.12); }
     .hz-card.playing { border-color: var(--hanzi); background: var(--hanzi-soft); }
     .hz-box {
       width: 68px;
@@ -170,14 +173,16 @@
       flex: 1;
       border: 1.5px solid var(--border-strong);
       background: var(--surface-warm);
-      border-radius: var(--r-md);
+      border-radius: 16px;
       padding: 10px 8px;
       text-align: center;
       cursor: pointer;
       min-height: 78px;
-      transition: all 0.15s var(--ease);
+      box-shadow: 0 3px 0 rgba(112, 82, 52, 0.1);
+      transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), border-color 0.14s var(--ease);
     }
-    .me-word-btn.long { background: var(--eng-soft); border-color: rgba(70, 88, 209, 0.3); }
+    .me-word-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(112, 82, 52, 0.1); }
+    .me-word-btn.long { background: var(--eng-soft); border-color: var(--eng-border); box-shadow: 0 3px 0 rgba(75, 95, 214, 0.15); }
     .me-word-btn.playing { border-color: var(--eng); transform: scale(1.03); }
     .me-w { font-size: 23px; font-weight: 700; color: var(--ink); }
     .me-m { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
@@ -202,17 +207,19 @@
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      padding: 6px 10px;
+      padding: 6px 11px;
       min-height: 44px;
       justify-content: center;
-      border-radius: 12px;
+      border-radius: 13px;
       border: 1.5px solid var(--border);
       background: var(--surface-warm);
+      box-shadow: 0 2px 0 rgba(112, 82, 52, 0.08);
       font-size: 19px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.14s var(--ease);
+      transition: transform 0.13s var(--ease), box-shadow 0.13s var(--ease), background 0.13s var(--ease);
     }
+    .word-chip:active { transform: translateY(1.5px); box-shadow: none; }
     .word-chip.hl {
       background: var(--eng-soft);
       border-color: rgba(70, 88, 209, 0.4);
@@ -304,8 +311,10 @@
     <section id="sec-math" class="panel-section"></section>
   </main>
 
+  <script src="assets/cards_data.js"></script>
   <script src="assets/sound.js"></script>
   <script src="assets/tts_player.js"></script>
+  <script src="assets/pinyin_helper.js"></script>
   <script src="data/sheets/index.js"></script>
   <script>
     (function () {

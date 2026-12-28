@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="云书 3D 卡包台" />
+  <title>暗房聚光 · 3D 镭射卡包展示台 · 虞云书思维实验室</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    /* 1:1 对齐抖音视频 7713625999736409344 暗房聚光摄影棚，零玻璃雾感、100% 锐利实体卡 */
+    html:has(body.dark-studio),
+    body.dark-studio {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 40% 62% at 50% 0%, rgba(255, 240, 214, 0.16) 0%, rgba(255, 232, 200, 0.03) 48%, transparent 72%),
+        radial-gradient(circle at 50% 50%, #1C1A1C 0%, #101013 58%, #09090B 100%);
+      color: #fff;
+    }
+    body.dark-studio .topbar {
+      background: rgba(16, 16, 19, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: none;
+    }
+    body.dark-studio .topbar-title { color: #fff; }
+    body.dark-studio .topbar-sub { color: rgba(255, 255, 255, 0.5); }
+    body.dark-studio .back-btn,
+    body.dark-studio .icon-pill {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      box-shadow: none;
+    }
+    body.dark-studio select.icon-pill {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M2.5 4.25L6 7.75l3.5-3.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 12px 12px;
+      background-color: rgba(255, 255, 255, 0.09);
+    }
+
+    .stage-shell {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      padding: 18px 14px 22px;
+      background:
+        radial-gradient(ellipse 46% 68% at 50% 0%, rgba(255, 240, 214, 0.14) 0%, transparent 66%),
+        linear-gradient(180deg, #17161A 0%, #0E0E12 100%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 28px 68px rgba(0, 0, 0, 0.6);
+      color: #fff;
+    }
+    /* 背景同心微星轨 */
+    .stage-shell::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 440px;
+      height: 440px;
+      margin-left: -220px;
+      margin-top: -220px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 0 0 76px rgba(255, 255, 255, 0.015), inset 0 0 0 72px rgba(255, 255, 255, 0.015);
+      pointer-events: none;
+    }
+
+    .stage-top {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .stage-stat {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stage-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .theme-rail {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .theme-rail::-webkit-scrollbar { display: none; }
+    .theme-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.72);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s var(--spring);
+    }
+    .theme-chip:active { transform: scale(0.95); }
+    .theme-chip.active {
+      background: #FFFFFF;
+      color: #141316;
+      border-color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+    .theme-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    .carousel-arena {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 446px;
+      perspective: 1400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+      cursor: grab;
+      margin: 4px 0 6px;
+    }
+    .carousel-arena:active { cursor: grabbing; }
+
+    /* 舞台上的 3D 实体卡槽（纯白实体卡面，零模糊玻璃感） */
+    .cf-slot {
+      position: absolute;
+      width: 264px;
+      height: 374px;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      transition: transform 0.5s var(--spring), opacity 0.34s var(--ease);
+    }
+    .cf-slot.dragging { transition: none !important; }
+
+    .cf-flipper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s var(--spring);
+      transform: rotateY(var(--flip, 0deg)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    }
+    .cf-flipper.tilting { transition: none !important; }
+    .cf-slot.is-flipped .cf-flipper { --flip: 180deg; }
+
+    .cf-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+    }
+
+    /* 纯白实体卡面（1:1 对齐视频 00:09 & 00:16：零雾化、超清晰对比） */
+    .cf-front {
+      background: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      box-shadow:
+        0 26px 54px rgba(0, 0, 0, 0.62),
+        0 0 26px var(--slot-glow, rgba(56, 189, 248, 0.22));
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      color: #181615;
+    }
+
+    /* 未解锁卡片：深黑星轨暗影轮廓 + 重度模糊绝不剧透实际卡面 */
+    .cf-slot.is-locked .cf-front {
+      background: #1B1B22;
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.62);
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .cf-slot.is-locked .gr-art-window { background: #121218; }
+    .cf-slot.is-locked .gr-full-art {
+      filter: grayscale(1) blur(22px) brightness(0.32) contrast(1.1);
+      transform: scale(1.16);
+    }
+    .cf-slot.is-locked .gr-card-meta { background: #1B1B22; }
+    .cf-slot.is-locked .gr-meta-name { color: rgba(255, 255, 255, 0.8); }
+    .cf-slot.is-locked .gr-theme-tag { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.6); }
+    .cf-slot.is-locked .gr-meta-desc { color: rgba(255, 255, 255, 0.45); }
+    .cf-slot.is-locked .gr-meta-foot { border-top-color: rgba(255, 255, 255, 0.10); color: rgba(255, 255, 255, 0.45); }
+
+    .cf-lock-badge {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 11px 16px;
+      border-radius: 16px;
+      background: rgba(12, 12, 18, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      text-align: center;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .cf-lock-badge strong { font-size: 13.5px; }
+    .cf-lock-badge span { font-size: 11px; opacity: 0.72; }
+
+    /* 深蓝星轨卡背（对齐视频 00:07） */
+    .cf-back {
+      transform: rotateY(180deg);
+      background: radial-gradient(circle at 50% 48%, #202848 0%, #13182E 62%, #0B0E1D 100%);
+      border: 2px solid var(--slot-border, rgba(56, 189, 248, 0.8));
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.68), 0 0 26px var(--slot-glow, rgba(56, 189, 248, 0.4));
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      color: #fff;
+    }
+
+    .stage-controls {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .stage-arrow {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.16s, transform 0.15s var(--spring);
+    }
+    .stage-arrow:hover { background: rgba(255, 255, 255, 0.18); }
+    .stage-arrow:active { transform: scale(0.92); }
+
+    .thumb-dock {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .thumb-item {
+      width: 48px;
+      height: 64px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      padding: 0;
+      background: #14141A;
+      cursor: pointer;
+      transition: transform 0.2s var(--spring), border-color 0.2s, box-shadow 0.2s;
+    }
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+    .thumb-item.locked img {
+      filter: grayscale(1) blur(8px) brightness(0.32);
+      transform: scale(1.16);
+    }
+    .thumb-item.active {
+      transform: translateY(-4px) scale(1.08);
+      border-color: #FACC15;
+      box-shadow: 0 6px 18px rgba(250, 204, 21, 0.42);
+    }
+
+    @media (max-width: 639px) {
+      .stage-shell { padding: 14px 10px 18px; border-radius: 22px; }
+      .carousel-arena { height: 404px; }
+      .cf-slot { width: 236px; height: 334px; }
+      .thumb-item { width: 42px; height: 56px; }
+    }
+  </style>
+</head>
+<body class="dark-studio">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-btn" href="index.html">← 大厅</a>
+        <div>
+          <div class="topbar-title">暗房聚光 · 3D 镭射卡包</div>
+          <div class="topbar-sub">左右滑动旋转 · 点中央卡片翻面 · 拖动感受镭射反光</div>
+        </div>
+      </div>
+      <div class="topbar-tools">
+        <select id="rateSelect" class="icon-pill" aria-label="选择播放倍速"></select>
+        <button id="muteBtn" class="icon-pill" type="button" title="声音开关" aria-label="声音开关">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-hub">
+    <section class="stage-shell" id="stageShell">
+      <div class="stage-top">
+        <div class="stage-stat">
+          <span class="stage-stat-pill" id="statPill">典藏册 0 / 25</span>
+          <span class="stage-stat-pill" id="drawPill">已拆 0 包</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button id="demoPackBtn" class="gr-hud-btn primary" type="button">✨ 试拆一包</button>
+          <a class="gr-hud-btn" href="index.html">去做题赢卡包 →</a>
+        </div>
+      </div>
+
+      <div class="theme-rail" id="themeRail" role="tablist" aria-label="选择卡包主题"></div>
+
+      <div class="carousel-arena" id="carouselArena" aria-label="3D 卡片旋转舞台"></div>
+
+      <div class="stage-controls">
+        <button class="stage-arrow" id="btnPrev" type="button" aria-label="向左旋转">‹</button>
+        <button class="gr-hud-btn" id="btnFlip" type="button">🔄 翻看星轨卡背</button>
+        <button class="gr-hud-btn" id="btnInspect" type="button">🔍 聚光近赏</button>
+        <button class="stage-arrow" id="btnNext" type="button" aria-label="向右旋转">›</button>
+      </div>
+
+      <div class="thumb-dock" id="thumbDock"></div>
+    </section>
+  </main>
+
+  <script src="assets/cards_data.js"></script>
+  <script src="assets/sound.js"></script>
+  <script src="assets/tts_player.js"></script>
+  <script src="assets/pinyin_helper.js"></script>
+  <script>
+    (function () {
+      const rateSelect = document.getElementById('rateSelect');
+      const muteBtn = document.getElementById('muteBtn');
+      window.LabTTS.bindRateControl(rateSelect);
+      function syncMuteUI() {
+        const m = window.LabTTS.isMuted();
+        muteBtn.textContent = m ? '🔇' : '🔊';
+        muteBtn.classList.toggle('active', m);
+      }
+      muteBtn.addEventListener('click', () => {
+        const m = window.LabTTS.toggleMute();
+        window.LabSound.setMuted(m);
+        syncMuteUI();
+      });
+      syncMuteUI();
+
+      let activePackId = window.LabCards.PACKS[0].id;
+      let activeIdx = 0;
+      let flipped = false;
+
+      const statPill = document.getElementById('statPill');
+      const drawPill = document.getElementById('drawPill');
+      const themeRail = document.getElementById('themeRail');
+      const arena = document.getElementById('carouselArena');
+      const thumbDock = document.getElementById('thumbDock');
+      const btnFlip = document.getElementById('btnFlip');
+      const btnInspect = document.getElementById('btnInspect');
+
+      let slotEls = [];
+      let dragActive = false;
+      let startX = 0;
+      let startY = 0;
+      let deltaX = 0;
+      let axisLock = null;
+
+      function currentPack() {
+        return window.LabCards.PACK_MAP[activePackId] || window.LabCards.PACKS[0];
+      }
+
+      function rarityMeta(r) {
+        if (r === 'SSR') return { label: 'SECRET RARE', variant: '棱镜星尘', border: 'rgba(250,204,21,0.9)', glow: 'rgba(250,204,21,0.42)' };
+        if (r === 'SR') return { label: 'ULTRA RARE', variant: '逆闪星辉', border: 'rgba(192,132,252,0.88)', glow: 'rgba(192,132,252,0.36)' };
+        return { label: 'HOLO RARE', variant: '全息闪卡', border: 'rgba(56,189,248,0.85)', glow: 'rgba(56,189,248,0.32)' };
+      }
+
+      function layoutCarousel(dragPx) {
+        const pack = currentPack();
+        const total = pack.cards.length;
+        const w = arena.clientWidth || 360;
+        const offset = (dragPx || 0) / Math.min(280, w * 0.72);
+
+        slotEls.forEach((slot, i) => {
+          let rel = i - activeIdx + offset;
+          if (rel > total / 2) rel -= total;
+          if (rel < -total / 2) rel += total;
+          const abs = Math.abs(rel);
+
+          const tx = rel * 76;
+          const tz = -abs * 130;
+          const ry = -rel * 28;
+          const sc = Math.max(0.74, 1 - abs * 0.12);
+          const op = abs > 2.2 ? 0 : Math.max(0.84, 1 - abs * 0.08);
+
+          slot.style.transform = `translateX(${tx}%) translateZ(${tz}px) rotateY(${ry}deg) scale(${sc})`;
+          slot.style.opacity = String(op);
+          slot.style.zIndex = String(20 - Math.round(abs * 6));
+          slot.classList.toggle('is-active', abs < 0.35);
+          slot.classList.toggle('is-flipped', flipped && abs < 0.35);
+        });
+
+        thumbDock.querySelectorAll('.thumb-item').forEach((t, idx) => {
+          t.classList.toggle('active', idx === activeIdx);
+        });
+
+        const curCard = pack.cards[activeIdx];
+        const unlocked = window.LabCards.getCount(curCard.id) > 0;
+        btnInspect.disabled = !unlocked;
+        btnInspect.style.opacity = unlocked ? '1' : '0.4';
+      }
+
+      function stepIndex(dir) {
+        const total = currentPack().cards.length;
+        activeIdx = (activeIdx + dir + total) % total;
+        flipped = false;
+        window.LabSound.pop();
+        layoutCarousel(0);
+      }
+
+      function renderAll() {
+        const stats = window.LabCards.getStats();
+        const pack = currentPack();
+        statPill.textContent = `典藏册 ${stats.uniqueCount} / ${stats.totalCards}`;
+        drawPill.textContent = `已拆 ${stats.totalDraws} 包`;
+
+        themeRail.innerHTML = window.LabCards.PACKS.map((p) => {
+          const st = stats.byPack[p.id];
+          return `<button class="theme-chip ${p.id === activePackId ? 'active' : ''}" data-pack="${p.id}" type="button">
+            <span class="theme-dot" style="background:${p.accent};"></span>
+            <span>${p.name}</span>
+            <span style="opacity:0.7;">${st.unique}/${st.total}</span>
+          </button>`;
+        }).join('');
+        themeRail.querySelectorAll('.theme-chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.pack === activePackId) return;
+            activePackId = btn.dataset.pack;
+            activeIdx = 0;
+            flipped = false;
+            window.LabSound.pop();
+            renderAll();
+          });
+        });
+
+        arena.querySelectorAll('.cf-slot').forEach((n) => n.remove());
+        slotEls = pack.cards.map((c, idx) => {
+          const count = Number(stats.collection[c.id] || 0);
+          const unlocked = count > 0;
+          const rm = rarityMeta(c.rarity);
+          const el = document.createElement('div');
+          el.className = `cf-slot ${unlocked ? '' : 'is-locked'}`;
+          el.dataset.idx = String(idx);
+          el.style.setProperty('--slot-border', rm.border);
+          el.style.setProperty('--slot-glow', rm.glow);
+          el.innerHTML = `
+            <div class="cf-flipper">
+              <div class="cf-face cf-front" data-no-speak="1">
+                <div class="gr-art-window">
+                  <img class="gr-full-art" src="${c.img}" alt="${c.name}" />
+                  ${unlocked
+                    ? `<span class="gr-dup-corner">×${count}</span><span class="gr-variant-corner">${rm.variant}</span>`
+                    : `<div class="cf-lock-badge"><strong>🔒 未获得</strong><span>答对题目拆包解锁</span></div>`}
+                  <div class="gr-foil-clip">
+                    <div class="gr-holo-rainbow"></div>
+                    <div class="gr-holo-glare"></div>
+                  </div>
+                </div>
+                <div class="gr-card-meta">
+                  <div class="gr-meta-main">
+                    <h3 class="gr-meta-name" style="font-size:18px;">${unlocked ? c.name : '神秘角色 ???'}</h3>
+                    <span class="gr-theme-tag">${pack.name}</span>
+                  </div>
+                  <p class="gr-meta-desc">${unlocked ? `${c.title} · ${c.line}` : '答对题目拆开铝箔盲袋解锁'}</p>
+                  <div class="gr-meta-foot">
+                    <span>NO. 0${c.num}/005</span>
+                    <span>••• ${rm.label}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="cf-face cf-back">
+                <div class="gr-back-frame"></div>
+                <div class="gr-back-top">ARCHIVE · S01</div>
+                <div style="position:relative;z-index:2;padding:0 6px;">
+                  <div style="font-size:20px;font-weight:900;margin-bottom:6px;">${unlocked ? c.name : '神秘角色 ???'}</div>
+                  <div style="font-size:12px;color:#FACC15;font-weight:800;margin-bottom:12px;">${rm.label} · ${rm.variant}</div>
+                  <div class="gr-tip-box" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:14px;padding:10px 12px;font-size:12.5px;color:rgba(255,255,255,0.9);line-height:1.5;">${unlocked ? c.line : '答对题目拆开神秘盲袋，即可解锁这张 3D 镭射闪卡！'}</div>
+                </div>
+                <div class="gr-back-bot">YUNSHU COLLECTION</div>
+              </div>
+            </div>
+          `;
+
+          const flipper = el.querySelector('.cf-flipper');
+          el.addEventListener('pointermove', (e) => {
+            if (dragActive || idx !== activeIdx || flipped || !unlocked) return;
+            if (e.pointerType !== 'mouse') return;
+            const rect = el.getBoundingClientRect();
+            const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+            const mag = Math.hypot(nx, ny);
+            flipper.classList.add('tilting');
+            flipper.style.setProperty('--ry', `${(nx * 18).toFixed(1)}deg`);
+            flipper.style.setProperty('--rx', `${(-ny * 14).toFixed(1)}deg`);
+            el.style.setProperty('--bgx', `${(50 + nx * 55).toFixed(1)}%`);
+            el.style.setProperty('--bgy', `${(50 + ny * 55).toFixed(1)}%`);
+            el.style.setProperty('--hue', `${Math.round(nx * 72 + ny * 36)}deg`);
+            el.style.setProperty('--holo-op', Math.min(0.82, mag * 0.9).toFixed(2));
+            el.style.setProperty('--glare-op', Math.min(0.86, mag * 0.95).toFixed(2));
+          });
+          el.addEventListener('pointerleave', () => {
+            flipper.classList.remove('tilting');
+            flipper.style.setProperty('--ry', '0deg');
+            flipper.style.setProperty('--rx', '0deg');
+            el.style.setProperty('--holo-op', '0');
+            el.style.setProperty('--glare-op', '0');
+          });
+
+          arena.appendChild(el);
+          return el;
+        });
+
+        thumbDock.innerHTML = pack.cards.map((c, idx) => {
+          const unlocked = Number(stats.collection[c.id] || 0) > 0;
+          return `<button class="thumb-item ${unlocked ? '' : 'locked'} ${idx === activeIdx ? 'active' : ''}" data-idx="${idx}" type="button" title="${unlocked ? c.name : '未获得'}">
+            <img src="${c.img}" alt="${c.name}" />
+          </button>`;
+        }).join('');
+        thumbDock.querySelectorAll('.thumb-item').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeIdx = Number(btn.dataset.idx);
+            flipped = false;
+            window.LabSound.pop();
+            layoutCarousel(0);
+          });
+        });
+
+        layoutCarousel(0);
+      }
+
+      arena.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        dragActive = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        deltaX = 0;
+        axisLock = null;
+        slotEls.forEach((s) => s.classList.add('dragging'));
+        try { arena.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+
+      arena.addEventListener('pointermove', (e) => {
+        if (!dragActive) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (!axisLock && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+          axisLock = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+        }
+        if (axisLock !== 'x') return;
+        deltaX = dx;
+        layoutCarousel(deltaX);
+      });
+
+      function finishDrag(e) {
+        if (!dragActive) return;
+        dragActive = false;
+        slotEls.forEach((s) => s.classList.remove('dragging'));
+        if (deltaX <= -48) {
+          stepIndex(1);
+        } else if (deltaX >= 48) {
+          stepIndex(-1);
+        } else if (Math.abs(deltaX) < 12 && e) {
+          const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest('.cf-slot');
+          if (hit) {
+            const idx = Number(hit.dataset.idx);
+            if (idx !== activeIdx) {
+              activeIdx = idx;
+              flipped = false;
+              window.LabSound.pop();
+            } else {
+              flipped = !flipped;
+              window.LabSound.pop();
+            }
+          }
+          layoutCarousel(0);
+        } else {
+          layoutCarousel(0);
+        }
+        deltaX = 0;
+      }
+
+      arena.addEventListener('pointerup', finishDrag);
+      arena.addEventListener('pointercancel', () => finishDrag(null));
+
+      document.getElementById('btnPrev').addEventListener('click', () => stepIndex(-1));
+      document.getElementById('btnNext').addEventListener('click', () => stepIndex(1));
+      btnFlip.addEventListener('click', () => {
+        flipped = !flipped;
+        window.LabSound.pop();
+        layoutCarousel(0);
+      });
+      btnInspect.addEventListener('click', () => {
+        const pack = currentPack();
+        const curCard = pack.cards[activeIdx];
+        const count = window.LabCards.getCount(curCard.id);
+        if (count <= 0) return;
+        window.LabSound.pop();
+        window.LabGlassReward.inspectCard({ card: curCard, pack, count });
+      });
+
+      document.getElementById('demoPackBtn').addEventListener('click', () => {
+        window.LabSound.win({
+          force: true,
+          packId: activePackId,
+          onClose: renderAll,
+        });
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (document.querySelector('.gr-overlay.open')) return;
+        if (e.key === 'ArrowLeft') stepIndex(-1);
+        else if (e.key === 'ArrowRight') stepIndex(1);
+        else if (e.key === ' ') {
+          e.preventDefault();
+          flipped = !flipped;
+          layoutCarousel(0);
+        }
+      });
+
+      window.addEventListener('lab-card-collected', (e) => {
+        const detail = e.detail;
+        if (detail && detail.pack) {
+          activePackId = detail.pack.id;
+          const idx = detail.pack.cards.findIndex((c) => c.id === detail.card.id);
+          if (idx >= 0) activeIdx = idx;
+          flipped = false;
+        }
+        renderAll();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
