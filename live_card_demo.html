@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>云书卡包 · 10大主题 × 10张专属动画实景 Live 镭射展台</title>
-  <link rel="stylesheet" href="assets/style.css?v=20261229f" />
-  <link rel="stylesheet" href="assets/holo_cards.css?v=20261229g" />
-  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261229h" />
-  <link rel="stylesheet" href="assets/pack_opening.css?v=20261229g" />
+  <link rel="stylesheet" href="assets/style.css?v=20261230a" />
+  <link rel="stylesheet" href="assets/holo_cards.css?v=20261230a" />
+  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261230a" />
+  <link rel="stylesheet" href="assets/pack_opening.css?v=20261230a" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -372,7 +372,7 @@
         </p>
       </div>
       <div class="demo-actions">
-        <button class="gr-hud-btn gold" id="btnTrySSRPack" type="button">💎 必出 SSR 三连拆包</button>
+        <button class="gr-hud-btn gold" id="btnTrySSRPack" type="button">💎 必出 SSR 3选1拆包</button>
         <button class="gr-hud-btn primary" id="btnReplayLive" type="button">💥 触发全卡大招</button>
         <button class="gr-hud-btn" id="btnGyro" type="button">📱 开启陀螺仪</button>
         <button class="gr-hud-btn" id="btnToggleSway" type="button">🌊 暂停自动微动</button>
@@ -390,11 +390,11 @@
     <div class="cards-grid" id="liveGrid"></div>
   </div>
 
-  <script src="assets/ssr_fx_registry.js?v=20261229h"></script>
-  <script src="assets/cards_data.js?v=20261229h"></script>
-  <script src="assets/holo_engine.js?v=20261229f"></script>
-  <script src="assets/ssr_fx_canvas.js?v=20261229h"></script>
-  <script src="assets/sound.js?v=20261229f"></script>
+  <script src="assets/ssr_fx_registry.js?v=20261230a"></script>
+  <script src="assets/cards_data.js?v=20261230a"></script>
+  <script src="assets/holo_engine.js?v=20261230a"></script>
+  <script src="assets/ssr_fx_canvas.js?v=20261230a"></script>
+  <script src="assets/sound.js?v=20261230a"></script>
   <script>
     (function () {
       const params = new URLSearchParams(location.search);
@@ -418,6 +418,14 @@
       );
       let liveCards = [];
       let swayOn = !isStatic && !IS_MOBILE_TOUCH && !(window.LabHolo && window.LabHolo.prefersReducedMotion());
+      const viewObserver = ('IntersectionObserver' in window)
+        ? new IntersectionObserver((entries) => {
+          for (let i = 0; i < entries.length; i++) {
+            const st = entries[i].target.__liveState;
+            if (st) st.inView = entries[i].isIntersecting;
+          }
+        }, { rootMargin: '80px 0px' })
+        : null;
 
       const initAngles = [
         [-0.42, -0.16], [0.40, -0.18], [-0.34, 0.16], [0.42, 0.15], [-0.36, -0.14],
@@ -531,7 +539,9 @@
         const btnPack = unit.querySelector('[data-act="pack"]');
 
         const ang = initAngles[idx % initAngles.length];
-        const state = { card, stage, data: c, phase: idx * 0.95, dragging: false, hovering: false, ang };
+        const state = { card, stage, data: c, phase: idx * 0.95, dragging: false, hovering: false, ang, inView: idx < 8, rect: null };
+        stage.__liveState = state;
+        if (viewObserver) viewObserver.observe(stage);
         applyTilt(card, ang[0], ang[1], 1);
 
         if (window.LabHolo && typeof window.LabHolo.registerGyroTarget === 'function') {
@@ -559,6 +569,7 @@
         stage.addEventListener('pointerenter', (e) => {
           if (e.pointerType !== 'mouse') return;
           state.hovering = true;
+          state.rect = stage.getBoundingClientRect();
           card.classList.remove('swaying');
           card.classList.add('hovering');
         });
@@ -566,18 +577,20 @@
           state.dragging = true;
           downX = e.clientX;
           downY = e.clientY;
+          state.rect = stage.getBoundingClientRect();
           card.classList.remove('swaying');
           card.classList.add('dragging');
           if (e.pointerType === 'mouse') {
             try { stage.setPointerCapture(e.pointerId); } catch (_) {}
           }
-          const rect = stage.getBoundingClientRect();
-          applyTilt(card, ((e.clientX - rect.left) / rect.width) * 2 - 1, ((e.clientY - rect.top) / rect.height) * 2 - 1, 1.025);
+          const rect = state.rect;
+          applyTilt(card, ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1, ((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1, 1.025);
         });
         stage.addEventListener('pointermove', (e) => {
           if (!state.dragging && e.pointerType !== 'mouse') return;
           if (e.pointerType === 'mouse' && !state.hovering) {
             state.hovering = true;
+            state.rect = stage.getBoundingClientRect();
             card.classList.remove('swaying');
             card.classList.add('hovering');
           }
@@ -586,11 +599,11 @@
           pendingMoveRaf = requestAnimationFrame(() => {
             pendingMoveRaf = null;
             if (!lastMoveEvt || (!state.dragging && !state.hovering)) return;
-            const rect = stage.getBoundingClientRect();
+            const rect = state.rect || stage.getBoundingClientRect();
             applyTilt(
               card,
-              ((lastMoveEvt.clientX - rect.left) / rect.width) * 2 - 1,
-              ((lastMoveEvt.clientY - rect.top) / rect.height) * 2 - 1,
+              ((lastMoveEvt.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1,
+              ((lastMoveEvt.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1,
               state.dragging ? 1.025 : 1.015
             );
           });
@@ -629,7 +642,11 @@
 
         if (cardData && cardData.rarity === 'SSR' && window.LabSSRFx) {
           window.LabSSRFx.burstOnElement(card, cardData.id);
-          if (window.LabSound) window.LabSound.magic();
+          if (window.LabSound && typeof window.LabSound.playSSRClimax === 'function') {
+            window.LabSound.playSSRClimax();
+          } else if (window.LabSound) {
+            window.LabSound.magic();
+          }
         } else if (cardData && window.LabSSRFx) {
           const rect = card.getBoundingClientRect();
           window.LabSSRFx.triggerRarityBurst(cardData.rarity, rect.left + rect.width * 0.5, rect.top + rect.height * 0.5);
@@ -639,6 +656,7 @@
 
       function renderCards() {
         liveCards.forEach((s) => {
+          if (viewObserver && s.stage) viewObserver.unobserve(s.stage);
           if (window.LabHolo && typeof window.LabHolo.unregisterGyroTarget === 'function') {
             window.LabHolo.unregisterGyroTarget(s.card);
           }
@@ -648,8 +666,8 @@
 
         let list = [];
         if (activeTab === 'ssr_all') {
-          sectionTitle.textContent = `💎 全站 ${totalSSRs} 张 SSR · 每张 100% 独立定制全息箔材 + 专属爆炸特效`;
-          sectionSub.textContent = '轻点任意 SSR 卡面或点「💥 释放大招」触发该角色独一无二的爆炸特效；点「🎁 拆这张」直接体验三连拆包压轴揭晓！';
+          sectionTitle.textContent = `💎 全站 ${totalSSRs} 张 SSR · 每张 100% 独立定制全息箔材 + 三幕式专属大招`;
+          sectionSub.textContent = '轻点任意 SSR 卡面或点「💥 释放大招」触发角色专属三幕大特效；点「🎁 拆这张」直接体验3选1拆包揭晓！';
           PACKS.forEach((p) => {
             p.cards.forEach((c) => {
               if (c.rarity === 'SSR') list.push({ card: c, pack: p });
@@ -684,12 +702,9 @@
         if (swayOn && !isStatic && !gyroRunning && !modalOpen && !anyInteracting && now - lastTick >= 55) {
           lastTick = now;
           const elapsed = (now - t0) * 0.001;
-          const vh = window.innerHeight || 900;
           for (let i = 0; i < liveCards.length; i++) {
             const st = liveCards[i];
-            if (st.dragging || st.hovering) continue;
-            const r = st.stage.getBoundingClientRect();
-            if (r.bottom < -40 || r.top > vh + 40) continue;
+            if (st.dragging || st.hovering || !st.inView) continue;
             if (!st.card.classList.contains('swaying')) st.card.classList.add('swaying');
             const nx = Math.sin(elapsed * 0.85 + st.phase) * 0.44;
             const ny = Math.cos(elapsed * 0.65 + st.phase * 1.1) * 0.22;

@@ -51,7 +51,12 @@
   isolation: isolate;
 }
 
-/* 保留现有 5 层景深视差（避免 21 张卡同时声明过多 will-change 造成 GPU 纹理溢出频闪） */
+/* 覆盖 style.css 遗留的动态 hue-rotate 滤镜，避免每帧软件位图重算 */
+.gr-holo-rainbow {
+  filter: none;
+}
+
+/* 保留现有 5 层景深视差（避免 26 张卡同时声明过多 will-change 造成 GPU 纹理溢出频闪） */
 .layer-scene,
 .layer-subject,
 .layer-fg-particles {
@@ -59,55 +64,57 @@
   -webkit-backface-visibility: hidden;
 }
 
-/* ---------- 2. Shine 层 (.layer-holo-foil)：多段彩虹衍射 + 反向棱镜 ---------- */
+/* ---------- 2. Shine 层 (.layer-holo-foil)：预烘焙高色散多层彩虹衍射（零动态圆锥圆心、零滤镜重算） ---------- */
 .layer-holo-foil {
   position: absolute;
   inset: -32%;
   z-index: 2;
   pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   transform: translate3d(calc(var(--px, 0px) * -0.35), calc(var(--py, 0px) * -0.35), 0);
   background-image:
     repeating-linear-gradient(
       -45deg,
-      rgba(255, 255, 255, 0.14) 0px,
-      rgba(255, 255, 255, 0.14) 1px,
+      rgba(255, 255, 255, 0.15) 0px,
+      rgba(255, 255, 255, 0.15) 1px,
       transparent 1px,
       transparent 5px
     ),
     linear-gradient(
       125deg,
-      transparent 8%,
-      rgba(56, 189, 248, 0.42) 20%,
-      rgba(52, 211, 153, 0.44) 30%,
-      rgba(253, 224, 71, 0.52) 41%,
-      rgba(251, 113, 133, 0.50) 52%,
-      rgba(192, 132, 252, 0.48) 63%,
-      rgba(96, 165, 250, 0.44) 74%,
-      rgba(56, 189, 248, 0.36) 84%,
-      transparent 94%
+      transparent 6%,
+      rgba(34, 211, 238, 0.50) 18%,
+      rgba(52, 211, 153, 0.52) 29%,
+      rgba(253, 224, 71, 0.60) 40%,
+      rgba(251, 113, 133, 0.58) 51%,
+      rgba(192, 132, 252, 0.56) 62%,
+      rgba(96, 165, 250, 0.52) 73%,
+      rgba(34, 211, 238, 0.44) 85%,
+      transparent 95%
     ),
-    conic-gradient(
-      from 120deg at var(--mx, 50%) var(--my, 50%),
-      rgba(56, 189, 248, 0.24),
-      rgba(253, 224, 71, 0.28),
-      rgba(244, 114, 182, 0.28),
-      rgba(167, 139, 250, 0.26),
-      rgba(52, 211, 153, 0.24),
-      rgba(56, 189, 248, 0.24)
+    linear-gradient(
+      48deg,
+      transparent 10%,
+      rgba(56, 189, 248, 0.30) 24%,
+      rgba(253, 224, 71, 0.34) 40%,
+      rgba(244, 114, 182, 0.34) 56%,
+      rgba(167, 139, 250, 0.32) 72%,
+      rgba(52, 211, 153, 0.28) 86%,
+      transparent 96%
     );
   background-size: 100% 100%, 300% 300%, 260% 260%;
   background-position:
     0 0,
     var(--bgx, 50%) var(--bgy, 50%),
     var(--foil-x, 50%) var(--foil-y, 50%);
-  background-blend-mode: overlay, normal, screen;
   mix-blend-mode: color-dodge;
   opacity: clamp(
     0,
     calc(var(--holo-op, 0.34) * var(--holo-intensity, 0.92) * (0.76 + var(--pointer-from-center, 0) * 0.42)),
     1
   );
-  filter: saturate(1.38) contrast(1.12);
+  filter: none;
 }
 
 /* ---------- 3. Etched / Sparkle / Cosmos 层 (.layer-holo-etched)：置于角色后方 (z:3)，绝不发白遮挡角色 ---------- */
@@ -153,28 +160,36 @@
   opacity: 0;
 }
 
-/* ---------- 4. Glare 聚光层 (.layer-glare)：细腻通透点状镜面反光（绝不发雾发灰） ---------- */
+/* ---------- 4. Glare 聚光层 (.layer-glare)：220%×220% 固定径向高光 + 纯 translate3d GPU 平移追随指针 ---------- */
 .layer-glare {
   position: absolute;
-  inset: 0;
+  inset: -60%;
   z-index: 6;
   pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   background-image:
     radial-gradient(
-      circle at var(--mx, 50%) var(--my, 50%),
-      rgba(255, 255, 255, 0.52) 0%,
-      rgba(255, 255, 255, 0.18) 14%,
-      rgba(255, 252, 240, 0.04) 30%,
-      transparent 52%
+      circle at 50% 50%,
+      rgba(255, 255, 255, 0.56) 0%,
+      rgba(255, 255, 255, 0.20) 11%,
+      rgba(255, 252, 240, 0.05) 24%,
+      transparent 44%
     );
   background-size: 100% 100%;
   background-position: center;
+  transform: translate3d(
+    calc((var(--mx, 50%) - 50%) * 0.45),
+    calc((var(--my, 50%) - 50%) * 0.45),
+    0
+  );
   mix-blend-mode: soft-light;
   opacity: clamp(
     0,
     calc(var(--glare-op, 0.24) * var(--glare-intensity, 0.45)),
     0.58
   );
+  filter: none;
 }
 
 /* ---------- 5. Outer Frame Foil (.card-outer-foil)：外卡框全息覆膜层 ---------- */
@@ -214,25 +229,25 @@
   background-image:
     repeating-linear-gradient(
       -38deg,
-      rgba(255, 255, 255, 0.13) 0px,
-      rgba(255, 255, 255, 0.13) 1px,
+      rgba(255, 255, 255, 0.14) 0px,
+      rgba(255, 255, 255, 0.14) 1px,
       transparent 1px,
       transparent 4px
     ),
     linear-gradient(
       122deg,
       transparent 14%,
-      rgba(226, 232, 240, 0.42) 30%,
-      rgba(186, 230, 253, 0.48) 44%,
-      rgba(255, 255, 255, 0.56) 52%,
-      rgba(165, 243, 252, 0.42) 64%,
-      rgba(203, 213, 225, 0.36) 76%,
+      rgba(226, 232, 240, 0.44) 30%,
+      rgba(186, 230, 253, 0.50) 44%,
+      rgba(255, 255, 255, 0.58) 52%,
+      rgba(165, 243, 252, 0.44) 64%,
+      rgba(203, 213, 225, 0.38) 76%,
       transparent 90%
     );
   background-size: 100% 100%, 280% 280%;
   background-position: 0 0, var(--bgx, 50%) var(--bgy, 50%);
   mix-blend-mode: color-dodge;
-  filter: saturate(0.88) contrast(1.06);
+  filter: none;
 }
 
 [data-rarity="R"] .layer-holo-etched {
@@ -252,11 +267,11 @@
 [data-rarity="R"] .layer-glare {
   background-image:
     radial-gradient(
-      farthest-corner circle at var(--mx, 50%) var(--my, 50%),
+      circle at 50% 50%,
       rgba(248, 250, 252, 0.78) 0%,
-      rgba(224, 242, 254, 0.34) 22%,
-      rgba(255, 255, 255, 0.08) 48%,
-      rgba(15, 23, 42, 0.18) 92%
+      rgba(224, 242, 254, 0.34) 16%,
+      rgba(255, 255, 255, 0.08) 36%,
+      transparent 58%
     );
 }
 
@@ -271,29 +286,30 @@
   background-image:
     repeating-linear-gradient(
       -45deg,
-      rgba(254, 240, 138, 0.14) 0px,
-      rgba(254, 240, 138, 0.14) 1px,
+      rgba(254, 240, 138, 0.16) 0px,
+      rgba(254, 240, 138, 0.16) 1px,
       transparent 1px,
       transparent 5px
     ),
     linear-gradient(
       124deg,
-      transparent 10%,
-      rgba(253, 224, 71, 0.52) 24%,
-      rgba(251, 191, 36, 0.48) 35%,
-      rgba(244, 114, 182, 0.46) 48%,
-      rgba(192, 132, 252, 0.50) 60%,
-      rgba(254, 240, 138, 0.52) 74%,
-      rgba(125, 211, 252, 0.36) 84%,
-      transparent 94%
+      transparent 8%,
+      rgba(253, 224, 71, 0.60) 23%,
+      rgba(245, 158, 11, 0.56) 35%,
+      rgba(244, 114, 182, 0.54) 48%,
+      rgba(192, 132, 252, 0.58) 60%,
+      rgba(254, 240, 138, 0.60) 74%,
+      rgba(56, 189, 248, 0.44) 85%,
+      transparent 95%
     ),
-    conic-gradient(
-      from 140deg at var(--mx, 50%) var(--my, 50%),
-      rgba(253, 224, 71, 0.24),
-      rgba(245, 158, 11, 0.18),
-      rgba(216, 180, 254, 0.26),
-      rgba(244, 114, 182, 0.22),
-      rgba(253, 224, 71, 0.24)
+    linear-gradient(
+      52deg,
+      transparent 12%,
+      rgba(253, 224, 71, 0.30) 28%,
+      rgba(216, 180, 254, 0.32) 50%,
+      rgba(244, 114, 182, 0.28) 70%,
+      rgba(253, 224, 71, 0.28) 88%,
+      transparent 98%
     );
   background-size: 100% 100%, 300% 300%, 260% 260%;
   background-position:
@@ -301,7 +317,7 @@
     var(--bgx, 50%) var(--bgy, 50%),
     var(--foil-x, 50%) var(--foil-y, 50%);
   mix-blend-mode: color-dodge;
-  filter: saturate(1.42) contrast(1.12);
+  filter: none;
 }
 
 /* SR 闪粉微粒双层莫尔闪烁 */
@@ -421,28 +437,29 @@
   background-image:
     repeating-linear-gradient(
       -45deg,
-      rgba(255, 255, 255, 0.18) 0px,
-      rgba(255, 255, 255, 0.18) 1px,
+      rgba(255, 255, 255, 0.19) 0px,
+      rgba(255, 255, 255, 0.19) 1px,
       transparent 1px,
       transparent 4.5px
     ),
     var(--ssr-foil-grad),
-    conic-gradient(
-      from 110deg at var(--mx, 50%) var(--my, 50%),
-      rgba(56, 189, 248, 0.36),
-      rgba(253, 224, 71, 0.40),
-      rgba(244, 114, 182, 0.38),
-      rgba(167, 139, 250, 0.38),
-      rgba(52, 211, 153, 0.34),
-      rgba(56, 189, 248, 0.36)
+    linear-gradient(
+      46deg,
+      transparent 6%,
+      rgba(34, 211, 238, 0.42) 20%,
+      rgba(253, 224, 71, 0.46) 38%,
+      rgba(244, 114, 182, 0.44) 56%,
+      rgba(167, 139, 250, 0.44) 74%,
+      rgba(52, 211, 153, 0.40) 88%,
+      transparent 97%
     );
-  background-size: 100% 100%, 330% 330%, 280% 280%;
+  background-size: 100% 100%, 330% 330%, 270% 270%;
   background-position:
     0 0,
     var(--bgx, 50%) var(--bgy, 50%),
     var(--foil-x, 50%) var(--foil-y, 50%);
   mix-blend-mode: color-dodge;
-  filter: saturate(1.48) contrast(1.14);
+  filter: none;
 }
 
 /* SSR 星空银河闪点 + 反向蚀刻莫尔纹理 */
@@ -560,7 +577,7 @@
   mask-composite: exclude;
   mix-blend-mode: color-dodge;
   opacity: clamp(0.28, calc(0.32 + var(--pointer-from-center, 0) * 0.62), 0.96);
-  filter: saturate(1.38);
+  filter: none;
 }
 
 /* 反向全息卡壳与底部信息牌箔膜蒙版（画窗区域柔和透出，卡壳/下底牌强反光） */
@@ -642,7 +659,7 @@
   mask-composite: exclude;
   mix-blend-mode: color-dodge;
   opacity: clamp(0.38, calc(0.42 + var(--pointer-from-center, 0) * 0.52), 0.94);
-  filter: saturate(1.48);
+  filter: none;
 }
 
 /* 极细锐利斜向掠光（仅在扫过瞬间闪过一缕细光丝，平时全透明，彻底消除白雾玻璃感） */
@@ -773,42 +790,29 @@ body.static-capture .gr-collector-front[data-rarity="SSR"] {
   animation: none !important;
 }
 
-/* iPhone / iPad 轻量化全息光栅降载：去掉极耗 GPU 的 conic-gradient + background-blend-mode + color-dodge + filter 复合重绘，保留顺滑彩虹流光 */
+/* ============================================================================
+ * 11. 焦点卡 100% 满血绽放 & 后台非焦点卡 0 抢帧调度（手机 / iPad / 电脑全端一视同仁惊艳）
+ *   - 拆包主角卡 (.gr-collector-front)、3D 轮播中央激活卡 (.cf-slot.is-active)、
+ *     正在爆发/交互展示卡 (.ssr-exploding / .playing-live / .hovering / .dragging)
+ *     在全端完整保留蚀刻凹槽闪耀 (::before)、斜向扫光刃 (::after) 与金属外框流光！
+ *   - 仅对轮播侧面背景卡与触屏多卡静置列表卡自动暂停后台扫光动画。
+ * ========================================================================== */
+.cf-slot:not(.is-active):not(.ssr-exploding) .cf-front:not(.ssr-exploding) .layer-holo-etched::after,
+.cf-slot:not(.is-active):not(.ssr-exploding) .cf-front:not(.ssr-exploding) .card-outer-foil::after,
+.gr-fan-slot:not(.flipped) .layer-holo-etched::after,
+.gr-fan-slot:not(.flipped) .card-outer-foil::after {
+  animation-play-state: paused;
+}
+
 @media (pointer: coarse), (max-width: 1024px) {
-  .layer-holo-foil,
-  [data-rarity="R"] .layer-holo-foil,
-  [data-rarity="SR"] .layer-holo-foil,
-  [data-rarity="SSR"] .layer-holo-foil {
-    background-image: linear-gradient(
-      122deg,
-      transparent 16%,
-      rgba(56, 189, 248, 0.36) 30%,
-      rgba(253, 224, 71, 0.42) 44%,
-      rgba(244, 114, 182, 0.40) 58%,
-      rgba(167, 139, 250, 0.38) 72%,
-      transparent 86%
-    ) !important;
-    background-size: 240% 240% !important;
-    background-position: var(--bgx, 50%) var(--bgy, 50%) !important;
-    background-blend-mode: normal !important;
-    mix-blend-mode: screen !important;
-    filter: none !important;
+  /* 触屏多卡同屏网格中，仅静置且未交互的卡片暂停后台扫光，点击/拖动/爆发时立即 100% 唤醒 */
+  .live-card:not(.ssr-exploding):not(.playing-live):not(.hovering):not(.dragging) .layer-holo-etched::after,
+  .live-card:not(.ssr-exploding):not(.playing-live):not(.hovering):not(.dragging) .card-outer-foil::after {
+    animation-play-state: paused;
   }
 
-  .layer-holo-etched,
-  [data-rarity="R"] .layer-holo-etched,
-  [data-rarity="SR"] .layer-holo-etched,
-  [data-rarity="SSR"] .layer-holo-etched {
-    background-size: 140px 140px !important;
-    mix-blend-mode: screen !important;
-    filter: none !important;
-  }
-  .layer-holo-etched::before,
-  .layer-holo-etched::after {
-    display: none !important;
-    animation: none !important;
-  }
-  .card-outer-foil::after {
-    animation: none !important;
+  /* 侧面非激活轮播卡在移动端降低混合开销，确保正中央焦点卡 (.cf-slot.is-active) 满帧丝滑 */
+  .cf-slot:not(.is-active) .layer-holo-foil {
+    mix-blend-mode: screen;
   }
 }

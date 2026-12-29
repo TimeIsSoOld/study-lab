@@ -18,7 +18,12 @@
     0 0 48px var(--ssr-aura-secondary, rgba(56, 189, 248, 0.28));
 }
 
-/* 独立动态棱镜流光外框束（mask 镂空，零遮挡内容） */
+/* 全局 SSR 粒子画布：强制永不拦截外部按钮与手势点击 */
+.lab-ssr-fx-canvas {
+  pointer-events: none !important;
+}
+
+/* 独立动态棱镜流光外框束（mask 镂空，零遮挡内容，contain: paint 隔离重绘边界） */
 .live-card[data-ssr-fx]::before,
 .cf-slot[data-ssr-fx]::before,
 .cf-front[data-ssr-fx]::before,
@@ -30,15 +35,18 @@
   border-radius: inherit;
   padding: 3px;
   background: var(--ssr-border-grad, linear-gradient(135deg, #fde047, #f472b6, #38bdf8, #fde047));
-  background-size: 280% 280%;
+  background-size: 260% 260%;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
   pointer-events: none;
   z-index: 12;
-  opacity: 0.92;
-  animation: ssrBorderFlow var(--ssr-border-speed, 4.4s) linear infinite;
+  opacity: 0.94;
+  contain: paint;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  animation: ssrBorderFlow var(--ssr-border-speed, 4.2s) linear infinite;
 }
 
 /* 爆裂超载冲击光环层（静默隐藏，.ssr-exploding 时炸裂释放） */
@@ -74,14 +82,17 @@
   opacity: clamp(0.18, calc(var(--holo-op, 0.34) * 0.72), 0.66);
 }
 
-/* 独立 SSR 矢量与粒子图层容器：置于角色立绘后方 (z:3 < .layer-subject z:4)，彻底消除糊脸与玻璃雾感 */
+/* 独立 SSR 矢量与粒子图层容器：置于角色立绘后方 (z:3 < .layer-subject z:4)，contain: layout paint 将内部旋转 conic-gradient 约束为纯 GPU 合成变换 */
 .layer-ssr-fx {
   position: absolute;
   inset: 0;
   z-index: 3;
   pointer-events: none;
   overflow: hidden;
+  contain: layout paint;
   border-radius: inherit;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   transform: translate3d(calc(var(--px, 0px) * 0.42), calc(var(--py, 0px) * 0.42), 0);
 }
 .layer-ssr-fx .ssr-el,
@@ -89,6 +100,8 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 .layer-ssr-fx .ssr-svg {
   width: 100%;
@@ -114,70 +127,85 @@
   animation: ssrStarTwinkle 3.2s ease-in-out 1.3s infinite;
 }
 
-/* ---------------- 2. 通用超载爆裂状态 (.ssr-exploding, ~1.4s) ---------------- */
+/* ---------------- 2. 通用三幕式超载爆裂状态 (.ssr-exploding, ~3.6s 史诗剧场) ----------------
+ *  第一幕 (0.0s ~ 0.45s): 破空觉醒膨胀
+ *  第二幕 (0.45s ~ 2.40s): 悬浮圣辉高潮与高频棱镜流光外框（完美承接 0.7s 翻牌落定后的视觉巅峰）
+ *  第三幕 (2.40s ~ 3.60s): 漫天星尘余韵中柔和归位
+ * -------------------------------------------------------------------------- */
 .live-card[data-ssr-fx].ssr-exploding {
-  animation: ssrLiveCardBurst 1.4s cubic-bezier(0.2, 1.05, 0.32, 1) both;
+  animation: ssrLiveCardBurst 3.6s cubic-bezier(0.18, 0.96, 0.28, 1) both;
 }
 .cf-slot[data-ssr-fx].ssr-exploding,
 .cf-front[data-ssr-fx].ssr-exploding,
 .gr-collector-front[data-ssr-fx].ssr-exploding,
 .gr-fan-front[data-ssr-fx].ssr-exploding {
-  animation: ssrFlatCardBurst 1.4s cubic-bezier(0.2, 1.05, 0.32, 1) both;
+  animation: ssrFlatCardBurst 3.6s cubic-bezier(0.18, 0.96, 0.28, 1) both;
 }
 .live-card[data-ssr-fx].ssr-exploding::before,
 .cf-front[data-ssr-fx].ssr-exploding::before,
 .gr-fan-front[data-ssr-fx].ssr-exploding::before,
 .cf-slot[data-ssr-fx].ssr-exploding::before,
 .gr-collector-front[data-ssr-fx].ssr-exploding::before {
-  animation: ssrBorderOverdrive 1.4s ease-out both;
+  animation: ssrBorderOverdrive 3.6s ease-out both;
 }
 .live-card[data-ssr-fx].ssr-exploding::after,
 .cf-slot[data-ssr-fx].ssr-exploding::after,
-.gr-collector-front[data-ssr-fx].ssr-exploding::after {
-  animation: ssrShockwaveBurst 1.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+.cf-front[data-ssr-fx].ssr-exploding::after,
+.gr-collector-front[data-ssr-fx].ssr-exploding::after,
+.gr-fan-front[data-ssr-fx].ssr-exploding::after {
+  animation: ssrShockwaveBurst 3.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .ssr-exploding .layer-ssr-fx,
 .layer-ssr-fx.ssr-exploding {
-  animation: ssrLayerFlash 1.4s cubic-bezier(0.18, 0.96, 0.32, 1) both;
+  animation: ssrLayerFlash 3.6s cubic-bezier(0.18, 0.96, 0.32, 1) both;
 }
 
 @keyframes ssrBorderFlow {
-  0% { background-position: 0% 50%; opacity: 0.86; }
+  0% { background-position: 0% 50%; opacity: 0.88; }
   50% { background-position: 100% 50%; opacity: 1; }
-  100% { background-position: 0% 50%; opacity: 0.86; }
+  100% { background-position: 0% 50%; opacity: 0.88; }
 }
 @keyframes ssrStarTwinkle {
   0%, 100% { opacity: 0.35; transform: scale(0.68) rotate(0deg); }
   50% { opacity: 1; transform: scale(1.26) rotate(45deg); }
 }
 @keyframes ssrLiveCardBurst {
-  0% { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(0.92); }
-  22% { transform: rotateX(calc(var(--rx, 0deg) * 0.6)) rotateY(calc(var(--ry, 0deg) * 0.6)) scale(1.085); }
-  52% { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.03); }
+  0% { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(0.93); }
+  12.5% { transform: rotateX(calc(var(--rx, 0deg) * 0.55)) rotateY(calc(var(--ry, 0deg) * 0.55)) scale(1.082); }
+  32% { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.045); }
+  50% { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.062); }
+  68% { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.032); }
   100% { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--sc, 1)); }
 }
 @keyframes ssrFlatCardBurst {
-  0% { transform: scale(0.93); }
-  24% { transform: scale(1.075); }
-  56% { transform: scale(1.02); }
+  0% { transform: scale(0.94); }
+  13% { transform: scale(1.072); }
+  34% { transform: scale(1.038); }
+  52% { transform: scale(1.055); }
+  70% { transform: scale(1.024); }
   100% { transform: scale(1); }
 }
 @keyframes ssrBorderOverdrive {
   0% { background-position: 0% 50%; opacity: 1; }
-  30% { background-position: 100% 50%; opacity: 1; }
-  70% { background-position: 0% 50%; opacity: 1; }
-  100% { background-position: 50% 50%; opacity: 0.92; }
+  16% { background-position: 100% 50%; opacity: 1; }
+  36% { background-position: 0% 50%; opacity: 1; }
+  58% { background-position: 100% 50%; opacity: 1; }
+  80% { background-position: 25% 50%; opacity: 0.98; }
+  100% { background-position: 50% 50%; opacity: 0.94; }
 }
 @keyframes ssrShockwaveBurst {
-  0% { opacity: 0; transform: scale(0.76); }
-  18% { opacity: 0.95; transform: scale(1.06); }
-  58% { opacity: 0.45; transform: scale(1.18); }
-  100% { opacity: 0; transform: scale(1.26); }
+  0% { opacity: 0; transform: scale(0.78); }
+  11% { opacity: 0.96; transform: scale(1.07); }
+  26% { opacity: 0.72; transform: scale(1.13); }
+  44% { opacity: 0.88; transform: scale(1.17); }
+  68% { opacity: 0.42; transform: scale(1.22); }
+  100% { opacity: 0; transform: scale(1.28); }
 }
 @keyframes ssrLayerFlash {
-  0% { opacity: 0.82; transform: scale(0.94); }
-  22% { opacity: 1; transform: scale(1.06); }
-  65% { opacity: 1; transform: scale(1.015); }
+  0% { opacity: 0.84; transform: scale(0.94); }
+  13% { opacity: 1; transform: scale(1.065); }
+  48% { opacity: 1; transform: scale(1.032); }
+  74% { opacity: 1; transform: scale(1.012); }
   100% { opacity: 1; transform: translate3d(calc(var(--px, 0px) * 0.42), calc(var(--py, 0px) * 0.42), 0); }
 }
 
@@ -249,7 +277,7 @@
   animation-duration: 0.7s;
 }
 .ssr-exploding .layer-ssr-fx[data-ssr-fx="lab_01"] .lab01-crest {
-  animation: lab01CrestBurst 1.35s ease-out both;
+  animation: lab01CrestBurst 3.2s ease-out both;
 }
 @keyframes lab01BeamL {
   0%, 100% { transform: rotate(-16deg); opacity: 0.42; }
@@ -790,6 +818,7 @@
   --ssr-border-speed: 4.4s;
 }
 .layer-ssr-fx[data-ssr-fx="dis_07"] .dis07-prism {
+  inset: -34%;
   background: conic-gradient(from 45deg at 50% 48%, rgba(224, 242, 254, 0.24), transparent 22%, rgba(96, 165, 250, 0.26) 44%, transparent 64%, rgba(196, 181, 253, 0.24) 84%, transparent 100%);
   mix-blend-mode: screen;
   opacity: 0.65;
@@ -1164,7 +1193,7 @@
   --ssr-border-speed: 3.6s;
 }
 .layer-ssr-fx[data-ssr-fx="blu_01"] .blu01-sunburst {
-  inset: -12%;
+  inset: -34%;
   background: conic-gradient(from 0deg at 50% 42%, transparent 0deg, rgba(253, 224, 71, 0.16) 18deg, transparent 36deg, rgba(56, 189, 248, 0.16) 72deg, transparent 108deg, rgba(251, 113, 133, 0.14) 144deg, transparent 180deg);
   mix-blend-mode: screen;
   animation: ssrSpinSlow 18s linear infinite;
@@ -1177,6 +1206,9 @@
 .layer-ssr-fx[data-ssr-fx="blu_01"] .blu01-balloon {
   animation: blu01Float 3.4s ease-in-out infinite;
 }
+.ssr-exploding .layer-ssr-fx[data-ssr-fx="blu_01"] .blu01-sunburst { opacity: 1; animation-duration: 3.0s; }
+.ssr-exploding .layer-ssr-fx[data-ssr-fx="blu_01"] .blu01-ring { animation-duration: 2.2s; }
+.ssr-exploding .layer-ssr-fx[data-ssr-fx="blu_01"] .blu01-balloon { animation-duration: 0.95s; }
 @keyframes blu01Float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-9px); }
@@ -1205,6 +1237,8 @@
   transform-origin: center;
   animation: ssrSpinSlow 20s linear infinite;
 }
+.ssr-exploding .layer-ssr-fx[data-ssr-fx="blu_02"] .blu02-nebula { opacity: 1; animation-duration: 1.1s; }
+.ssr-exploding .layer-ssr-fx[data-ssr-fx="blu_02"] .blu02-orbits { animation-duration: 2.4s; }
 
 /* ----------------------------------------------------------------------------
  * #24 swg_01 — 乐迪：环球超音速赤红音爆 (Supersonic Jetstream Foil)
@@ -1232,6 +1266,8 @@
   transform-origin: center;
   animation: ssrSpinSlow 16s linear infinite;
 }
+.ssr-exploding .layer-ssr-fx[data-ssr-fx="swg_01"] .swg01-mach { animation-duration: 0.78s; }
+.ssr-exploding .layer-ssr-fx[data-ssr-fx="swg_01"] .swg01-globe { animation-duration: 2.0s; }
 
 /* ----------------------------------------------------------------------------
  * #25 swg_02 — 小爱：粉色救援螺旋星光 (Sakura Rotor Rescue Holo)
@@ -1246,7 +1282,7 @@
   --ssr-border-speed: 3.5s;
 }
 .layer-ssr-fx[data-ssr-fx="swg_02"] .swg02-rotor {
-  inset: -14%;
+  inset: -34%;
   background: conic-gradient(from 0deg at 50% 44%, transparent 0deg, rgba(244, 114, 182, 0.20) 30deg, transparent 60deg, rgba(125, 211, 252, 0.18) 120deg, transparent 150deg, rgba(254, 240, 138, 0.16) 210deg, transparent 240deg);
   mix-blend-mode: screen;
   animation: ssrSpinSlow 10s linear infinite;
@@ -1256,6 +1292,8 @@
   transform-origin: center;
   animation: pep01ArchGlow 3.0s ease-in-out infinite;
 }
+.ssr-exploding .layer-ssr-fx[data-ssr-fx="swg_02"] .swg02-rotor { opacity: 1; animation-duration: 1.6s; }
+.ssr-exploding .layer-ssr-fx[data-ssr-fx="swg_02"] .swg02-halo { animation-duration: 0.9s; }
 
 /* ----------------------------------------------------------------------------
  * #26 ult_01 — 迪迦奥特曼：哉佩利敖光之巨人圣辉 (Zeperion Light-Giant Prism)
@@ -1269,7 +1307,7 @@
   --ssr-border-speed: 2.8s;
 }
 .layer-ssr-fx[data-ssr-fx="ult_01"] .ult01-zeperion {
-  inset: -14%;
+  inset: -34%;
   background: conic-gradient(from 0deg at 50% 44%, transparent 0deg, rgba(253, 224, 71, 0.22) 22deg, transparent 44deg, rgba(168, 85, 247, 0.22) 90deg, transparent 114deg, rgba(56, 189, 248, 0.22) 180deg, transparent 204deg, rgba(239, 68, 68, 0.20) 270deg, transparent 294deg);
   mix-blend-mode: screen;
   animation: ssrSpinSlow 14s linear infinite;
@@ -1338,19 +1376,27 @@
   }
 }
 
-/* iPhone / iPad 专项性能守护：多卡浏览态暂停 21 张 SSR 无限旋转 conic-gradient 动画，仅在点击爆发/拆卡揭晓(.ssr-exploding/.playing-live)时全速绽放 */
+/* ---------------- 6. 焦点主角卡 100% 满血绽放 & 后台非焦点卡 0 抢帧调度 ----------------
+ *  - 拆包主角卡 (.gr-collector-front)、3D 轮播正中央焦点卡 (.cf-slot.is-active)、
+ *    三连翻面主角卡 (.gr-fan-slot.flipped .gr-fan-front)、以及交互/爆发中的 .live-card
+ *    在手机、iPad、电脑全端完整保留 26 张 SSR 专属 .layer-ssr-fx 动效与棱镜流光外框 (::before)！
+ *  - 仅对轮播侧面非激活背景卡与触屏多卡静置列表卡自动暂停后台循环动画。
+ * -------------------------------------------------------------------------- */
+.cf-slot:not(.is-active):not(.ssr-exploding)[data-ssr-fx]::before,
+.cf-slot:not(.is-active):not(.ssr-exploding) .cf-front[data-ssr-fx]:not(.ssr-exploding)::before,
+.cf-slot:not(.is-active):not(.ssr-exploding) .cf-front:not(.ssr-exploding) .layer-ssr-fx *,
+.cf-slot:not(.is-active):not(.ssr-exploding) .cf-front:not(.ssr-exploding) .layer-ssr-fx *::before,
+.cf-slot:not(.is-active):not(.ssr-exploding) .cf-front:not(.ssr-exploding) .layer-ssr-fx *::after,
+.gr-fan-slot:not(.flipped) .gr-fan-front[data-ssr-fx]:not(.ssr-exploding)::before,
+.gr-fan-slot:not(.flipped) .layer-ssr-fx * {
+  animation-play-state: paused !important;
+}
+
 @media (pointer: coarse), (max-width: 1024px) {
-  .live-card:not(.ssr-exploding):not(.playing-live) .layer-ssr-fx *,
-  .live-card:not(.ssr-exploding):not(.playing-live) .layer-ssr-fx *::before,
-  .live-card:not(.ssr-exploding):not(.playing-live) .layer-ssr-fx *::after,
-  .live-card:not(.ssr-exploding):not(.playing-live)::before,
-  .cf-slot:not(.is-active) .layer-ssr-fx *,
-  .gr-fan-slot .layer-ssr-fx * {
+  .live-card:not(.ssr-exploding):not(.playing-live):not(.hovering):not(.dragging)[data-ssr-fx]::before,
+  .live-card:not(.ssr-exploding):not(.playing-live):not(.hovering):not(.dragging) .layer-ssr-fx *,
+  .live-card:not(.ssr-exploding):not(.playing-live):not(.hovering):not(.dragging) .layer-ssr-fx *::before,
+  .live-card:not(.ssr-exploding):not(.playing-live):not(.hovering):not(.dragging) .layer-ssr-fx *::after {
     animation-play-state: paused !important;
-  }
-  .live-card[data-ssr-fx]::before,
-  .cf-slot[data-ssr-fx]::before,
-  .gr-collector-front[data-ssr-fx]::before {
-    animation: none !important;
   }
 }

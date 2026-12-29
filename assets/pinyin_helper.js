@@ -16,12 +16,15 @@
     '.section-title',
     '.tip-strip',
     '.narrator-bar',
+    '.wp-card',
     '.gr-title',
     '.gr-tip-box',
     '.gr-drag-hint',
     '.modal-card h2',
     '.modal-card p',
   ].join(', ');
+
+  const IGNORE_IN_TEXT = 'rt, rp, .zh-speak-btn, .wp-listen-btn, .speak-ignore, [data-speak-ignore="1"], button, svg, .tab-count, .badge-corner';
 
   let activeSpeakBtn = null;
   let pendingRoots = new Set();
@@ -34,13 +37,16 @@
 
   function extractCleanChineseText(el) {
     if (!el) return '';
-    // 快速轻量提取文本（避免 cloneNode 触发老款 iPad 大量重排/垃圾回收）
+    if (el.dataset && el.dataset.speakText) {
+      return el.dataset.speakText.replace(/\s+/g, ' ').trim();
+    }
+    // 快速轻量提取文本（避免 cloneNode 触发老款 iPad 大量重排/垃圾回收，剔除内嵌喇叭按钮及角标按钮文本）
     let out = '';
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         const p = node.parentElement;
         if (!p) return NodeFilter.FILTER_REJECT;
-        if (p.closest('rt, rp, .zh-speak-btn, button, svg, .tab-count')) {
+        if (p.closest(IGNORE_IN_TEXT)) {
           return NodeFilter.FILTER_REJECT;
         }
         return NodeFilter.FILTER_ACCEPT;
@@ -51,6 +57,7 @@
     }
     return out
       .replace(/[→←✓✕★☆]/g, '')
+      .replace(/(点击朗读|点我读出来)\s*$/g, '')
       .replace(/\s+/g, ' ')
       .trim();
   }
@@ -90,8 +97,12 @@
   }
 
   function hasManifestEntry(text) {
+    if (!text) return false;
+    if (window.LabTTS && typeof window.LabTTS.resolveNarrationSrc === 'function') {
+      return Boolean(window.LabTTS.resolveNarrationSrc(text));
+    }
     const map = window.LAB_NARRATION_MAP;
-    if (!map || !text) return false;
+    if (!map) return false;
     if (map[text]) return true;
     const stripped = text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').replace(/\s+/g, ' ').trim();
     return Boolean(map[stripped]);
@@ -99,7 +110,11 @@
 
   function bindTarget(el) {
     if (!el || el.dataset.zhSpeakBound === '1') return;
-    if (el.querySelector(':scope > .zh-speak-btn')) return;
+    // 若卡片自身已提供醒目专属朗读按钮（如 .wp-listen-btn），标记已绑定避免重复追加小图标
+    if (el.querySelector(':scope > .zh-speak-btn, .wp-listen-btn, .speak-prompt-btn')) {
+      el.dataset.zhSpeakBound = '1';
+      return;
+    }
     if (el.closest(SKIP_SELECTOR)) return;
     const text = extractCleanChineseText(el);
     if (!text) return;
@@ -168,6 +183,7 @@
 
   window.LabPinyin = {
     refresh: () => scheduleRoot(document.body),
+    extractText: extractCleanChineseText,
     speak: (text) => {
       if (!text || !window.LabTTS) return;
       window.LabTTS.play({ text, lang: 'zh' });

@@ -5,24 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>拼音滑梯 &amp; 小耳朵寻宝</title>
-  <link rel="stylesheet" href="../assets/style.css?v=20261229f" />
-  <link rel="stylesheet" href="../assets/holo_cards.css?v=20261229g" />
-  <link rel="stylesheet" href="../assets/ssr_fx.css?v=20261229h" />
-  <link rel="stylesheet" href="../assets/pack_opening.css?v=20261229g" />
+  <link rel="stylesheet" href="../assets/style.css?v=20261230a" />
+  <link rel="stylesheet" href="../assets/holo_cards.css?v=20261230a" />
+  <link rel="stylesheet" href="../assets/ssr_fx.css?v=20261230a" />
+  <link rel="stylesheet" href="../assets/pack_opening.css?v=20261230a" />
   <style>
     .slide-stage {
       background: linear-gradient(180deg, #EAF8F8 0%, #FFFFFF 100%);
       border: 1.5px solid rgba(14, 131, 136, 0.22);
       border-radius: var(--r-lg);
-      padding: 24px 14px;
+      padding: 22px 14px;
       text-align: center;
-      min-height: 220px;
+      min-height: 236px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      gap: 14px;
       overflow: hidden;
+    }
+    .stage-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .track-lane {
       display: flex;
@@ -53,6 +60,7 @@
       border-radius: 24px;
       background: var(--pinyin-soft);
       border: 3px solid var(--pinyin);
+      box-shadow: 0 10px 26px rgba(14, 138, 140, 0.22);
       font-size: 46px;
       font-weight: 700;
       color: var(--pinyin);
@@ -63,11 +71,20 @@
     }
     .track-lane.merged .merged-badge { opacity: 1; transform: scale(1); }
 
+    .next-step-box {
+      margin-top: 2px;
+      animation: softRise 0.32s var(--spring);
+    }
+    @keyframes softRise {
+      from { opacity: 0; transform: translateY(8px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     .blind-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      margin-top: 12px;
+      margin-top: 8px;
     }
     .blind-card {
       background: var(--surface);
@@ -78,11 +95,34 @@
       font-weight: 700;
       color: var(--ink);
       cursor: pointer;
-      transition: all 0.16s var(--ease);
+      transition: transform 0.16s var(--ease), border-color 0.16s var(--ease), background 0.16s var(--ease), box-shadow 0.16s var(--ease);
     }
     .blind-card:active { transform: scale(0.95); }
-    .blind-card.ok { border-color: var(--hanzi); background: var(--hanzi-soft); color: var(--hanzi); }
-    .blind-card.err { border-color: var(--danger); background: var(--danger-soft); }
+    .blind-card.ok {
+      border-color: var(--hanzi);
+      background: var(--hanzi-soft);
+      color: var(--hanzi);
+      box-shadow: 0 0 0 4px rgba(57, 129, 87, 0.18), 0 10px 22px rgba(57, 129, 87, 0.22);
+      transform: scale(1.04);
+    }
+    .blind-card.err {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(214, 69, 69, 0.16);
+    }
+
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-9px) rotate(-1.5deg); }
+      36% { transform: translateX(8px) rotate(1.5deg); }
+      54% { transform: translateX(-6px); }
+      72% { transform: translateX(5px); }
+      88% { transform: translateX(-2px); }
+    }
+    .wrong-shake {
+      animation: wrongShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
   </style>
 </head>
 <body>
@@ -126,14 +166,14 @@
     </div>
   </main>
 
-  <script src="../assets/ssr_fx_registry.js?v=20261229h"></script>
-  <script src="../assets/cards_data.js?v=20261229h"></script>
-  <script src="../assets/holo_engine.js?v=20261229f"></script>
-  <script src="../assets/ssr_fx_canvas.js?v=20261229h"></script>
-  <script src="../assets/sound.js?v=20261229f"></script>
-  <script src="../data/narration_manifest.js?v=20261229d"></script>
-  <script src="../assets/tts_player.js?v=20261229d"></script>
-  <script src="../assets/pinyin_helper.js?v=20261229d"></script>
+  <script src="../assets/ssr_fx_registry.js?v=20261230a"></script>
+  <script src="../assets/cards_data.js?v=20261230a"></script>
+  <script src="../assets/holo_engine.js?v=20261230a"></script>
+  <script src="../assets/ssr_fx_canvas.js?v=20261230a"></script>
+  <script src="../assets/sound.js?v=20261230a"></script>
+  <script src="../data/narration_manifest.js?v=20261230a"></script>
+  <script src="../assets/tts_player.js?v=20261230a"></script>
+  <script src="../assets/pinyin_helper.js?v=20261230a"></script>
   <script>
     (function () {
       const PACKS = {
@@ -164,7 +204,11 @@
       let curIdx = 0;
       let merged = false;
       let quizTarget = null;
+      let blindChoices = [];
+      let blindFirstPrompt = true;
+      let blindLocked = false;
       let quizScore = 0;
+      let roundId = 0;
 
       const stagePanel = document.getElementById('stagePanel');
       const controlPanel = document.getElementById('controlPanel');
@@ -179,23 +223,54 @@
       muteBtn.addEventListener('click', () => { const m = window.LabTTS.toggleMute(); window.LabSound.setMuted(m); syncAudioUI(); });
       syncAudioUI();
 
-      function playSyllable(item, pure) {
+      function syllableAudioItem(item, pure) {
         const src = packKey !== 'exp' && item.sheet
           ? `../audio/${item.sheet}/${item.key}${pure ? '_pure' : ''}.mp3`
           : '';
-        return window.LabTTS.play({
+        return {
           src,
           text: pure ? item.char : `${item.char}，${item.hint}`,
           lang: 'zh',
-        });
+        };
       }
 
-      function renderSlide() {
+      function playSyllable(item, pure) {
+        return window.LabTTS.play(syllableAudioItem(item, pure));
+      }
+
+      function slideGuideText(item) {
+        return `${item.sm} 准备滑向 ${item.ym}，点一下绿色的滑下去按钮，听听它们碰在一起读什么！`;
+      }
+
+      function slideCollideText(item) {
+        return `${item.sm} 和 ${item.ym} 碰在一起，读作 ${item.py}（${item.char}）！`;
+      }
+
+      function speakSlideState(item) {
+        if (!merged) {
+          const guide = slideGuideText(item);
+          narratorText.textContent = guide;
+          return window.LabTTS.play({ text: guide, lang: 'zh' });
+        }
+        const collide = slideCollideText(item);
+        narratorText.textContent = collide;
+        return window.LabTTS.playSequence([
+          { text: collide, lang: 'zh' },
+          syllableAudioItem(item, false),
+        ]);
+      }
+
+      function renderSlide(autoSpeak) {
         const list = PACKS[packKey];
         const item = list[curIdx % list.length];
+        const isLastInPack = (curIdx % list.length) === list.length - 1;
+
         stagePanel.innerHTML = `
           <div class="slide-stage">
-            <span class="badge badge-pinyin">声母轻短 + 韵母响亮</span>
+            <div class="stage-top-row">
+              <span class="badge badge-pinyin">声母轻短 + 韵母响亮（${(curIdx % list.length) + 1}/${list.length}）</span>
+              <button id="btnSlideGuide" class="btn btn-soft btn-sm" type="button">🔊 听引导</button>
+            </div>
             <div id="lane" class="track-lane ${merged ? 'merged' : ''}">
               <div class="sm-car py">${item.sm}</div>
               <span style="font-size:24px;color:var(--ink-3);font-weight:900;">→</span>
@@ -205,45 +280,114 @@
             <div style="font-size:16px;font-weight:800;color:var(--ink-2);">
               ${merged ? `✨ 拼出来啦：${item.py}（${item.char} · ${item.hint}）` : `准备滑梯：${item.sm} 撞向 ${item.ym}`}
             </div>
+            ${merged ? `
+              <div class="next-step-box" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                <button id="btnNextSlide" class="btn btn-soft btn-sm" type="button">👉 试下一个音节</button>
+                ${isLastInPack ? `<button id="btnToBlind" class="btn btn-pinyin btn-sm" type="button">👂 去小耳朵寻宝闯关</button>` : ''}
+              </div>
+            ` : ''}
           </div>`;
+
         controlPanel.innerHTML = `
           <div style="display:flex;flex-direction:column;gap:10px;">
-            <button id="btnCollide" class="btn btn-pinyin" type="button">▶ 滑下去碰一碰！</button>
+            <button id="btnCollide" class="btn btn-pinyin" type="button" style="font-size:16px;">▶ 滑下去碰一碰！</button>
             <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px;">
               ${list.map((it, i) => `<button class="btn ${i === curIdx ? 'btn-pinyin' : 'btn-soft'} btn-sm py pick-py" data-i="${i}" type="button">${it.py} (${it.char})</button>`).join('')}
             </div>
           </div>`;
+
+        document.getElementById('btnSlideGuide').addEventListener('click', () => {
+          speakSlideState(item);
+        });
+
+        const btnNextSlide = document.getElementById('btnNextSlide');
+        if (btnNextSlide) {
+          btnNextSlide.addEventListener('click', () => {
+            curIdx = (curIdx + 1) % list.length;
+            merged = false;
+            window.LabSound.pop();
+            renderSlide(true);
+          });
+        }
+
+        const btnToBlind = document.getElementById('btnToBlind');
+        if (btnToBlind) {
+          btnToBlind.addEventListener('click', () => {
+            mode = 'blind';
+            merged = false;
+            blindFirstPrompt = true;
+            quizTarget = null;
+            window.LabSound.pop();
+            render();
+          });
+        }
+
         document.getElementById('btnCollide').addEventListener('click', () => {
+          roundId += 1;
+          const myRound = roundId;
           merged = false;
-          renderSlide();
+          renderSlide(false);
           setTimeout(() => {
+            if (mode !== 'slide' || myRound !== roundId) return;
             merged = true;
             window.LabSound.magic();
-            narratorText.textContent = `${item.sm} 和 ${item.ym} 碰在一起，读作 ${item.py}（${item.char}）！`;
-            renderSlide();
-            playSyllable(item, false);
-          }, 120);
+            renderSlide(false);
+            speakSlideState(item);
+          }, 110);
         });
+
         controlPanel.querySelectorAll('.pick-py').forEach((btn) => {
           btn.addEventListener('click', () => {
-            curIdx = Number(btn.dataset.i); merged = false; window.LabSound.pop(); renderSlide();
+            roundId += 1;
+            curIdx = Number(btn.dataset.i);
+            merged = false;
+            window.LabSound.pop();
+            renderSlide(true);
           });
         });
+
+        if (autoSpeak) {
+          speakSlideState(item);
+        }
       }
 
-      function renderBlind() {
-        const list = PACKS[packKey].slice(0, 4);
-        if (!quizTarget || !list.some((x) => x.py === quizTarget.py)) {
-          quizTarget = list[Math.floor(Math.random() * list.length)];
+      function prepareNewBlindRound() {
+        const fullList = PACKS[packKey];
+        const candidates = fullList.filter((x) => !quizTarget || x.py !== quizTarget.py);
+        quizTarget = candidates[Math.floor(Math.random() * candidates.length)] || fullList[0];
+        const distractors = fullList
+          .filter((x) => x.py !== quizTarget.py)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3);
+        blindChoices = [quizTarget, ...distractors].sort(() => Math.random() - 0.5);
+        blindLocked = false;
+      }
+
+      function announceBlindQuestion() {
+        if (!quizTarget) return;
+        const promptText = blindFirstPrompt
+          ? '小耳朵听好啦，听声音点出正确的拼音卡片！'
+          : '听一听，下一个是谁：';
+        blindFirstPrompt = false;
+        narratorText.textContent = promptText;
+        window.LabTTS.playSequence([
+          { text: promptText, lang: 'zh' },
+          syllableAudioItem(quizTarget, true),
+        ]);
+      }
+
+      function renderBlind(autoSpeak) {
+        const fullList = PACKS[packKey];
+        if (!quizTarget || !fullList.some((x) => x.py === quizTarget.py) || !blindChoices.length) {
+          prepareNewBlindRound();
         }
-        const shuffled = [...list].sort(() => Math.random() - 0.5);
         stagePanel.innerHTML = `
           <div class="slide-stage">
             <span class="badge badge-pinyin">无图无字纯听音盲测（已答对 ${quizScore} 题）</span>
-            <p style="font-size:15px;font-weight:800;margin:4px 0;">听一听小喇叭读的是哪一张拼音卡片？</p>
-            <button id="btnListen" class="btn btn-pinyin" type="button" style="min-width:190px;">🔊 听标准音</button>
+            <p style="font-size:15px;font-weight:800;margin:2px 0;">听一听小喇叭读的是哪一张拼音卡片？</p>
+            <button id="btnListen" class="btn btn-pinyin" type="button" style="min-width:210px;font-size:16px;">🔊 再听一遍目标音</button>
             <div class="blind-grid" style="width:100%;max-width:360px;">
-              ${shuffled.map((it) => `<button class="blind-card py squircle" data-py="${it.py}" type="button">${it.py}</button>`).join('')}
+              ${blindChoices.map((it) => `<button class="blind-card py squircle" data-py="${it.py}" type="button">${it.py}</button>`).join('')}
             </div>
           </div>`;
         controlPanel.innerHTML = `
@@ -255,49 +399,107 @@
             <button id="btnNextBlind" class="btn btn-soft" style="width:100%;" type="button">换一个音节 →</button>
           </div>`;
 
-        document.getElementById('btnListen').addEventListener('click', () => playSyllable(quizTarget, true));
-        document.getElementById('btnNextBlind').addEventListener('click', () => {
-          quizTarget = list[Math.floor(Math.random() * list.length)];
-          renderBlind();
+        document.getElementById('btnListen').addEventListener('click', () => {
           playSyllable(quizTarget, true);
         });
+
+        document.getElementById('btnNextBlind').addEventListener('click', () => {
+          roundId += 1;
+          window.LabSound.pop();
+          prepareNewBlindRound();
+          renderBlind(true);
+        });
+
         stagePanel.querySelectorAll('.blind-card').forEach((btn) => {
           btn.addEventListener('click', () => {
-            if (btn.dataset.py === quizTarget.py) {
+            if (blindLocked || !quizTarget) return;
+            const clicked = fullList.find((x) => x.py === btn.dataset.py);
+            if (!clicked) return;
+
+            if (clicked.py === quizTarget.py) {
+              blindLocked = true;
+              roundId += 1;
+              const myRound = roundId;
+              btn.classList.remove('err', 'wrong-shake');
               btn.classList.add('ok');
               quizScore += 1;
-              narratorText.textContent = `太棒了！就是 ${quizTarget.py}（${quizTarget.char}）！`;
+              const praiseText = `太棒了！就是 ${quizTarget.py}（${quizTarget.char}）！`;
+              narratorText.textContent = praiseText;
+
               const goNext = () => {
-                const others = list.filter((x) => x.py !== quizTarget.py);
-                quizTarget = others[Math.floor(Math.random() * others.length)] || list[0];
-                renderBlind();
-                playSyllable(quizTarget, true);
+                if (mode !== 'blind' || myRound !== roundId) return;
+                prepareNewBlindRound();
+                renderBlind(true);
               };
               const willPack = window.LabSound.win({ onClose: goNext });
-              if (!willPack) setTimeout(goNext, 1100);
+              window.LabTTS.play({ text: praiseText, lang: 'zh' }).then(() => {
+                if (!willPack && mode === 'blind' && myRound === roundId) {
+                  setTimeout(goNext, 460);
+                }
+              });
             } else {
-              btn.classList.add('err');
+              // 点错绝不跳题：抖动 + 讲声母/音节对比原理 + 自动重播目标音
               window.LabSound.bounce();
-              narratorText.textContent = `再仔细听一听哦，刚才点的是 ${btn.dataset.py}～`;
-              setTimeout(() => btn.classList.remove('err'), 450);
+              btn.classList.remove('wrong-shake');
+              void btn.offsetWidth;
+              btn.classList.add('err', 'wrong-shake');
+              setTimeout(() => {
+                btn.classList.remove('err', 'wrong-shake');
+              }, 520);
+
+              const wrongText = `不对哦，你刚才点的是 ${clicked.py}（${clicked.char}），声母是 ${clicked.sm}；再仔细听听我们要找的音，再选一次吧！`;
+              narratorText.textContent = wrongText;
+              window.LabTTS.playSequence([
+                { text: wrongText, lang: 'zh' },
+                syllableAudioItem(quizTarget, true),
+              ]);
             }
           });
         });
+
+        if (autoSpeak) {
+          announceBlindQuestion();
+        }
       }
 
       function render() {
+        roundId += 1;
         document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
         document.querySelectorAll('[data-pack]').forEach((b) => b.classList.toggle('active', b.dataset.pack === packKey));
-        if (mode === 'slide') renderSlide();
-        else { renderBlind(); playSyllable(quizTarget, true); }
+        if (mode === 'slide') {
+          renderSlide(true);
+        } else {
+          renderBlind(true);
+        }
       }
 
       document.querySelectorAll('[data-mode]').forEach((b) => {
-        b.addEventListener('click', () => { mode = b.dataset.mode; merged = false; window.LabSound.pop(); render(); });
+        b.addEventListener('click', () => {
+          mode = b.dataset.mode;
+          merged = false;
+          if (mode === 'blind') {
+            blindFirstPrompt = true;
+            quizTarget = null;
+            blindChoices = [];
+          }
+          window.LabSound.pop();
+          render();
+        });
       });
+
       document.querySelectorAll('[data-pack]').forEach((b) => {
-        b.addEventListener('click', () => { packKey = b.dataset.pack; curIdx = 0; merged = false; quizTarget = null; window.LabSound.pop(); render(); });
+        b.addEventListener('click', () => {
+          packKey = b.dataset.pack;
+          curIdx = 0;
+          merged = false;
+          quizTarget = null;
+          blindChoices = [];
+          blindFirstPrompt = true;
+          window.LabSound.pop();
+          render();
+        });
       });
+
       render();
     })();
   </script>

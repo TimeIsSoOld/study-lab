@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>作业同步复看台 · 虞云书思维实验室</title>
-  <link rel="stylesheet" href="assets/style.css?v=20261229f" />
-  <link rel="stylesheet" href="assets/holo_cards.css?v=20261229g" />
-  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261229h" />
-  <link rel="stylesheet" href="assets/pack_opening.css?v=20261229g" />
+  <link rel="stylesheet" href="assets/style.css?v=20261230a" />
+  <link rel="stylesheet" href="assets/holo_cards.css?v=20261230a" />
+  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261230a" />
+  <link rel="stylesheet" href="assets/pack_opening.css?v=20261230a" />
   <style>
     .sheet-switcher {
       display: flex;
@@ -71,8 +71,19 @@
     }
     .py-tile:active { transform: translateY(2.5px); box-shadow: 0 1px 0 rgba(15, 139, 141, 0.14); }
     .py-tile.playing { border-color: var(--pinyin); background: var(--pinyin-soft); box-shadow: 0 4px 0 var(--pinyin-lip); }
-    .py-tile.correct { border-color: var(--hanzi); background: var(--hanzi-soft); }
-    .py-tile.wrong { border-color: var(--danger); background: var(--danger-soft); animation: shake 0.3s; }
+    .py-tile.correct {
+      border-color: var(--hanzi);
+      background: var(--hanzi-soft);
+      box-shadow: 0 0 0 4px rgba(57, 129, 87, 0.18), var(--shadow-sm);
+    }
+    .py-tile.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      box-shadow: 0 0 0 3px rgba(214, 69, 69, 0.16);
+    }
+    .wrong-shake {
+      animation: wrongShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
     .py-big { font-size: 36px; font-weight: 700; color: var(--ink); line-height: 1.15; }
     .py-parts { font-size: 14px; color: var(--pinyin); font-weight: 700; margin-top: 4px; }
     .py-hint { font-size: 14px; color: var(--ink-2); margin-top: 8px; font-weight: 700; }
@@ -272,10 +283,58 @@
     .oral-tile:hover { border-color: var(--math); background: var(--math-soft); }
     .oral-expr { font-size: 21px; font-weight: 900; }
 
-    @keyframes shake {
+    /* 应用题点读卡片 */
+    .wp-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-warm);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 13px 15px;
+      cursor: pointer;
+      transition: transform 0.15s var(--ease), border-color 0.15s var(--ease), background 0.15s var(--ease), box-shadow 0.15s var(--ease);
+    }
+    .wp-card:hover {
+      border-color: var(--math-border);
+      background: #FFFDF8;
+    }
+    .wp-card:active {
+      transform: scale(0.99);
+    }
+    .wp-card.playing {
+      border-color: var(--math);
+      background: var(--math-soft);
+      box-shadow: 0 0 0 3px rgba(224, 99, 45, 0.14);
+    }
+    .wp-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .wp-text {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .wp-hint {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      margin-top: 4px;
+    }
+    .wp-listen-btn {
+      flex-shrink: 0;
+    }
+
+    @keyframes wrongShake {
       0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
+      18% { transform: translateX(-9px) rotate(-1.5deg); }
+      36% { transform: translateX(8px) rotate(1.5deg); }
+      54% { transform: translateX(-6px); }
+      72% { transform: translateX(5px); }
+      88% { transform: translateX(-2px); }
     }
   </style>
 </head>
@@ -314,14 +373,14 @@
     <section id="sec-math" class="panel-section"></section>
   </main>
 
-  <script src="assets/ssr_fx_registry.js?v=20261229h"></script>
-  <script src="assets/cards_data.js?v=20261229h"></script>
-  <script src="assets/holo_engine.js?v=20261229f"></script>
-  <script src="assets/ssr_fx_canvas.js?v=20261229h"></script>
-  <script src="assets/sound.js?v=20261229f"></script>
-  <script src="data/narration_manifest.js?v=20261229d"></script>
-  <script src="assets/tts_player.js?v=20261229d"></script>
-  <script src="assets/pinyin_helper.js?v=20261229d"></script>
+  <script src="assets/ssr_fx_registry.js?v=20261230a"></script>
+  <script src="assets/cards_data.js?v=20261230a"></script>
+  <script src="assets/holo_engine.js?v=20261230a"></script>
+  <script src="assets/ssr_fx_canvas.js?v=20261230a"></script>
+  <script src="assets/sound.js?v=20261230a"></script>
+  <script src="data/narration_manifest.js?v=20261230a"></script>
+  <script src="assets/tts_player.js?v=20261230a"></script>
+  <script src="assets/pinyin_helper.js?v=20261230a"></script>
   <script src="data/sheets/index.js"></script>
   <script>
     (function () {
@@ -418,6 +477,8 @@
         if (!cards.length) return;
         let blind = false;
         let quizTarget = null;
+        let quizLocked = false;
+        let quizRoundId = 0;
 
         sec.innerHTML = `
           <div class="card">
@@ -446,6 +507,14 @@
         const quizMsg = sec.querySelector('#pyQuizMsg');
         const btnReplay = sec.querySelector('#btnPyReplay');
 
+        function targetPureAudioItem() {
+          return {
+            src: audioPath(data.id, quizTarget.id + '_pure'),
+            text: quizTarget.char,
+            lang: 'zh',
+          };
+        }
+
         function drawCards(list) {
           grid.classList.toggle('blind-mode', blind);
           grid.innerHTML = list.map((c) => `
@@ -468,43 +537,76 @@
                   lang: 'zh',
                   onEnd: () => tile.classList.remove('playing'),
                 });
-              } else if (quizTarget) {
+              } else if (quizTarget && !quizLocked) {
                 if (card.id === quizTarget.id) {
+                  quizLocked = true;
+                  quizRoundId += 1;
+                  const myRound = quizRoundId;
+                  tile.classList.remove('wrong', 'wrong-shake');
                   tile.classList.add('correct');
-                  quizMsg.textContent = `太棒了！就是 ${card.py}（${card.char}）！点下面听下一个~`;
-                  const willPack = window.LabSound.win({ onClose: () => nextQuiz() });
-                  if (!willPack) setTimeout(() => nextQuiz(), 1100);
+                  const okText = `太棒了！就是 ${card.py}（${card.char}）！`;
+                  quizMsg.textContent = okText;
+
+                  const goNext = () => {
+                    if (!blind || myRound !== quizRoundId) return;
+                    nextQuiz(false);
+                  };
+                  const willPack = window.LabSound.win({ onClose: goNext });
+                  window.LabTTS.play({ text: okText, lang: 'zh' }).then(() => {
+                    if (!willPack && blind && myRound === quizRoundId) {
+                      setTimeout(goNext, 480);
+                    }
+                  });
                 } else {
-                  tile.classList.add('wrong');
+                  // 点错绝不跳题：卡片抖动 + 小女孩提示语音 + 自动重播目标纯音
                   window.LabSound.bounce();
-                  quizMsg.textContent = `再仔细听听哦，你点的是 ${card.py}，不是目标音~`;
-                  setTimeout(() => tile.classList.remove('wrong'), 500);
+                  tile.classList.remove('wrong-shake');
+                  void tile.offsetWidth;
+                  tile.classList.add('wrong', 'wrong-shake');
+                  setTimeout(() => tile.classList.remove('wrong', 'wrong-shake'), 520);
+
+                  const errText = `再仔细听听哦，你点的是 ${card.py}，我们再听一遍目标音，再选一次吧！`;
+                  quizMsg.textContent = errText;
+                  window.LabTTS.playSequence([
+                    { text: errText, lang: 'zh' },
+                    targetPureAudioItem(),
+                  ]);
                 }
               }
             });
           });
         }
 
-        function nextQuiz() {
-          grid.querySelectorAll('.py-tile').forEach((t) => t.classList.remove('correct', 'wrong'));
+        function nextQuiz(isFirst) {
+          quizLocked = false;
+          grid.querySelectorAll('.py-tile').forEach((t) => t.classList.remove('correct', 'wrong', 'wrong-shake'));
           const pool = cards.filter((c) => !quizTarget || c.id !== quizTarget.id);
           quizTarget = pool[Math.floor(Math.random() * pool.length)] || cards[0];
-          quizMsg.textContent = '小耳朵听好啦，点出听到的拼音卡片！';
-          window.LabTTS.play({ src: audioPath(data.id, quizTarget.id + '_pure'), text: quizTarget.char, lang: 'zh' });
+          const promptText = isFirst
+            ? '小耳朵听好啦，点出听到的拼音卡片！'
+            : '听一听，下一个是谁：';
+          quizMsg.textContent = promptText;
+          window.LabTTS.playSequence([
+            { text: promptText, lang: 'zh' },
+            targetPureAudioItem(),
+          ]);
         }
 
         btnReplay.addEventListener('click', () => {
-          if (quizTarget) window.LabTTS.play({ src: audioPath(data.id, quizTarget.id + '_pure'), text: quizTarget.char, lang: 'zh' });
+          if (quizTarget) window.LabTTS.play(targetPureAudioItem());
         });
 
         btnBlind.addEventListener('click', () => {
           blind = !blind;
+          quizRoundId += 1;
+          quizLocked = false;
           window.LabSound.pop();
           btnBlind.textContent = blind ? '✅ 退出盲测（显示汉字）' : '👁️ 一键去图盲测';
           quizBar.style.display = blind ? 'flex' : 'none';
           const list = blind ? [...cards].sort(() => Math.random() - 0.5) : cards;
           drawCards(list);
-          if (blind) nextQuiz();
+          if (blind) nextQuiz(true);
+          else window.LabTTS.stop();
         });
 
         drawCards(cards);
@@ -862,17 +964,48 @@
               </div>
             ` : ''}
             ${m.wordProblems && m.wordProblems.length ? `
-              <div style="margin-top:16px;font-size:14.5px;font-weight:800;">本张语数联动应用题：</div>
-              <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
-                ${m.wordProblems.map((wp) => `
-                  <div style="background:var(--surface-warm);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.6;">
-                    ${wp.text}
+              <div style="margin-top:16px;font-size:14.5px;font-weight:800;">本张语数联动应用题（点卡片或「🔊 听题」听小女孩读题）：</div>
+              <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+                ${m.wordProblems.map((wp, idx) => `
+                  <div class="wp-card squircle" data-wp-idx="${idx}" role="button" tabindex="0">
+                    <div class="wp-body">
+                      <div class="wp-text">${wp.text}</div>
+                      ${wp.hint ? `<div class="wp-hint" data-speak-ignore="1">💡 ${wp.hint}</div>` : ''}
+                    </div>
+                    <button class="btn btn-primary btn-sm wp-listen-btn" type="button" data-speak-ignore="1">🔊 听题</button>
                   </div>
                 `).join('')}
               </div>
             ` : ''}
           </div>
         `;
+
+        if (m.wordProblems && m.wordProblems.length) {
+          sec.querySelectorAll('.wp-card').forEach((cardEl) => {
+            const idx = Number(cardEl.dataset.wpIdx);
+            const wp = m.wordProblems[idx];
+            if (!wp || !wp.text) return;
+            const speakWp = (e) => {
+              if (e) e.stopPropagation();
+              sec.querySelectorAll('.wp-card').forEach((c) => c.classList.remove('playing'));
+              cardEl.classList.add('playing');
+              window.LabTTS.play({
+                text: wp.text,
+                lang: 'zh',
+                onEnd: () => cardEl.classList.remove('playing'),
+              });
+            };
+            cardEl.addEventListener('click', speakWp);
+            cardEl.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                speakWp(e);
+              }
+            });
+            const btn = cardEl.querySelector('.wp-listen-btn');
+            if (btn) btn.addEventListener('click', speakWp);
+          });
+        }
       }
     })();
   </script>

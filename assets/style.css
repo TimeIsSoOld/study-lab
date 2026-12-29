@@ -542,7 +542,18 @@ select.icon-pill {
   padding: 20px;
 }
 
-.modal-backdrop.open { display: flex; }
+.modal-backdrop.open {
+  display: flex;
+  visibility: visible;
+}
+
+.modal-backdrop:not(.open),
+.modal-backdrop:not(.open) * {
+  pointer-events: none !important;
+}
+.modal-backdrop:not(.open) {
+  visibility: hidden !important;
+}
 
 .modal-card {
   width: 100%;
@@ -630,8 +641,18 @@ select.icon-pill {
 }
 
 .gr-overlay.open {
+  visibility: visible;
   opacity: 1;
   pointer-events: auto;
+}
+
+.gr-overlay:not(.open),
+.gr-overlay:not(.open) * {
+  pointer-events: none !important;
+}
+.gr-overlay:not(.open) {
+  visibility: hidden !important;
+  opacity: 0 !important;
 }
 
 .gr-ambient {
@@ -932,13 +953,14 @@ select.icon-pill {
 }
 
 .gr-pack-tilt {
+  --tear-w: var(--gr-card-w, 288px);
   position: relative;
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
   transform: rotateX(var(--prx, 0deg)) rotateY(var(--pry, 0deg)) scale(var(--psc, 1));
   transition: transform 0.28s var(--ease);
-  filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.72));
+  will-change: transform;
 }
 .gr-pack-tilt.tracking { transition: none; }
 
@@ -949,24 +971,32 @@ select.icon-pill {
   top: 46px;
   bottom: 36px;
   z-index: 21;
-  border-radius: 3px;
+  border-radius: 4px;
   background: linear-gradient(180deg, #0E0D14 0%, #1C1A24 45%, #0D0C12 100%);
   box-shadow: inset 0 12px 24px rgba(0, 0, 0, 0.9);
   overflow: hidden;
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.22s ease;
 }
 .gr-pack-cavity.visible { opacity: 1; }
 
 .gr-pack-inner-glow {
   position: absolute;
   left: 0;
-  top: -6px;
-  height: 54px;
-  width: calc(var(--tear, 0) * 100%);
-  background: linear-gradient(180deg, #FFFFFF 0%, var(--gr-aura-color) 32%, transparent 100%);
-  filter: blur(10px);
-  opacity: calc(var(--tear, 0) * 0.95);
+  top: -8px;
+  height: 62px;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--tear, 0));
+  background: radial-gradient(
+    ellipse 95% 90% at 50% 8%,
+    #FFFFFF 0%,
+    var(--gr-aura-color) 36%,
+    rgba(253, 224, 71, 0.18) 68%,
+    transparent 100%
+  );
+  opacity: calc(var(--tear, 0) * 0.96);
+  will-change: transform, opacity;
   pointer-events: none;
 }
 
@@ -990,7 +1020,7 @@ select.icon-pill {
   z-index: 26;
   pointer-events: none;
   transform-style: preserve-3d;
-  transition: transform 0.95s cubic-bezier(0.28, 0.08, 0.22, 1), opacity 0.72s ease;
+  transition: transform 0.92s cubic-bezier(0.28, 0.08, 0.22, 1), opacity 0.68s ease;
 }
 .gr-pack-front-shell.drop-away {
   transform: translateY(195px) rotateZ(-4deg) scale(0.88);
@@ -1006,6 +1036,8 @@ select.icon-pill {
   overflow: hidden;
   background: var(--pack-grad, linear-gradient(148deg, #FB923C 0%, #EA580C 50%, #9A3412 100%));
   box-shadow:
+    0 26px 46px rgba(0, 0, 0, 0.72),
+    0 10px 22px rgba(0, 0, 0, 0.48),
     inset 22px 0 32px -12px rgba(0, 0, 0, 0.56),
     inset -22px 0 32px -12px rgba(0, 0, 0, 0.56),
     inset 0 2px 5px rgba(255, 255, 255, 0.35),
@@ -1151,27 +1183,37 @@ select.icon-pill {
   );
 }
 
-/* 可逐寸渐进撕开的顶部锯齿封口 */
+/* 可逐寸渐进撕开的顶部锯齿封口（100% GPU 合成层 clip-path + transform，零重排零变形） */
 .gr-tear-zone {
   position: absolute;
   left: -14px;
   right: -14px;
-  top: -12px;
-  height: 76px;
+  top: -16px;
+  height: 86px;
   z-index: 34;
   cursor: grab;
   pointer-events: auto;
   touch-action: none;
+  -webkit-tap-highlight-color: transparent;
 }
 .gr-tear-zone:active { cursor: grabbing; }
-.gr-tear-zone.locked { pointer-events: none; }
+.gr-tear-zone.locked,
+.gr-tear-zone.locked * { pointer-events: none !important; }
 
 .gr-flap-intact {
   position: absolute;
   left: 14px;
   right: 14px;
-  top: 12px;
+  top: 16px;
   height: 47px;
+  clip-path: inset(0 0 0 calc(var(--tear, 0) * 100%));
+  will-change: clip-path;
+  pointer-events: none;
+}
+
+.gr-flap-intact-inner {
+  position: absolute;
+  inset: 0;
   background:
     repeating-linear-gradient(
       90deg,
@@ -1187,66 +1229,73 @@ select.icon-pill {
     31.5% 0%, 35% 18%, 38.5% 0%, 42% 18%, 45.5% 0%, 49% 18%, 52.5% 0%, 56% 18%, 59.5% 0%, 63% 18%,
     66.5% 0%, 70% 18%, 73.5% 0%, 77% 18%, 80.5% 0%, 84% 18%, 87.5% 0%, 91% 18%, 94.5% 0%, 98% 18%, 100% 0%, 100% 100%
   );
-  mask-image: linear-gradient(90deg, transparent 0%, transparent calc(var(--tear, 0) * 100%), #000 calc(var(--tear, 0) * 100%));
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent calc(var(--tear, 0) * 100%), #000 calc(var(--tear, 0) * 100%));
   display: flex;
   align-items: flex-end;
   justify-content: center;
   padding-bottom: 8px;
-  border-bottom: 1.5px dashed rgba(255, 255, 255, 0.78);
+  border-bottom: 1.5px dashed rgba(255, 255, 255, 0.82);
 }
+
 .gr-flap-guide-text {
   font-size: 10.5px;
   font-weight: 800;
-  color: rgba(255, 255, 255, 0.94);
-  letter-spacing: 0.1em;
-  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
-  opacity: calc(1 - var(--tear, 0) * 2.2);
+  color: rgba(255, 255, 255, 0.96);
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.68);
+  opacity: calc(1 - var(--tear, 0) * 1.85);
 }
 
 .gr-flap-peel-wrap {
   position: absolute;
   left: 14px;
-  top: 12px;
-  width: calc(100% - 28px);
+  right: 14px;
+  top: 16px;
   height: 47px;
   pointer-events: none;
   transform-origin: left bottom;
   will-change: transform, opacity;
 }
+
 .gr-flap-peel-piece {
   position: absolute;
-  left: 0;
-  top: 0;
+  inset: 0;
+  width: 100%;
   height: 100%;
-  width: calc(var(--tear, 0) * 100%);
-  overflow: hidden;
-  border-radius: 2px 3px 0 0;
-  transform-origin: right bottom;
+  transform-origin: left bottom;
+  clip-path: inset(0 calc((1 - var(--tear, 0)) * 100%) 0 0);
   transform:
-    translateY(calc(var(--tear, 0) * -10px))
-    rotateZ(calc(var(--tear, 0) * 28deg))
-    skewX(calc(var(--tear, 0) * 12deg));
+    translate3d(0, calc(var(--tear, 0) * -15px), 2px)
+    rotateZ(calc(var(--tear, 0) * 3.4deg));
+  opacity: 0;
+  will-change: transform, clip-path, opacity;
+}
+.gr-flap-peel-piece.active { opacity: 1; }
+
+.gr-flap-peel-foil {
+  position: absolute;
+  inset: 0;
   background:
     repeating-linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.42) 0px,
-      rgba(255, 255, 255, 0.42) 2px,
-      rgba(120, 126, 142, 0.35) 2px,
-      rgba(120, 126, 142, 0.35) 5px
+      rgba(255, 255, 255, 0.56) 0px,
+      rgba(255, 255, 255, 0.56) 2px,
+      rgba(100, 116, 139, 0.34) 2px,
+      rgba(100, 116, 139, 0.34) 5px
     ),
-    linear-gradient(180deg, #E2E8F0 0%, #94A3B8 55%, #475569 100%);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55), inset 0 -2px 4px rgba(255, 255, 255, 0.65);
+    linear-gradient(175deg, #F8FAFC 0%, #E2E8F0 24%, #FFFFFF 46%, #94A3B8 72%, #475569 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.92),
+    inset 0 -3px 6px rgba(30, 41, 59, 0.58);
   clip-path: polygon(
-    0% 100%, 0% 18%, 6% 0%, 12% 18%, 18% 0%, 24% 18%, 30% 0%, 36% 18%, 42% 0%, 48% 18%,
-    54% 0%, 60% 18%, 66% 0%, 72% 18%, 78% 0%, 84% 18%, 90% 0%, 96% 18%, 100% 0%, 100% 100%
+    0% 100%, 0% 18%, 3.5% 0%, 7% 18%, 10.5% 0%, 14% 18%, 17.5% 0%, 21% 18%, 24.5% 0%, 28% 18%,
+    31.5% 0%, 35% 18%, 38.5% 0%, 42% 18%, 45.5% 0%, 49% 18%, 52.5% 0%, 56% 18%, 59.5% 0%, 63% 18%,
+    66.5% 0%, 70% 18%, 73.5% 0%, 77% 18%, 80.5% 0%, 84% 18%, 87.5% 0%, 91% 18%, 94.5% 0%, 98% 18%, 100% 0%, 100% 100%
   );
-  opacity: 0;
 }
-.gr-flap-peel-piece.active { opacity: 1; }
+
 .gr-flap-peel-wrap.fly-off {
-  transition: transform 0.92s cubic-bezier(0.22, 0.85, 0.28, 1), opacity 0.68s ease 0.24s;
-  transform: translate(118px, -110px) rotate(42deg) scale(0.84);
+  transition: transform 0.88s cubic-bezier(0.22, 0.85, 0.28, 1), opacity 0.64s ease 0.2s;
+  transform: translate3d(122px, -112px, 0) rotateZ(38deg) scale(0.84);
   opacity: 0;
 }
 
@@ -1254,47 +1303,72 @@ select.icon-pill {
   position: absolute;
   left: 14px;
   right: 14px;
-  top: 57px;
+  top: 61px;
   height: 4px;
   pointer-events: none;
 }
+
 .gr-tear-seam-glow {
   position: absolute;
   left: 0;
   top: -1px;
   height: 5px;
-  width: calc(var(--tear, 0) * 100%);
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--tear, 0));
   border-radius: 999px;
   background: linear-gradient(90deg, #F472B6 0%, #FDE047 52%, #FFFFFF 100%);
-  box-shadow: 0 0 14px #FDE047, 0 0 28px var(--gr-aura-color);
+  box-shadow: 0 0 14px #FDE047, 0 0 26px var(--gr-aura-color);
+  opacity: calc(0.15 + var(--tear, 0) * 0.85);
+  will-change: transform, opacity;
 }
+
 .gr-tear-knob {
   position: absolute;
-  left: calc(var(--tear, 0) * 100%);
+  left: 0;
   top: 50%;
-  width: 28px;
-  height: 28px;
-  margin-left: -14px;
-  margin-top: -14px;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  transform: translate3d(calc(var(--tear, 0) * var(--tear-w, var(--gr-card-w, 288px))), -50%, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+  transition: opacity 0.2s ease;
+}
+
+.gr-tear-knob-core {
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #FEF08A 55%, #F59E0B 100%);
-  border: 2px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 0 18px rgba(253, 224, 71, 0.88), 0 4px 12px rgba(0, 0, 0, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 0 18px rgba(253, 224, 71, 0.9), 0 4px 12px rgba(0, 0, 0, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
   color: #5C2D05;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 900;
-  transition: opacity 0.22s ease, transform 0.2s var(--spring);
+  transition: transform 0.18s var(--spring);
 }
-.gr-tear-knob.idle-pulse { animation: grKnobNudge 2.1s ease-in-out infinite; }
+
+.gr-tear-zone:active .gr-tear-knob-core {
+  transform: scale(1.12);
+}
+
+.gr-tear-knob.idle-pulse .gr-tear-knob-core {
+  animation: grKnobNudge 2.1s ease-in-out infinite;
+}
 @keyframes grKnobNudge {
-  0%, 100% { transform: translateX(0) scale(1); }
-  40% { transform: translateX(12px) scale(1.1); }
-  70% { transform: translateX(4px) scale(1.02); }
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  40% { transform: translate3d(10px, 0, 0) scale(1.1); }
+  70% { transform: translate3d(3px, 0, 0) scale(1.02); }
 }
-.gr-tear-knob.hidden { opacity: 0; transform: scale(0.4); }
+.gr-tear-knob.hidden {
+  opacity: 0;
+}
 
 /* ============================================================================
  * 2. 统一精装实体卡胚（卡背 ↔ 卡面共框同材质，单段 3D 连续翻面 + 90° 侧边闪光）

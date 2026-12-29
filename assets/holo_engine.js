@@ -41,44 +41,123 @@
     return false;
   }
 
-  // ---------- 核心变量写入：严格仅写 CSS Custom Properties ----------
+  // ---------- 元素级状态缓存：阈值短路静止帧无意义样式写入 + 指针/陀螺仪无跳变平滑交接 ----------
+  var elStateMap = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+  var EPS_NORM = 0.0014;
+  var EPS_SCALE = 0.001;
+
+  function getElState(el) {
+    if (!elStateMap) {
+      return { nx: NaN, ny: NaN, sc: NaN, isSSR: null, reduced: false, props: {}, gx: 0, gy: 0, gyroSynced: false, glideRaf: 0 };
+    }
+    var st = elStateMap.get(el);
+    if (!st) {
+      st = {
+        nx: NaN,
+        ny: NaN,
+        sc: NaN,
+        isSSR: null,
+        reduced: false,
+        props: {},
+        gx: 0,
+        gy: 0,
+        gyroSynced: false,
+        glideRaf: 0,
+      };
+      elStateMap.set(el, st);
+    }
+    return st;
+  }
+
+  function cancelRestGlide(st) {
+    if (st && st.glideRaf && typeof window !== 'undefined') {
+      window.cancelAnimationFrame(st.glideRaf);
+      st.glideRaf = 0;
+    }
+  }
+
+  function setPropIfChanged(style, cache, key, val) {
+    if (cache[key] === val) return;
+    cache[key] = val;
+    style.setProperty(key, val);
+  }
+
+  // ---------- 核心变量写入：严格仅写 CSS Custom Properties（带极轻量阈值短路） ----------
   function applyVars(el, nx, ny, opts) {
     if (!el || !el.style) return;
     if (el.classList && el.classList.contains('is-3d-active')) return;
 
     var o = opts || {};
-    var isSSR = isSsrElement(el, o);
+    if (!o._fromGlide) {
+      var stPre = elStateMap ? elStateMap.get(el) : null;
+      if (stPre && stPre.glideRaf) cancelRestGlide(stPre);
+    }
 
-    // 无障碍减弱动态模式：零倾角零位移，保留清晰静态全息光泽
+    var isSSR = isSsrElement(el, o);
+    var st = getElState(el);
+    var props = st.props;
+
+    // 无障碍减弱动态模式：零倾角零位移，保留清晰静态全息光泽（仅首次写入，后续零脏标记）
     if (prefersReducedMotion()) {
+      if (st.reduced && st.isSSR === isSSR && !o.force) return;
+      st.reduced = true;
+      st.isSSR = isSSR;
+      st.nx = 0;
+      st.ny = 0;
+      st.sc = 1;
       var staticPfc = 0.36;
       var staticHolo = Math.min(1, (isSSR ? 0.34 : 0.22) + staticPfc * 0.72);
       var staticGlare = Math.min(1, 0.16 + staticPfc * 0.78);
       var s = el.style;
-      s.setProperty('--mx', '36.00%');
-      s.setProperty('--my', '28.00%');
-      s.setProperty('--pointer-from-left', '0.3600');
-      s.setProperty('--pointer-from-top', '0.2800');
-      s.setProperty('--pointer-from-center', staticPfc.toFixed(4));
-      s.setProperty('--rx', '0.00deg');
-      s.setProperty('--ry', '0.00deg');
-      s.setProperty('--bgx', '38.00%');
-      s.setProperty('--bgy', '36.00%');
-      s.setProperty('--foil-x', '62.00%');
-      s.setProperty('--foil-y', '64.00%');
-      s.setProperty('--px', '0.00px');
-      s.setProperty('--py', '0.00px');
-      s.setProperty('--hue', '-16deg');
-      s.setProperty('--holo-op', staticHolo.toFixed(3));
-      s.setProperty('--glare-op', staticGlare.toFixed(3));
-      s.setProperty('--shx', '0px');
-      s.setProperty('--shy', '0px');
-      s.setProperty('--sc', '1');
+      setPropIfChanged(s, props, '--mx', '36.00%');
+      setPropIfChanged(s, props, '--my', '28.00%');
+      setPropIfChanged(s, props, '--pointer-from-left', '0.3600');
+      setPropIfChanged(s, props, '--pointer-from-top', '0.2800');
+      setPropIfChanged(s, props, '--pointer-from-center', staticPfc.toFixed(4));
+      setPropIfChanged(s, props, '--rx', '0.00deg');
+      setPropIfChanged(s, props, '--ry', '0.00deg');
+      setPropIfChanged(s, props, '--bgx', '38.00%');
+      setPropIfChanged(s, props, '--bgy', '36.00%');
+      setPropIfChanged(s, props, '--foil-x', '62.00%');
+      setPropIfChanged(s, props, '--foil-y', '64.00%');
+      setPropIfChanged(s, props, '--px', '0.00px');
+      setPropIfChanged(s, props, '--py', '0.00px');
+      setPropIfChanged(s, props, '--hue', '-16deg');
+      setPropIfChanged(s, props, '--holo-op', staticHolo.toFixed(3));
+      setPropIfChanged(s, props, '--glare-op', staticGlare.toFixed(3));
+      setPropIfChanged(s, props, '--shx', '0px');
+      setPropIfChanged(s, props, '--shy', '0px');
+      setPropIfChanged(s, props, '--sc', '1');
       return;
     }
 
     var cx = clamp(nx, -1, 1);
     var cy = clamp(ny, -1, 1);
+    var sc = o.scale != null ? clamp(Number(o.scale), 0.9, 1.08) : 1;
+
+    // 极轻量阈值短路：静止或极微弱传感器底噪时不触发任何 DOM style 脏标记
+    if (
+      !st.reduced &&
+      !o.force &&
+      st.isSSR === isSSR &&
+      Math.abs(cx - st.nx) < EPS_NORM &&
+      Math.abs(cy - st.ny) < EPS_NORM &&
+      Math.abs(sc - st.sc) < EPS_SCALE
+    ) {
+      return;
+    }
+
+    st.reduced = false;
+    st.isSSR = isSSR;
+    st.nx = cx;
+    st.ny = cy;
+    st.sc = sc;
+    if (!o._fromGyro) {
+      // 指针/外部摇摆驱动期间同步该元素的陀螺仪交接锚点，切回陀螺仪时零跳变过渡
+      st.gx = cx;
+      st.gy = cy;
+      st.gyroSynced = true;
+    }
 
     var mx = clamp((cx + 1) * 0.5, 0, 1);
     var my = clamp((cy + 1) * 0.5, 0, 1);
@@ -102,33 +181,70 @@
 
     var shx = Math.round(-cx * 14);
     var shy = Math.round(-cy * 9);
-    var sc = o.scale != null ? clamp(Number(o.scale), 0.9, 1.08) : 1;
 
     var style = el.style;
-    style.setProperty('--mx', (mx * 100).toFixed(2) + '%');
-    style.setProperty('--my', (my * 100).toFixed(2) + '%');
-    style.setProperty('--pointer-from-left', mx.toFixed(4));
-    style.setProperty('--pointer-from-top', my.toFixed(4));
-    style.setProperty('--pointer-from-center', pointerFromCenter.toFixed(4));
-    style.setProperty('--rx', rx.toFixed(2) + 'deg');
-    style.setProperty('--ry', ry.toFixed(2) + 'deg');
-    style.setProperty('--bgx', bgx.toFixed(2) + '%');
-    style.setProperty('--bgy', bgy.toFixed(2) + '%');
-    style.setProperty('--foil-x', foilX.toFixed(2) + '%');
-    style.setProperty('--foil-y', foilY.toFixed(2) + '%');
-    style.setProperty('--px', px.toFixed(2) + 'px');
-    style.setProperty('--py', py.toFixed(2) + 'px');
-    style.setProperty('--hue', hue + 'deg');
-    style.setProperty('--holo-op', holoOp.toFixed(3));
-    style.setProperty('--glare-op', glareOp.toFixed(3));
-    style.setProperty('--shx', shx + 'px');
-    style.setProperty('--shy', shy + 'px');
-    style.setProperty('--sc', String(sc));
+    setPropIfChanged(style, props, '--mx', (mx * 100).toFixed(2) + '%');
+    setPropIfChanged(style, props, '--my', (my * 100).toFixed(2) + '%');
+    setPropIfChanged(style, props, '--pointer-from-left', mx.toFixed(4));
+    setPropIfChanged(style, props, '--pointer-from-top', my.toFixed(4));
+    setPropIfChanged(style, props, '--pointer-from-center', pointerFromCenter.toFixed(4));
+    setPropIfChanged(style, props, '--rx', rx.toFixed(2) + 'deg');
+    setPropIfChanged(style, props, '--ry', ry.toFixed(2) + 'deg');
+    setPropIfChanged(style, props, '--bgx', bgx.toFixed(2) + '%');
+    setPropIfChanged(style, props, '--bgy', bgy.toFixed(2) + '%');
+    setPropIfChanged(style, props, '--foil-x', foilX.toFixed(2) + '%');
+    setPropIfChanged(style, props, '--foil-y', foilY.toFixed(2) + '%');
+    setPropIfChanged(style, props, '--px', px.toFixed(2) + 'px');
+    setPropIfChanged(style, props, '--py', py.toFixed(2) + 'px');
+    setPropIfChanged(style, props, '--hue', hue + 'deg');
+    setPropIfChanged(style, props, '--holo-op', holoOp.toFixed(3));
+    setPropIfChanged(style, props, '--glare-op', glareOp.toFixed(3));
+    setPropIfChanged(style, props, '--shx', shx + 'px');
+    setPropIfChanged(style, props, '--shy', shy + 'px');
+    setPropIfChanged(style, props, '--sc', String(sc));
   }
 
   function resetVars(el, defaultNx, defaultNy) {
     if (!el) return;
     applyVars(el, defaultNx || 0, defaultNy || 0, { scale: 1 });
+  }
+
+  // 松手或指针离开且陀螺仪未开启时，平滑阻尼归位，消除闪卡光栅瞬间跳变
+  function glideToRest(el, targetRestNx, targetRestNy, rarity) {
+    if (!el || typeof window === 'undefined' || prefersReducedMotion()) {
+      resetVars(el, targetRestNx, targetRestNy);
+      return;
+    }
+    var st = getElState(el);
+    cancelRestGlide(st);
+    var destX = targetRestNx || 0;
+    var destY = targetRestNy || 0;
+    var curX = Number.isFinite(st.nx) ? st.nx : destX;
+    var curY = Number.isFinite(st.ny) ? st.ny : destY;
+    var curSc = Number.isFinite(st.sc) ? st.sc : 1;
+
+    function step() {
+      if (!el.isConnected || activeDraggingEls.has(el) || gyroActive) {
+        st.glideRaf = 0;
+        return;
+      }
+      curX += (destX - curX) * 0.18;
+      curY += (destY - curY) * 0.18;
+      curSc += (1 - curSc) * 0.22;
+      if (
+        Math.abs(destX - curX) < 0.003 &&
+        Math.abs(destY - curY) < 0.003 &&
+        Math.abs(1 - curSc) < 0.002
+      ) {
+        st.glideRaf = 0;
+        applyVars(el, destX, destY, { scale: 1, rarity: rarity, _fromGlide: true });
+        return;
+      }
+      applyVars(el, curX, curY, { scale: curSc, rarity: rarity, _fromGlide: true });
+      st.glideRaf = window.requestAnimationFrame(step);
+    }
+
+    st.glideRaf = window.requestAnimationFrame(step);
   }
 
   // ---------- 指针/触控绑定（支持 isLocked / onTap，并与陀螺仪互斥不打架） ----------
@@ -213,7 +329,7 @@
         }
       }
       if (e && e.pointerType !== 'mouse' && resetOnLeave && !gyroActive) {
-        resetVars(targetEl, restNx, restNy);
+        glideToRest(targetEl, restNx, restNy, o.rarity);
       }
       if (typeof o.onEnd === 'function') o.onEnd(e);
     }
@@ -229,7 +345,7 @@
     function onPointerLeave() {
       if (dragging || checkLocked()) return;
       if (resetOnLeave && !gyroActive) {
-        resetVars(targetEl, restNx, restNy);
+        glideToRest(targetEl, restNx, restNy, o.rarity);
       }
     }
 
@@ -357,7 +473,16 @@
           return;
         }
       }
-      applyVars(el, smoothNx, smoothNy, { scale: 1 });
+      // 从指针拖拽/悬停切回陀螺仪时，以元素当前倾角为起点低通融合，彻底消除跳变
+      var st = getElState(el);
+      if (!st.gyroSynced) {
+        st.gx = Number.isFinite(st.nx) ? st.nx : smoothNx;
+        st.gy = Number.isFinite(st.ny) ? st.ny : smoothNy;
+        st.gyroSynced = true;
+      }
+      st.gx += (smoothNx - st.gx) * GYRO_LERP;
+      st.gy += (smoothNy - st.gy) * GYRO_LERP;
+      applyVars(el, st.gx, st.gy, { scale: 1, _fromGyro: true });
     });
 
     gyroRafId = window.requestAnimationFrame(gyroTick);

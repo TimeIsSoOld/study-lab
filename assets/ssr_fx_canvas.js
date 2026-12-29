@@ -1,6 +1,6 @@
 /**
- * 虞云书 · SSR 专属独立爆炸特效引擎 (Canvas 2D · 60fps · 零依赖)
- * 覆盖全部 21 张 SSR 卡牌的完全独立定制爆炸编舞 + R/SR 分级绽放特效
+ * 虞云书 · SSR 专属独立爆炸特效引擎 (Canvas 2D · 60fps · 三幕式史诗剧场 · 零依赖)
+ * 覆盖全部 26 张 SSR 卡牌的完全独立定制三幕爆炸编舞 (~3.8s~4.4s) + R/SR 分级绽放特效
  *
  * 暴露全局 API: window.LabSSRFx
  *  - triggerReveal(cardId, cx, cy, opts)
@@ -17,8 +17,8 @@
     typeof window !== 'undefined' &&
     ((window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
       /iPad|iPhone|iPod|Android/i.test((navigator && navigator.userAgent) || ''));
-  const MAX_ENTITIES = IS_MOBILE_TOUCH ? 120 : 440;
-  const EXPLODE_CLASS_MS = 1400;
+  const MAX_ENTITIES = IS_MOBILE_TOUCH ? 280 : 560;
+  const EXPLODE_CLASS_MS = 3800;
 
   /* ==================== 数学与颜色工具 ==================== */
   function clamp(v, lo, hi) {
@@ -867,7 +867,8 @@
 
   function drawParticle(ctx, pt, p) {
     const fadeIn = p < 0.08 ? p / 0.08 : 1;
-    const fadeOut = p > 0.62 ? 1 - (p - 0.62) / 0.38 : 1;
+    const rawFadeOut = p > 0.56 ? 1 - (p - 0.56) / 0.44 : 1;
+    const fadeOut = rawFadeOut * rawFadeOut * (3 - 2 * rawFadeOut);
     let alpha = fadeIn * fadeOut * (pt.alpha || 1);
     if (pt.twinkle) {
       alpha *= 0.62 + 0.38 * Math.sin(pt.age * pt.twinkle + pt.seed);
@@ -1128,9 +1129,12 @@
         canvas.className = 'lab-ssr-fx-canvas';
         canvas.setAttribute('aria-hidden', 'true');
         canvas.style.cssText =
-          'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999;display:none;';
+          'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none !important;z-index:9999;display:none;';
+        canvas.style.setProperty('pointer-events', 'none', 'important');
         document.body.appendChild(canvas);
         global.addEventListener('resize', resize, { passive: true });
+      } else if (canvas.style && typeof canvas.style.setProperty === 'function') {
+        canvas.style.setProperty('pointer-events', 'none', 'important');
       }
       if (!ctx) ctx = canvas.getContext('2d');
       resize();
@@ -1139,7 +1143,9 @@
 
     function resize() {
       if (!canvas) return;
-      dpr = IS_MOBILE_TOUCH ? 1 : Math.min(global.devicePixelRatio || 1, 2);
+      dpr = IS_MOBILE_TOUCH
+        ? Math.min(global.devicePixelRatio || 1, 1.5)
+        : Math.min(global.devicePixelRatio || 1, 2);
       if (isOverlay) {
         vw = global.innerWidth || document.documentElement.clientWidth || 1024;
         vh = global.innerHeight || document.documentElement.clientHeight || 768;
@@ -1160,8 +1166,13 @@
       entity.age = 0;
       entity.life = entity.life || 1.0;
       if (entities.length >= MAX_ENTITIES) {
-        // 优先淘汰最老的普通粒子，保住冲击波与光束
-        const idx = entities.findIndex((item) => item.kind === 'particle');
+        // 优先淘汰已步入衰减尾期的普通粒子，绝不挤掉核心冲击波、光束、极光丝带与新生粒子
+        let idx = entities.findIndex(
+          (item) => item.kind === 'particle' && item.age / item.life > 0.55
+        );
+        if (idx < 0) {
+          idx = entities.findIndex((item) => item.kind === 'particle');
+        }
         entities.splice(idx >= 0 ? idx : 0, 1);
       }
       entities.push(entity);
@@ -1350,9 +1361,9 @@
       const x = typeof cx === 'number' && !Number.isNaN(cx) ? cx : vw * 0.5;
       const y = typeof cy === 'number' && !Number.isNaN(cy) ? cy : vh * 0.5;
       const full = Boolean(o.fullscreen);
-      const baseScale = clamp(Math.min(vw, vh) / 760, 0.58, 1.32);
-      const scale = baseScale * (full ? 1.34 : 1.0) * (o.scale || 1.0);
-      const intensity = clamp((o.intensity || 1.0) * (IS_MOBILE_TOUCH ? 0.5 : 1.0), 0.3, 1.5);
+      const baseScale = clamp(Math.min(vw, vh) / 760, 0.62, 1.36);
+      const scale = baseScale * (full ? 1.36 : 1.0) * (o.scale || 1.0);
+      const intensity = clamp((o.intensity || 1.0) * (IS_MOBILE_TOUCH ? 0.62 : 1.0), 0.35, 1.5);
       return {
         x,
         y,
@@ -3534,10 +3545,10 @@
       });
     },
 
-    /* 22. 布鲁伊：布里斯班阳光气球彩虹跃动爆发 */
+    /* 22. 布鲁伊：布里斯班阳光射线 + 红天蓝气球腾空爆星 + 七色彩虹穹顶与欢快彩纸爆发 */
     blu_01(fx) {
       const s = fx.scale;
-      fx.shake(7 * s, 0.25);
+      fx.shake(7 * s, 0.26);
       fx.add({
         kind: 'flash',
         x: fx.x,
@@ -3548,7 +3559,21 @@
         colorMid: '#38bdf8',
         colorOuter: '#fb7185',
         fullscreenWash: fx.full,
-        life: 0.85
+        life: 0.9
+      });
+      fx.add({
+        kind: 'beam',
+        x: fx.x,
+        y: fx.y,
+        count: 14,
+        len0: 45 * s,
+        len1: 450 * s,
+        spread: 0.068,
+        colors: ['#fde047', '#38bdf8', '#fb7185', '#7dd3fc'],
+        rotSpeed: 0.36,
+        varyLen: true,
+        life: 1.4,
+        alpha: 0.78
       });
       fx.add({
         kind: 'ring',
@@ -3556,13 +3581,47 @@
         x: fx.x,
         y: fx.y,
         r0: 18 * s,
-        r1: 340 * s,
+        r1: 350 * s,
         lw0: 10 * s,
         lw1: 2,
         bandGap: 9 * s,
-        life: 1.05
+        life: 1.1
       });
-      fx.spawn(72, () => {
+      fx.at(0.08, () => {
+        fx.add({
+          kind: 'ribbon',
+          mode: 'rainbowArc',
+          x: fx.x,
+          y: fx.y,
+          radius: 245 * s,
+          bandGap: 8 * s,
+          additive: false,
+          life: 1.45,
+          alpha: 0.9
+        });
+        // 腾空红/天蓝气球飘升并在高空绽放为星芒
+        fx.spawn(22, (i) => {
+          const a = rand(0, TAU);
+          const spd = rand(80, 260) * s;
+          return {
+            shape: 'bubble',
+            x: fx.x + rand(-24, 24) * s,
+            y: fx.y + rand(-18, 18) * s,
+            vx: Math.cos(a) * spd,
+            vy: Math.sin(a) * spd - rand(70, 145) * s,
+            size: rand(11, 22) * s,
+            color: i % 2 === 0 ? '#fb7185' : '#38bdf8',
+            rimColor: pick(['#fde047', '#ffffff', '#7dd3fc', '#fda4af']),
+            life: rand(0.95, 1.65),
+            drag: 0.96,
+            gravity: -62 * s,
+            swayAmp: rand(16, 36) * s,
+            swayFreq: rand(2.5, 4.6),
+            popToStars: true
+          };
+        });
+      });
+      fx.spawn(62, () => {
         const a = rand(0, TAU);
         const spd = rand(140, 440) * s;
         return {
@@ -3573,10 +3632,10 @@
           vy: Math.sin(a) * spd - 70 * s,
           size: rand(6, 13) * s,
           color: pick(['#38bdf8', '#fb7185', '#fde047', '#7dd3fc', '#ffffff']),
-          life: rand(0.9, 1.45),
-          drag: 0.95,
-          gravity: 160 * s,
-          additive: Math.random() < 0.5,
+          life: rand(0.95, 1.5),
+          drag: 0.955,
+          gravity: 150 * s,
+          additive: Math.random() < 0.55,
           rot: rand(0, TAU),
           vrot: rand(-7, 7),
           flipPhase: rand(0, TAU),
@@ -3585,33 +3644,34 @@
       });
     },
 
-    /* 23. 宾果：暖橙太阳系星辰轨道旋涡爆发 */
+    /* 23. 宾果：暖橙太阳系日冕 + 行星彗星双轨道环绕 + 金色弯月与梦境星尘爆发 */
     blu_02(fx) {
       const s = fx.scale;
-      fx.shake(6 * s, 0.22);
+      fx.shake(6 * s, 0.24);
       fx.add({
         kind: 'flash',
         x: fx.x,
         y: fx.y,
-        r0: 18 * s,
-        r1: 340 * s,
+        r0: 20 * s,
+        r1: 355 * s,
         colorInner: '#ffffff',
         colorMid: '#fb923c',
         colorOuter: '#a855f7',
         fullscreenWash: fx.full,
-        life: 0.9
+        life: 0.95
       });
       fx.add({
         kind: 'beam',
         x: fx.x,
         y: fx.y,
-        count: 14,
-        len0: 40 * s,
-        len1: 420 * s,
+        count: 16,
+        len0: 42 * s,
+        len1: 450 * s,
         spread: 0.06,
-        colors: ['#fde047', '#fb923c', '#c084fc'],
-        rotSpeed: 0.55,
-        life: 1.3
+        colors: ['#fde047', '#fb923c', '#c084fc', '#fef08a'],
+        rotSpeed: 0.46,
+        varyLen: true,
+        life: 1.45
       });
       fx.add({
         kind: 'ring',
@@ -3619,49 +3679,72 @@
         x: fx.x,
         y: fx.y,
         r0: 20 * s,
-        r1: 330 * s,
-        lw0: 10 * s,
-        lw1: 1.5,
+        r1: 345 * s,
+        lw0: 11 * s,
+        lw1: 1.6,
         color: '#fb923c',
         coreColor: '#fef08a',
-        life: 0.95
+        life: 1.05
       });
-      fx.spawn(68, () => {
+      // 双行星梦境彗星环绕轨道
+      [0, Math.PI].forEach((ph, idx) => {
+        fx.at(0.06 + idx * 0.08, () => {
+          fx.add({
+            kind: 'ribbon',
+            mode: 'vortexRibbon',
+            x: fx.x,
+            y: fx.y,
+            phase: ph,
+            arcSpan: 3.4,
+            r0: 55 * s,
+            r1: 295 * s,
+            squashY: 0.68,
+            color: idx === 0 ? '#fb923c' : '#c084fc',
+            coreColor: '#fef08a',
+            width: 7.5 * s,
+            life: 1.35
+          });
+        });
+      });
+      fx.spawn(68, (i) => {
         const a = rand(0, TAU);
-        const spd = rand(130, 420) * s;
+        const spd = rand(120, 420) * s;
         return {
-          shape: pick(['star5', 'spark4', 'diamond']),
+          shape: i % 5 === 0 ? 'crescent' : pick(['star5', 'spark4', 'diamond', 'bokeh']),
           x: fx.x,
           y: fx.y,
           vx: Math.cos(a) * spd,
           vy: Math.sin(a) * spd,
-          size: rand(5.5, 12.5) * s,
+          size: rand(6, 13.5) * s,
           color: pick(['#fef08a', '#fb923c', '#f59e0b', '#c084fc', '#ffffff']),
-          life: rand(0.9, 1.5),
-          drag: 0.94,
+          life: rand(0.95, 1.55),
+          drag: 0.95,
+          swirl: i % 2 === 0 ? 1.2 : -1.2,
+          originX: fx.x,
+          originY: fx.y,
           additive: true,
           rot: rand(0, TAU),
-          vrot: rand(-6, 6),
+          vrot: rand(-5, 5),
           twinkle: 14
         };
       });
     },
 
-    /* 24. 乐迪：环球超音速赤红音爆冲刺爆发 */
+    /* 24. 乐迪：环球超音速赤红音爆 + 三连马赫 V 形推进波 + 环球航线弧光冲刺 */
     swg_01(fx) {
       const s = fx.scale;
-      fx.shake(8 * s, 0.28);
+      fx.shake(8.5 * s, 0.28);
       fx.add({
         kind: 'flash',
         x: fx.x,
         y: fx.y,
         r0: 22 * s,
-        r1: 370 * s,
+        r1: 380 * s,
         colorInner: '#ffffff',
         colorMid: '#ef4444',
         colorOuter: '#38bdf8',
         fullscreenWash: fx.full,
-        life: 0.85
+        life: 0.9
       });
       fx.add({
         kind: 'beam',
@@ -3669,46 +3752,79 @@
         y: fx.y,
         count: 16,
         len0: 50 * s,
-        len1: 460 * s,
+        len1: 485 * s,
         spread: 0.055,
         colors: ['#ef4444', '#fef08a', '#38bdf8'],
         rotSpeed: 0.65,
-        life: 1.25
+        life: 1.38
       });
       fx.add({
         kind: 'ring',
-        shape: 'circle',
+        shape: 'speedlines',
         x: fx.x,
         y: fx.y,
-        r0: 18 * s,
-        r1: 370 * s,
-        lw0: 12 * s,
-        lw1: 1.5,
-        color: '#ef4444',
-        coreColor: '#fef08a',
-        life: 0.85
+        r0: 28 * s,
+        r1: 390 * s,
+        lw0: 8 * s,
+        lw1: 1.6,
+        count: 34,
+        colors: ['#ef4444', '#fef08a', '#38bdf8'],
+        life: 0.95
       });
-      fx.spawn(76, () => {
+      // 超音速马赫 V 形推进波 + 环球航线弧光
+      fx.at(0.08, () => {
+        fx.add({
+          kind: 'ring',
+          shape: 'chevron',
+          x: fx.x,
+          y: fx.y,
+          r0: 26 * s,
+          r1: 340 * s,
+          lw0: 11 * s,
+          lw1: 1.8,
+          colors: ['#ef4444', '#fef08a', '#38bdf8'],
+          life: 1.05
+        });
+        [0.3, 2.4, 4.5].forEach((ph, idx) => {
+          fx.add({
+            kind: 'ribbon',
+            mode: 'speedStreak',
+            x: fx.x,
+            y: fx.y,
+            phase: ph,
+            arcSpan: 2.9,
+            dir: idx % 2 === 0 ? 1 : -1,
+            r0: 45 * s,
+            r1: 320 * s,
+            squashY: 0.76,
+            color: idx === 1 ? '#38bdf8' : '#ef4444',
+            coreColor: '#fef08a',
+            width: 7 * s,
+            life: 1.15
+          });
+        });
+      });
+      fx.spawn(74, (i) => {
         const a = rand(0, TAU);
         const spd = rand(180, 520) * s;
         return {
-          shape: pick(['spark4', 'diamond', 'star5']),
+          shape: i % 4 === 0 ? 'chevron' : pick(['spark4', 'diamond', 'star5', 'ember']),
           x: fx.x,
           y: fx.y,
           vx: Math.cos(a) * spd,
           vy: Math.sin(a) * spd,
-          size: rand(6, 13) * s,
+          size: rand(6, 13.5) * s,
           color: pick(['#ef4444', '#fef08a', '#38bdf8', '#ffffff']),
-          life: rand(0.8, 1.35),
-          drag: 0.94,
+          life: rand(0.85, 1.45),
+          drag: 0.945,
           additive: true,
-          rot: rand(0, TAU),
-          vrot: rand(-8, 8)
+          rot: a + Math.PI / 2,
+          vrot: rand(-7, 7)
         };
       });
     },
 
-    /* 25. 小爱：粉色救援旋翼星光爆发 */
+    /* 25. 小爱：粉色救援双旋翼扫射光束 + 甜心守护光环 + 樱粉爱心与轻盈白羽升空 */
     swg_02(fx) {
       const s = fx.scale;
       fx.shake(6 * s, 0.24);
@@ -3717,126 +3833,197 @@
         x: fx.x,
         y: fx.y,
         r0: 18 * s,
-        r1: 340 * s,
+        r1: 350 * s,
         colorInner: '#ffffff',
         colorMid: '#f472b6',
         colorOuter: '#7dd3fc',
         fullscreenWash: fx.full,
-        life: 0.85
+        life: 0.9
       });
+      // 直升机双叶/四叶旋翼柔和高速旋转光束
       fx.add({
         kind: 'beam',
         x: fx.x,
         y: fx.y,
         count: 12,
-        len0: 42 * s,
-        len1: 400 * s,
-        spread: 0.07,
-        colors: ['#f472b6', '#fbcfe8', '#7dd3fc'],
-        rotSpeed: 0.72,
-        life: 1.25
+        len0: 44 * s,
+        len1: 440 * s,
+        spread: 0.072,
+        colors: ['#f472b6', '#fbcfe8', '#7dd3fc', '#fef08a'],
+        rotSpeed: 0.82,
+        life: 1.4
       });
       fx.add({
         kind: 'ring',
-        shape: 'circle',
+        shape: 'heart',
         x: fx.x,
         y: fx.y,
-        r0: 16 * s,
-        r1: 330 * s,
-        lw0: 10 * s,
-        lw1: 1.5,
+        r0: 20 * s,
+        r1: 290 * s,
+        lw0: 11 * s,
+        lw1: 1.8,
         color: '#f472b6',
-        coreColor: '#fce7f3',
-        life: 0.95
+        coreColor: '#fff1f2',
+        life: 1.08
       });
-      fx.spawn(70, () => {
+      fx.at(0.1, () => {
+        fx.add({
+          kind: 'ring',
+          shape: 'circle',
+          x: fx.x,
+          y: fx.y,
+          r0: 24 * s,
+          r1: 340 * s,
+          lw0: 9 * s,
+          lw1: 1.4,
+          color: '#7dd3fc',
+          coreColor: '#fef08a',
+          life: 1.05
+        });
+        // 升空救援爱心与守护羽翼
+        fx.spawn(24, (i) => {
+          const a = rand(0, TAU);
+          const spd = rand(80, 260) * s;
+          return {
+            shape: i % 2 === 0 ? 'heart' : 'feather',
+            x: fx.x + rand(-24, 24) * s,
+            y: fx.y + rand(-18, 18) * s,
+            vx: Math.cos(a) * spd,
+            vy: Math.sin(a) * spd - 95 * s,
+            size: rand(9, 16) * s,
+            color: pick(['#f472b6', '#fbcfe8', '#ffffff', '#7dd3fc']),
+            life: rand(1.0, 1.65),
+            drag: 0.96,
+            gravity: -38 * s,
+            swayAmp: 24 * s,
+            additive: i % 2 !== 0,
+            rot: rand(-0.4, 0.4),
+            vrot: rand(-2.5, 2.5)
+          };
+        });
+      });
+      fx.spawn(56, () => {
         const a = rand(0, TAU);
         const spd = rand(130, 420) * s;
         return {
-          shape: pick(['star5', 'spark4', 'confetti']),
+          shape: pick(['star5', 'spark4', 'diamond']),
           x: fx.x,
           y: fx.y,
           vx: Math.cos(a) * spd,
           vy: Math.sin(a) * spd - 40 * s,
           size: rand(6, 12.5) * s,
           color: pick(['#f472b6', '#fbcfe8', '#fef08a', '#7dd3fc', '#ffffff']),
-          life: rand(0.9, 1.45),
+          life: rand(0.95, 1.5),
           drag: 0.95,
-          gravity: 130 * s,
-          additive: Math.random() < 0.65,
+          gravity: 120 * s,
+          additive: true,
           rot: rand(0, TAU),
-          vrot: rand(-7, 7)
+          vrot: rand(-7, 7),
+          twinkle: 13
         };
       });
     },
 
-    /* 26. 迪迦奥特曼：紫红金三色光之巨人 + 哉佩利敖光束大招爆发 */
+    /* 26. 迪迦奥特曼：紫红金三色光之巨人觉醒 + 哉佩利敖十字圣光束 + 彩色计时器脉冲与银紫电弧 */
     ult_01(fx) {
       const s = fx.scale;
-      fx.shake(10 * s, 0.34);
+      fx.shake(10.5 * s, 0.34);
       fx.add({
         kind: 'flash',
         x: fx.x,
         y: fx.y,
-        r0: 26 * s,
-        r1: 420 * s,
+        r0: 28 * s,
+        r1: 450 * s,
         colorInner: '#ffffff',
         colorMid: '#fde047',
         colorOuter: '#a855f7',
         fullscreenWash: fx.full,
-        life: 1.0
+        life: 1.1
       });
+      // 哉佩利敖标志性四向高能十字主光束
+      fx.add({
+        kind: 'beam',
+        x: fx.x,
+        y: fx.y,
+        count: 4,
+        len0: 75 * s,
+        len1: 620 * s,
+        spread: 0.085,
+        colors: ['#ffffff', '#bae6fd', '#fde047', '#c084fc'],
+        rot: 0,
+        rotSpeed: 0.08,
+        life: 1.55,
+        alpha: 0.92
+      });
+      // 20 道紫红金蓝复合圣辉光冕
       fx.add({
         kind: 'beam',
         x: fx.x,
         y: fx.y,
         count: 20,
         len0: 55 * s,
-        len1: 520 * s,
-        spread: 0.06,
+        len1: 540 * s,
+        spread: 0.056,
         colors: ['#c084fc', '#fde047', '#ef4444', '#38bdf8'],
-        rotSpeed: 0.52,
-        life: 1.45
+        rotSpeed: 0.45,
+        varyLen: true,
+        life: 1.55
       });
-      fx.add({
-        kind: 'ring',
-        shape: 'circle',
-        x: fx.x,
-        y: fx.y,
-        r0: 18 * s,
-        r1: 390 * s,
-        lw0: 13 * s,
-        lw1: 2,
-        color: '#a855f7',
-        coreColor: '#fde047',
-        life: 0.95
+      // 复合型、强力型、空中型三色神圣冲击环 + 计时器湛蓝核心环
+      [
+        { delay: 0, col: '#38bdf8', core: '#ffffff', r1: 340 * s, shape: 'hex' },
+        { delay: 0.09, col: '#a855f7', core: '#fde047', r1: 410 * s, shape: 'circle' },
+        { delay: 0.18, col: '#ef4444', core: '#fef08a', r1: 470 * s, shape: 'star6' }
+      ].forEach((rg, idx) => {
+        fx.at(rg.delay, () => {
+          fx.add({
+            kind: 'ring',
+            shape: rg.shape,
+            x: fx.x,
+            y: fx.y,
+            r0: 18 * s,
+            r1: rg.r1,
+            lw0: (13 - idx * 1.5) * s,
+            lw1: 1.8,
+            color: rg.col,
+            coreColor: rg.core,
+            rotSpeed: idx % 2 === 0 ? 0.35 : -0.35,
+            life: 1.15
+          });
+        });
       });
-      fx.add({
-        kind: 'ring',
-        shape: 'circle',
-        x: fx.x,
-        y: fx.y,
-        r0: 12 * s,
-        r1: 320 * s,
-        lw0: 9 * s,
-        lw1: 1.5,
-        color: '#38bdf8',
-        coreColor: '#ffffff',
-        life: 1.15
+      // 哉佩利敖能量电弧（6 道）
+      fx.at(0.06, () => {
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * TAU + rand(-0.2, 0.2);
+          const dist = rand(210, 360) * s;
+          fx.add({
+            kind: 'lightning',
+            x1: fx.x + Math.cos(a) * 22 * s,
+            y1: fx.y + Math.sin(a) * 22 * s,
+            x2: fx.x + Math.cos(a) * dist,
+            y2: fx.y + Math.sin(a) * dist,
+            color: i % 2 === 0 ? '#7dd3fc' : '#fde047',
+            width: 3.6 * s,
+            jag: 28 * s,
+            segments: 11,
+            life: 0.65
+          });
+        }
       });
       fx.spawn(96, () => {
         const a = rand(0, TAU);
         const spd = rand(170, 560) * s;
         return {
-          shape: pick(['spark4', 'diamond', 'star5']),
+          shape: pick(['spark4', 'diamond', 'star5', 'ember']),
           x: fx.x,
           y: fx.y,
           vx: Math.cos(a) * spd,
           vy: Math.sin(a) * spd,
           size: rand(6.5, 14.5) * s,
           color: pick(['#c084fc', '#ef4444', '#fde047', '#38bdf8', '#ffffff']),
-          life: rand(0.95, 1.6),
-          drag: 0.94,
+          life: rand(1.0, 1.65),
+          drag: 0.945,
           additive: true,
           rot: rand(0, TAU),
           vrot: rand(-9, 9),
@@ -3845,6 +4032,235 @@
       });
     }
   };
+
+  /* ==================== 三幕式史诗大招剧场导演 (Act I 破空 · Act II 盛放 · Act III 鎏金星尘余韵) ==================== */
+  const SSR_EPIC_THEMES = {
+    lab_01: { cols: ['#f59e0b', '#fde047', '#2563eb'], ring: 'star5', dust: 'spark4' },
+    lab_05: { cols: ['#06b6d4', '#fde047', '#67e8f9'], ring: 'circle', dust: 'spark4' },
+    tnp_01: { cols: ['#f43f5e', '#f9a8d4', '#fbbf24'], ring: 'heart', dust: 'heart' },
+    tnp_02: { cols: ['#e879f9', '#f59e0b', '#fde68a'], ring: 'star6', dust: 'diamond' },
+    tnp_06: { cols: ['#3b82f6', '#38bdf8', '#e0f2fe'], ring: 'hex', dust: 'diamond' },
+    tnp_10: { cols: ['#ec4899', '#38bdf8', '#fde047'], ring: 'rainbow7', dust: 'spark4' },
+    paw_01: { cols: ['#2563eb', '#38bdf8', '#ef4444'], ring: 'hex', dust: 'spark4' },
+    paw_07: { cols: ['#2dd4bf', '#67e8f9', '#e0f2fe'], ring: 'snowflake', dust: 'snowflake6' },
+    paw_09: { cols: ['#ef4444', '#facc15', '#2563eb'], ring: 'star5', dust: 'spark4' },
+    dis_01: { cols: ['#38bdf8', '#a855f7', '#e0f2fe'], ring: 'snowflake', dust: 'snowflake6' },
+    dis_02: { cols: ['#f59e0b', '#ec4899', '#fde68a'], ring: 'star6', dust: 'petal' },
+    dis_04: { cols: ['#06b6d4', '#f59e0b', '#67e8f9'], ring: 'star5', dust: 'spark4' },
+    dis_07: { cols: ['#60a5fa', '#c4b5fd', '#ffffff'], ring: 'star6', dust: 'spark4' },
+    san_01: { cols: ['#7dd3fc', '#fbcfe8', '#ddd6fe'], ring: 'cloud', dust: 'spark4' },
+    san_06: { cols: ['#10b981', '#facc15', '#86efac'], ring: 'star5', dust: 'clover' },
+    san_07: { cols: ['#f472b6', '#38bdf8', '#fde047'], ring: 'star6', dust: 'crescent' },
+    mlp_01: { cols: ['#a855f7', '#ec4899', '#e9d5ff'], ring: 'rune', dust: 'spark4' },
+    mlp_03: { cols: ['#06b6d4', '#facc15', '#ef4444'], ring: 'rainbow6', dust: 'spark4' },
+    mlp_08: { cols: ['#f59e0b', '#fef08a', '#f472b6'], ring: 'circle', dust: 'feather' },
+    pep_01: { cols: ['#fb7185', '#fde047', '#38bdf8'], ring: 'rainbow7', dust: 'petal' },
+    pep_02: { cols: ['#14b8a6', '#f59e0b', '#38bdf8'], ring: 'seismic', dust: 'star5' },
+    blu_01: { cols: ['#38bdf8', '#fb7185', '#fde047'], ring: 'rainbow7', dust: 'star5' },
+    blu_02: { cols: ['#fb923c', '#fde047', '#c084fc'], ring: 'circle', dust: 'crescent' },
+    swg_01: { cols: ['#ef4444', '#38bdf8', '#fef08a'], ring: 'chevron', dust: 'spark4' },
+    swg_02: { cols: ['#f472b6', '#7dd3fc', '#fef08a'], ring: 'heart', dust: 'heart' },
+    ult_01: { cols: ['#a855f7', '#fde047', '#ef4444'], ring: 'star6', dust: 'diamond' }
+  };
+
+  function runEpicThreeActSSR(fx, cardId, choreoFn) {
+    const theme = SSR_EPIC_THEMES[cardId] || {
+      cols: [SSR_ACCENT_MAP[cardId] || '#fde047', '#38bdf8', '#f472b6'],
+      ring: 'star6',
+      dust: 'spark4'
+    };
+    const c0 = theme.cols[0];
+    const c1 = theme.cols[1] || '#fde047';
+    const c2 = theme.cols[2] || '#ffffff';
+
+    // -------- 第一幕 (0.0s ~ 2.6s · 觉醒破空)：放大舞台张力并舒展专属编舞生命周期 --------
+    const epicScale = fx.scale * 1.15;
+    const tuneParticle = (pt) => {
+      if (!pt) return pt;
+      pt.life = clamp((pt.life || 1.1) * 1.78, 1.35, 2.95);
+      if (pt.drag !== undefined) {
+        // 减轻急刹阻尼，赋予传说 SSR 粒子空气悬浮滑翔感
+        pt.drag = 1 - (1 - pt.drag) * 0.56;
+      }
+      if (typeof pt.gravity === 'number' && pt.gravity > 0) {
+        pt.gravity *= 0.52;
+      }
+      return pt;
+    };
+
+    const epicFx = {
+      x: fx.x,
+      y: fx.y,
+      vw: fx.vw,
+      vh: fx.vh,
+      full: fx.full,
+      scale: epicScale,
+      intensity: fx.intensity,
+      shake: (pow, dur) => fx.shake(pow, Math.max(dur || 0.28, 0.34)),
+      at: (delaySec, cb) => fx.at(delaySec * 1.25, cb),
+      add: (entity) => {
+        if (!entity) return;
+        const k = entity.kind;
+        if (k === 'beam') {
+          entity.life = clamp((entity.life || 1.3) * 1.92, 2.15, 3.05);
+          if (entity.len1) entity.len1 *= 1.14;
+        } else if (k === 'ribbon') {
+          const mul = entity.mode === 'meteor' ? 1.55 : 1.88;
+          entity.life = clamp((entity.life || 1.2) * mul, 0.52, 2.85);
+        } else if (k === 'ring') {
+          entity.life = clamp((entity.life || 0.95) * 1.76, 1.48, 2.35);
+          if (entity.r1) entity.r1 *= 1.12;
+        } else if (k === 'flash') {
+          entity.life = clamp((entity.life || 0.85) * 1.58, 1.12, 1.82);
+        } else if (k === 'lightning') {
+          entity.life = clamp((entity.life || 0.55) * 1.75, 0.78, 1.45);
+        } else if (k === 'particle') {
+          tuneParticle(entity);
+        }
+        fx.add(entity);
+      },
+      spawn: (n, factory) =>
+        fx.spawn(n, (i, total) => tuneParticle(factory(i, total))),
+      start: fx.start
+    };
+
+    choreoFn(epicFx);
+
+    // -------- 第二幕 (0.62s ~ 2.65s · 专属主题二次绽放波：精准衔接翻牌正面落定时刻！) --------
+    const s = epicScale;
+    fx.at(0.62, () => {
+      fx.shake(4.5 * s, 0.22);
+      // 翻牌正面落定瞬间：主题圣光二次潮汐闪耀
+      fx.add({
+        kind: 'flash',
+        x: fx.x,
+        y: fx.y,
+        r0: 32 * s,
+        r1: 350 * s,
+        colorInner: '#ffffff',
+        colorMid: c0,
+        colorOuter: c1,
+        fullscreenWash: false,
+        life: 1.35,
+        alpha: 0.58
+      });
+      // 反向缓旋 12 道圣辉星芒光柱
+      fx.add({
+        kind: 'beam',
+        x: fx.x,
+        y: fx.y,
+        count: 12,
+        len0: 55 * s,
+        len1: 485 * s,
+        spread: 0.052,
+        colors: [c0, '#fde047', c1, '#ffffff'],
+        rot: Math.PI / 12,
+        rotSpeed: -0.34,
+        varyLen: true,
+        life: 1.98,
+        alpha: 0.64
+      });
+      // 专属图腾共鸣外环
+      fx.add({
+        kind: 'ring',
+        shape: theme.ring,
+        x: fx.x,
+        y: fx.y,
+        r0: 26 * s,
+        r1: 395 * s,
+        lw0: 10.5 * s,
+        lw1: 1.5,
+        color: c0,
+        coreColor: '#fef08a',
+        colors: [c0, c1, c2],
+        bandGap: 8.5 * s,
+        rotSpeed: 0.32,
+        life: 1.72,
+        alpha: 0.88
+      });
+      // 环冠高潮星芒簇（28 颗向外舒展悬浮）
+      fx.spawn(28, (i, total) => {
+        const a = (i / total) * TAU + rand(-0.12, 0.12);
+        const spd = rand(145, 360) * s;
+        return {
+          shape: i % 3 === 0 ? theme.dust : i % 3 === 1 ? 'spark4' : 'star5',
+          x: fx.x + Math.cos(a) * 28 * s,
+          y: fx.y + Math.sin(a) * 28 * s,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd - 24 * s,
+          size: rand(6.5, 13.5) * s,
+          color: pick([c0, c1, c2, '#fde047', '#ffffff']),
+          life: rand(1.55, 2.25),
+          drag: 0.968,
+          gravity: 42 * s,
+          additive: true,
+          rot: rand(0, TAU),
+          vrot: rand(-4.5, 4.5),
+          twinkle: 13
+        };
+      });
+    });
+
+    // 0.98s 圣辉回响副环，令第二幕层次绵延不断档
+    fx.at(0.98, () => {
+      fx.add({
+        kind: 'ring',
+        shape: 'circle',
+        x: fx.x,
+        y: fx.y,
+        r0: 38 * s,
+        r1: 325 * s,
+        lw0: 7.5 * s,
+        lw1: 1.2,
+        color: c1,
+        coreColor: '#ffffff',
+        life: 1.55,
+        alpha: 0.76
+      });
+    });
+
+    // -------- 第三幕 (1.35s ~ 4.30s · 漫天鎏金星尘慢镜头余韵：主机级 SSR 萦绕仪式感) --------
+    const spawnGildedAfterglow = (count, radiusSpread, minLife, maxLife) => {
+      fx.spawn(count, (i) => {
+        const ang = rand(0, TAU);
+        const rad = rand(28, radiusSpread) * s;
+        const px = fx.x + Math.cos(ang) * rad;
+        const py = fx.y + Math.sin(ang) * rad * 1.12 + rand(-15, 35) * s;
+        const isBokeh = i % 5 === 0;
+        const isTheme = i % 4 === 1;
+        return {
+          shape: isBokeh ? 'bokeh' : isTheme ? theme.dust : i % 2 === 0 ? 'spark4' : 'diamond',
+          x: px,
+          y: py,
+          vx: rand(-26, 26) * s,
+          vy: rand(-72, -26) * s,
+          size: (isBokeh ? rand(9, 17) : rand(5, 10.5)) * s,
+          color: pick(['#fef08a', '#fde047', '#ffffff', c0, c1, c2]),
+          life: rand(minLife, maxLife),
+          drag: 0.986,
+          gravity: -22 * s,
+          swayAmp: rand(16, 34) * s,
+          swayFreq: rand(2.0, 3.6),
+          additive: true,
+          alpha: isBokeh ? 0.72 : 0.94,
+          rot: rand(0, TAU),
+          vrot: rand(-2.4, 2.4),
+          twinkle: rand(8.5, 14.5),
+          grow: true
+        };
+      });
+    };
+
+    // 第一波星尘慢镜头升腾 (1.35s -> ~3.65s)
+    fx.at(1.35, () => {
+      spawnGildedAfterglow(30, 225, 1.85, 2.35);
+    });
+
+    // 第二波鎏金萤火余韵收尾 (2.05s -> ~4.35s)
+    fx.at(2.05, () => {
+      spawnGildedAfterglow(24, 205, 1.75, 2.25);
+    });
+  }
 
   /* ==================== 通用降级/分层特效 (R / SR / 未知 SSR) ==================== */
   function runGenericSSR(fx) {
@@ -4067,9 +4483,9 @@
 
     const fn = SSR_EXPLOSIONS[cardId];
     if (typeof fn === 'function') {
-      fn(fx);
+      runEpicThreeActSSR(fx, cardId, fn);
     } else {
-      runGenericSSR(fx);
+      runEpicThreeActSSR(fx, cardId, runGenericSSR);
     }
     fx.start();
     return true;

@@ -1,9 +1,11 @@
 /**
- * 双引擎标准语音播放器：
- * 1. 优先播放预合成离线 MP3（audio/<sheet_id>/<key>.mp3），支持 0.25x ~ 1.0x 变速且保持原声调（preservesPitch）
- * 2. 实时追踪播放状态 isSpeaking() 与 whenIdle()，让拆包等弹窗严格等待语音播完再出现，绝不抢话
- * 3. 内置符号自然口语化清洗（减号/加号/斜杠/大于小于等），杜绝把减号或斜杠读错
- * 4. 单音轨互斥（连点不打架）+ iOS/iPadOS Safari 手势解锁
+ * 双引擎标准语音播放器（零机械音污染 + 连贯队列播报版）：
+ * 1. 优先播放预合成离线小女孩神经语音 MP3，支持 0.25x ~ 1.0x 变速且保持原声调（preservesPitch）
+ * 2. 严格区分 AbortError / NotAllowedError 与真实缺失：
+ *    - 快速切题打断（AbortError）安静结束，绝不误触发浏览器机械音
+ *    - 首次加载未交互自动播放拦截（NotAllowedError）记录待播请求，首次手势自动补播离线 MP3，绝不降级机械音
+ *    - 仅当未命中 manifest 且无 src，或 MP3 真实 404 时打印 [LabTTS_MISS] 并兜底
+ * 3. 支持 playSequence(items) 多段语音无缝串联，全程保持 isSpeaking() === true，播完才触发 whenIdle()
  */
 (function () {
   const RATES = [0.25, 0.5, 0.75, 1.0];
@@ -13,8 +15,23 @@
   let muted = localStorage.getItem('lab_tts_muted') === '1';
   let currentToken = 0;
   let rafId = null;
+  let seqTimerId = null;
   let speaking = false;
   let idleWaiters = [];
+  let pendingAutoPlay = null;
+
+  // Manifest 归一化索引缓存（兼顾老款 iPad 性能与 100% 容错命中率）
+  let cachedMapRef = null;
+  let cachedMapCount = -1;
+  let canonIndex = null;
+
+  function syncSpeakingIndicator(val) {
+    if (typeof document === 'undefined') return;
+    const bar = document.getElementById('narratorBar');
+    if (bar) bar.classList.toggle('speaking', !!val);
+    const pyBar = document.getElementById('pyQuizBar');
+    if (pyBar) pyBar.classList.toggle('speaking', !!val);
+  }
 
   function flushIdleWaiters() {
     if (speaking) return;
@@ -27,6 +44,7 @@
 
   function setSpeaking(val) {
     speaking = !!val;
+    syncSpeakingIndicator(speaking);
     if (!speaking) flushIdleWaiters();
   }
 
@@ -42,7 +60,7 @@
       clearTimeout(timer);
       cb();
     };
-    const timer = setTimeout(once, maxWaitMs || 10000);
+    const timer = setTimeout(once, maxWaitMs || 12000);
     idleWaiters.push(once);
   }
 
@@ -65,11 +83,22 @@
     }
   }
 
+  function clearSeqTimer() {
+    if (seqTimerId !== null) {
+      clearTimeout(seqTimerId);
+      seqTimerId = null;
+    }
+  }
+
   function stop() {
+    pendingAutoPlay = null;
     currentToken += 1;
     stopRaf();
+    clearSeqTimer();
     if (audioEl) {
       try {
+        audioEl.onended = null;
+        audioEl.onerror = null;
         audioEl.pause();
         audioEl.currentTime = 0;
       } catch (_) {}
@@ -86,7 +115,7 @@
   function normalizeSpokenText(raw, lang) {
     if (!raw) return '';
     let s = String(raw)
-      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '')
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu, '')
       .replace(/[▶↺↩←]/g, '')
       .replace(/→/g, '变成')
       .replace(/\s+/g, ' ')
@@ -94,12 +123,13 @@
 
     if (lang === 'en') {
       return s
-        .replace(/(\d+)\s*[-−]\s*(\d+)/g, '$1 minus $2')
+        .replace(/(\d+)\s*[-−–]\s*(\d+)/g, '$1 minus $2')
         .replace(/(\d+)\s*\+\s*(\d+)/g, '$1 plus $2')
         .replace(/\s*\/\s*/g, ', ');
     }
 
     s = s
+      .replace(/【([^】]+)】/g, '$1')
       .replace(/①/g, '第一，').replace(/②/g, '第二，').replace(/③/g, '第三，')
       .replace(/“\+”或“-”/g, '加号或减号')
       .replace(/“\+”/g, '加号').replace(/“-”/g, '减号').replace(/“−”/g, '减号')
@@ -108,21 +138,21 @@
       .replace(/(\d{1,2})\/(\d{1,2})\s*[–—-]\s*(\d{1,2})\/(\d{1,2})/g, '$1月$2日到$3月$4日')
       .replace(/(?<![/\d])(\d{1,2})\/(\d{1,2})(?![/\d])/g, '$1月$2日')
       .replace(/(\d+)\s*\+\s*(\d+)\s*=\s*(\d+)/g, '$1加$2等于$3')
-      .replace(/(\d+)\s*[-−]\s*(\d+)\s*=\s*(\d+)/g, '$1减$2等于$3')
+      .replace(/(\d+)\s*[-−–]\s*(\d+)\s*=\s*(\d+)/g, '$1减$2等于$3')
       .replace(/(\d+)\s*\+\s*(\d+)/g, '$1加$2')
-      .replace(/(\d+)\s*[-−]\s*(\d+)/g, '$1减$2')
+      .replace(/(\d+)\s*[-−–]\s*(\d+)/g, '$1减$2')
       .replace(/(\d+)\s*[~～–—]\s*(\d+)/g, '$1到$2')
-      .replace(/□/g, '方框')
+      .replace(/[□○]/g, '括号')
       .replace(/×/g, '乘')
       .replace(/÷/g, '除以')
       .replace(/=/g, '等于')
       .replace(/>/g, '大于')
       .replace(/</g, '小于')
       .replace(/\+/g, '加')
-      .replace(/[-−]/g, '减号')
+      .replace(/[-−–]/g, '减号')
       .replace(/\s*\/\s*/g, '、')
       .replace(/\s*&\s*/g, '和')
-      .replace(/\s*[·•|]\s*/g, '，')
+      .replace(/\s*[·•|｜]\s*/g, '，')
       .replace(/\s+/g, ' ')
       .trim();
     return s;
@@ -190,70 +220,168 @@
     return Math.max(0.25, Math.min(1.0, Math.round(num * 100) / 100));
   }
 
-  function normalizeLookupKey(text) {
-    return (text || '')
-      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '')
+  // 清洗首尾空白、emoji、无障碍按钮附带文案、多空格
+  function cleanLookupKey(text) {
+    if (!text) return '';
+    return String(text)
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu, '')
+      .replace(/(点击朗读|点我读出来|再听一遍目标音|再听一遍单词|再听一遍题目|再听一遍|听引导|听题目|听题)\s*$/g, '')
+      .replace(/[\u3000\s]+/g, ' ')
+      .trim();
+  }
+
+  // 进一步统一全角/半角波浪号（~/～）、破折号/减号（-/−/–/—）与连字符两侧空格
+  function canonicalizeKey(text) {
+    const base = cleanLookupKey(text);
+    if (!base) return '';
+    return base
+      .replace(/[～~]/g, '~')
+      .replace(/[−–—-]/g, '-')
+      .replace(/\s*-\s*/g, '-')
       .replace(/\s+/g, ' ')
       .trim();
+  }
+
+  function canonicalizeLooseKey(text) {
+    const canon = canonicalizeKey(text);
+    if (!canon) return '';
+    return canon.replace(/[~]+$/g, '').trim();
+  }
+
+  function ensureCanonIndex(map) {
+    const keys = Object.keys(map);
+    if (map === cachedMapRef && keys.length === cachedMapCount && canonIndex) {
+      return canonIndex;
+    }
+    cachedMapRef = map;
+    cachedMapCount = keys.length;
+    canonIndex = new Map();
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      const rel = map[k];
+      if (!rel) continue;
+      const c1 = cleanLookupKey(k);
+      if (c1 && !canonIndex.has(c1)) canonIndex.set(c1, rel);
+      const c2 = canonicalizeKey(k);
+      if (c2 && !canonIndex.has(c2)) canonIndex.set(c2, rel);
+      const c3 = canonicalizeLooseKey(k);
+      if (c3 && !canonIndex.has(c3)) canonIndex.set(c3, rel);
+    }
+    return canonIndex;
+  }
+
+  function formatRelSrc(rel) {
+    if (!rel) return '';
+    if (/^(https?:|blob:|data:|\/|\.\.\/)/.test(rel)) return rel;
+    const inSubdir = /\/games\//.test(location.pathname);
+    return (inSubdir ? '../' : '') + rel;
   }
 
   function resolveNarrationSrc(text) {
     if (!text || !window.LAB_NARRATION_MAP) return '';
     const map = window.LAB_NARRATION_MAP;
-    const trimmed = String(text).replace(/\s+/g, ' ').trim();
-    const rel = map[text] || map[trimmed] || map[normalizeLookupKey(trimmed)];
-    if (!rel) return '';
-    const inSubdir = /\/games\//.test(location.pathname);
-    return (inSubdir ? '../' : '') + rel;
+    const rawStr = String(text);
+    const trimmed = rawStr.replace(/[\u3000\s]+/g, ' ').trim();
+    let rel = map[rawStr] || map[trimmed];
+    if (!rel) {
+      const idx = ensureCanonIndex(map);
+      rel =
+        idx.get(cleanLookupKey(trimmed)) ||
+        idx.get(canonicalizeKey(trimmed)) ||
+        idx.get(canonicalizeLooseKey(trimmed)) ||
+        '';
+    }
+    return formatRelSrc(rel);
+  }
+
+  // 首次用户交互补播被浏览器自动播放策略拦截（NotAllowedError）的离线小女孩 MP3
+  function tryReplayPendingAutoPlay() {
+    if (!pendingAutoPlay || muted) {
+      pendingAutoPlay = null;
+      return;
+    }
+    const replayFn = pendingAutoPlay;
+    pendingAutoPlay = null;
+    replayFn();
+  }
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('pointerdown', (e) => {
+      if (!pendingAutoPlay) return;
+      const t = e && e.target;
+      // 若点在按钮/链接/下拉框上，交给随后冒泡到 window 的 click 检查该按钮是否已发起新播报，避免 40ms 抢音
+      if (t && typeof t.closest === 'function' && t.closest('button, a, select, input, label, [role="button"]')) {
+        return;
+      }
+      tryReplayPendingAutoPlay();
+    }, false);
+
+    window.addEventListener('click', () => {
+      if (!pendingAutoPlay) return;
+      tryReplayPendingAutoPlay();
+    }, false);
+
+    window.addEventListener('keydown', () => {
+      if (!pendingAutoPlay) return;
+      tryReplayPendingAutoPlay();
+    }, false);
   }
 
   /**
-   * 播放音频或朗读文本
-   * @param {Object} opts { src?, text?, lang?, onStart?, onProgress?(currentTime, duration), onBoundary?(charIndex), onEnd? }
+   * 内部单段播放执行器（不擅自重置 speaking，由 play 或 playSequence 统一控场）
+   * @returns {Promise<'ok'|'cancelled'|'aborted'|'autoplay_blocked'>}
    */
-  function play(opts) {
-    const o = opts || {};
-    stop();
-    const token = currentToken;
-    if (window.LabSound) window.LabSound.unlock();
+  function playSingleSegment(opts, token, onAutoplayBlocked) {
+    const o = typeof opts === 'string' ? { text: opts, lang: 'zh' } : (opts || {});
+    if (token !== currentToken) return Promise.resolve('cancelled');
 
-    if (muted) {
-      if (o.onStart) o.onStart();
-      if (o.onEnd) setTimeout(() => { if (token === currentToken) o.onEnd(); }, 250);
-      return Promise.resolve();
+    if (o.onStart) {
+      try { o.onStart(); } catch (_) {}
     }
-
-    setSpeaking(true);
-    if (o.onStart) o.onStart();
 
     const finalSrc = o.src || resolveNarrationSrc(o.text);
 
     return new Promise((resolve) => {
       let settled = false;
-      const done = () => {
+      let fallbackUsed = false;
+
+      const finish = (status) => {
         if (settled) return;
         settled = true;
         stopRaf();
-        if (token === currentToken) {
-          setSpeaking(false);
-          if (o.onEnd) o.onEnd();
+        if (status === 'ok' && token === currentToken && o.onEnd) {
+          try { o.onEnd(); } catch (_) {}
         }
-        resolve();
+        resolve(status);
+      };
+
+      const runMissFallback = () => {
+        if (settled || fallbackUsed) return;
+        if (token !== currentToken) {
+          finish('cancelled');
+          return;
+        }
+        fallbackUsed = true;
+        stopRaf();
+        console.warn('[LabTTS_MISS]', o.text || '', finalSrc || '');
+        speakFallback(o.text, o.lang || 'zh', token, o, () => finish('ok'));
       };
 
       if (finalSrc) {
         const el = getAudioEl();
-        el.onended = done;
+        el.onended = () => finish('ok');
         el.onerror = () => {
-          stopRaf();
-          if (token !== currentToken) return done();
-          speakFallback(o.text, o.lang || 'zh', token, o, done);
+          if (token !== currentToken) {
+            finish('cancelled');
+            return;
+          }
+          runMissFallback();
         };
         el.src = finalSrc;
         el.playbackRate = rate;
 
         const tick = () => {
-          if (token !== currentToken) return;
+          if (token !== currentToken || settled) return;
           if (o.onProgress && el.duration && Number.isFinite(el.duration) && !el.paused) {
             o.onProgress(el.currentTime, el.duration);
           }
@@ -262,25 +390,166 @@
           }
         };
 
-        const p = el.play();
+        let p;
+        try {
+          p = el.play();
+        } catch (syncErr) {
+          p = Promise.reject(syncErr);
+        }
+
         if (p && typeof p.then === 'function') {
           p.then(() => {
-            if (token === currentToken) {
+            if (token === currentToken && !settled) {
               el.playbackRate = rate;
               if (o.onProgress) rafId = requestAnimationFrame(tick);
             }
-          }).catch(() => {
+          }).catch((err) => {
             stopRaf();
-            if (token !== currentToken) return done();
-            speakFallback(o.text, o.lang || 'zh', token, o, done);
+            if (token !== currentToken) {
+              finish('cancelled');
+              return;
+            }
+            const errName = (err && err.name) || '';
+            // 1. 快速切换打断（AbortError）：直接安静结束，绝不调机械音
+            if (errName === 'AbortError') {
+              finish('aborted');
+              return;
+            }
+            // 2. 浏览器首次未交互自动播放拦截（NotAllowedError）：记录待播离线 MP3，绝不调机械音
+            if (errName === 'NotAllowedError') {
+              if (typeof onAutoplayBlocked === 'function') {
+                onAutoplayBlocked();
+              }
+              finish('autoplay_blocked');
+              return;
+            }
+            // 3. 其他真实媒体错误（如 404 NotSupportedError）才告警并降级兜底
+            runMissFallback();
           });
         } else if (o.onProgress) {
           rafId = requestAnimationFrame(tick);
         }
       } else {
-        speakFallback(o.text, o.lang || 'zh', token, o, done);
+        runMissFallback();
       }
     });
+  }
+
+  /**
+   * 播放单段音频或朗读文本
+   * @param {Object} opts { src?, text?, lang?, onStart?, onProgress?(currentTime, duration), onBoundary?(charIndex), onEnd? }
+   */
+  function play(opts) {
+    const o = typeof opts === 'string' ? { text: opts, lang: 'zh' } : (opts || {});
+    stop();
+    const token = currentToken;
+    if (window.LabSound) window.LabSound.unlock();
+
+    if (muted) {
+      if (o.onStart) o.onStart();
+      return new Promise((resolve) => {
+        seqTimerId = setTimeout(() => {
+          seqTimerId = null;
+          if (token === currentToken && o.onEnd) o.onEnd();
+          resolve(true);
+        }, 250);
+      });
+    }
+
+    setSpeaking(true);
+    return playSingleSegment(o, token, () => {
+      pendingAutoPlay = () => play(o);
+    }).then((status) => {
+      if (token === currentToken) {
+        setSpeaking(false);
+      }
+      return status === 'ok';
+    });
+  }
+
+  /**
+   * 连贯多段语音无缝串联播报（全程保持 isSpeaking() === true，整串播完才触发 whenIdle）
+   * @param {Array<Object|string>} items 例如 [{ text: '小耳朵听好啦：' }, { src: '../audio/words_en/cape.mp3', text: 'cape', lang: 'en' }]
+   * @param {Object} [seqOpts] { gapMs?: number, onStart?: Function, onEnd?: Function }
+   */
+  function playSequence(items, seqOpts) {
+    const list = (Array.isArray(items) ? items : []).filter(Boolean);
+    const so = seqOpts || {};
+    stop();
+    const token = currentToken;
+    if (window.LabSound) window.LabSound.unlock();
+
+    if (!list.length) {
+      if (so.onStart) so.onStart();
+      if (so.onEnd) so.onEnd();
+      return Promise.resolve(true);
+    }
+
+    if (muted) {
+      if (so.onStart) so.onStart();
+      return new Promise((resolve) => {
+        seqTimerId = setTimeout(() => {
+          seqTimerId = null;
+          if (token === currentToken) {
+            for (const it of list) {
+              if (it && typeof it === 'object' && it.onEnd) {
+                try { it.onEnd(); } catch (_) {}
+              }
+            }
+            if (so.onEnd) so.onEnd();
+          }
+          resolve(true);
+        }, 250);
+      });
+    }
+
+    setSpeaking(true);
+    if (so.onStart) {
+      try { so.onStart(); } catch (_) {}
+    }
+
+    const defaultGap = typeof so.gapMs === 'number' ? so.gapMs : 90;
+
+    return (async () => {
+      for (let i = 0; i < list.length; i++) {
+        if (token !== currentToken) return false;
+        const item = typeof list[i] === 'string' ? { text: list[i], lang: 'zh' } : list[i];
+
+        if (i > 0) {
+          const gap = typeof item.pauseBeforeMs === 'number' ? item.pauseBeforeMs : defaultGap;
+          if (gap > 0) {
+            await new Promise((r) => {
+              seqTimerId = setTimeout(() => {
+                seqTimerId = null;
+                r();
+              }, gap);
+            });
+            if (token !== currentToken) return false;
+          }
+        }
+
+        const status = await playSingleSegment(item, token, () => {
+          const remaining = list.slice(i);
+          pendingAutoPlay = () => playSequence(remaining, so);
+        });
+
+        if (token !== currentToken || status !== 'ok') {
+          if (token === currentToken) {
+            setSpeaking(false);
+          }
+          return false;
+        }
+      }
+
+      if (token === currentToken) {
+        setSpeaking(false);
+        if (so.onEnd) {
+          try { so.onEnd(); } catch (_) {}
+        }
+        return true;
+      }
+      return false;
+    })();
   }
 
   function bindRateControl(el) {
@@ -312,9 +581,11 @@
   window.LabTTS = {
     RATES,
     play,
+    playSequence,
     stop,
     isSpeaking: () => speaking,
     whenIdle,
+    resolveNarrationSrc,
     normalizeSpokenText,
     bindRateControl,
     getRate: () => rate,

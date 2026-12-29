@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>捉迷藏糖盒 · 鳄鱼嘴 · 凑十桥</title>
-  <link rel="stylesheet" href="../assets/style.css?v=20261229f" />
-  <link rel="stylesheet" href="../assets/holo_cards.css?v=20261229g" />
-  <link rel="stylesheet" href="../assets/ssr_fx.css?v=20261229h" />
-  <link rel="stylesheet" href="../assets/pack_opening.css?v=20261229g" />
+  <link rel="stylesheet" href="../assets/style.css?v=20261230a" />
+  <link rel="stylesheet" href="../assets/holo_cards.css?v=20261230a" />
+  <link rel="stylesheet" href="../assets/ssr_fx.css?v=20261230a" />
+  <link rel="stylesheet" href="../assets/pack_opening.css?v=20261230a" />
   <style>
     .visual-box {
       background: var(--surface-warm);
@@ -16,7 +16,7 @@
       border-radius: var(--r-lg);
       padding: 18px 14px;
       text-align: center;
-      min-height: 220px;
+      min-height: 230px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -28,18 +28,205 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 7px;
-      max-width: 240px;
+      max-width: 236px;
     }
     .dot-ball {
       width: 26px;
       height: 26px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #FFAE7A, #E0622D);
-      transition: all 0.35s var(--ease);
+      box-shadow: inset 0 -2px 4px rgba(0,0,0,0.16), 0 2px 5px rgba(224,98,45,0.25);
+      transition: transform 0.35s var(--ease), box-shadow 0.3s;
     }
-    .dot-ball.green { background: radial-gradient(circle at 30% 30%, #86DCA9, #3B7A57); }
-    .dot-ball.blue { background: radial-gradient(circle at 30% 30%, #8FA2FF, #4658D1); }
+    .dot-ball.green {
+      background: radial-gradient(circle at 30% 30%, #86DCA9, #3B7A57);
+      box-shadow: inset 0 -2px 4px rgba(0,0,0,0.16), 0 2px 5px rgba(59,122,87,0.25);
+    }
+    .dot-ball.blue {
+      background: radial-gradient(circle at 30% 30%, #8FA2FF, #4658D1);
+      box-shadow: inset 0 -2px 4px rgba(0,0,0,0.16), 0 2px 5px rgba(70,88,209,0.25);
+    }
+    .dot-ball.fly-in {
+      animation: popInCandy 0.48s var(--spring);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.72), 0 3px 8px rgba(70,88,209,0.35);
+    }
+    @keyframes popInCandy {
+      0% { opacity: 0; transform: translateX(36px) scale(0.35); }
+      70% { opacity: 1; transform: translateX(-3px) scale(1.18); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
 
+    /* 醒目大号「听题目」喇叭按钮 + 呼吸脉冲 + 声波动画 */
+    .narrator-bar {
+      justify-content: space-between;
+      cursor: pointer;
+      gap: 12px;
+    }
+    .narrator-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+    .speak-prompt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(224, 99, 45, 0.38);
+      background: linear-gradient(160deg, #FFFDF9 0%, #FFEAD9 100%);
+      color: var(--math);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(224, 99, 45, 0.16);
+      animation: speakerBreathe 2.2s ease-in-out infinite;
+      transition: transform 0.16s var(--spring), background 0.2s, color 0.2s;
+    }
+    .speak-prompt-btn:active {
+      transform: scale(0.94);
+    }
+    @keyframes speakerBreathe {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(224, 99, 45, 0.26), 0 4px 12px rgba(224, 99, 45, 0.15); }
+      50% { box-shadow: 0 0 0 6px rgba(224, 99, 45, 0.08), 0 6px 16px rgba(224, 99, 45, 0.24); }
+    }
+    .sound-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 14px;
+    }
+    .sound-bars i {
+      display: block;
+      width: 3px;
+      height: 6px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: height 0.15s;
+    }
+    .sound-bars i:nth-child(2) { height: 11px; }
+    .sound-bars i:nth-child(3) { height: 8px; }
+    body.tts-speaking .speak-prompt-btn {
+      background: linear-gradient(160deg, #F17B45 0%, var(--math) 100%);
+      color: #fff;
+      border-color: var(--math);
+      animation: none;
+      box-shadow: 0 0 0 4px rgba(224, 99, 45, 0.24);
+    }
+    body.tts-speaking .speak-prompt-btn .sound-bars i:nth-child(1) {
+      animation: barDance 0.55s ease-in-out infinite;
+    }
+    body.tts-speaking .speak-prompt-btn .sound-bars i:nth-child(2) {
+      animation: barDance 0.55s ease-in-out 0.15s infinite;
+    }
+    body.tts-speaking .speak-prompt-btn .sound-bars i:nth-child(3) {
+      animation: barDance 0.55s ease-in-out 0.3s infinite;
+    }
+    @keyframes barDance {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    /* 错误抖动与视觉联动闪烁 */
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-9px); }
+      38% { transform: translateX(9px); }
+      58% { transform: translateX(-6px); }
+      78% { transform: translateX(5px); }
+    }
+    .wrong-shake {
+      animation: wrongShake 0.42s var(--ease) !important;
+      border-color: var(--danger) !important;
+      background: var(--danger-soft) !important;
+      color: #9E2A2A !important;
+      box-shadow: 0 0 0 4px rgba(214, 69, 69, 0.18) !important;
+    }
+    .tried-wrong {
+      border-color: rgba(214, 69, 69, 0.45) !important;
+      background: rgba(253, 238, 238, 0.76) !important;
+      color: var(--ink-2) !important;
+      opacity: 0.82;
+    }
+
+    @keyframes stageHintGold {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+      25%, 75% { transform: scale(1.04); box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.38), 0 10px 24px rgba(245, 158, 11, 0.22); border-color: #F59E0B !important; }
+      50% { transform: scale(0.99); }
+    }
+    .hint-flash {
+      animation: stageHintGold 1.05s ease-in-out 2;
+    }
+
+    @keyframes emptySlotFlash {
+      0%, 100% { transform: scale(1); background: transparent; border-color: var(--border-strong); }
+      35%, 75% {
+        transform: scale(1.14);
+        background: rgba(254, 240, 138, 0.75);
+        border-color: #EAB308;
+        box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.45);
+      }
+    }
+    .tf-cell.slot-flash-gold {
+      animation: emptySlotFlash 0.85s ease-in-out 2;
+    }
+
+    /* 卡片顶部栏与连贯步骤条 */
+    .ctrl-card {
+      background: var(--surface-warm);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 15px 14px;
+      text-align: center;
+    }
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .step-track {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .step-track.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .step-node {
+      padding: 7px 6px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(236, 228, 216, 0.55);
+      color: var(--ink-3);
+      border: 1.5px solid transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .step-node.active {
+      background: var(--math-soft);
+      color: var(--math);
+      border-color: var(--math);
+    }
+    .step-node.done {
+      background: var(--hanzi-soft);
+      color: var(--hanzi);
+      border-color: rgba(57, 129, 87, 0.35);
+    }
+
+    /* 减法排队槽位 */
     .slot-eq {
       display: flex;
       align-items: center;
@@ -48,52 +235,127 @@
       font-size: 26px;
       font-weight: 900;
       margin: 12px 0;
+      flex-wrap: wrap;
     }
     .eq-slot {
-      min-width: 58px;
+      min-width: 60px;
       height: 54px;
+      padding: 0 10px;
       border-radius: 14px;
       border: 2.5px dashed var(--border-strong);
       background: var(--surface);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
+      transition: all 0.22s var(--ease);
     }
-    .eq-slot.filled { border-style: solid; border-color: var(--math); background: var(--math-soft); color: var(--math); }
-    .eq-slot.shake { animation: springBounce 0.4s; border-color: var(--danger); background: var(--danger-soft); }
+    .eq-slot.active-slot {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      box-shadow: 0 0 0 4px rgba(212, 138, 18, 0.16);
+    }
+    .eq-slot.filled {
+      border-style: solid;
+      border-color: var(--math);
+      background: var(--math-soft);
+      color: var(--math);
+    }
+    .eq-slot.filled-ans {
+      border-style: solid;
+      border-color: var(--hanzi);
+      background: var(--hanzi-soft);
+      color: var(--hanzi);
+    }
 
+    /* 鳄鱼舞台 */
     .croc-stage {
       display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: center;
-      gap: 16px;
+      gap: 12px;
       width: 100%;
+      flex-wrap: wrap;
     }
     .croc-side {
       flex: 1;
-      max-width: 150px;
+      min-width: 132px;
+      max-width: 180px;
       background: var(--surface);
-      border: 2px solid var(--border-strong);
+      border: 2.5px solid var(--border-strong);
       border-radius: 18px;
       padding: 14px 10px;
-      font-size: 26px;
-      font-weight: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.25s var(--ease);
     }
+    .croc-side.active-calc {
+      border-color: var(--math);
+      background: #FFF9F3;
+      box-shadow: 0 6px 18px rgba(224, 99, 45, 0.14);
+    }
+    .croc-side.solved-calc {
+      border-color: var(--hanzi);
+      background: #F4FBF6;
+    }
+    .croc-expr {
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .croc-val-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 900;
+      background: rgba(236, 228, 216, 0.6);
+      color: var(--ink-2);
+    }
+    .croc-side.solved-calc .croc-val-pill {
+      background: var(--hanzi-soft);
+      color: var(--hanzi);
+      font-size: 15px;
+    }
+    .mini-dots {
+      display: grid;
+      grid-template-columns: repeat(5, 13px);
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .mini-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #E0632D;
+    }
+    .mini-dot.g { background: #398157; }
     .croc-mid {
-      width: 82px;
-      height: 82px;
+      width: 80px;
+      height: 80px;
+      align-self: center;
       border-radius: 50%;
       background: var(--hanzi-soft);
       border: 3px solid var(--hanzi);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 40px;
+      font-size: 36px;
       font-weight: 900;
       color: var(--hanzi);
       flex-shrink: 0;
+      transition: transform 0.25s var(--spring);
     }
+    .croc-mid.fed {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 5px rgba(57, 129, 87, 0.22);
+    }
+
+    /* 凑十 10 格能量盒 */
     .ten-frame {
       display: grid;
       grid-template-columns: repeat(5, 38px);
@@ -102,21 +364,92 @@
       background: var(--surface);
       border: 2.5px solid var(--math);
       border-radius: 16px;
+      transition: all 0.3s var(--ease);
+    }
+    .ten-frame.full-ten {
+      border-color: var(--gold);
+      background: #FFFDF5;
+      box-shadow: 0 0 0 4px rgba(212, 138, 18, 0.16);
     }
     .tf-cell {
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      border: 1.5px dashed var(--border-strong);
+      border: 1.8px dashed var(--border-strong);
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: all 0.25s var(--ease);
     }
-    @keyframes springBounce {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      55% { transform: translateX(8px); }
-      80% { transform: translateX(-4px); }
+    .tf-cell.empty-slot {
+      border-color: rgba(224, 99, 45, 0.55);
+      background: rgba(255, 236, 222, 0.35);
+    }
+
+    /* 通用数字与带喇叭选项 */
+    .num-opt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .num-opt-btn {
+      min-height: 58px;
+      font-size: 24px;
+      font-weight: 900;
+      border-radius: 18px;
+    }
+    .listen-choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .listen-choice-wrap {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .opt-ear-btn {
+      width: 48px;
+      min-height: 54px;
+      border-radius: 16px;
+      border: 1.5px solid var(--pinyin-border);
+      background: var(--pinyin-soft);
+      color: var(--pinyin);
+      font-size: 13px;
+      font-weight: 900;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .opt-ear-btn.ear-playing {
+      background: var(--pinyin);
+      color: #fff;
+      box-shadow: 0 0 0 4px rgba(14, 138, 140, 0.22);
+    }
+    .listen-choice-btn {
+      flex: 1;
+      min-height: 56px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 900;
+    }
+    .stage-clickable {
+      cursor: pointer;
+      transition: transform 0.2s var(--spring);
+    }
+    .stage-clickable:active {
+      transform: scale(0.96);
     }
   </style>
 </head>
@@ -127,12 +460,13 @@
         <a class="back-btn" href="../index.html">← 大厅</a>
         <div style="min-width:0;">
           <div class="topbar-title">🐊 捉迷藏糖盒 · 鳄鱼嘴 · 凑十桥</div>
-          <div class="topbar-sub">逆向求原来 · 减法总数站最前 · &gt;&lt;= 开口 · 凑十 10 格阵</div>
+          <div class="topbar-sub">逆向求原来 · 减法总数站最前 · 先算再比 · 凑十 10 格阵</div>
         </div>
       </div>
       <div class="topbar-tools">
+        <span id="roundBadge" class="badge badge-gold">第 1 / 4 关</span>
         <select id="rateSelect" class="icon-pill" aria-label="选择播放倍速"></select>
-        <button id="muteBtn" class="icon-pill" type="button">🔊</button>
+        <button id="muteBtn" class="icon-pill" type="button" aria-label="静音切换">🔊</button>
       </div>
     </div>
   </header>
@@ -146,9 +480,15 @@
       </div>
     </div>
 
-    <div id="narratorBar" class="narrator-bar">
-      <span class="narrator-dot"></span>
-      <span id="narratorText">选一个实验室开始玩吧！</span>
+    <div id="narratorBar" class="narrator-bar" role="button" tabindex="0" aria-label="点击重听当前题目语音">
+      <div class="narrator-main">
+        <span class="narrator-dot"></span>
+        <span id="narratorText">点右边的小喇叭，听听这题怎么玩吧！</span>
+      </div>
+      <button id="btnTopListen" class="speak-prompt-btn" type="button">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>🔊 听题目</span>
+      </button>
     </div>
 
     <div class="lab-layout">
@@ -157,24 +497,33 @@
     </div>
   </main>
 
-  <script src="../assets/ssr_fx_registry.js?v=20261229h"></script>
-  <script src="../assets/cards_data.js?v=20261229h"></script>
-  <script src="../assets/holo_engine.js?v=20261229f"></script>
-  <script src="../assets/ssr_fx_canvas.js?v=20261229h"></script>
-  <script src="../assets/sound.js?v=20261229f"></script>
-  <script src="../data/narration_manifest.js?v=20261229d"></script>
-  <script src="../assets/tts_player.js?v=20261229d"></script>
-  <script src="../assets/pinyin_helper.js?v=20261229d"></script>
+  <script src="../assets/ssr_fx_registry.js?v=20261230a"></script>
+  <script src="../assets/cards_data.js?v=20261230a"></script>
+  <script src="../assets/holo_engine.js?v=20261230a"></script>
+  <script src="../assets/ssr_fx_canvas.js?v=20261230a"></script>
+  <script src="../assets/sound.js?v=20261230a"></script>
+  <script src="../data/narration_manifest.js?v=20261230a"></script>
+  <script src="../assets/tts_player.js?v=20261230a"></script>
+  <script src="../assets/pinyin_helper.js?v=20261230a"></script>
   <script>
     (function () {
       const params = new URLSearchParams(location.search);
-      let tab = params.get('tab') || 'box';
+      const validTabs = ['box', 'croc', 'bridge'];
+      let tab = validTabs.includes(params.get('tab')) ? params.get('tab') : 'box';
+
       const muteBtn = document.getElementById('muteBtn');
       window.LabTTS.bindRateControl(document.getElementById('rateSelect'));
+      const roundBadge = document.getElementById('roundBadge');
       const narratorBar = document.getElementById('narratorBar');
       const narratorText = document.getElementById('narratorText');
+      const btnTopListen = document.getElementById('btnTopListen');
       const stagePanel = document.getElementById('stagePanel');
       const controlPanel = document.getElementById('controlPanel');
+
+      let currentPromptText = '';
+      let speechEpoch = 0;
+      let busyLock = false;
+      let gestureUnlocked = false;
 
       function syncMute() {
         const m = window.LabTTS.isMuted();
@@ -188,134 +537,690 @@
       });
       syncMute();
 
-      function say(text) {
+      function clearEarPlaying() {
+        document.querySelectorAll('.opt-ear-btn.ear-playing').forEach((el) => el.classList.remove('ear-playing'));
+      }
+
+      function say(text, opts) {
+        const o = opts || {};
+        if (!o.keepPrompt) {
+          currentPromptText = text;
+        }
+        clearEarPlaying();
+        if (o.earBtn) o.earBtn.classList.add('ear-playing');
         narratorText.textContent = text;
         narratorBar.classList.add('speaking');
+        document.body.classList.add('tts-speaking');
         return window.LabTTS.play({
-          text, lang: 'zh',
-          onEnd: () => narratorBar.classList.remove('speaking'),
+          text,
+          lang: 'zh',
+          onEnd: () => {
+            narratorBar.classList.remove('speaking');
+            document.body.classList.remove('tts-speaking');
+            if (o.earBtn) o.earBtn.classList.remove('ear-playing');
+          },
         });
       }
 
-      // ========== 1. 捉迷藏糖盒（逆向求原来 + 减法总数站最前） ==========
-      let boxSub = 'reverse'; // reverse | order
-      let revMerged = false;
-      const revP1 = Number(params.get('part1')) || 6;
-      const revP2 = Number(params.get('part2')) || 7;
-      let orderSlots = [null, null];
+      function speakPrompt(text) {
+        speechEpoch += 1;
+        if (text) currentPromptText = text;
+        if (!currentPromptText) return Promise.resolve();
+        return say(currentPromptText);
+      }
+
+      async function praiseThenPrompt(praiseText, nextPromptText) {
+        speechEpoch += 1;
+        const myEpoch = speechEpoch;
+        currentPromptText = nextPromptText;
+        await say(praiseText, { keepPrompt: true });
+        if (myEpoch !== speechEpoch) return;
+        await new Promise((r) => setTimeout(r, 160));
+        if (myEpoch !== speechEpoch) return;
+        await say(nextPromptText);
+      }
+
+      function replayCurrentPrompt(e) {
+        if (e) e.stopPropagation();
+        gestureUnlocked = true;
+        window.LabSound.pop();
+        speakPrompt();
+      }
+      narratorBar.addEventListener('click', replayCurrentPrompt);
+      btnTopListen.addEventListener('click', replayCurrentPrompt);
+
+      document.addEventListener('pointerdown', (e) => {
+        if (gestureUnlocked) return;
+        gestureUnlocked = true;
+        if (!e.target.closest('button, a, input, select, .stage-clickable, #narratorBar')) {
+          if (currentPromptText && !window.LabTTS.isSpeaking()) {
+            speakPrompt();
+          }
+        }
+      }, { passive: true });
+
+      function makeCardListenBtnHtml() {
+        return `
+          <button class="speak-prompt-btn card-listen-trigger" type="button">
+            <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>🔊 听题目</span>
+          </button>
+        `;
+      }
+
+      function bindCardListenBtns(container) {
+        container.querySelectorAll('.card-listen-trigger').forEach((btn) => {
+          btn.addEventListener('click', replayCurrentPrompt);
+        });
+      }
+
+      function triggerShake(el) {
+        if (!el) return;
+        el.classList.remove('wrong-shake');
+        void el.offsetWidth;
+        el.classList.add('wrong-shake', 'tried-wrong');
+        setTimeout(() => el.classList.remove('wrong-shake'), 460);
+      }
+
+      function triggerSlotShake(el) {
+        if (!el) return;
+        el.classList.remove('wrong-shake');
+        void el.offsetWidth;
+        el.classList.add('wrong-shake');
+        setTimeout(() => el.classList.remove('wrong-shake'), 460);
+      }
+
+      function flashEl(el) {
+        if (!el) return;
+        el.classList.remove('hint-flash');
+        void el.offsetWidth;
+        el.classList.add('hint-flash');
+        setTimeout(() => el.classList.remove('hint-flash'), 2200);
+      }
+
+      function buildThreeChoices(target, altCandidates, seed) {
+        const list = [target];
+        for (const c of altCandidates) {
+          if (c >= 1 && c <= 20 && !list.includes(c)) list.push(c);
+          if (list.length === 3) break;
+        }
+        let d = 1;
+        while (list.length < 3) {
+          if (target + d <= 20 && !list.includes(target + d)) list.push(target + d);
+          if (list.length < 3 && target - d >= 1 && !list.includes(target - d)) list.push(target - d);
+          d += 1;
+        }
+        const shift = Math.abs(seed) % 3;
+        return list.slice(shift).concat(list.slice(0, shift));
+      }
+
+      function getContextKey() {
+        return tab === 'box' ? `box:${boxSub}` : tab;
+      }
+
+      function winAndAdvance(winSpeech, advanceFn) {
+        speechEpoch += 1;
+        const myEpoch = speechEpoch;
+        const ctxKey = getContextKey();
+        busyLock = true;
+        let done = false;
+
+        const finish = () => {
+          if (done) return;
+          done = true;
+          busyLock = false;
+          if (getContextKey() !== ctxKey) return;
+          advanceFn();
+          render();
+          speakPrompt(getActivePrompt());
+        };
+
+        const willPack = window.LabSound.win({ onClose: finish });
+        say(winSpeech, { keepPrompt: true }).then(() => {
+          if (!willPack && myEpoch === speechEpoch) {
+            setTimeout(() => {
+              if (myEpoch === speechEpoch) finish();
+            }, 650);
+          }
+        });
+      }
+
+      // =========================================================================
+      // Tab 1: 📦 捉迷藏糖盒
+      //   子模式 A (reverse): 4 关连贯「① 动手倒回果子 → ② 选加法或减法求原来」
+      //   子模式 B (order):   4 关连贯「① 总数站最前 → ② 减去外面 → ③ 算出藏几颗」
+      // =========================================================================
+      let boxSub = params.get('sub') === 'order' ? 'order' : 'reverse';
+
+      const REV_POOL = [
+        { p1: 6, p2: 7 },
+        { p1: 5, p2: 8 },
+        { p1: 4, p2: 9 },
+        { p1: 7, p2: 6 },
+      ];
+      if (params.has('part1') || params.has('part2')) {
+        const up1 = Math.max(1, Math.min(9, Number(params.get('part1')) || 6));
+        const up2 = Math.max(1, Math.min(9, Number(params.get('part2')) || 7));
+        REV_POOL[0] = { p1: up1, p2: up2 };
+      }
+      let revIdx = 0;
+      let revStep = 0; // 0: 先点倒回盘子, 1: 选算式求总数, 2: 本题通关
+
+      const ORD_POOL = [
+        { total: 14, seen: 5 },
+        { total: 13, seen: 6 },
+        { total: 15, seen: 8 },
+        { total: 12, seen: 4 },
+      ];
+      let ordIdx = 0;
+      let ordStep = 0; // 0: 选被减数站最前, 1: 选减数, 2: 选差(藏着几颗), 3: 本题通关
+      let orderSlots = [null, null, null];
+
+      function getReversePrompt() {
+        const q = REV_POOL[revIdx];
+        if (revStep === 0) {
+          return `第 ${revIdx + 1} 关：盘子里拿走了 ${q.p1} 个果子，还剩 ${q.p2} 个。想知道原来一共有几个，先点一下大按钮，把拿走的果子倒回盘子里看看吧！`;
+        }
+        return `看，拿走的 ${q.p1} 个和剩下的 ${q.p2} 个合在一起啦！求原来有多少个，应该选加法还是减法算式呢？点一点选出来吧！`;
+      }
+
+      function getOrderPrompt() {
+        const q = ORD_POOL[ordIdx];
+        if (ordStep === 0) {
+          return `第 ${ordIdx + 1} 关：一共有 ${q.total} 颗糖，外面能看见 ${q.seen} 颗，盒子里藏着几颗呢？减法算式排队，谁应该站在最前面？点下面的数字卡片放进去吧！`;
+        }
+        if (ordStep === 1) {
+          return `接下来要减去外面看见的几颗糖？点下面的数字卡片放进第二个格子里吧！`;
+        }
+        return `最后算一算，${q.total} 减 ${q.seen} 等于几？盒子里藏着几颗糖呢？点下面的数字选出来吧！`;
+      }
+
+      function renderBoxSubTabsHtml() {
+        return `
+          <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+            <button class="btn ${boxSub === 'reverse' ? 'btn-primary' : 'btn-soft'} btn-sm" id="bSubRev" type="button">🍎 逆向求“原来”</button>
+            <button class="btn ${boxSub === 'order' ? 'btn-primary' : 'btn-soft'} btn-sm" id="bSubOrd" type="button">🍬 减法站队（防写反）</button>
+          </div>
+        `;
+      }
+
+      function bindBoxSubTabs() {
+        document.getElementById('bSubRev').addEventListener('click', () => {
+          if (boxSub === 'reverse') return;
+          busyLock = false;
+          window.LabTTS.stop();
+          boxSub = 'reverse';
+          revStep = 0;
+          window.LabSound.pop();
+          render();
+          speakPrompt(getActivePrompt());
+        });
+        document.getElementById('bSubOrd').addEventListener('click', () => {
+          if (boxSub === 'order') return;
+          busyLock = false;
+          window.LabTTS.stop();
+          boxSub = 'order';
+          ordStep = 0;
+          orderSlots = [null, null, null];
+          window.LabSound.pop();
+          render();
+          speakPrompt(getActivePrompt());
+        });
+      }
 
       function renderBox() {
         if (boxSub === 'reverse') {
+          roundBadge.textContent = `第 ${revIdx + 1} / ${REV_POOL.length} 关`;
+          const q = REV_POOL[revIdx];
+          const sum = q.p1 + q.p2;
+          const big = Math.max(q.p1, q.p2);
+          const small = Math.min(q.p1, q.p2);
+          const diff = big - small;
+          const merged = revStep >= 1;
+
           stagePanel.innerHTML = `
-            <div style="display:flex;gap:8px;margin-bottom:12px;">
-              <button class="btn btn-primary btn-sm" id="bSubRev" type="button">逆向求“原来”</button>
-              <button class="btn btn-soft btn-sm" id="bSubOrd" type="button">减法站队（防写反）</button>
-            </div>
+            ${renderBoxSubTabsHtml()}
             <div class="visual-box">
-              <div style="font-size:15.5px;font-weight:800;">盘子里拿去 <b>${revP1}</b> 个果子后，还剩 <b>${revP2}</b> 个。原来有几个？</div>
-              ${!revMerged ? `
-                <div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center;">
-                  <div style="background:#FFF;padding:12px;border-radius:16px;border:2px dashed var(--math);">
-                    <div style="font-size:12.5px;font-weight:800;color:var(--math);margin-bottom:6px;">拿走的 ${revP1} 个</div>
-                    <div class="dots-wrap">${'<div class="dot-ball"></div>'.repeat(revP1)}</div>
+              <div style="font-size:16px;font-weight:900;">
+                盘子里拿走 <b style="color:var(--math);">${q.p1}</b> 个果子后，还剩 <b style="color:var(--hanzi);">${q.p2}</b> 个。原来有几个？
+              </div>
+              ${!merged ? `
+                <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;">
+                  <div id="revTakenTray" class="stage-clickable" style="background:#FFF;padding:12px 14px;border-radius:16px;border:2.5px dashed var(--math);">
+                    <div style="font-size:12.5px;font-weight:800;color:var(--math);margin-bottom:6px;">拿走的 ${q.p1} 个（点我倒回）</div>
+                    <div class="dots-wrap">${'<div class="dot-ball"></div>'.repeat(q.p1)}</div>
                   </div>
-                  <div style="background:#FFF;padding:12px;border-radius:16px;border:2px solid var(--hanzi);">
-                    <div style="font-size:12.5px;font-weight:800;color:var(--hanzi);margin-bottom:6px;">还剩的 ${revP2} 个</div>
-                    <div class="dots-wrap">${'<div class="dot-ball green"></div>'.repeat(revP2)}</div>
+                  <div id="revRemainTray" style="background:#FFF;padding:12px 14px;border-radius:16px;border:2.5px solid var(--hanzi);">
+                    <div style="font-size:12.5px;font-weight:800;color:var(--hanzi);margin-bottom:6px;">还剩的 ${q.p2} 个</div>
+                    <div class="dots-wrap">${'<div class="dot-ball green"></div>'.repeat(q.p2)}</div>
                   </div>
                 </div>
               ` : `
-                <div style="background:#FFF;padding:16px;border-radius:18px;border:2.5px solid var(--gold);">
-                  <div style="font-size:14px;font-weight:900;color:var(--math);margin-bottom:8px;">✨ 全部倒回盘子里啦！一共 ${revP1 + revP2} 个！</div>
-                  <div class="dots-wrap" style="max-width:300px;">${'<div class="dot-ball"></div>'.repeat(revP1)}${'<div class="dot-ball green"></div>'.repeat(revP2)}</div>
+                <div id="revMergedPlate" style="background:#FFF;padding:16px 18px;border-radius:18px;border:2.5px solid var(--gold);box-shadow:0 6px 18px rgba(212,138,18,0.14);">
+                  <div style="font-size:14.5px;font-weight:900;color:var(--math);margin-bottom:8px;">
+                    ${revStep === 2 ? `✨ 原来盘子里一共有 ${sum} 个果子！` : `✨ 拿走的 ${q.p1} 个和剩下的 ${q.p2} 个合回一个盘子里啦！`}
+                  </div>
+                  <div class="dots-wrap" style="max-width:300px;">
+                    ${'<div class="dot-ball fly-in"></div>'.repeat(q.p1)}${'<div class="dot-ball green"></div>'.repeat(q.p2)}
+                  </div>
                 </div>
               `}
-            </div>`;
-          controlPanel.innerHTML = `
-            <div style="text-align:center;">
-              <span class="badge badge-math">逆向思维可视化</span>
-              <p style="font-size:14.5px;font-weight:700;margin:10px 0;">想知道“原来”有多少，点下面把拿走的果子倒回盘子里看看！</p>
-              <button id="btnPourBack" class="btn btn-primary" style="width:100%;" type="button">${revMerged ? '↺ 重新拿走看看' : '↩️ 把拿走的倒回盘子里'}</button>
-              <div style="margin-top:14px;font-size:14px;font-weight:800;">应该用加法还是减法？</div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
-                <button class="btn btn-soft" id="btnRevAdd" type="button">${revP1} + ${revP2} = ${revP1 + revP2}</button>
-                <button class="btn btn-soft" id="btnRevSub" type="button">${revP2} - ${revP1} = ${Math.abs(revP2 - revP1)}</button>
+            </div>
+          `;
+          bindBoxSubTabs();
+
+          const handlePourBack = () => {
+            if (busyLock || revStep !== 0) return;
+            revStep = 1;
+            window.LabSound.magic();
+            render();
+            speakPrompt(getReversePrompt());
+          };
+
+          const takenTray = document.getElementById('revTakenTray');
+          if (takenTray) takenTray.addEventListener('click', handlePourBack);
+
+          if (revStep === 0) {
+            controlPanel.innerHTML = `
+              <div class="ctrl-card">
+                <div class="card-top-row">
+                  <span class="badge badge-math">第 1 步 · 动手还原盘子</span>
+                  ${makeCardListenBtnHtml()}
+                </div>
+                <div class="step-track">
+                  <div class="step-node active">① 先倒回拿走的果子</div>
+                  <div class="step-node">② 再选正确算式</div>
+                </div>
+                <p style="font-size:15px;font-weight:800;margin:10px 0 14px;">
+                  想知道“原来”盘子里有多少个，<br/>先把拿走的 <b style="color:var(--math);">${q.p1}</b> 个果子倒回盘子里看看！
+                </p>
+                <button id="btnPourBack" class="btn btn-primary" style="width:100%;min-height:56px;font-size:16px;" type="button">
+                  ↩️ 把拿走的 ${q.p1} 个果子倒回盘子里
+                </button>
               </div>
-            </div>`;
-          document.getElementById('bSubOrd').addEventListener('click', () => { boxSub = 'order'; orderSlots = [null, null]; window.LabSound.pop(); render(); });
-          document.getElementById('btnPourBack').addEventListener('click', () => {
-            revMerged = !revMerged; window.LabSound.magic();
-            if (revMerged) say(`看！把拿走的 ${revP1} 个倒回剩下的 ${revP2} 个里，合起来就是原来的 ${revP1 + revP2} 个，所以要用加法！`);
-            render();
+            `;
+            bindCardListenBtns(controlPanel);
+            document.getElementById('btnPourBack').addEventListener('click', handlePourBack);
+          } else {
+            const addChoice = {
+              type: 'add',
+              label: `➕ ${q.p1} + ${q.p2} = ${sum}`,
+              tag: '合起来',
+              ear: `加法算式：${q.p1} 加 ${q.p2} 等于 ${sum}。`,
+            };
+            const subChoice = {
+              type: 'sub',
+              label: `➖ ${big} - ${small} = ${diff}`,
+              tag: '拿走',
+              ear: `减法算式：${big} 减 ${small} 等于 ${diff}。`,
+            };
+            const choices = (revIdx % 2 === 0) ? [addChoice, subChoice] : [subChoice, addChoice];
+
+            controlPanel.innerHTML = `
+              <div class="ctrl-card">
+                <div class="card-top-row">
+                  <span class="badge badge-hanzi">第 2 步 · 选算式求原来</span>
+                  ${makeCardListenBtnHtml()}
+                </div>
+                <div class="step-track">
+                  <div class="step-node done">① 已倒回盘子 ✓</div>
+                  <div class="step-node ${revStep === 2 ? 'done' : 'active'}">② 选算式求原来</div>
+                </div>
+                <p style="font-size:15px;font-weight:800;margin:8px 0 4px;">
+                  拿走的和剩下的合在一起了！<br/>求“原来有多少个”选哪个算式？
+                </p>
+                <div class="listen-choice-list">
+                  ${choices.map((c) => `
+                    <div class="listen-choice-wrap">
+                      <button class="opt-ear-btn rev-ear" data-ear="${c.ear}" type="button" aria-label="听算式">🔊<span>听</span></button>
+                      <button class="btn ${revStep === 2 && c.type === 'add' ? 'btn-hanzi' : 'btn-soft'} listen-choice-btn rev-opt" data-type="${c.type}" type="button">
+                        <span>${c.label}</span>
+                        <span class="badge ${c.type === 'add' ? 'badge-hanzi' : 'badge-math'}">${c.tag}</span>
+                      </button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+            bindCardListenBtns(controlPanel);
+            controlPanel.querySelectorAll('.rev-ear').forEach((ear) => {
+              ear.addEventListener('click', (e) => {
+                e.stopPropagation();
+                speechEpoch += 1;
+                window.LabSound.pop();
+                say(ear.dataset.ear, { keepPrompt: true, earBtn: ear });
+              });
+            });
+            controlPanel.querySelectorAll('.rev-opt').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                if (busyLock || revStep === 2) return;
+                if (btn.dataset.type === 'add') {
+                  revStep = 2;
+                  render();
+                  winAndAdvance(
+                    `答对啦！求原来有多少个，要把拿走的 ${q.p1} 个和剩下的 ${q.p2} 个合起来，${q.p1} 加 ${q.p2} 等于 ${sum}！`,
+                    () => {
+                      revIdx = (revIdx + 1) % REV_POOL.length;
+                      revStep = 0;
+                    }
+                  );
+                } else {
+                  window.LabSound.bounce();
+                  triggerShake(btn);
+                  flashEl(document.getElementById('revMergedPlate'));
+                  speechEpoch += 1;
+                  say(`想一想哦，求原来有多少个，要把拿走的 ${q.p1} 个和剩下的 ${q.p2} 个合起来，原来的果子比剩下的多，不能用减法哦！我们再选一次吧！`, { keepPrompt: true });
+                }
+              });
+            });
+          }
+        } else {
+          // 子模式 B：减法站队（防写反）4 关连贯三步闯关
+          roundBadge.textContent = `第 ${ordIdx + 1} / ${ORD_POOL.length} 关`;
+          const q = ORD_POOL[ordIdx];
+          const ans = q.total - q.seen;
+
+          stagePanel.innerHTML = `
+            ${renderBoxSubTabsHtml()}
+            <div class="visual-box">
+              <div id="ordTotalBanner" style="font-size:16px;font-weight:900;padding:6px 14px;border-radius:12px;background:rgba(255,255,255,0.85);">
+                一共有 <b style="color:var(--math);font-size:20px;">${q.total}</b> 颗糖，外面能看见 <b style="color:var(--hanzi);font-size:20px;">${q.seen}</b> 颗，盒子里藏着几颗？
+              </div>
+              <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;">
+                <div id="ordSeenBox" style="background:#FFF;padding:12px 14px;border-radius:16px;border:2.5px solid var(--hanzi);">
+                  <div style="font-size:12.5px;font-weight:800;color:var(--hanzi);margin-bottom:6px;">外面看见 ${q.seen} 颗</div>
+                  <div class="dots-wrap">${'<div class="dot-ball green"></div>'.repeat(q.seen)}</div>
+                </div>
+                <div id="ordHideBox" style="background:#FFF0E8;padding:16px 20px;border-radius:18px;border:2.5px solid var(--math);">
+                  <div style="font-size:18px;font-weight:900;color:var(--math);">
+                    📦 盒子里藏着 ${ordStep === 3 ? ans : '?'} 颗
+                  </div>
+                  ${ordStep === 3 ? `<div class="dots-wrap" style="margin-top:8px;">${'<div class="dot-ball fly-in"></div>'.repeat(ans)}</div>` : ''}
+                </div>
+              </div>
+              <div style="font-size:13.5px;font-weight:800;color:var(--math);">
+                口诀：减法排队，总数大队长（${q.total}）必须站最前面！
+              </div>
+            </div>
+          `;
+          bindBoxSubTabs();
+
+          const pairCards = (ordIdx % 2 === 0) ? [q.seen, q.total] : [q.total, q.seen];
+          const ansChoices = buildThreeChoices(ans, [ans - 1, ans + 1, q.seen], ordIdx + 1);
+
+          controlPanel.innerHTML = `
+            <div class="ctrl-card">
+              <div class="card-top-row">
+                <span class="badge badge-math">
+                  ${ordStep === 0 ? '第 1 步 · 谁站最前面' : (ordStep === 1 ? '第 2 步 · 减去外面几颗' : '第 3 步 · 算出藏着几颗')}
+                </span>
+                ${makeCardListenBtnHtml()}
+              </div>
+              <div class="step-track cols-3">
+                <div class="step-node ${ordStep === 0 ? 'active' : 'done'}">① 总数站最前</div>
+                <div class="step-node ${ordStep === 1 ? 'active' : (ordStep > 1 ? 'done' : '')}">② 减去外面</div>
+                <div class="step-node ${ordStep >= 2 ? (ordStep === 3 ? 'done' : 'active') : ''}">③ 算出得数</div>
+              </div>
+              <div class="slot-eq">
+                <span id="slot0" class="eq-slot ${orderSlots[0] !== null ? 'filled' : ''} ${ordStep === 0 ? 'active-slot' : ''}">${orderSlots[0] ?? '?'}</span>
+                <span>−</span>
+                <span id="slot1" class="eq-slot ${orderSlots[1] !== null ? 'filled' : ''} ${ordStep === 1 ? 'active-slot' : ''}">${orderSlots[1] ?? '?'}</span>
+                <span>=</span>
+                <span id="slot2" class="eq-slot ${orderSlots[2] !== null ? 'filled-ans' : ''} ${ordStep === 2 ? 'active-slot' : ''}">${orderSlots[2] ?? '?'}</span>
+              </div>
+              ${ordStep < 2 ? `
+                <p style="font-size:14.5px;font-weight:800;color:var(--ink-2);margin:6px 0 10px;">
+                  ${ordStep === 0 ? '点下面的数字卡片，让总数大队长站到第一个格子里：' : `再点外面能看见的糖果数量，放进第二个格子里：`}
+                </p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  ${pairCards.map((n) => `
+                    <button class="btn ${ordStep === 1 && n === q.total ? 'btn-soft' : 'btn-primary'} num-opt-btn ord-pick" data-n="${n}" type="button">
+                      ${n}
+                    </button>
+                  `).join('')}
+                </div>
+              ` : `
+                <p style="font-size:14.5px;font-weight:800;color:var(--ink-2);margin:6px 0 6px;">
+                  ${q.total} − ${q.seen} = ? 盒子里藏着几颗糖？
+                </p>
+                <div class="num-opt-grid">
+                  ${ansChoices.map((v) => `
+                    <button class="btn ${ordStep === 3 && v === ans ? 'btn-hanzi' : 'btn-soft'} num-opt-btn ord-ans" data-v="${v}" type="button">${v}</button>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+          `;
+          bindCardListenBtns(controlPanel);
+
+          controlPanel.querySelectorAll('.ord-pick').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (busyLock) return;
+              const n = Number(btn.dataset.n);
+              if (ordStep === 0) {
+                if (n === q.total) {
+                  orderSlots[0] = q.total;
+                  ordStep = 1;
+                  window.LabSound.chime();
+                  render();
+                  praiseThenPrompt(`对啦，总数大队长 ${q.total} 站最前面！`, getOrderPrompt());
+                } else {
+                  window.LabSound.bounce();
+                  triggerShake(btn);
+                  triggerSlotShake(document.getElementById('slot0'));
+                  flashEl(document.getElementById('ordTotalBanner'));
+                  speechEpoch += 1;
+                  say(`${q.seen} 颗糖太少啦，减不了 ${q.total} 颗哦！减法排队，总数大队长 ${q.total} 必须站在最前面，我们再点一次吧！`, { keepPrompt: true });
+                }
+              } else if (ordStep === 1) {
+                if (n === q.seen) {
+                  orderSlots[1] = q.seen;
+                  ordStep = 2;
+                  window.LabSound.chime();
+                  render();
+                  praiseThenPrompt(`排对啦！算式是 ${q.total} 减 ${q.seen}！`, getOrderPrompt());
+                } else {
+                  window.LabSound.bounce();
+                  triggerShake(btn);
+                  triggerSlotShake(document.getElementById('slot1'));
+                  flashEl(document.getElementById('ordSeenBox'));
+                  speechEpoch += 1;
+                  say(`总数大队长 ${q.total} 已经站在最前面啦！第二个格子要减去外面能看见的那 ${q.seen} 颗糖，看看左边绿色的糖果有几颗，我们再点一次吧！`, { keepPrompt: true });
+                }
+              }
+            });
           });
-          document.getElementById('btnRevAdd').addEventListener('click', () => {
-            revMerged = true; window.LabSound.win();
-            say(`答对啦！求原来有多少，要把拿走的和剩下的合起来，用加法 ${revP1} 加 ${revP2} 等于 ${revP1 + revP2}！`);
-            render();
+
+          controlPanel.querySelectorAll('.ord-ans').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (busyLock || ordStep === 3) return;
+              const v = Number(btn.dataset.v);
+              if (v === ans) {
+                orderSlots[2] = ans;
+                ordStep = 3;
+                render();
+                winAndAdvance(
+                  `太棒啦！${q.total} 减 ${q.seen} 等于 ${ans}，盒子里藏着 ${ans} 颗糖！`,
+                  () => {
+                    ordIdx = (ordIdx + 1) % ORD_POOL.length;
+                    ordStep = 0;
+                    orderSlots = [null, null, null];
+                  }
+                );
+              } else {
+                window.LabSound.bounce();
+                triggerShake(btn);
+                triggerSlotShake(document.getElementById('slot2'));
+                flashEl(document.getElementById('ordHideBox'));
+                speechEpoch += 1;
+                const ones = q.total - 10;
+                say(`差一点点哦！用破十法想一想，先把 ${q.total} 分成 10 和 ${ones}，10 减 ${q.seen} 等于 ${10 - q.seen}，再加上 ${ones} 等于几呢？我们再选一次吧！`, { keepPrompt: true });
+              }
+            });
           });
-          document.getElementById('btnRevSub').addEventListener('click', () => {
-            window.LabSound.bounce();
-            say(`咦？原来的果子应该比剩下的多才对呀！点上面把拿走的倒回盘子看看！`);
+        }
+      }
+
+      // =========================================================================
+      // Tab 2: 🐊 鳄鱼比大小（两步连贯思考：① 先算左边得数 → ② 再选鳄鱼大嘴方向）
+      // =========================================================================
+      const CROC_Q = [
+        { a: 9, b: 4, lv: 13, rv: 12 },
+        { a: 9, b: 7, lv: 16, rv: 16 },
+        { a: 8, b: 5, lv: 13, rv: 14 },
+        { a: 9, b: 8, lv: 17, rv: 16 },
+        { a: 7, b: 6, lv: 13, rv: 13 },
+      ];
+      let crocIdx = 0;
+      let crocStep = 0; // 0: 先算左边 a+b=?, 1: 再选 > = <, 2: 完成
+      let crocPicked = '🐊';
+
+      function getCrocPrompt() {
+        const q = CROC_Q[crocIdx];
+        if (crocStep === 0) {
+          return `第 ${crocIdx + 1} 题：左边是 ${q.a} 加 ${q.b}，右边是 ${q.rv}。我们先别急着喂鳄鱼，第一步先算一算，${q.a} 加 ${q.b} 等于几呀？点下面的数字选出来！`;
+        }
+        return `现在左边是 ${q.lv}，右边是 ${q.rv}。贪吃鳄鱼大嘴巴总是张开吃大数，两边一样大就闭嘴变等号。点一点下面正确的符号喂鳄鱼吧！`;
+      }
+
+      function makeMiniDotsHtml(n1, n2) {
+        let html = '<div class="mini-dots">';
+        for (let i = 0; i < n1; i++) html += '<span class="mini-dot"></span>';
+        for (let i = 0; i < n2; i++) html += '<span class="mini-dot g"></span>';
+        html += '</div>';
+        return html;
+      }
+
+      function renderCroc() {
+        roundBadge.textContent = `第 ${crocIdx + 1} / ${CROC_Q.length} 关`;
+        const q = CROC_Q[crocIdx];
+        const expected = q.lv > q.rv ? '>' : (q.lv < q.rv ? '<' : '=');
+
+        stagePanel.innerHTML = `
+          <div class="visual-box">
+            <div style="font-size:15px;font-weight:800;color:var(--hanzi);">
+              🐊 先算左边等于几，再让贪吃鳄鱼张大嘴吃大数！
+            </div>
+            <div class="croc-stage">
+              <div id="crocLeftCard" class="croc-side ${crocStep === 0 ? 'active-calc' : 'solved-calc'}">
+                <div class="croc-expr">${q.a} + ${q.b}</div>
+                <div class="croc-val-pill">${crocStep >= 1 ? `= ${q.lv}` : '= ?（先算我）'}</div>
+                ${makeMiniDotsHtml(q.a, q.b)}
+              </div>
+              <div class="croc-mid ${crocStep === 2 ? 'fed' : ''}">${crocStep === 2 ? crocPicked : '🐊'}</div>
+              <div id="crocRightCard" class="croc-side ${crocStep >= 1 ? 'solved-calc' : ''}">
+                <div class="croc-expr">${q.rv}</div>
+                <div class="croc-val-pill">= ${q.rv}</div>
+                ${makeMiniDotsHtml(10, q.rv - 10)}
+              </div>
+            </div>
+          </div>
+        `;
+
+        if (crocStep === 0) {
+          const opts = buildThreeChoices(q.lv, [q.rv, q.lv - 1, q.lv + 1], crocIdx + 2);
+          controlPanel.innerHTML = `
+            <div class="ctrl-card">
+              <div class="card-top-row">
+                <span class="badge badge-math">第 1 步 · 先算左边算式</span>
+                ${makeCardListenBtnHtml()}
+              </div>
+              <div class="step-track">
+                <div class="step-node active">① 先算 ${q.a} + ${q.b}</div>
+                <div class="step-node">② 再喂鳄鱼比大小</div>
+              </div>
+              <div style="font-size:28px;font-weight:900;margin:6px 0;">${q.a} + ${q.b} = <span style="color:var(--math);">?</span></div>
+              <p style="font-size:14.5px;font-weight:800;color:var(--ink-2);margin:4px 0 6px;">
+                先算清楚左边得几，才不会猜错鳄鱼嘴巴方向哦：
+              </p>
+              <div class="num-opt-grid">
+                ${opts.map((v) => `<button class="btn btn-soft num-opt-btn croc-sum-btn" data-v="${v}" type="button">${v}</button>`).join('')}
+              </div>
+            </div>
+          `;
+          bindCardListenBtns(controlPanel);
+          controlPanel.querySelectorAll('.croc-sum-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (busyLock) return;
+              if (Number(btn.dataset.v) === q.lv) {
+                crocStep = 1;
+                window.LabSound.chime();
+                render();
+                praiseThenPrompt(`算对啦，左边 ${q.a} 加 ${q.b} 等于 ${q.lv}！`, getCrocPrompt());
+              } else {
+                window.LabSound.bounce();
+                triggerShake(btn);
+                flashEl(document.getElementById('crocLeftCard'));
+                speechEpoch += 1;
+                const need = 10 - q.a;
+                const rem = q.b - need;
+                say(`想想凑十法哦！${q.a} 加 ${need} 凑成 10，把 ${q.b} 分出 ${need} 还剩 ${rem}，10 加 ${rem} 等于几呢？我们再算一次吧！`, { keepPrompt: true });
+              }
+            });
           });
         } else {
-          // 减法站位（攻克 12-26 出现的 5 - 14 = 9 写反问题）
-          stagePanel.innerHTML = `
-            <div style="display:flex;gap:8px;margin-bottom:12px;">
-              <button class="btn btn-soft btn-sm" id="bSubRev" type="button">逆向求“原来”</button>
-              <button class="btn btn-primary btn-sm" id="bSubOrd" type="button">减法站队（防写反）</button>
-            </div>
-            <div class="visual-box">
-              <div style="font-size:15.5px;font-weight:800;">一共有 <b>14</b> 颗糖，外面能看见 <b>5</b> 颗，盒子里藏着几颗？</div>
-              <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;">
-                <div style="background:#FFF;padding:12px;border-radius:14px;border:2px solid var(--hanzi);">
-                  <div style="font-size:12px;font-weight:800;color:var(--hanzi);margin-bottom:6px;">外面 5 颗</div>
-                  <div class="dots-wrap">${'<div class="dot-ball green"></div>'.repeat(5)}</div>
-                </div>
-                <div style="background:#FFF0E8;padding:16px 24px;border-radius:16px;border:2.5px solid var(--math);font-size:22px;font-weight:900;color:var(--math);">
-                  📦 藏着 ? 颗
-                </div>
-              </div>
-              <div style="font-size:13.5px;font-weight:800;color:var(--math);">口诀：减法排队，总数大队长（14）必须站最前面！</div>
-            </div>`;
           controlPanel.innerHTML = `
-            <div style="text-align:center;">
-              <span class="badge badge-math">点击数字卡片去排队</span>
-              <div class="slot-eq">
-                <span id="slot0" class="eq-slot ${orderSlots[0] !== null ? 'filled' : ''}">${orderSlots[0] ?? '?'}</span>
-                <span>−</span>
-                <span id="slot1" class="eq-slot ${orderSlots[1] !== null ? 'filled' : ''}">${orderSlots[1] ?? '?'}</span>
-                <span>= 9</span>
+            <div class="ctrl-card">
+              <div class="card-top-row">
+                <span class="badge badge-hanzi">第 2 步 · 选鳄鱼嘴巴方向</span>
+                ${makeCardListenBtnHtml()}
               </div>
-              <div style="display:flex;gap:12px;justify-content:center;margin-top:12px;">
-                <button class="btn btn-primary num-pick" data-n="5" type="button" style="min-width:86px;font-size:22px;">5</button>
-                <button class="btn btn-eng num-pick" data-n="14" type="button" style="min-width:86px;font-size:22px;">14</button>
+              <div class="step-track">
+                <div class="step-node done">① 左边 = ${q.lv} ✓</div>
+                <div class="step-node ${crocStep === 2 ? 'done' : 'active'}">② ${q.lv} 和 ${q.rv} 比大小</div>
               </div>
-              <button id="btnResetOrd" class="btn btn-soft btn-sm" style="margin-top:12px;" type="button">重新排队</button>
-            </div>`;
-          document.getElementById('bSubRev').addEventListener('click', () => { boxSub = 'reverse'; window.LabSound.pop(); render(); });
-          document.getElementById('btnResetOrd').addEventListener('click', () => { orderSlots = [null, null]; render(); });
-          controlPanel.querySelectorAll('.num-pick').forEach((btn) => {
+              <p style="font-size:15px;font-weight:800;margin:8px 0 12px;">
+                左边是 <b style="color:var(--math);font-size:19px;">${q.lv}</b>，右边是 <b style="color:var(--hanzi);font-size:19px;">${q.rv}</b>，选哪个符号喂鳄鱼？
+              </p>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+                <button class="btn btn-hanzi croc-btn" data-s=">" type="button" style="flex-direction:column;min-height:74px;padding:8px;gap:2px;">
+                  <span style="font-size:28px;line-height:1;">&gt;</span>
+                  <span style="font-size:11.5px;opacity:0.92;">吃左边大</span>
+                </button>
+                <button class="btn btn-primary croc-btn" data-s="=" type="button" style="flex-direction:column;min-height:74px;padding:8px;gap:2px;">
+                  <span style="font-size:28px;line-height:1;">=</span>
+                  <span style="font-size:11.5px;opacity:0.92;">两边一样</span>
+                </button>
+                <button class="btn btn-eng croc-btn" data-s="<" type="button" style="flex-direction:column;min-height:74px;padding:8px;gap:2px;">
+                  <span style="font-size:28px;line-height:1;">&lt;</span>
+                  <span style="font-size:11.5px;opacity:0.92;">吃右边大</span>
+                </button>
+              </div>
+            </div>
+          `;
+          bindCardListenBtns(controlPanel);
+          controlPanel.querySelectorAll('.croc-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
-              const n = Number(btn.dataset.n);
-              if (orderSlots[0] === null) {
-                if (n === 5) {
-                  window.LabSound.bounce();
-                  const s0 = document.getElementById('slot0');
-                  s0.classList.add('shake');
-                  say('哎呀！5 颗糖太小啦，减不了 14 颗！减法算式要把总数大队长 14 放在最前面哦！');
-                  setTimeout(() => s0.classList.remove('shake'), 450);
+              if (busyLock || crocStep === 2) return;
+              const sym = btn.dataset.s;
+              if (sym === expected) {
+                crocPicked = sym;
+                crocStep = 2;
+                render();
+                const winMsg = expected === '='
+                  ? `答对啦！左边等于 ${q.lv}，右边也是 ${q.rv}，两边一样大选等号！`
+                  : (expected === '>'
+                    ? `太棒啦！左边 ${q.lv} 比右边 ${q.rv} 大，鳄鱼大嘴巴朝左张开吃大数 ${q.lv}！`
+                    : `太棒啦！右边 ${q.rv} 比左边 ${q.lv} 大，鳄鱼大嘴巴朝右张开吃大数 ${q.rv}！`);
+                winAndAdvance(winMsg, () => {
+                  crocIdx = (crocIdx + 1) % CROC_Q.length;
+                  crocStep = 0;
+                  crocPicked = '🐊';
+                });
+              } else {
+                window.LabSound.bounce();
+                triggerShake(btn);
+                speechEpoch += 1;
+                if (q.lv > q.rv) {
+                  flashEl(document.getElementById('crocLeftCard'));
+                  say(`看清楚两边的得数哦！左边是 ${q.lv}，右边是 ${q.rv}，左边 ${q.lv} 比右边 ${q.rv} 大，鳄鱼大嘴巴应该朝左边张开吃 ${q.lv} 哦！我们再选一次吧！`, { keepPrompt: true });
+                } else if (q.lv < q.rv) {
+                  flashEl(document.getElementById('crocRightCard'));
+                  say(`看清楚两边的得数哦！左边是 ${q.lv}，右边是 ${q.rv}，右边 ${q.rv} 比左边 ${q.lv} 大，鳄鱼大嘴巴应该朝右边张开吃 ${q.rv} 哦！我们再选一次吧！`, { keepPrompt: true });
                 } else {
-                  orderSlots[0] = 14; window.LabSound.chime();
-                  say('对啦！总数大队长 14 站最前面！再点减去的 5！');
-                  render();
-                }
-              } else if (orderSlots[1] === null) {
-                if (n === 5) {
-                  orderSlots[1] = 5; window.LabSound.win();
-                  say('太棒了！14 减 5 等于 9，盒子里藏着 9 颗糖！');
-                  render();
-                } else {
-                  window.LabSound.bounce();
+                  flashEl(document.getElementById('crocLeftCard'));
+                  flashEl(document.getElementById('crocRightCard'));
+                  say(`再比一比两边哦！左边算出来是 ${q.lv}，右边也是 ${q.rv}，两边一模一样大，鳄鱼不偏心，应该闭上嘴巴选等号哦！我们再选一次吧！`, { keepPrompt: true });
                 }
               }
             });
@@ -323,119 +1228,190 @@
         }
       }
 
-      // ========== 2. 鳄鱼大嘴比大小（> < =） ==========
-      const CROC_Q = [
-        { left: '9 + 4', lv: 13, right: '12', rv: 12 },
-        { left: '9 + 7', lv: 16, right: '16', rv: 16 },
-        { left: '8 + 5', lv: 13, right: '14', rv: 14 },
-        { left: '9 + 8', lv: 17, right: '16', rv: 16 },
-      ];
-      let crocIdx = 0;
-      let crocPicked = '?';
-
-      function renderCroc() {
-        const q = CROC_Q[crocIdx];
-        const expected = q.lv > q.rv ? '>' : (q.lv < q.rv ? '<' : '=');
-        stagePanel.innerHTML = `
-          <div class="visual-box">
-            <div style="font-size:15px;font-weight:800;color:var(--hanzi);">🐊 贪吃鳄鱼大嘴巴，总是张开吃大数；两边一样大就闭嘴变「=」！</div>
-            <div class="croc-stage">
-              <div class="croc-side">
-                <div>${q.left}</div>
-                <div style="font-size:13px;color:var(--ink-3);margin-top:4px;">${crocPicked === expected ? `= ${q.lv}` : '先算一算'}</div>
-              </div>
-              <div class="croc-mid">${crocPicked}</div>
-              <div class="croc-side">
-                <div>${q.right}</div>
-                <div style="font-size:13px;color:var(--ink-3);margin-top:4px;">${crocPicked === expected ? `= ${q.rv}` : '比一比'}</div>
-              </div>
-            </div>
-          </div>`;
-        controlPanel.innerHTML = `
-          <div style="text-align:center;">
-            <span class="badge badge-hanzi">第 ${crocIdx + 1} / ${CROC_Q.length} 题（源自数学错题复测）</span>
-            <p style="font-size:14.5px;font-weight:700;margin:10px 0;">选出正确的鳄鱼嘴巴方向：</p>
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
-              <button class="btn btn-hanzi croc-btn" data-s=">" type="button" style="font-size:28px;">&gt;</button>
-              <button class="btn btn-primary croc-btn" data-s="=" type="button" style="font-size:28px;">=</button>
-              <button class="btn btn-eng croc-btn" data-s="<" type="button" style="font-size:28px;">&lt;</button>
-            </div>
-          </div>`;
-        controlPanel.querySelectorAll('.croc-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const sym = btn.dataset.s;
-            if (sym === expected) {
-              crocPicked = sym; window.LabSound.win(); render();
-              say(expected === '='
-                ? `答对了！${q.left} 等于 ${q.lv}，两边一样大，画等号！`
-                : `太棒了！${q.left} 等于 ${q.lv}，鳄鱼大嘴巴张开吃大数 ${Math.max(q.lv, q.rv)}！`);
-              setTimeout(() => {
-                if (tab === 'croc') { crocIdx = (crocIdx + 1) % CROC_Q.length; crocPicked = '?'; render(); }
-              }, 1900);
-            } else {
-              window.LabSound.bounce();
-              say(`先算出 ${q.left} 等于 ${q.lv}，再想想 ${q.lv} 和 ${q.rv} 谁更大？大嘴巴要对着大数哦！`);
-            }
-          });
-        });
-      }
-
-      // ========== 3. 凑十能量桥（10格阵补满10） ==========
+      // =========================================================================
+      // Tab 3: 🌉 凑十能量桥（两步主动凑十：① 先选飞进几颗补满10 → ② 再算10加几）
+      // =========================================================================
       const BRIDGE_Q = [
-        { a: Number(params.get('a')) || 8, b: Number(params.get('b')) || 7 },
-        { a: 9, b: 2 },
-        { a: 7, b: 4 },
+        { a: 8, b: 7 },
+        { a: 9, b: 4 },
+        { a: 7, b: 6 },
         { a: 6, b: 8 },
       ];
+      if (params.has('a') && params.has('b')) {
+        const ua = Math.max(1, Math.min(9, Number(params.get('a')) || 8));
+        const ub = Math.max(1, Math.min(9, Number(params.get('b')) || 7));
+        if (ua + ub > 10) {
+          BRIDGE_Q[0] = { a: ua, b: ub };
+        }
+      }
       let brIdx = 0;
-      let brFilled = false;
+      let brStep = 0; // 0: 选还要飞进几颗凑满10, 1: 选10加剩几颗的总数, 2: 完成
 
-      function renderBridge() {
+      function getBridgePrompt() {
         const q = BRIDGE_Q[brIdx];
         const big = Math.max(q.a, q.b);
         const small = Math.min(q.a, q.b);
         const need = 10 - big;
-        const left = small - need;
+        const rem = small - need;
+        if (brStep === 0) {
+          return `第 ${brIdx + 1} 关，我们来算 ${q.a} 加 ${q.b}！你看左边的 10 格能量盒里已经有 ${big} 颗橙糖了，还要从右边飞进去几颗蓝糖，才能刚好装满 10 颗呢？点下面的数字选一选！`;
+        }
+        return `现在盒子里是满满的 10 颗，外面还剩 ${rem} 颗蓝糖，10 加 ${rem} 一共是多少颗呢？点出最后答案吧！`;
+      }
+
+      function flashEmptyBridgeSlots() {
+        document.querySelectorAll('#tenFrameBox .tf-cell.empty-slot').forEach((cell, idx) => {
+          cell.classList.remove('slot-flash-gold');
+          setTimeout(() => {
+            cell.classList.add('slot-flash-gold');
+            setTimeout(() => cell.classList.remove('slot-flash-gold'), 1800);
+          }, idx * 90);
+        });
+      }
+
+      function renderBridge() {
+        roundBadge.textContent = `第 ${brIdx + 1} / ${BRIDGE_Q.length} 关`;
+        const q = BRIDGE_Q[brIdx];
+        const big = Math.max(q.a, q.b);
+        const small = Math.min(q.a, q.b);
+        const need = 10 - big;
+        const rem = small - need;
+        const sum = q.a + q.b;
+        const filled = brStep >= 1;
 
         let cells = '';
         for (let i = 0; i < 10; i++) {
-          let inner = '';
-          if (i < big) inner = '<div class="dot-ball"></div>';
-          else if (brFilled) inner = '<div class="dot-ball blue"></div>';
-          cells += `<div class="tf-cell">${inner}</div>`;
+          if (i < big) {
+            cells += '<div class="tf-cell"><div class="dot-ball"></div></div>';
+          } else if (filled) {
+            cells += '<div class="tf-cell"><div class="dot-ball blue fly-in"></div></div>';
+          } else {
+            cells += '<div class="tf-cell empty-slot"></div>';
+          }
         }
-        const outsideCount = brFilled ? left : small;
+        const outsideCount = filled ? rem : small;
+
         stagePanel.innerHTML = `
           <div class="visual-box">
-            <div style="font-size:24px;font-weight:900;">${q.a} + ${q.b} = <span style="color:var(--math);">${brFilled ? q.a + q.b : '?'}</span></div>
+            <div style="font-size:26px;font-weight:900;">
+              ${q.a} + ${q.b} = <span style="color:var(--math);">${brStep === 2 ? sum : '?'}</span>
+            </div>
             <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;">
               <div>
-                <div style="font-size:12.5px;font-weight:800;color:var(--math);margin-bottom:5px;">10 格能量盒（已有 ${big} 颗，还差 ${need} 颗满十）</div>
-                <div class="ten-frame">${cells}</div>
+                <div style="font-size:13px;font-weight:800;color:var(--math);margin-bottom:6px;">
+                  ${filled ? `📦 10 格能量盒（已凑满 10 颗！）` : `📦 10 格能量盒（已有 ${big} 颗橙糖）`}
+                </div>
+                <div id="tenFrameBox" class="ten-frame ${filled ? 'full-ten' : ''}">${cells}</div>
               </div>
-              <div style="background:#FFF;padding:12px;border-radius:14px;border:2px dashed var(--eng);min-width:110px;">
-                <div style="font-size:12.5px;font-weight:800;color:var(--eng);margin-bottom:6px;">外面蓝糖：${outsideCount} 颗</div>
+              <div id="outsideBlueBox" style="background:#FFF;padding:12px 14px;border-radius:16px;border:2.5px dashed var(--eng);min-width:124px;">
+                <div style="font-size:13px;font-weight:800;color:var(--eng);margin-bottom:6px;">
+                  ${filled ? `外面还剩：${rem} 颗蓝糖` : `外面蓝糖：${small} 颗`}
+                </div>
                 <div class="dots-wrap">${'<div class="dot-ball blue"></div>'.repeat(Math.max(0, outsideCount))}</div>
               </div>
             </div>
-          </div>`;
-        controlPanel.innerHTML = `
-          <div style="text-align:center;">
-            <span class="badge badge-gold">凑十法（看到 ${big} 想到 ${need}）</span>
-            <p style="font-size:14.5px;font-weight:700;margin:10px 0;">
-              ${brFilled ? `满十啦！10 + ${left} = ${q.a + q.b}！` : `把 ${small} 分成 ${need} 和 ${left}，点下面飞进 ${need} 颗补满 10 格盒！`}
-            </p>
-            <button id="btnFillTen" class="btn btn-primary" style="width:100%;" type="button">${brFilled ? '下一题 →' : `✨ 飞进 ${need} 颗补满 10！`}</button>
-          </div>`;
-        document.getElementById('btnFillTen').addEventListener('click', () => {
-          if (!brFilled) {
-            brFilled = true; window.LabSound.win();
-            say(`看到 ${big} 想到 ${need}！补满 10 颗，外面还剩 ${left} 颗，10 加 ${left} 等于 ${q.a + q.b}！`);
-            render();
-          } else {
-            brIdx = (brIdx + 1) % BRIDGE_Q.length; brFilled = false; window.LabSound.pop(); render();
-          }
-        });
+            ${filled ? `
+              <div style="font-size:13.5px;font-weight:800;color:var(--eng);background:#FFF;padding:6px 14px;border-radius:999px;border:1.5px solid var(--eng-border);">
+                ✨ ${small} 颗蓝糖分成 ${need} 颗（飞进盒里凑 10）和 ${rem} 颗（留在外面）
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        if (brStep === 0) {
+          const opts = buildThreeChoices(need, [need + 1, need === 1 ? 3 : need - 1, small], brIdx + 1);
+          controlPanel.innerHTML = `
+            <div class="ctrl-card">
+              <div class="card-top-row">
+                <span class="badge badge-math">第 1 步 · 先凑满 10 格盒</span>
+                ${makeCardListenBtnHtml()}
+              </div>
+              <div class="step-track">
+                <div class="step-node active">① 飞进几颗凑满 10</div>
+                <div class="step-node">② 再算 10 加几</div>
+              </div>
+              <p style="font-size:15px;font-weight:800;margin:8px 0 4px;">
+                10 格盒里已经有 <b style="color:var(--math);">${big}</b> 颗橙糖，<br/>还要飞进去几颗蓝糖才能装满 10 颗？
+              </p>
+              <div class="num-opt-grid">
+                ${opts.map((v) => `<button class="btn btn-soft num-opt-btn br-step1-btn" data-v="${v}" type="button">${v} 颗</button>`).join('')}
+              </div>
+            </div>
+          `;
+          bindCardListenBtns(controlPanel);
+          controlPanel.querySelectorAll('.br-step1-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (busyLock) return;
+              if (Number(btn.dataset.v) === need) {
+                brStep = 1;
+                window.LabSound.magic();
+                render();
+                praiseThenPrompt(`太棒啦，飞进 ${need} 颗蓝糖，刚好凑满 10 颗！`, getBridgePrompt());
+              } else {
+                window.LabSound.bounce();
+                triggerShake(btn);
+                flashEmptyBridgeSlots();
+                speechEpoch += 1;
+                say(`数一数左边的 10 格能量盒里，闪着金光的空小格子有几个？看到 ${big} 想到几能凑成 10？我们再选一次吧！`, { keepPrompt: true });
+              }
+            });
+          });
+        } else {
+          const opts = buildThreeChoices(sum, [sum - 1, sum + 1, 10 + need], brIdx + 2);
+          controlPanel.innerHTML = `
+            <div class="ctrl-card">
+              <div class="card-top-row">
+                <span class="badge badge-hanzi">第 2 步 · 10 加几真好算</span>
+                ${makeCardListenBtnHtml()}
+              </div>
+              <div class="step-track">
+                <div class="step-node done">① 已凑满 10 颗 ✓</div>
+                <div class="step-node ${brStep === 2 ? 'done' : 'active'}">② 算 10 + ${rem}</div>
+              </div>
+              <div style="font-size:28px;font-weight:900;margin:6px 0;">
+                10 + ${rem} = <span style="color:var(--math);">${brStep === 2 ? sum : '?'}</span>
+              </div>
+              <p style="font-size:14.5px;font-weight:800;color:var(--ink-2);margin:4px 0 6px;">
+                盒子里是 10 颗，外面还剩 ${rem} 颗蓝糖，一共多少颗？
+              </p>
+              <div class="num-opt-grid">
+                ${opts.map((v) => `<button class="btn ${brStep === 2 && v === sum ? 'btn-hanzi' : 'btn-soft'} num-opt-btn br-step2-btn" data-v="${v}" type="button">${v}</button>`).join('')}
+              </div>
+            </div>
+          `;
+          bindCardListenBtns(controlPanel);
+          controlPanel.querySelectorAll('.br-step2-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (busyLock || brStep === 2) return;
+              if (Number(btn.dataset.v) === sum) {
+                brStep = 2;
+                render();
+                winAndAdvance(
+                  `完全正确！看到 ${big} 想到 ${need}，凑成 10 加 ${rem} 等于 ${sum}！云书真棒！`,
+                  () => {
+                    brIdx = (brIdx + 1) % BRIDGE_Q.length;
+                    brStep = 0;
+                  }
+                );
+              } else {
+                window.LabSound.bounce();
+                triggerShake(btn);
+                flashEl(document.getElementById('tenFrameBox'));
+                flashEl(document.getElementById('outsideBlueBox'));
+                speechEpoch += 1;
+                say(`10 加上外面的几，就是十几哦！再看一看左边盒子里有 10 颗，右边外面还剩 ${rem} 颗蓝糖，10 加 ${rem} 等于多少呢？我们再选一次吧！`, { keepPrompt: true });
+              }
+            });
+          });
+        }
+      }
+
+      function getActivePrompt() {
+        if (tab === 'box') {
+          return boxSub === 'reverse' ? getReversePrompt() : getOrderPrompt();
+        }
+        if (tab === 'croc') return getCrocPrompt();
+        return getBridgePrompt();
       }
 
       function render() {
@@ -447,14 +1423,18 @@
 
       document.querySelectorAll('.seg-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
+          if (tab === btn.dataset.tab) return;
+          busyLock = false;
           window.LabTTS.stop();
           tab = btn.dataset.tab;
           window.LabSound.pop();
           render();
+          speakPrompt(getActivePrompt());
         });
       });
 
       render();
+      speakPrompt(getActivePrompt());
     })();
   </script>
 </body>

@@ -1,64 +1,134 @@
 /* ============================================================================
- * 暗房聚光 · 3连发典藏盲袋拆包剧场 & 扇形发牌 & SSR 高潮特效样式
+ * 暗房聚光 · 3选1幸运盲袋拆包剧场 & GPU 立体银箔卷轴撕口 & 跨端圣光特效样式
  * 配套 docs/assets/sound.js（零冲突独立样式表，由 sound.js 自动兜底挂载）
- * 流程：锯齿撕口+银色背面卷边+火花 → 光爆+体积射线 → 130ms 级联飞出扇形发牌 → 压轴稀有卡最后翻+金光爆+礼花
+ * 流程：丝滑拉链撕口+银箔卷轴 → 白金光爆+3张神秘卡背列阵 → 3选1锁定抽出特效 → 飞至中央翻开+SSR大招
  * ========================================================================== */
 
 /* ----------------------------------------------------------------------------
- * 1. Phase 1 增强：银色铝箔背面卷边 & 撕口热火花光晕
+ * 0. 弹窗关闭态防锁死最高优先级护栏（杜绝任何子层 pointer-events: auto 吞掉底层按钮点击）
+ * -------------------------------------------------------------------------- */
+.gr-overlay:not(.open),
+.gr-overlay:not(.open) * {
+  pointer-events: none !important;
+}
+.gr-overlay:not(.open) {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+.modal-backdrop:not(.open),
+.modal-backdrop:not(.open) * {
+  pointer-events: none !important;
+}
+.modal-backdrop:not(.open) {
+  visibility: hidden !important;
+}
+
+/* ----------------------------------------------------------------------------
+ * 1. Phase 1 增强：100% GPU 合成层锯齿撕口 + 立体银色铝箔卷轴柱（零 width 动画、零重排）
  * -------------------------------------------------------------------------- */
 .gr-overlay .gr-flap-peel-piece {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100%;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+  clip-path: inset(0 calc((1 - var(--tear, 0)) * 100%) 0 0);
+  transform-origin: left bottom;
+  transform:
+    translate3d(0, calc(var(--tear, 0) * -15px), 2px)
+    rotateZ(calc(var(--tear, 0) * 3.5deg));
+  will-change: transform, clip-path, opacity;
+}
+
+.gr-overlay .gr-flap-peel-foil {
+  position: absolute;
+  inset: 0;
   background:
     repeating-linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.56) 0px,
-      rgba(255, 255, 255, 0.56) 2px,
-      rgba(100, 116, 139, 0.34) 2px,
-      rgba(100, 116, 139, 0.34) 5px
+      rgba(255, 255, 255, 0.58) 0px,
+      rgba(255, 255, 255, 0.58) 2px,
+      rgba(100, 116, 139, 0.36) 2px,
+      rgba(100, 116, 139, 0.36) 5px
     ),
     linear-gradient(
-      172deg,
+      174deg,
       #F8FAFC 0%,
       #E2E8F0 22%,
-      #FFFFFF 42%,
-      #94A3B8 68%,
+      #FFFFFF 44%,
+      #94A3B8 70%,
       #475569 100%
     );
   box-shadow:
-    0 12px 26px rgba(0, 0, 0, 0.62),
-    inset 0 2px 3px rgba(255, 255, 255, 0.92),
-    inset -6px 0 12px rgba(253, 224, 71, 0.55),
-    inset 0 -3px 6px rgba(30, 41, 59, 0.55);
-  transform:
-    translateY(calc(var(--tear, 0) * -13px))
-    rotateZ(calc(var(--tear, 0) * 32deg))
-    rotateX(calc(var(--tear, 0) * -22deg))
-    skewX(calc(var(--tear, 0) * 14deg));
+    inset 0 2px 3px rgba(255, 255, 255, 0.94),
+    inset -8px 0 14px rgba(253, 224, 71, 0.48),
+    inset 0 -3px 6px rgba(30, 41, 59, 0.58);
 }
 
-.gr-overlay .gr-flap-peel-piece::after {
+.gr-overlay .gr-flap-peel-foil::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
     108deg,
-    transparent 18%,
+    transparent 16%,
     rgba(255, 255, 255, 0.72) 48%,
     rgba(254, 240, 138, 0.32) 60%,
-    transparent 82%
+    transparent 84%
   );
-  mix-blend-mode: screen;
   pointer-events: none;
+}
+
+/* 随撕裂点同步滑动的高光立体金属卷轴柱（纯 translate3d 驱动） */
+.gr-foil-curl-roll {
+  position: absolute;
+  left: 0;
+  top: -5px;
+  width: 16px;
+  height: 56px;
+  margin-left: -8px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(30, 41, 59, 0.92) 0%,
+    #94A3B8 16%,
+    #F8FAFC 38%,
+    #FFFFFF 52%,
+    #FEF08A 66%,
+    #CBD5E1 84%,
+    rgba(51, 65, 85, 0.95) 100%
+  );
+  box-shadow:
+    -4px 6px 14px rgba(0, 0, 0, 0.58),
+    0 0 14px rgba(254, 240, 138, 0.65),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95);
+  opacity: 0;
+  transform-origin: center bottom;
+  transform:
+    translate3d(calc(var(--tear, 0) * var(--tear-w, var(--gr-card-w, 288px))), calc(var(--tear, 0) * -5px), 4px)
+    rotateZ(-13deg);
+  transition: opacity 0.14s ease;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.gr-foil-curl-roll.active {
+  opacity: 1;
 }
 
 .gr-overlay .gr-tear-seam-glow {
   height: 6px;
   top: -1.5px;
+  width: 100% !important;
+  transform-origin: left center;
+  transform: scaleX(var(--tear, 0));
   background: linear-gradient(90deg, #F472B6 0%, #FB923C 32%, #FDE047 68%, #FFFFFF 100%);
   box-shadow:
     0 0 16px #FDE047,
     0 0 32px var(--gr-aura-color),
-    0 0 48px rgba(255, 255, 255, 0.65);
+    0 0 46px rgba(255, 255, 255, 0.62);
 }
 
 .gr-pack-foot-meta .gr-pack-count-pill {
@@ -67,7 +137,7 @@
 }
 
 /* ----------------------------------------------------------------------------
- * 2. Phase 2 & 4：全屏光爆闪耀 + 体积旋转圣光射线（Sunburst Halo）
+ * 2. Phase 2 & 4：全屏光爆闪耀 + 预编码内联 SVG 跨端零重绘双层旋转圣光（手机/iPad/电脑全开）
  * -------------------------------------------------------------------------- */
 .gr-light-burst-flash {
   position: fixed;
@@ -83,6 +153,7 @@
     rgba(250, 204, 21, 0.36) 44%,
     transparent 74%
   );
+  will-change: transform, opacity;
 }
 
 .gr-light-burst-flash.fire {
@@ -125,22 +196,29 @@
   100% { opacity: 0; transform: scale(1.55); }
 }
 
-/* 旋转体积圣光（背后聚光层） */
+/* 预编码 SVG 放射光轮：径向渐隐内置于静态矢量纹理，零 conic-gradient、零 mask-image，iPhone/iPad/Mac 满帧旋转 */
 .gr-sunburst-rays {
+  --sun-svg-gold-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-200 -200 400 400'%3E%3Cdefs%3E%3CradialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='196'%3E%3Cstop offset='0%25' stop-color='%23FFFBEB' stop-opacity='0.78'/%3E%3Cstop offset='34%25' stop-color='%23FDE047' stop-opacity='0.44'/%3E%3Cstop offset='72%25' stop-color='%23F59E0B' stop-opacity='0.12'/%3E%3Cstop offset='100%25' stop-color='%23F59E0B' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle r='148' fill='url(%23g)' opacity='0.46'/%3E%3Cg fill='url(%23g)'%3E%3Cpolygon points='0,0 -18,-194 18,-194'/%3E%3Cpolygon points='0,0 -18,-194 18,-194' transform='rotate(30)'/%3E%3Cpolygon points='0,0 -18,-194 18,-194' transform='rotate(60)'/%3E%3Cpolygon points='0,0 -18,-194 18,-194' transform='rotate(90)'/%3E%3Cpolygon points='0,0 -18,-194 18,-194' transform='rotate(120)'/%3E%3Cpolygon points='0,0 -18,-194 18,-194' transform='rotate(150)'/%3E%3Cpolygon points='0,0 -18,-194 18,-194' transform='rotate(180)'/%3E%3Cpolygon points='0,0 -18,-194 18,-194' transform='rotate(210)'/%3E%3Cpolygon points='0,0 -18,-194 18,-194' transform='rotate(240)'/%3E%3Cpolygon points='0,0 -18,-194 18,-194' transform='rotate(270)'/%3E%3Cpolygon points='0,0 -18,-194 18,-194' transform='rotate(300)'/%3E%3Cpolygon points='0,0 -18,-194 18,-194' transform='rotate(330)'/%3E%3C/g%3E%3C/svg%3E");
+  --sun-svg-gold-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-200 -200 400 400'%3E%3Cdefs%3E%3CradialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='194'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF' stop-opacity='0.64'/%3E%3Cstop offset='42%25' stop-color='%23FEF08A' stop-opacity='0.28'/%3E%3Cstop offset='100%25' stop-color='%23FDE047' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg fill='url(%23g)'%3E%3Cpolygon points='0,0 -10,-192 10,-192' transform='rotate(15)'/%3E%3Cpolygon points='0,0 -10,-192 10,-192' transform='rotate(60)'/%3E%3Cpolygon points='0,0 -10,-192 10,-192' transform='rotate(105)'/%3E%3Cpolygon points='0,0 -10,-192 10,-192' transform='rotate(150)'/%3E%3Cpolygon points='0,0 -10,-192 10,-192' transform='rotate(195)'/%3E%3Cpolygon points='0,0 -10,-192 10,-192' transform='rotate(240)'/%3E%3Cpolygon points='0,0 -10,-192 10,-192' transform='rotate(285)'/%3E%3Cpolygon points='0,0 -10,-192 10,-192' transform='rotate(330)'/%3E%3C/g%3E%3C/svg%3E");
+  --sun-svg-sr-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-200 -200 400 400'%3E%3Cdefs%3E%3CradialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='196'%3E%3Cstop offset='0%25' stop-color='%23FAF5FF' stop-opacity='0.72'/%3E%3Cstop offset='36%25' stop-color='%23D8B4FE' stop-opacity='0.40'/%3E%3Cstop offset='74%25' stop-color='%23A855F7' stop-opacity='0.11'/%3E%3Cstop offset='100%25' stop-color='%23A855F7' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle r='144' fill='url(%23g)' opacity='0.42'/%3E%3Cg fill='url(%23g)'%3E%3Cpolygon points='0,0 -17,-194 17,-194'/%3E%3Cpolygon points='0,0 -17,-194 17,-194' transform='rotate(30)'/%3E%3Cpolygon points='0,0 -17,-194 17,-194' transform='rotate(60)'/%3E%3Cpolygon points='0,0 -17,-194 17,-194' transform='rotate(90)'/%3E%3Cpolygon points='0,0 -17,-194 17,-194' transform='rotate(120)'/%3E%3Cpolygon points='0,0 -17,-194 17,-194' transform='rotate(150)'/%3E%3Cpolygon points='0,0 -17,-194 17,-194' transform='rotate(180)'/%3E%3Cpolygon points='0,0 -17,-194 17,-194' transform='rotate(210)'/%3E%3Cpolygon points='0,0 -17,-194 17,-194' transform='rotate(240)'/%3E%3Cpolygon points='0,0 -17,-194 17,-194' transform='rotate(270)'/%3E%3Cpolygon points='0,0 -17,-194 17,-194' transform='rotate(300)'/%3E%3Cpolygon points='0,0 -17,-194 17,-194' transform='rotate(330)'/%3E%3C/g%3E%3C/svg%3E");
+  --sun-svg-r-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-200 -200 400 400'%3E%3Cdefs%3E%3CradialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='196'%3E%3Cstop offset='0%25' stop-color='%23F0F9FF' stop-opacity='0.64'/%3E%3Cstop offset='36%25' stop-color='%237DD3FC' stop-opacity='0.34'/%3E%3Cstop offset='74%25' stop-color='%230EA5E9' stop-opacity='0.09'/%3E%3Cstop offset='100%25' stop-color='%230EA5E9' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle r='138' fill='url(%23g)' opacity='0.38'/%3E%3Cg fill='url(%23g)'%3E%3Cpolygon points='0,0 -16,-194 16,-194'/%3E%3Cpolygon points='0,0 -16,-194 16,-194' transform='rotate(30)'/%3E%3Cpolygon points='0,0 -16,-194 16,-194' transform='rotate(60)'/%3E%3Cpolygon points='0,0 -16,-194 16,-194' transform='rotate(90)'/%3E%3Cpolygon points='0,0 -16,-194 16,-194' transform='rotate(120)'/%3E%3Cpolygon points='0,0 -16,-194 16,-194' transform='rotate(150)'/%3E%3Cpolygon points='0,0 -16,-194 16,-194' transform='rotate(180)'/%3E%3Cpolygon points='0,0 -16,-194 16,-194' transform='rotate(210)'/%3E%3Cpolygon points='0,0 -16,-194 16,-194' transform='rotate(240)'/%3E%3Cpolygon points='0,0 -16,-194 16,-194' transform='rotate(270)'/%3E%3Cpolygon points='0,0 -16,-194 16,-194' transform='rotate(300)'/%3E%3Cpolygon points='0,0 -16,-194 16,-194' transform='rotate(330)'/%3E%3C/g%3E%3C/svg%3E");
+
+  --sun-wheel-1: var(--sun-svg-gold-1);
+  --sun-wheel-2: var(--sun-svg-gold-2);
+
   position: fixed;
   left: 50%;
   top: 49%;
-  width: min(145vmax, 1320px);
-  height: min(145vmax, 1320px);
-  margin-left: calc(min(145vmax, 1320px) * -0.5);
-  margin-top: calc(min(145vmax, 1320px) * -0.5);
+  width: min(132vmax, 980px);
+  height: min(132vmax, 980px);
+  margin-left: calc(min(132vmax, 980px) * -0.5);
+  margin-top: calc(min(132vmax, 980px) * -0.5);
   z-index: 6;
   pointer-events: none;
   opacity: 0;
-  transform: scale(0.55) rotate(0deg);
-  transition: opacity 0.55s ease, transform 0.75s cubic-bezier(0.18, 0.92, 0.28, 1);
-  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.65) 36%, transparent 72%);
-  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.65) 36%, transparent 72%);
+  transform: scale(0.56) translateZ(0);
+  transition: opacity 0.52s ease, transform 0.72s cubic-bezier(0.18, 0.92, 0.28, 1);
+  will-change: transform, opacity;
 }
 
 .gr-sunburst-rays::before,
@@ -148,47 +226,57 @@
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 50%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  will-change: transform;
 }
 
 .gr-sunburst-rays::before {
-  background: repeating-conic-gradient(
-    from 0deg,
-    var(--sun-c1, rgba(254, 240, 138, 0.36)) 0deg 9deg,
-    transparent 9deg 22.5deg
-  );
+  background-image: var(--sun-wheel-1);
   animation: grSunSpinCW 26s linear infinite;
 }
 
 .gr-sunburst-rays::after {
-  background: repeating-conic-gradient(
-    from 11deg,
-    var(--sun-c2, rgba(255, 255, 255, 0.22)) 0deg 6deg,
-    transparent 6deg 30deg
-  );
-  animation: grSunSpinCCW 36s linear infinite;
+  background-image: var(--sun-wheel-2);
+  animation: grSunSpinCCW 38s linear infinite;
 }
 
 .gr-sunburst-rays.active {
   opacity: 1;
-  transform: scale(1) rotate(0deg);
+  transform: scale(1) translateZ(0);
+}
+
+.gr-sunburst-rays.charging-spin {
+  opacity: 1;
+  transform: scale(1.12) translateZ(0);
+}
+.gr-sunburst-rays.charging-spin::before {
+  animation-duration: 3.8s;
+}
+.gr-sunburst-rays.charging-spin::after {
+  animation-duration: 5.2s;
 }
 
 .gr-sunburst-rays.mode-burst {
-  --sun-c1: rgba(254, 240, 138, 0.38);
-  --sun-c2: rgba(56, 189, 248, 0.24);
+  --sun-wheel-1: var(--sun-svg-gold-1);
+  --sun-wheel-2: var(--sun-svg-gold-2);
+  opacity: 0.88;
 }
 .gr-sunburst-rays.mode-R {
-  --sun-c1: rgba(125, 211, 252, 0.26);
-  --sun-c2: rgba(224, 242, 254, 0.18);
+  --sun-wheel-1: var(--sun-svg-r-1);
+  --sun-wheel-2: var(--sun-svg-gold-2);
+  opacity: 0.76;
 }
 .gr-sunburst-rays.mode-SR {
-  --sun-c1: rgba(216, 180, 254, 0.38);
-  --sun-c2: rgba(253, 224, 71, 0.24);
+  --sun-wheel-1: var(--sun-svg-sr-1);
+  --sun-wheel-2: var(--sun-svg-gold-2);
+  opacity: 0.9;
 }
 .gr-sunburst-rays.mode-SSR {
-  --sun-c1: rgba(250, 204, 21, 0.56);
-  --sun-c2: rgba(255, 255, 255, 0.36);
+  --sun-wheel-1: var(--sun-svg-gold-1);
+  --sun-wheel-2: var(--sun-svg-gold-2);
+  opacity: 1;
 }
 
 @keyframes grSunSpinCW {
@@ -201,7 +289,7 @@
 }
 
 /* ----------------------------------------------------------------------------
- * 3. Phase 3：130ms 级联飞出 → 3D 扇形发牌舞台（Fan Spread）
+ * 3. Phase 2 & 3：3 张神秘卡背扇形悬浮列阵 & 3 选 1 锁定抽出动效
  * -------------------------------------------------------------------------- */
 .gr-fan-stage {
   position: absolute;
@@ -212,11 +300,11 @@
   z-index: 28;
   pointer-events: none;
   perspective: 1400px;
-  --fan-w: 204px;
-  --fan-h: 292px;
-  --fan-dx: 196px;
+  --fan-w: 198px;
+  --fan-h: 284px;
+  --fan-dx: 198px;
   --fan-dy: 16px;
-  --fan-rot: 13deg;
+  --fan-rot: 11.5deg;
 }
 
 .gr-fan-stage.active {
@@ -233,13 +321,15 @@
   transform-style: preserve-3d;
   opacity: 0;
   pointer-events: none;
-  transform: translate3d(0px, 56px, -60px) scale(0.46) rotateZ(0deg);
+  transform: translate3d(0px, 64px, -60px) scale(0.44) rotateZ(0deg);
   transition:
-    transform 0.62s cubic-bezier(0.2, 1.06, 0.3, 1),
+    transform 0.6s cubic-bezier(0.2, 1.06, 0.3, 1),
     opacity 0.34s ease,
-    filter 0.3s ease;
+    filter 0.32s ease;
   will-change: transform, opacity;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .gr-fan-slot.dealt {
@@ -248,106 +338,117 @@
 }
 
 .gr-fan-slot[data-slot="0"].dealt {
-  z-index: 2;
-  transform: translate3d(calc(var(--fan-dx) * -1), var(--fan-dy), -16px) rotateZ(calc(var(--fan-rot) * -1));
+  z-index: 3;
+  transform: translate3d(calc(var(--fan-dx) * -1), var(--fan-dy), -8px) rotateZ(calc(var(--fan-rot) * -1));
 }
 .gr-fan-slot[data-slot="1"].dealt {
-  z-index: 4;
-  transform: translate3d(0px, -10px, 12px) rotateZ(0deg);
+  z-index: 5;
+  transform: translate3d(0px, -12px, 18px) rotateZ(0deg);
 }
 .gr-fan-slot[data-slot="2"].dealt {
-  z-index: 6;
-  transform: translate3d(var(--fan-dx), var(--fan-dy), 26px) rotateZ(var(--fan-rot));
+  z-index: 4;
+  transform: translate3d(var(--fan-dx), var(--fan-dy), -4px) rotateZ(var(--fan-rot));
 }
 
-.gr-fan-slot.dealt:hover {
-  z-index: 12;
-  filter: brightness(1.06);
-}
-.gr-fan-slot[data-slot="0"].dealt:hover {
-  transform: translate3d(calc(var(--fan-dx) * -1), calc(var(--fan-dy) - 14px), 24px) rotateZ(calc(var(--fan-rot) * -0.78)) scale(1.045);
-}
-.gr-fan-slot[data-slot="1"].dealt:hover {
-  transform: translate3d(0px, -24px, 32px) rotateZ(0deg) scale(1.05);
-}
-.gr-fan-slot[data-slot="2"].dealt:hover {
-  transform: translate3d(var(--fan-dx), calc(var(--fan-dy) - 14px), 40px) rotateZ(calc(var(--fan-rot) * 0.78)) scale(1.055);
-}
-
-/* 稀有卡压轴卡（Slot 2）未翻开时的神秘金光脉动 + 引导微抖 */
-.gr-fan-slot.is-final:not(.flipped) .gr-fan-card-3d::before {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: 22px;
-  background: radial-gradient(circle, var(--gr-aura-glow, rgba(250, 204, 21, 0.58)) 0%, transparent 72%);
-  filter: blur(10px);
-  z-index: -1;
-  animation: grFinalAuraPulse 1.7s ease-in-out infinite;
-  pointer-events: none;
+@media (hover: hover) {
+  .gr-fan-slot.dealt:hover {
+    z-index: 12;
+  }
+  .gr-fan-slot[data-slot="0"].dealt:hover {
+    transform: translate3d(calc(var(--fan-dx) * -1), calc(var(--fan-dy) - 16px), 26px) rotateZ(calc(var(--fan-rot) * -0.72)) scale(1.06);
+  }
+  .gr-fan-slot[data-slot="1"].dealt:hover {
+    transform: translate3d(0px, -28px, 36px) rotateZ(0deg) scale(1.07);
+  }
+  .gr-fan-slot[data-slot="2"].dealt:hover {
+    transform: translate3d(var(--fan-dx), calc(var(--fan-dy) - 16px), 26px) rotateZ(calc(var(--fan-rot) * 0.72)) scale(1.06);
+  }
 }
 
-@keyframes grFinalAuraPulse {
-  0%, 100% { opacity: 0.55; transform: scale(0.98); }
-  50% { opacity: 1; transform: scale(1.07); }
+.gr-fan-slot.dealt:active .gr-fan-card-3d {
+  transform: scale(0.96);
 }
 
-.gr-fan-slot.nudge-deny {
-  animation: grDenyWiggle 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97);
-}
-@keyframes grDenyWiggle {
-  0%, 100% { filter: brightness(1); }
-  22% { transform: translate3d(calc(var(--fan-dx) - 8px), var(--fan-dy), 28px) rotateZ(calc(var(--fan-rot) - 4deg)); }
-  52% { transform: translate3d(calc(var(--fan-dx) + 8px), var(--fan-dy), 28px) rotateZ(calc(var(--fan-rot) + 4deg)); }
-  78% { transform: translate3d(calc(var(--fan-dx) - 4px), var(--fan-dy), 28px) rotateZ(calc(var(--fan-rot) - 2deg)); }
-}
-
-.gr-fan-slot.nudge-pick {
-  animation: grPickPulse 0.65s ease-in-out 2;
-}
-@keyframes grPickPulse {
-  0%, 100% { filter: drop-shadow(0 0 0 rgba(253, 224, 71, 0)); }
-  50% { filter: drop-shadow(0 0 22px rgba(253, 224, 71, 0.95)); }
-}
-
-/* 退场至下方陈列条 */
-.gr-fan-slot.docking-out {
-  opacity: 0;
-  pointer-events: none;
-  transform: translate3d(0px, 160px, -40px) scale(0.45) rotateZ(0deg) !important;
-  transition: transform 0.48s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.36s ease;
-}
-
-.gr-fan-slot.elevating-hero {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.16s ease;
-}
-
-/* 扇形卡内部翻面结构（彻底规避 iOS WebKit backface-visibility 透字 bug：90° 中点切换 display，绝不使用 preserve-3d 双面叠加） */
-.gr-fan-slot {
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
+/* 3张神秘卡背柔和呼吸悬浮感 */
 .gr-fan-card-3d {
   position: relative;
   width: 100%;
   height: 100%;
-  transition: transform 0.22s cubic-bezier(0.22, 1.04, 0.36, 1);
   will-change: transform;
+  transition: transform 0.22s cubic-bezier(0.22, 1.04, 0.36, 1);
 }
 
-.gr-fan-card-3d.flip-half-out {
-  transform: rotateY(88deg) scale(1.04);
-  transition: transform 0.15s ease-in;
+.gr-fan-slot.pickable .gr-fan-card-3d {
+  animation: grMysteryFloat 2.8s ease-in-out infinite;
+}
+.gr-fan-slot[data-slot="1"].pickable .gr-fan-card-3d {
+  animation-delay: -0.9s;
+}
+.gr-fan-slot[data-slot="2"].pickable .gr-fan-card-3d {
+  animation-delay: -1.8s;
 }
 
-.gr-fan-card-3d.flip-half-in {
-  transform: rotateY(0deg) scale(1);
-  transition: transform 0.26s cubic-bezier(0.2, 1.08, 0.32, 1);
+@keyframes grMysteryFloat {
+  0%, 100% { transform: translate3d(0, 0px, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
 }
 
+/* 未选中的另外 2 张卡优雅向后缩退、压暗并下沉消散 */
+.gr-fan-slot.unpicked-recede {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  filter: brightness(0.42);
+  transition:
+    transform 0.56s cubic-bezier(0.36, 0, 0.2, 1),
+    opacity 0.48s ease,
+    filter 0.42s ease !important;
+}
+.gr-fan-slot[data-slot="0"].unpicked-recede {
+  transform: translate3d(calc(var(--fan-dx) * -1.12), 92px, -140px) scale(0.66) rotateZ(-16deg) !important;
+}
+.gr-fan-slot[data-slot="1"].unpicked-recede {
+  transform: translate3d(0px, 98px, -140px) scale(0.66) rotateZ(0deg) !important;
+}
+.gr-fan-slot[data-slot="2"].unpicked-recede {
+  transform: translate3d(calc(var(--fan-dx) * 1.12), 92px, -140px) scale(0.66) rotateZ(16deg) !important;
+}
+
+/* 被选中卡位瞬间锁定聚能高亮 */
+.gr-fan-slot.picked-lock {
+  z-index: 20 !important;
+  pointer-events: none !important;
+}
+.gr-fan-slot.picked-lock .gr-fan-card-3d {
+  animation: none !important;
+  transform: translate3d(0, -14px, 24px) scale(1.1);
+  transition: transform 0.2s cubic-bezier(0.18, 1.25, 0.32, 1);
+}
+.gr-fan-slot.picked-lock[data-picked-rarity="SSR"] .gr-fan-face {
+  border-color: #FEF08A;
+  box-shadow:
+    inset 0 1.5px 2px #FFFFFF,
+    0 0 38px rgba(250, 204, 21, 0.96),
+    0 0 76px rgba(253, 224, 71, 0.72),
+    0 18px 36px rgba(0, 0, 0, 0.65);
+}
+.gr-fan-slot.picked-lock[data-picked-rarity="SR"] .gr-fan-face {
+  border-color: #F3E8FF;
+  box-shadow:
+    inset 0 1.5px 2px #FFFFFF,
+    0 0 36px rgba(192, 132, 252, 0.95),
+    0 0 70px rgba(216, 180, 254, 0.65),
+    0 18px 36px rgba(0, 0, 0, 0.65);
+}
+.gr-fan-slot.picked-lock[data-picked-rarity="R"] .gr-fan-face {
+  border-color: #E0F2FE;
+  box-shadow:
+    inset 0 1.5px 2px #FFFFFF,
+    0 0 34px rgba(56, 189, 248, 0.92),
+    0 0 64px rgba(125, 211, 252, 0.6),
+    0 18px 36px rgba(0, 0, 0, 0.65);
+}
+
+/* 神秘候选卡背统一高定卡胚外观（未选中前绝不剧透稀有度） */
 .gr-fan-face {
   position: absolute;
   inset: 0;
@@ -356,49 +457,13 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  background: var(--gr-frame-metal, linear-gradient(145deg, #FBFDFF 0%, #EDF3FA 48%, #DCE7F5 100%));
-  border: 1.5px solid var(--gr-frame-rim, rgba(255, 255, 255, 0.92));
+  background: linear-gradient(145deg, #FFFDF7 0%, #F4ECDC 46%, #E5D4B7 100%);
+  border: 1.5px solid rgba(254, 240, 138, 0.85);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.9),
-    0 0 22px var(--gr-aura-glow, rgba(56, 189, 248, 0.42)),
-    0 18px 34px rgba(0, 0, 0, 0.64);
-}
-
-.gr-fan-face.gr-fan-back {
-  display: flex;
-}
-
-.gr-fan-face.gr-fan-front {
-  display: none;
-  gap: 5px;
-  color: #1D1A17;
-}
-
-.gr-fan-slot.flipped .gr-fan-face.gr-fan-back {
-  display: none !important;
-}
-
-.gr-fan-slot.flipped .gr-fan-face.gr-fan-front {
-  display: flex !important;
-}
-
-.gr-fan-slot[data-rarity="R"] {
-  --gr-frame-metal: linear-gradient(145deg, #FBFDFF 0%, #EDF3FA 48%, #DCE7F5 100%);
-  --gr-frame-rim: rgba(186, 230, 253, 0.92);
-  --gr-aura-color: #38BDF8;
-  --gr-aura-glow: rgba(56, 189, 248, 0.42);
-}
-.gr-fan-slot[data-rarity="SR"] {
-  --gr-frame-metal: linear-gradient(145deg, #FDFBFF 0%, #F1E8FC 48%, #DFCEFA 100%);
-  --gr-frame-rim: rgba(233, 213, 255, 0.95);
-  --gr-aura-color: #C084FC;
-  --gr-aura-glow: rgba(192, 132, 252, 0.52);
-}
-.gr-fan-slot[data-rarity="SSR"] {
-  --gr-frame-metal: linear-gradient(145deg, #FFFDF5 0%, #FBF0CE 44%, #ECCE82 100%);
-  --gr-frame-rim: rgba(254, 240, 138, 0.98);
-  --gr-aura-color: #FACC15;
-  --gr-aura-glow: rgba(250, 204, 21, 0.66);
+    inset 0 1px 1px rgba(255, 255, 255, 0.94),
+    0 0 24px rgba(253, 224, 71, 0.34),
+    0 18px 34px rgba(0, 0, 0, 0.66);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .gr-fan-back-inner {
@@ -406,24 +471,43 @@
   flex: 1;
   border-radius: 11px;
   overflow: hidden;
-  padding: 10px 8px;
+  padding: 11px 8px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.54);
+  border: 1px solid rgba(254, 240, 138, 0.32);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.56);
   color: #fff;
+}
+
+.gr-fan-back-sheen {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    116deg,
+    transparent 36%,
+    rgba(255, 255, 255, 0.22) 48%,
+    rgba(254, 240, 138, 0.1) 54%,
+    transparent 64%
+  );
+  pointer-events: none;
+  animation: grFanBackSheen 3.6s ease-in-out infinite;
+}
+
+@keyframes grFanBackSheen {
+  0%, 100% { transform: translate3d(-38%, 0, 0); }
+  50% { transform: translate3d(38%, 0, 0); }
 }
 
 .gr-fan-back-code {
   position: relative;
   z-index: 3;
   font-family: var(--font-hand);
-  font-size: 8px;
+  font-size: 8.5px;
   font-weight: 800;
   letter-spacing: 0.16em;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .gr-fan-back-emblem {
@@ -431,123 +515,109 @@
   z-index: 3;
   width: 96px;
   height: 96px;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
 }
-.gr-fan-back-emblem svg { width: 100%; height: 100%; display: block; animation: none !important; }
+.gr-fan-back-emblem svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  animation: none !important;
+}
 
 .gr-fan-back-pill {
   position: relative;
   z-index: 3;
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(10, 10, 20, 0.62);
-  border: 1px solid rgba(254, 240, 138, 0.5);
+  background: linear-gradient(135deg, rgba(18, 16, 30, 0.82), rgba(40, 28, 16, 0.86));
+  border: 1px solid rgba(254, 240, 138, 0.78);
   color: #FEF08A;
-  font-size: 10px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.gr-fan-slot.is-final .gr-fan-back-pill {
-  background: linear-gradient(135deg, rgba(217, 119, 6, 0.9), rgba(146, 64, 14, 0.92));
-  border-color: #FEF08A;
-  color: #FFFBEB;
-  box-shadow: 0 0 14px rgba(250, 204, 21, 0.55);
-}
-
-.gr-fan-front .gr-front-art-window {
-  border-radius: 10px;
-}
-
-.gr-fan-front-meta {
-  padding: 2px 3px 1px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.gr-fan-front-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-}
-.gr-fan-front-name {
-  margin: 0;
-  font-size: 13.5px;
+  font-size: 11px;
   font-weight: 900;
-  color: #1B1714;
+  letter-spacing: 0.04em;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.gr-fan-front-rar {
-  font-size: 9.5px;
-  font-weight: 900;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: rgba(24, 20, 16, 0.08);
-  color: #4A423A;
-  flex-shrink: 0;
-}
-.gr-fan-slot[data-rarity="SSR"] .gr-fan-front-rar {
-  background: linear-gradient(135deg, #F59E0B, #B45309);
-  color: #FFFBEB;
-}
-.gr-fan-slot[data-rarity="SR"] .gr-fan-front-rar {
-  background: linear-gradient(135deg, #9333EA, #6B21A8);
-  color: #FAF5FF;
-}
-.gr-fan-front-sub {
-  margin: 0;
-  font-size: 10px;
-  font-weight: 600;
-  color: #6B6259;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.36);
+  animation: grPickPillPulse 1.9s ease-in-out infinite;
 }
 
-.gr-fan-slot .scene-bottom-pill {
-  font-size: 8.5px;
-  padding: 2px 6px;
+@keyframes grPickPillPulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(250, 204, 21, 0.28); transform: scale(1); }
+  50% { box-shadow: 0 0 20px rgba(253, 224, 71, 0.65); transform: scale(1.04); }
 }
 
 /* ----------------------------------------------------------------------------
- * 4. 外框全息箔层（统一由 holo_cards.css 边框蒙版驱动，此处仅保留 SSR 蓄力/爆发态，绝不叠加全卡白雾）
+ * 4. 抽出升空流光 & 主舞台翻卡蓄力 / SSR 爆发光环（零软件 drop-shadow 重绘）
  * -------------------------------------------------------------------------- */
+.gr-card-3d-body.extracting-flight .gr-collector-back {
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.96),
+    0 0 46px var(--gr-aura-color),
+    0 0 84px var(--gr-aura-glow),
+    0 26px 54px rgba(0, 0, 0, 0.72);
+}
 
-/* 压轴稀有卡蓄力与 SSR 爆炸光环 */
 .gr-card-3d-body.final-anticipation::after {
   content: "";
   position: absolute;
-  inset: -12px;
-  border-radius: 30px;
-  background: radial-gradient(circle, var(--gr-aura-glow, rgba(250, 204, 21, 0.65)) 0%, transparent 70%);
-  filter: blur(14px);
+  inset: -14px;
+  border-radius: 32px;
+  background: radial-gradient(
+    circle,
+    var(--gr-aura-glow, rgba(250, 204, 21, 0.65)) 0%,
+    rgba(255, 255, 255, 0.14) 38%,
+    transparent 72%
+  );
   z-index: -1;
   pointer-events: none;
-  animation: grFinalAuraPulse 1.5s ease-in-out infinite;
+  will-change: transform, opacity;
+  animation: grFinalAuraPulse 1.6s ease-in-out infinite;
 }
 
+@keyframes grFinalAuraPulse {
+  0%, 100% { opacity: 0.62; transform: scale(0.97); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+/* SSR 520ms 史诗金光蓄力震颤（纯 transform + 盒阴影发光，跨端 120fps 不卡顿） */
 .gr-card-3d-body.ssr-charging {
-  animation: grSSRChargeShake 0.24s linear infinite;
-  filter: drop-shadow(0 0 36px rgba(254, 240, 138, 0.96)) brightness(1.18);
+  animation: grSSRChargeTremor 0.085s ease-in-out infinite;
+}
+.gr-card-3d-body.ssr-charging .gr-collector-back {
+  border-color: #FFFFFF;
+  box-shadow:
+    inset 0 2px 4px #FFFFFF,
+    0 0 48px #FDE047,
+    0 0 96px rgba(250, 204, 21, 0.92),
+    0 24px 52px rgba(0, 0, 0, 0.72);
+}
+.gr-card-3d-body.ssr-charging::after {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  border-radius: 38px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(253, 224, 71, 0.72) 36%, transparent 72%);
+  z-index: -1;
+  pointer-events: none;
+  animation: grSSRChargeHalo 0.52s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
 }
 
-@keyframes grSSRChargeShake {
-  0%, 100% { filter: drop-shadow(0 0 28px rgba(254, 240, 138, 0.88)) brightness(1.12); }
-  50% { filter: drop-shadow(0 0 48px rgba(255, 255, 255, 1)) brightness(1.3); }
+@keyframes grSSRChargeTremor {
+  0% { transform: translate3d(-2.5px, 1px, 0) scale(1.03) rotateZ(-0.9deg); }
+  25% { transform: translate3d(2.5px, -1.5px, 0) scale(1.045) rotateZ(0.9deg); }
+  50% { transform: translate3d(-2px, -1px, 0) scale(1.055) rotateZ(-0.7deg); }
+  75% { transform: translate3d(2.5px, 1.5px, 0) scale(1.06) rotateZ(0.8deg); }
+  100% { transform: translate3d(0px, 0px, 0) scale(1.05) rotateZ(0deg); }
 }
 
-.gr-card-3d-body.ssr-exploding {
-  filter: drop-shadow(0 0 34px rgba(250, 204, 21, 0.85));
+@keyframes grSSRChargeHalo {
+  0% { opacity: 0.45; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1.22); }
 }
 
 .gr-card-3d-body.ssr-exploding .gr-collector-front {
   box-shadow:
     inset 0 2px 3px rgba(255, 255, 255, 0.98),
-    0 0 44px rgba(250, 204, 21, 0.9),
-    0 0 86px rgba(244, 114, 182, 0.45),
+    0 0 46px rgba(250, 204, 21, 0.94),
+    0 0 92px rgba(244, 114, 182, 0.5),
     0 26px 56px rgba(0, 0, 0, 0.72);
 }
 
@@ -568,14 +638,12 @@
   gap: 2px;
   padding: 8px 20px;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(120, 53, 15, 0.92) 0%, rgba(180, 83, 9, 0.92) 48%, rgba(120, 53, 15, 0.94) 100%);
-  border: 1.5px solid rgba(254, 240, 138, 0.88);
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.95) 0%, rgba(180, 83, 9, 0.95) 48%, rgba(120, 53, 15, 0.96) 100%);
+  border: 1.5px solid rgba(254, 240, 138, 0.9);
   box-shadow:
     0 0 28px rgba(250, 204, 21, 0.62),
     0 12px 28px rgba(0, 0, 0, 0.52),
     inset 0 1px 1px rgba(255, 255, 255, 0.62);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   max-width: calc(100vw - 28px);
   text-align: center;
   transition: opacity 0.35s ease, transform 0.48s cubic-bezier(0.2, 1.15, 0.32, 1);
@@ -609,182 +677,27 @@
 }
 
 /* ----------------------------------------------------------------------------
- * 6. 3连抽结果切换陈列条（Showcase Bar — 全部揭晓后点击任意卡切至主舞台赏玩）
- * -------------------------------------------------------------------------- */
-.gr-showcase-bar {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  max-width: 540px;
-  padding: 2px 4px;
-}
-
-.gr-showcase-bar.visible {
-  display: flex;
-  animation: grShowcaseIn 0.42s cubic-bezier(0.2, 1.05, 0.3, 1) both;
-}
-
-@keyframes grShowcaseIn {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.gr-showcase-chip {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 10px 5px 5px;
-  border-radius: 14px;
-  border: 1.5px solid rgba(255, 255, 255, 0.16);
-  background: rgba(22, 22, 30, 0.84);
-  color: rgba(255, 255, 255, 0.88);
-  font-family: var(--font-ui);
-  cursor: pointer;
-  min-width: 0;
-  flex: 1 1 0;
-  max-width: 168px;
-  transition: transform 0.16s ease, border-color 0.2s, background 0.2s, box-shadow 0.2s;
-}
-
-.gr-showcase-chip:hover {
-  background: rgba(34, 34, 46, 0.92);
-  transform: translateY(-2px);
-}
-
-.gr-showcase-chip:active {
-  transform: scale(0.96);
-}
-
-.gr-showcase-chip.active {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: #FEF08A;
-  box-shadow: 0 0 18px rgba(250, 204, 21, 0.4);
-  transform: translateY(-2px);
-}
-
-.gr-showcase-chip.rarity-SSR {
-  border-color: rgba(250, 204, 21, 0.48);
-}
-.gr-showcase-chip.rarity-SSR.active {
-  border-color: #FEF08A;
-  background: linear-gradient(135deg, rgba(180, 83, 9, 0.48), rgba(250, 204, 21, 0.22));
-  box-shadow: 0 0 22px rgba(250, 204, 21, 0.56);
-}
-.gr-showcase-chip.rarity-SR.active {
-  border-color: #E9D5FF;
-  box-shadow: 0 0 18px rgba(192, 132, 252, 0.48);
-}
-
-.gr-showcase-thumb {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  object-fit: cover;
-  object-position: center 20%;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  flex-shrink: 0;
-}
-
-.gr-showcase-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
-  gap: 1px;
-}
-
-.gr-showcase-name {
-  font-size: 12px;
-  font-weight: 800;
-  color: #fff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-}
-
-.gr-showcase-tags {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 9.5px;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-}
-
-.gr-showcase-rar {
-  padding: 0 5px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.9);
-}
-.gr-showcase-chip.rarity-SSR .gr-showcase-rar {
-  background: linear-gradient(135deg, #F59E0B, #B45309);
-  color: #FFFBEB;
-}
-.gr-showcase-chip.rarity-SR .gr-showcase-rar {
-  background: linear-gradient(135deg, #9333EA, #6B21A8);
-  color: #FAF5FF;
-}
-
-.gr-showcase-new {
-  color: #FB923C;
-  font-weight: 900;
-}
-
-/* 有陈列条时为英雄卡保留舒适高度，避免手机端挤压 */
-.gr-overlay.has-showcase {
-  --gr-card-h: min(392px, 53vh);
-  --gr-card-w: calc(var(--gr-card-h) * 0.699);
-}
-
-/* ----------------------------------------------------------------------------
- * 7. 响应式与 iPhone / iPad 专项性能适配（消除软件光栅化掉帧与触摸穿透）
+ * 6. 响应式与 iPhone / iPad / 窄屏适配（保留双层旋转圣光 & 大尺寸主卡）
  * -------------------------------------------------------------------------- */
 @media (pointer: coarse), (max-width: 1024px) {
-  /* 彻底干掉 iOS WebKit 下 1320px 双重 repeating-conic-gradient + mask-image 软件重绘杀手 */
   .gr-sunburst-rays {
-    width: 100vw;
-    height: 100vh;
-    left: 0;
-    top: 0;
-    margin: 0;
-    mask-image: none;
-    -webkit-mask-image: none;
-    background: radial-gradient(circle at 50% 48%, var(--sun-c1, rgba(254, 240, 138, 0.28)) 0%, var(--sun-c2, rgba(56, 189, 248, 0.12)) 36%, transparent 68%);
-  }
-  .gr-sunburst-rays::before,
-  .gr-sunburst-rays::after {
-    display: none !important;
-    animation: none !important;
-  }
-  .gr-ssr-banner {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: linear-gradient(135deg, rgba(120, 53, 15, 0.96) 0%, rgba(168, 76, 8, 0.96) 100%);
-  }
-  .gr-fan-slot.is-final:not(.flipped) .gr-fan-card-3d::before,
-  .gr-card-3d-body.final-anticipation::after {
-    filter: none;
-    animation: none;
-    opacity: 0.72;
-  }
-  .gr-showcase-chip {
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
+    width: min(136vmax, 760px);
+    height: min(136vmax, 760px);
+    margin-left: calc(min(136vmax, 760px) * -0.5);
+    margin-top: calc(min(136vmax, 760px) * -0.5);
   }
 }
 
 @media (max-width: 639px) {
+  .gr-overlay {
+    --gr-card-w: min(272px, 74vw);
+    --gr-card-h: calc(var(--gr-card-w) * 1.43);
+  }
   .gr-fan-stage {
-    --fan-w: clamp(104px, 29.5vw, 136px);
-    --fan-h: clamp(154px, 43vw, 198px);
-    --fan-dx: clamp(92px, 27vw, 118px);
-    --fan-dy: 10px;
+    --fan-w: clamp(104px, 28.5vw, 134px);
+    --fan-h: clamp(152px, 41.5vw, 194px);
+    --fan-dx: clamp(96px, 27.5vw, 122px);
+    --fan-dy: 12px;
     --fan-rot: 9deg;
   }
   .gr-fan-face {
@@ -797,28 +710,14 @@
   }
   .gr-fan-back-code { font-size: 7px; letter-spacing: 0.1em; }
   .gr-fan-back-emblem { width: 58px; height: 58px; }
-  .gr-fan-back-pill { font-size: 8.5px; padding: 3px 7px; }
-  .gr-fan-front-name { font-size: 11px; }
-  .gr-fan-front-rar { font-size: 8px; padding: 1px 4px; }
-  .gr-fan-front-sub { font-size: 8.5px; }
-  .gr-fan-slot .scene-bottom-pill { display: none; }
-  .gr-fan-slot .live-pill-badge { font-size: 8px; padding: 2px 5px; }
-
-  .gr-overlay.has-showcase {
-    --gr-card-h: min(334px, 48vh);
-    --gr-card-w: calc(var(--gr-card-h) * 0.699);
-  }
-  .gr-showcase-bar { gap: 6px; }
-  .gr-showcase-chip { padding: 4px 7px 4px 4px; gap: 5px; border-radius: 11px; }
-  .gr-showcase-thumb { width: 28px; height: 28px; border-radius: 7px; }
-  .gr-showcase-name { font-size: 11px; }
+  .gr-fan-back-pill { font-size: 9px; padding: 3.5px 8px; }
   .gr-ssr-banner { padding: 6px 14px; top: max(54px, calc(env(safe-area-inset-top) + 46px)); }
   .gr-ssr-banner-title { font-size: 11.5px; }
   .gr-ssr-banner-sub { font-size: 10px; }
 }
 
 /* ----------------------------------------------------------------------------
- * 8. 减弱动态效果无障碍支持（prefers-reduced-motion）
+ * 7. 减弱动态效果无障碍支持（prefers-reduced-motion）
  * -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .gr-light-burst-flash.fire,
@@ -829,15 +728,16 @@
   }
   .gr-sunburst-rays::before,
   .gr-sunburst-rays::after,
-  .gr-fan-slot.is-final:not(.flipped) .gr-fan-card-3d::before,
+  .gr-fan-slot.pickable .gr-fan-card-3d,
+  .gr-fan-back-sheen,
+  .gr-fan-back-pill,
   .gr-card-3d-body.final-anticipation::after,
   .gr-card-3d-body.ssr-charging {
     animation: none !important;
   }
   .gr-fan-slot,
   .gr-fan-card-3d,
-  .gr-ssr-banner,
-  .gr-showcase-bar {
+  .gr-ssr-banner {
     transition-duration: 0.16s !important;
   }
 }

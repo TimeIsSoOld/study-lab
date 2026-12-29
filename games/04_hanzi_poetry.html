@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>字理小剧场 &amp; 去注音短句寻宝</title>
-  <link rel="stylesheet" href="../assets/style.css?v=20261229f" />
-  <link rel="stylesheet" href="../assets/holo_cards.css?v=20261229g" />
-  <link rel="stylesheet" href="../assets/ssr_fx.css?v=20261229h" />
-  <link rel="stylesheet" href="../assets/pack_opening.css?v=20261229g" />
+  <link rel="stylesheet" href="../assets/style.css?v=20261230a" />
+  <link rel="stylesheet" href="../assets/holo_cards.css?v=20261230a" />
+  <link rel="stylesheet" href="../assets/ssr_fx.css?v=20261230a" />
+  <link rel="stylesheet" href="../assets/pack_opening.css?v=20261230a" />
   <style>
     .hanzi-stage {
       background: linear-gradient(180deg, #EFF7F2 0%, #FFFFFF 100%);
@@ -16,7 +16,7 @@
       border-radius: var(--r-lg);
       padding: 22px 14px;
       text-align: center;
-      min-height: 220px;
+      min-height: 236px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -29,31 +29,75 @@
       color: var(--hanzi);
       line-height: 1.1;
     }
+    .etym-flow-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
     .sentence-hunt {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: center;
       gap: 8px;
-      margin: 12px 0;
+      margin: 10px 0 4px;
     }
     .hunt-ch {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
       border: 2px solid var(--border-strong);
       background: var(--surface);
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 900;
       color: var(--ink);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.16s var(--ease);
+      transition: transform 0.16s var(--ease), background 0.16s var(--ease), border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
     }
     .hunt-ch:active { transform: scale(0.94); }
-    .hunt-ch.found { background: var(--hanzi); color: #fff; border-color: var(--hanzi); transform: scale(1.08); }
-    .hunt-ch.wrong { background: var(--danger-soft); border-color: var(--danger); }
+    .hunt-ch.found {
+      background: var(--hanzi);
+      color: #fff;
+      border-color: var(--hanzi);
+      transform: scale(1.12);
+      box-shadow: 0 8px 22px rgba(57, 129, 87, 0.32);
+    }
+    .hunt-ch.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(214, 69, 69, 0.15);
+    }
+    .hunt-punct {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 56px;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--ink-3);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-9px) rotate(-1.5deg); }
+      36% { transform: translateX(8px) rotate(1.5deg); }
+      54% { transform: translateX(-6px); }
+      72% { transform: translateX(5px); }
+      88% { transform: translateX(-2px); }
+    }
+    .wrong-shake {
+      animation: wrongShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
   </style>
 </head>
 <body>
@@ -92,14 +136,14 @@
     </div>
   </main>
 
-  <script src="../assets/ssr_fx_registry.js?v=20261229h"></script>
-  <script src="../assets/cards_data.js?v=20261229h"></script>
-  <script src="../assets/holo_engine.js?v=20261229f"></script>
-  <script src="../assets/ssr_fx_canvas.js?v=20261229h"></script>
-  <script src="../assets/sound.js?v=20261229f"></script>
-  <script src="../data/narration_manifest.js?v=20261229d"></script>
-  <script src="../assets/tts_player.js?v=20261229d"></script>
-  <script src="../assets/pinyin_helper.js?v=20261229d"></script>
+  <script src="../assets/ssr_fx_registry.js?v=20261230a"></script>
+  <script src="../assets/cards_data.js?v=20261230a"></script>
+  <script src="../assets/holo_engine.js?v=20261230a"></script>
+  <script src="../assets/ssr_fx_canvas.js?v=20261230a"></script>
+  <script src="../assets/sound.js?v=20261230a"></script>
+  <script src="../data/narration_manifest.js?v=20261230a"></script>
+  <script src="../assets/tts_player.js?v=20261230a"></script>
+  <script src="../assets/pinyin_helper.js?v=20261230a"></script>
   <script>
     (function () {
       const ETYM = [
@@ -112,16 +156,48 @@
       ];
 
       const HUNTS = [
-        { target: '共', sentence: '草地上共有八棵小树。', tip: '在无拼音短句里找出【共】字！' },
-        { target: '木', sentence: '小河边有两块大木头。', tip: '找出【木】字！' },
-        { target: '多', sentence: '白兔比灰兔多三只。', tip: '找出【多】字！' },
-        { target: '少', sentence: '红花比黄花少两朵。', tip: '找出【少】字！' },
-        { target: '剩', sentence: '吃掉五个还剩七个。', tip: '找出数学减法信号字【剩】！' },
+        {
+          target: '共',
+          hintWord: '一共',
+          sentence: '草地上共有八棵小树。',
+          tip: '在无拼音短句里找出：一共的【共】！',
+          wrongHint: '这个字不是共哦！想一想，一共的共，上面有横和两竖，下面像两只小手托着，再仔细找找看！',
+        },
+        {
+          target: '木',
+          hintWord: '木头',
+          sentence: '小河边有两块大木头。',
+          tip: '在无拼音短句里找出：木头的【木】！',
+          wrongHint: '这个字不是木哦！木头的木像一棵小树，一横一竖加一撇一捺，再找找看！',
+        },
+        {
+          target: '多',
+          hintWord: '多少',
+          sentence: '白兔比灰兔多三只。',
+          tip: '在无拼音短句里找出：多少的【多】！',
+          wrongHint: '这个字不是多哦！多少的多是两个夕字上下叠在一起，再找找看！',
+        },
+        {
+          target: '少',
+          hintWord: '多少',
+          sentence: '红花比黄花少两朵。',
+          tip: '在无拼音短句里找出：多少的【少】！',
+          wrongHint: '这个字不是少哦！多少的少是小字下面加一长撇，再找找看！',
+        },
+        {
+          target: '剩',
+          hintWord: '还剩',
+          sentence: '吃掉五个还剩七个。',
+          tip: '在无拼音短句里找出：还剩的【剩】！',
+          wrongHint: '这个字不是剩哦！还剩的剩右边立着一把立刀旁，再找找看！',
+        },
       ];
 
       let mode = 'etym';
       let etymIdx = 0;
       let huntIdx = 0;
+      let huntLocked = false;
+      let roundId = 0;
 
       const stagePanel = document.getElementById('stagePanel');
       const controlPanel = document.getElementById('controlPanel');
@@ -142,14 +218,19 @@
         return window.LabTTS.play({ text, lang: 'zh' });
       }
 
-      function renderEtym() {
+      function renderEtym(autoSpeak) {
         const cur = ETYM[etymIdx];
         stagePanel.innerHTML = `
           <div class="hanzi-stage">
+            <span class="badge badge-hanzi">字理动画小故事（${etymIdx + 1}/${ETYM.length}）</span>
             <div style="font-size:26px;">${cur.emoji}</div>
             <div class="py" style="font-size:20px;color:var(--hanzi);font-weight:700;">${cur.py}</div>
             <div class="big-char-card">${cur.ch}</div>
             <p style="font-size:15px;font-weight:700;color:var(--ink-2);max-width:420px;margin:4px 0 0;">${cur.story}</p>
+            <div class="etym-flow-row">
+              <button id="btnNextEtym" class="btn btn-soft btn-sm" type="button">👉 看下一个字</button>
+              <button id="btnGoHunt" class="btn btn-hanzi btn-sm" type="button">🔍 去短句里找一找</button>
+            </div>
           </div>`;
         controlPanel.innerHTML = `
           <div style="display:flex;flex-direction:column;gap:10px;">
@@ -158,63 +239,134 @@
               ${ETYM.map((e, i) => `<button class="btn ${i === etymIdx ? 'btn-hanzi' : 'btn-soft'} btn-sm pick-et" data-i="${i}" type="button" style="font-size:20px;">${e.ch}</button>`).join('')}
             </div>
           </div>`;
-        document.getElementById('btnSpeakStory').addEventListener('click', () => say(`${cur.ch}。${cur.story}`));
+
+        const storyLine = `${cur.ch}。${cur.story}`;
+        document.getElementById('btnSpeakStory').addEventListener('click', () => say(storyLine));
+        document.getElementById('btnNextEtym').addEventListener('click', () => {
+          etymIdx = (etymIdx + 1) % ETYM.length;
+          window.LabSound.pop();
+          renderEtym(true);
+        });
+        document.getElementById('btnGoHunt').addEventListener('click', () => {
+          const matched = HUNTS.findIndex((h) => h.target === cur.ch);
+          if (matched >= 0) huntIdx = matched;
+          mode = 'hunt';
+          window.LabSound.pop();
+          render();
+        });
         controlPanel.querySelectorAll('.pick-et').forEach((btn) => {
           btn.addEventListener('click', () => {
-            etymIdx = Number(btn.dataset.i); window.LabSound.pop(); renderEtym();
+            etymIdx = Number(btn.dataset.i);
+            window.LabSound.pop();
+            renderEtym(true);
           });
         });
+
+        if (autoSpeak) {
+          say(storyLine);
+        }
       }
 
-      function renderHunt() {
+      function huntPromptText(idx) {
+        const cur = HUNTS[idx];
+        return `第 ${idx + 1} 关：请在下面的句子里找出，${cur.hintWord}的${cur.target}！`;
+      }
+
+      function renderHunt(autoSpeak) {
         const cur = HUNTS[huntIdx];
         const chars = [...cur.sentence];
+        const promptLine = huntPromptText(huntIdx);
+        huntLocked = false;
+
         stagePanel.innerHTML = `
           <div class="hanzi-stage">
             <span class="badge badge-hanzi">去注音陌生短句寻宝（第 ${huntIdx + 1}/${HUNTS.length} 关）</span>
-            <div style="font-size:17px;font-weight:900;color:var(--ink);">${cur.tip}</div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;">
+              <div style="font-size:17px;font-weight:900;color:var(--ink);">${cur.tip}</div>
+              <button id="btnStageAsk" class="btn btn-hanzi btn-sm" type="button">🔊 再听一遍题目</button>
+            </div>
             <div class="sentence-hunt">
-              ${chars.map((ch) => `<button class="hunt-ch squircle" data-ch="${ch}" type="button">${ch}</button>`).join('')}
+              ${chars.map((ch) => {
+                if (/[。，、！？：；,.!?]/.test(ch)) {
+                  return `<span class="hunt-punct" aria-hidden="true">${ch}</span>`;
+                }
+                return `<button class="hunt-ch squircle" data-ch="${ch}" type="button">${ch}</button>`;
+              }).join('')}
             </div>
           </div>`;
+
         controlPanel.innerHTML = `
-          <div style="text-align:center;">
-            <button id="btnSayTarget" class="btn btn-hanzi" style="width:100%;" type="button">🔊 听一听要找哪个字</button>
-            <p style="font-size:13.5px;color:var(--ink-2);margin-top:12px;">没有拼音提示，云书能一眼在句子里找出目标字吗？</p>
+          <div style="text-align:center;display:flex;flex-direction:column;gap:10px;">
+            <button id="btnSayTarget" class="btn btn-hanzi" style="width:100%;font-size:16px;" type="button">🔊 再听一遍题目</button>
+            <p style="font-size:13.5px;color:var(--ink-2);margin:2px 0;">没有拼音提示，听小女孩读题，在句子里点出目标汉字吧！</p>
             <button id="btnNextHunt" class="btn btn-soft btn-sm" type="button">换一句 →</button>
           </div>`;
-        document.getElementById('btnSayTarget').addEventListener('click', () => say(`请在句子里找出，${cur.target}！`));
+
+        document.getElementById('btnStageAsk').addEventListener('click', () => say(promptLine));
+        document.getElementById('btnSayTarget').addEventListener('click', () => say(promptLine));
         document.getElementById('btnNextHunt').addEventListener('click', () => {
-          huntIdx = (huntIdx + 1) % HUNTS.length; window.LabSound.pop(); renderHunt();
+          roundId += 1;
+          huntIdx = (huntIdx + 1) % HUNTS.length;
+          window.LabSound.pop();
+          renderHunt(true);
         });
+
         stagePanel.querySelectorAll('.hunt-ch').forEach((btn) => {
           btn.addEventListener('click', () => {
+            if (huntLocked) return;
+
             if (btn.dataset.ch === cur.target) {
+              huntLocked = true;
+              roundId += 1;
+              const myRound = roundId;
+              btn.classList.remove('wrong', 'wrong-shake');
               btn.classList.add('found');
+
               const goNext = () => {
-                if (mode === 'hunt') { huntIdx = (huntIdx + 1) % HUNTS.length; renderHunt(); }
+                if (mode !== 'hunt' || myRound !== roundId) return;
+                huntIdx = (huntIdx + 1) % HUNTS.length;
+                renderHunt(true);
               };
               const willPack = window.LabSound.win({ onClose: goNext });
-              say(`找对啦！这就是${cur.target}！${cur.sentence}`).then(() => {
-                if (!willPack) setTimeout(goNext, 600);
+              say(`找对啦！这就是${cur.target}！整句话读作：${cur.sentence}`).then(() => {
+                if (!willPack && mode === 'hunt' && myRound === roundId) {
+                  setTimeout(goNext, 550);
+                }
               });
             } else {
-              btn.classList.add('wrong');
+              // 点错绝不跳关：抖动 + 播报目标字字形/字理特征引导重选
               window.LabSound.bounce();
-              setTimeout(() => btn.classList.remove('wrong'), 400);
+              btn.classList.remove('wrong-shake');
+              void btn.offsetWidth;
+              btn.classList.add('wrong', 'wrong-shake');
+              setTimeout(() => {
+                btn.classList.remove('wrong', 'wrong-shake');
+              }, 520);
+              say(cur.wrongHint);
             }
           });
         });
+
+        if (autoSpeak) {
+          say(promptLine);
+        }
       }
 
       function render() {
+        roundId += 1;
         document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
-        if (mode === 'etym') renderEtym();
-        else renderHunt();
+        if (mode === 'etym') renderEtym(true);
+        else renderHunt(true);
       }
+
       document.querySelectorAll('[data-mode]').forEach((b) => {
-        b.addEventListener('click', () => { mode = b.dataset.mode; window.LabSound.pop(); render(); });
+        b.addEventListener('click', () => {
+          mode = b.dataset.mode;
+          window.LabSound.pop();
+          render();
+        });
       });
+
       render();
     })();
   </script>

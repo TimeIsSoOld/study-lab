@@ -1,11 +1,11 @@
 /**
- * 轻量 Web Audio 拟真 Foley 音效 + 暗房聚光 3D 实体镭射卡包连续剧场系统（3连发升级版）
+ * 轻量 Web Audio 拟真 Foley 音效 + 暗房聚光 3D 实体镭射卡包连续剧场系统（3选1幸运抽卡升级版）
  * - 几率触发：答对题目约 10 次触发 1~2 次（最少间隔 3 题防刷屏，第 9 题保底触发一次），点「试拆一包」100% 触发
  * - 绝不抢话：答对题目后自动等待当前语音朗读与业务动画结束再优雅弹出拆包
- * - Phase 1 锯齿撕口 + 银色铝箔背面卷边 + 撕口火花与铝箔滋啦声（1:1 跟手拖动 / 摇包验包 / 自动撕开）
- * - Phase 2 光爆爆发：全屏白金光爆 + 体积旋转圣光射线 + 36 条 3D 丝绸飘带喷泉 + 破空声效
- * - Phase 3 130ms 级联飞出 → 3D 扇形发牌（3 张卡按稀有度升序排布，稀有卡/指定卡永远压轴 Slot #3）
- * - Phase 4 引导翻卡（先翻前两张，压轴稀有卡升至主舞台最后翻）+ SSR 蓄力/金光爆/专属特效/礼花/三连切换赏玩 + LabHolo 陀螺仪联动
+ * - 第一幕（丝滑拉链撕包）：零重排阻尼跟手引擎 + GPU clip-path 锯齿封口 + 立体银色铝箔卷轴柱 + 火花滋啦声
+ * - 第二幕（光爆 + 3 张神秘卡背飞出列阵）：全屏白金光爆 + 3D 丝绸彩带喷泉 + 3 张神秘卡背扇形悬浮呼吸（温柔语音引导三选一）
+ * - 第三幕（3 选 1 锁定与抽出惊艳特效）：清脆聚能破空音效 + 锁定光环/上升星芒流光束 + 未选卡优雅沉降退场 + 选中卡 3D 弧线飞升至中央主舞台（仅收录被抽中的这 1 张卡！）
+ * - 第四幕（打开闪卡）：SSR 520ms 史诗金光蓄力震颤 + 860ms 厚重 3D 翻面 + 全屏 SSR 专属大招/礼花 + 小女孩语音自动朗读角色台词
  */
 (function () {
   let ctx = null;
@@ -118,7 +118,7 @@
     src.stop(t0 + du + 0.02);
   }
 
-  // 摇包：真实铝箔袋揉搓沙沙声 + 最高稀有度微光回响
+  // 摇包：真实铝箔袋揉搓沙沙声 + 最高候选稀有度微光回响
   function playPackShake(rarity) {
     noiseBurst(0.00, 0.11, 3400, 4800, 3.2, 0.14);
     noiseBurst(0.14, 0.12, 4200, 2600, 2.8, 0.15);
@@ -136,26 +136,26 @@
     }
   }
 
-  // 实时逐寸撕口颗粒声（铝箔滋-咔-滋 + 火花脆响）
+  // 实时逐寸撕口颗粒声（铝箔拉链滋-咔-滋 + 火花脆响）
   function playTearTick(progress, speedFactor) {
     const c = ensureCtx();
     if (!c) return;
     const now = performance.now();
-    if (now - lastTickTime < 38) return;
+    if (now - lastTickTime < 36) return;
     lastTickTime = now;
 
     const p = safeNum(progress, 0.5, 0, 1);
-    const spd = safeNum(speedFactor, 1, 0.4, 1.6);
-    const baseFreq = 2600 + p * 2600 + (Math.random() * 640 - 320);
-    noiseBurst(0, 0.065, baseFreq, baseFreq * 1.4, 3.8, 0.135 * spd);
-    noiseBurst(0.012, 0.038, 6200, 3400, 5.2, 0.09 * spd);
-    tone(300 + p * 520, 0, 0.08, 'sine', 0.03 * spd);
-    if (Math.random() < 0.45) {
-      tone(1600 + p * 1800, 0.008, 0.045, 'triangle', 0.022 * spd);
+    const spd = safeNum(speedFactor, 1, 0.45, 1.65);
+    const baseFreq = 2600 + p * 2700 + (Math.random() * 620 - 310);
+    noiseBurst(0, 0.062, baseFreq, baseFreq * 1.42, 3.9, 0.135 * spd);
+    noiseBurst(0.011, 0.036, 6300, 3500, 5.2, 0.088 * spd);
+    tone(310 + p * 540, 0, 0.078, 'sine', 0.032 * spd);
+    if (Math.random() < 0.46) {
+      tone(1650 + p * 1850, 0.008, 0.044, 'triangle', 0.024 * spd);
     }
   }
 
-  // Phase 2 光爆爆发：封口脆断 + 空气光波冲击 + 彩带破空呼啸 + 虹彩晶莹升调
+  // 第二幕光爆爆发：封口脆断 + 空气光波冲击 + 彩带破空呼啸 + 虹彩晶莹升调
   function playLightBurst(rarity) {
     noiseBurst(0.00, 0.075, 5200, 1800, 1.9, 0.24);
     tone(148, 0.01, 0.38, 'sine', 0.22, 42);
@@ -171,12 +171,7 @@
     });
   }
 
-  // 兼容旧名
-  function playRibbonBurst(rarity) {
-    playLightBurst(rarity);
-  }
-
-  // Phase 3 级联飞出单卡发牌音效（0ms / 130ms / 260ms 音高递增）
+  // 第二幕级联飞出单卡发牌音效（0ms / 130ms / 260ms 音高递增）
   function playCardDeal(slotIndex) {
     const idx = safeNum(slotIndex, 0, 0, 5);
     const pitchMul = 1 + idx * 0.16;
@@ -185,47 +180,55 @@
     tone(660 * pitchMul, 0.04, 0.22, 'triangle', 0.055, 880 * pitchMul);
   }
 
-  // 卡片从撕开的袋口丝滑抽出
-  function playCardEmerge() {
-    noiseBurst(0.0, 0.34, 900, 2200, 2.4, 0.065);
-    tone(392, 0.05, 0.38, 'sine', 0.06, 523.25);
-    tone(587.33, 0.12, 0.44, 'triangle', 0.055, 783.99);
+  // 第三幕：3选1锁定聚能 + 破空抽出专属音效
+  function playCardExtract(rarity) {
+    // 1. 清脆水晶锁定叮声
+    tone(880, 0.0, 0.11, 'sine', 0.14, 1318.5);
+    tone(1760, 0.03, 0.18, 'triangle', 0.11);
+    // 2. 聚能拉升破空风声
+    noiseBurst(0.08, 0.42, 620, 3600, 1.8, 0.14);
+    tone(293.66, 0.10, 0.42, 'sine', 0.095, rarity === 'SSR' ? 1046.5 : rarity === 'SR' ? 880 : 783.99);
+    // 3. 稀有度流光共鸣星音
+    if (rarity === 'SSR') {
+      [1046.5, 1318.5, 1567.98, 2093.0].forEach((f, i) => {
+        tone(f, 0.18 + i * 0.055, 0.46, 'triangle', 0.085);
+      });
+    } else if (rarity === 'SR') {
+      [783.99, 987.77, 1318.5].forEach((f, i) => {
+        tone(f, 0.18 + i * 0.06, 0.40, 'triangle', 0.078);
+      });
+    } else {
+      [659.25, 880, 1046.5].forEach((f, i) => {
+        tone(f, 0.18 + i * 0.06, 0.36, 'sine', 0.072);
+      });
+    }
   }
 
   // 3D 翻面甩卡风声
   function playFlipWhoosh() {
-    noiseBurst(0.0, 0.26, 480, 2100, 1.5, 0.14);
-    tone(320, 0.02, 0.18, 'sine', 0.07, 680);
+    noiseBurst(0.0, 0.28, 460, 2200, 1.5, 0.15);
+    tone(310, 0.02, 0.20, 'sine', 0.075, 690);
   }
 
-  // 压轴提醒轻敲声（先翻前两张）
-  function playHintPulse() {
-    tone(440, 0, 0.09, 'sine', 0.08, 370);
-    tone(523.25, 0.07, 0.12, 'triangle', 0.07);
-  }
-
-  // SSR 压轴 240ms 蓄力拉升音效
+  // 第四幕 SSR 520ms 史诗金光蓄力上升音效
   function playSSRChargeUp() {
-    tone(220, 0.0, 0.24, 'triangle', 0.10, 660);
-    tone(440, 0.02, 0.22, 'sine', 0.08, 1318.5);
-    noiseBurst(0.0, 0.24, 600, 4200, 2.1, 0.09);
+    tone(196, 0.00, 0.50, 'triangle', 0.12, 783.99);
+    tone(392, 0.03, 0.48, 'sine', 0.10, 1567.98);
+    tone(587.33, 0.12, 0.40, 'triangle', 0.075, 2093.0);
+    noiseBurst(0.00, 0.50, 520, 4800, 2.0, 0.11);
   }
 
   // 揭晓分级礼赞音效（多层 SSR 史诗交响号角 + 星芒钟琴）
   function playRevealFanfare(rarity) {
     if (rarity === 'SSR') {
-      // 1. 低频次低音重击
       tone(74, 0.0, 0.58, 'sine', 0.26, 36);
       tone(130.81, 0.01, 0.68, 'triangle', 0.15, 130.81);
       tone(196.0, 0.03, 0.62, 'triangle', 0.12);
-      // 2. 光瀑空气脉冲
       noiseBurst(0.01, 0.42, 1200, 4800, 1.4, 0.11);
-      // 3. 华丽上行大九和弦琶音
       const chord = [523.25, 659.25, 783.99, 987.77, 1174.66, 1318.5, 1567.98, 2093.0];
       chord.forEach((f, i) => {
         tone(f, 0.02 + i * 0.048, 0.78, i > 3 ? 'sine' : 'triangle', 0.11);
       });
-      // 4. 高频水晶星尘余韵
       [2093.0, 2637.0, 3135.96, 4186.0].forEach((f, i) => {
         tone(f, 0.34 + i * 0.075, 0.42, 'sine', 0.048);
       });
@@ -308,156 +311,150 @@
   ];
 
   // ============================================================================
-  // 3连发卡包抽取引擎（优先调用 LabCards.drawPack，无缝回退 drawOne × 3，稀有卡永远压轴！）
+  // 三选一候选抽卡引擎（未点选前绝不写入 localStorage！仅在点选抽出那 1 张时落库）
   // ============================================================================
-  function sortPackDrawsRarestLast(draws, forceCardId) {
-    const indexed = draws.map((d, i) => ({ d, i }));
-    indexed.sort((a, b) => {
-      const aForced = forceCardId && a.d.card && a.d.card.id === forceCardId ? 1 : 0;
-      const bForced = forceCardId && b.d.card && b.d.card.id === forceCardId ? 1 : 0;
-      if (aForced !== bForced) return aForced - bForced;
-
-      const ra = RARITY_RANK[(a.d.card && a.d.card.rarity) || 'R'] || 1;
-      const rb = RARITY_RANK[(b.d.card && b.d.card.rarity) || 'R'] || 1;
-      if (ra !== rb) return ra - rb;
-
-      const na = a.d.isNew ? 1 : 0;
-      const nb = b.d.isNew ? 1 : 0;
-      if (na !== nb) return na - nb;
-
-      return a.i - b.i;
-    });
-    return indexed.map((x) => x.d);
-  }
-
-  function normalizePackResult(raw, opts) {
-    const LC = window.LabCards;
-    const isPreview = opts && opts.save === false;
-    const fallbackPack = (raw && raw.pack)
-      || (opts && opts.packId && LC.PACK_MAP && LC.PACK_MAP[opts.packId])
-      || (LC.PACKS && LC.PACKS[0]);
-
-    let items = [];
-    if (Array.isArray(raw)) {
-      items = raw;
-    } else if (raw && Array.isArray(raw.draws)) {
-      items = raw.draws;
-    } else if (raw && Array.isArray(raw.cards)) {
-      items = raw.cards;
-    } else if (raw && raw.card) {
-      items = [raw];
-    }
-
-    const draws = items.map((entry) => {
-      const cardObj = entry && entry.card ? entry.card : entry;
-      const pk = (entry && entry.pack) || (cardObj && LC.PACK_MAP && LC.PACK_MAP[cardObj.packId]) || fallbackPack;
-      const cnt = entry && entry.count !== undefined ? entry.count : (LC.getCount ? LC.getCount(cardObj.id) : 1);
-      return {
-        card: cardObj,
-        pack: pk,
-        count: cnt,
-        isNew: entry && entry.isNew !== undefined ? !!entry.isNew : false,
-        isPreview: entry && entry.isPreview !== undefined ? !!entry.isPreview : isPreview,
-        inspectOnly: false,
-      };
-    }).filter((d) => d && d.card);
-
-    const sorted = sortPackDrawsRarestLast(draws, opts && opts.forceCardId);
-    const bestDraw = sorted[sorted.length - 1] || null;
-    const pack = (bestDraw && bestDraw.pack) || fallbackPack;
-    return { pack, draws: sorted, bestDraw, isPreview };
-  }
-
-  function drawPackSession(opts) {
+  function prepareCandidateSession(opts) {
     const LC = window.LabCards;
     if (!LC) return null;
     const o = opts || {};
-    const save = o.save !== false;
-    const count = o.count || 3;
-    const packId = o.packId;
+    const shouldSave = o.save !== false;
+    const count = 3;
     const guaranteeSSR = !!o.guaranteeSSR;
     const forceCardId = o.forceCardId || null;
+    const forcedCard = (forceCardId && LC.CARD_MAP && LC.CARD_MAP[forceCardId]) ? LC.CARD_MAP[forceCardId] : null;
 
-    // 1. 优先使用 LabCards.drawPack
-    if (typeof LC.drawPack === 'function') {
-      try {
-        const res = LC.drawPack(packId, { count, save, guaranteeSSR, forceCardId });
-        const norm = normalizePackResult(res, { packId, save, forceCardId });
-        if (norm.draws.length > 0) return norm;
-      } catch (_) {}
-    }
-
-    // 2. 优雅回退：使用 LabCards.drawOne 抽取 3 张同主题闪卡（避免同包重复并支持 guaranteeSSR/forceCardId）
-    let targetPackId = packId;
-    const forcedCard = forceCardId && LC.CARD_MAP ? LC.CARD_MAP[forceCardId] : null;
-    if (forcedCard && forcedCard.packId) {
-      targetPackId = forcedCard.packId;
-    }
+    let targetPackId = (forcedCard && forcedCard.packId) || o.packId;
     if (!targetPackId || !LC.PACK_MAP || !LC.PACK_MAP[targetPackId]) {
       const packs = LC.PACKS || [];
       targetPackId = packs.length ? packs[Math.floor(Math.random() * packs.length)].id : undefined;
     }
+    const pack = (targetPackId && LC.PACK_MAP && LC.PACK_MAP[targetPackId]) || (LC.PACKS && LC.PACKS[0]);
+    if (!pack) return null;
 
-    const pickedCards = [];
-    const seenIds = new Set();
-
+    // 若指定了 forceCardId 或 guaranteeSSR，锁定命中卡并在小朋友点选任意卡槽时绑定到该槽位（100% 命中且保留真实三选一乐趣）
+    let lockedTargetCard = null;
     if (forcedCard) {
-      pickedCards.push(forcedCard);
-      seenIds.add(forcedCard.id);
+      lockedTargetCard = forcedCard;
+    } else if (guaranteeSSR) {
+      const packSSR = (pack.cards || [])
+        .map((c) => (LC.CARD_MAP && LC.CARD_MAP[c.id]) || c)
+        .filter((c) => c && c.rarity === 'SSR');
+      const allSSR = (LC.ALL_CARDS || []).filter((c) => c && c.rarity === 'SSR');
+      const ssrPool = packSSR.length ? packSSR : allSSR;
+      if (ssrPool.length) {
+        lockedTargetCard = ssrPool[Math.floor(Math.random() * ssrPool.length)];
+      }
+    }
+
+    // 抽取 3 张同主题不重复候选卡（全程 save: false，未点选前零落库）
+    const candidates = [];
+    const seenIds = new Set();
+    if (lockedTargetCard) {
+      candidates.push(lockedTargetCard);
+      seenIds.add(lockedTargetCard.id);
     }
 
     let attempts = 0;
-    while (pickedCards.length < count && attempts < 24) {
+    while (candidates.length < count && attempts < 30) {
       attempts += 1;
-      const d = LC.drawOne(targetPackId, { save: false });
-      if (!d || !d.card) break;
-      if (!seenIds.has(d.card.id) || attempts > 14) {
-        pickedCards.push(d.card);
-        seenIds.add(d.card.id);
+      let candidate = null;
+      if (typeof LC.drawOne === 'function') {
+        const res = LC.drawOne(pack.id, { save: false });
+        candidate = res && res.card ? res.card : null;
+      } else if (pack.cards && pack.cards.length) {
+        const raw = pack.cards[Math.floor(Math.random() * pack.cards.length)];
+        candidate = (LC.CARD_MAP && LC.CARD_MAP[raw.id]) || raw;
+      }
+      if (!candidate) break;
+      if (!seenIds.has(candidate.id) || attempts > 18) {
+        candidates.push(candidate);
+        seenIds.add(candidate.id);
       }
     }
 
-    // 若要求保底 SSR 且尚未抽到 SSR，替换一张非指定卡为同主题或全池 SSR
-    if (guaranteeSSR && !pickedCards.some((c) => c.rarity === 'SSR')) {
-      const pk = targetPackId && LC.PACK_MAP ? LC.PACK_MAP[targetPackId] : null;
-      const ssrPool = (pk ? pk.cards.map((c) => LC.CARD_MAP[c.id]) : (LC.ALL_CARDS || []))
-        .filter((c) => c && c.rarity === 'SSR' && !seenIds.has(c.id));
-      const fallbackPool = ssrPool.length ? ssrPool : (LC.ALL_CARDS || []).filter((c) => c && c.rarity === 'SSR');
-      if (fallbackPool.length) {
-        const ssrPick = fallbackPool[Math.floor(Math.random() * fallbackPool.length)];
-        const replaceIdx = pickedCards.findIndex((c) => !forcedCard || c.id !== forcedCard.id);
-        if (replaceIdx >= 0) pickedCards[replaceIdx] = ssrPick;
-        else pickedCards.push(ssrPick);
+    // 兜底补齐 3 张候选
+    const fallbackPool = (pack.cards || []).map((c) => (LC.CARD_MAP && LC.CARD_MAP[c.id]) || c);
+    for (const c of fallbackPool) {
+      if (candidates.length >= count) break;
+      if (c && !seenIds.has(c.id)) {
+        candidates.push(c);
+        seenIds.add(c.id);
       }
     }
-
-    // 统一落库或试拆构建
-    const col = LC.loadCollection ? LC.loadCollection() : {};
-    const draws = pickedCards.map((cardObj) => {
-      const prev = Number(col[cardObj.id] || 0);
-      let next = prev;
-      if (save) {
-        next = prev + 1;
-        col[cardObj.id] = next;
-      }
-      return {
-        card: cardObj,
-        pack: (LC.PACK_MAP && LC.PACK_MAP[cardObj.packId]) || (LC.PACKS && LC.PACKS[0]),
-        count: next,
-        isNew: save ? prev === 0 : false,
-        isPreview: !save,
-        inspectOnly: false,
-      };
-    });
-
-    if (save) {
-      try { localStorage.setItem(COLLECTION_KEY, JSON.stringify(col)); } catch (_) {}
+    while (candidates.length < count && candidates[0]) {
+      candidates.push(candidates[0]);
     }
 
-    const sorted = sortPackDrawsRarestLast(draws, forceCardId);
-    const bestDraw = sorted[sorted.length - 1] || null;
-    const pack = (bestDraw && bestDraw.pack) || (targetPackId && LC.PACK_MAP && LC.PACK_MAP[targetPackId]);
-    return { pack, draws: sorted, bestDraw, isPreview: !save };
+    // 随机打乱 3 张候选卡槽位，让左/中/右每一张都有真实悬念
+    for (let i = candidates.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = candidates[i];
+      candidates[i] = candidates[j];
+      candidates[j] = tmp;
+    }
+
+    // 计算本包最高候选稀有度（仅供摇包验包氛围感应）
+    let hintRarity = 'R';
+    for (const c of candidates) {
+      if (c && (RARITY_RANK[c.rarity] || 1) > (RARITY_RANK[hintRarity] || 1)) {
+        hintRarity = c.rarity;
+      }
+    }
+    if (lockedTargetCard) {
+      hintRarity = lockedTargetCard.rarity || hintRarity;
+    }
+
+    return {
+      pack,
+      candidates,
+      lockedTargetCard,
+      hintRarity,
+      shouldSave,
+      isPreview: !shouldSave,
+      pickedSlotIdx: -1,
+      pickedDraw: null,
+    };
+  }
+
+  function commitCandidatePick(session, slotIdx) {
+    if (!session) return null;
+    if (session.pickedDraw) return session.pickedDraw;
+
+    const LC = window.LabCards;
+    const safeIdx = Math.max(0, Math.min(session.candidates.length - 1, Number(slotIdx) || 0));
+    if (session.lockedTargetCard) {
+      session.candidates[safeIdx] = session.lockedTargetCard;
+    }
+    const pickedCard = session.candidates[safeIdx];
+    if (!pickedCard) return null;
+
+    const col = (LC && typeof LC.loadCollection === 'function') ? LC.loadCollection() : {};
+    const prev = Number(col[pickedCard.id] || 0);
+    let next = prev;
+    let isNew = false;
+
+    if (session.shouldSave) {
+      next = prev + 1;
+      isNew = prev === 0;
+      col[pickedCard.id] = next;
+      try {
+        localStorage.setItem(COLLECTION_KEY, JSON.stringify(col));
+      } catch (_) {}
+    }
+
+    const cardPack = (LC && LC.PACK_MAP && LC.PACK_MAP[pickedCard.packId]) || session.pack;
+    const drawResult = {
+      card: pickedCard,
+      pack: cardPack,
+      count: next,
+      isNew,
+      isPreview: session.isPreview,
+      inspectOnly: false,
+    };
+
+    session.pickedSlotIdx = safeIdx;
+    session.pickedDraw = drawResult;
+    return drawResult;
   }
 
   // ============================================================================
@@ -477,7 +474,6 @@
     let muteOverlayBtn = null;
     let stageCenter = null;
     let fanStage = null;
-    let showcaseBar = null;
     let captionEl = null;
     let dockEl = null;
 
@@ -493,6 +489,7 @@
     let tearZone = null;
     let flapPeelWrap = null;
     let flapPeelPiece = null;
+    let foilCurlRoll = null;
     let tearKnob = null;
 
     let cardRig = null;
@@ -507,14 +504,13 @@
     let backTapCta = null;
     let backArchiveFoot = null;
     let frontArtWindow = null;
-    let frontArtImg = null;
     let frontName = null;
     let frontThemeTag = null;
     let frontDesc = null;
     let frontNum = null;
     let frontRarLabel = null;
 
-    // 双层物理画布引擎状态（仅在弹窗打开时运行 rAF，零闲置功耗；移动端/iPad 自动降载 DPR=1 防卡顿）
+    // 双层物理画布引擎状态（仅在弹窗打开时运行 rAF，零闲置功耗）
     const IS_MOBILE_GPU = !!(
       (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
       /iPad|iPhone|iPod|Android/i.test(navigator.userAgent || '')
@@ -527,25 +523,40 @@
     let canvasHadParticles = false;
     let lastMobileHoloTs = 0;
 
-    // 状态机：IDLE | PACK_IDLE | AUTO_TEAR | LIGHT_BURST | CASCADE_DEAL | FAN_REVEAL | CARD_BACK | FLIPPING | CARD_FRONT
+    // 状态机：IDLE | PACK_IDLE | AUTO_TEAR | LIGHT_BURST | CASCADE_DEAL | PICK_ONE | EXTRACTING_ONE | CARD_BACK | FLIPPING | CARD_FRONT
     let phase = 'IDLE';
-    let currentPackSession = null; // { pack, draws, bestDraw, isPreview }
-    let currentDraw = null;        // 当前主舞台 Hero 展示的单卡 draw
-    let heroSlotIndex = 0;         // 在 3连抽中的当前主舞台卡槽索引
-    let fanFlipped = [false, false, false];
+    let currentPackSession = null;
+    let currentDraw = null;
     let fanSlotEls = [];
     let isFinalClimaxPending = false;
-    let autoFlipSequenceRunning = false;
     let packCollectionDispatched = false;
+    let packSpokeVoice = false;
 
     let currentOnClose = null;
+    let closeHideTimer = null;
     let lastShowOpts = null;
     let lastShowAt = 0;
     let showingFront = false;
     let hasRevealedOnce = false;
-    let tearVal = 0;
     let pendingTimers = [];
     let animRafIds = [];
+
+    // 零重排丝滑拉链阻尼状态（pointerdown 一次性缓存几何，pointermove 与 rAF 绝不触发同步重排）
+    let tearTarget = 0;
+    let tearDisplay = 0;
+    let lastPaintedTear = -1;
+    let tearVisualActive = false;
+    let tearCurlActive = false;
+    let tearDragging = false;
+    let tearStartX = 0;
+    let tearLastX = 0;
+    let tearDownAt = 0;
+    let tearOriginVal = 0;
+    let tearTrackRect = null;
+    let tearUsableW = 288;
+    let autoTearStartAt = 0;
+    let autoTearDurationMs = 960;
+    let autoTearFromVal = 0;
 
     // 3D 卡片姿态（±14deg + LabHolo + 移动端陀螺仪）
     let tiltTarget = { nx: 0, ny: 0, sc: 1 };
@@ -558,10 +569,6 @@
     let gyroActive = false;
     let gyroNx = 0;
     let gyroNy = 0;
-    let tearDragging = false;
-    let tearStartX = 0;
-    let tearLastX = 0;
-    let tearOriginVal = 0;
     let cardDownX = 0, cardDownY = 0, cardDownTime = 0;
 
     function clearPending() {
@@ -577,6 +584,17 @@
       return id;
     }
 
+    function speakPackGuide(text) {
+      if (muted || !text) return;
+      if (window.LabTTS && typeof window.LabTTS.play === 'function') {
+        if (typeof window.LabTTS.isMuted === 'function' && window.LabTTS.isMuted()) return;
+        packSpokeVoice = true;
+        try {
+          window.LabTTS.play({ text, lang: 'zh' });
+        } catch (_) {}
+      }
+    }
+
     function albumHref() {
       return /\/games\//.test(location.pathname) ? '../cards.html' : 'cards.html';
     }
@@ -586,7 +604,7 @@
       const prefix = /\/games\//.test(location.pathname) ? '../' : '';
       const link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = `${prefix}assets/pack_opening.css?v=20261229f`;
+      link.href = `${prefix}assets/pack_opening.css?v=20261230a`;
       document.head.appendChild(link);
     }
 
@@ -598,7 +616,7 @@
           variant: '棱镜星尘',
           sense: '耀眼鎏金 SSR 气息',
           auraColor: '#FACC15',
-          auraGlow: 'rgba(250, 204, 21, 0.58)',
+          auraGlow: 'rgba(250, 204, 21, 0.62)',
           stageAura: 'rgba(250, 204, 21, 0.30)',
         };
       }
@@ -609,7 +627,7 @@
           variant: '逆闪星辉',
           sense: '流光紫晶 SR 气息',
           auraColor: '#C084FC',
-          auraGlow: 'rgba(192, 132, 252, 0.52)',
+          auraGlow: 'rgba(192, 132, 252, 0.54)',
           stageAura: 'rgba(192, 132, 252, 0.26)',
         };
       }
@@ -619,7 +637,7 @@
         variant: '全息闪卡',
         sense: '清澈虹彩 R 气息',
         auraColor: '#38BDF8',
-        auraGlow: 'rgba(56, 189, 248, 0.44)',
+        auraGlow: 'rgba(56, 189, 248, 0.46)',
         stageAura: 'rgba(56, 189, 248, 0.24)',
       };
     }
@@ -694,6 +712,22 @@
       gyroActive = true;
     }
 
+    // 一次性缓存撕口轨道几何宽度与起点（绝不在 pointermove / rAF 中读取 DOM 几何）
+    function syncTearGeometry() {
+      if (!tearZone || !packTilt) return;
+      const rect = tearZone.getBoundingClientRect();
+      if (rect.width > 40) {
+        tearTrackRect = {
+          left: rect.left,
+          top: rect.top,
+          width: rect.width,
+          height: rect.height,
+        };
+        tearUsableW = Math.max(150, rect.width - 28);
+        packTilt.style.setProperty('--tear-w', `${tearUsableW.toFixed(1)}px`);
+      }
+    }
+
     function resizeCanvases() {
       if (!bgCanvas || !fgCanvas) return;
       DPR = IS_MOBILE_GPU ? 1 : Math.min(window.devicePixelRatio || 1, 2);
@@ -707,6 +741,10 @@
       });
       bgCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
       fgCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+      if (phase === 'PACK_IDLE' || phase === 'AUTO_TEAR') {
+        syncTearGeometry();
+      }
 
       if (dustMotes.length === 0 && !IS_MOBILE_GPU) {
         for (let i = 0; i < 20; i++) {
@@ -744,7 +782,6 @@
     function spawnRibbonFountain(mouthX, mouthY, mouthW, rarity) {
       if (isReducedMotion()) return;
       const rayColor = rarity === 'SSR' ? '250, 204, 21' : rarity === 'SR' ? '192, 132, 252' : '56, 189, 248';
-      // 冲击波从撕口爆发
       shockwaves.push({ x: mouthX, y: mouthY, r: 18, maxR: 340, life: 0, maxLife: 0.65, color: '#FFFFFF', lineW: 5 });
       shockwaves.push({ x: mouthX, y: mouthY, r: 12, maxR: 420, life: -0.07, maxLife: 0.82, color: rarity === 'SSR' ? '#FDE047' : '#38BDF8', lineW: 3 });
 
@@ -820,6 +857,73 @@
       }
     }
 
+    // 第三幕专属：3选1锁定光环 + 星芒粒子束 + 向主舞台中央汇聚的上升流光拖尾
+    function spawnExtractionBurst(cx, cy, rarity, targetX, targetY) {
+      if (isReducedMotion()) return;
+      const ringCol = rarity === 'SSR' ? '#FDE047' : rarity === 'SR' ? '#E9D5FF' : '#7DD3FC';
+      const subCol = rarity === 'SSR' ? '#F59E0B' : rarity === 'SR' ? '#A855F7' : '#0EA5E9';
+      const beamRgb = rarity === 'SSR' ? '253, 224, 71' : rarity === 'SR' ? '216, 180, 254' : '125, 211, 252';
+
+      // 1. 双层锁定扩散光环
+      shockwaves.push({ x: cx, y: cy, r: 16, maxR: 220, life: 0, maxLife: 0.58, color: '#FFFFFF', lineW: 5.5 });
+      shockwaves.push({ x: cx, y: cy, r: 24, maxR: 290, life: -0.06, maxLife: 0.72, color: ringCol, lineW: 4 });
+
+      // 2. 垂直与扇形上升聚能光柱
+      const beamTotal = IS_MOBILE_GPU ? 4 : 7;
+      for (let i = 0; i < beamTotal; i++) {
+        const spread = ((i / Math.max(1, beamTotal - 1)) - 0.5) * 0.9;
+        beams.push({
+          x: cx + spread * 44,
+          y: cy + 36,
+          angle: -Math.PI / 2 + spread * 0.35,
+          width: 26 + Math.random() * 28,
+          len: Math.max(360, H * 0.58),
+          life: -i * 0.02,
+          maxLife: 0.92 + Math.random() * 0.25,
+          color: i % 2 === 0 ? '255, 255, 255' : beamRgb,
+          alphaMax: 0.32,
+        });
+      }
+
+      // 3. 璀璨星芒粒子束喷射
+      const sparkCount = IS_MOBILE_GPU ? 22 : 44;
+      for (let i = 0; i < sparkCount; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 120 + Math.random() * 320;
+        sparks.push({
+          x: cx + (Math.random() - 0.5) * 32,
+          y: cy + (Math.random() - 0.5) * 44,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 95,
+          r: 2.0 + Math.random() * 3.4,
+          life: -Math.random() * 0.1,
+          maxLife: 0.68 + Math.random() * 0.52,
+          col: i % 3 === 0 ? '#FFFFFF' : (i % 2 === 0 ? ringCol : subCol),
+        });
+      }
+
+      // 4. 沿飞行轨迹上升的流光星尘拖尾
+      if (Number.isFinite(targetX) && Number.isFinite(targetY)) {
+        const trailSteps = IS_MOBILE_GPU ? 10 : 18;
+        for (let k = 0; k < trailSteps; k++) {
+          const frac = k / Math.max(1, trailSteps - 1);
+          const arcLift = Math.sin(frac * Math.PI) * -54;
+          const px = cx + (targetX - cx) * frac;
+          const py = cy + (targetY - cy) * frac + arcLift;
+          sparks.push({
+            x: px + (Math.random() - 0.5) * 20,
+            y: py + (Math.random() - 0.5) * 20,
+            vx: (Math.random() - 0.5) * 60,
+            vy: -(45 + Math.random() * 85),
+            r: 2.2 + Math.random() * 2.8,
+            life: -(0.14 + frac * 0.34),
+            maxLife: 0.58 + Math.random() * 0.35,
+            col: k % 2 === 0 ? '#FFFFFF' : ringCol,
+          });
+        }
+      }
+    }
+
     function spawnRevealCelebration(cx, cy, rarity, isMini) {
       if (isReducedMotion()) return;
       const ringCol = rarity === 'SSR' ? '#FDE047' : rarity === 'SR' ? '#D8B4FE' : '#7DD3FC';
@@ -839,7 +943,7 @@
       const rawCount = isMini
         ? (rarity === 'SR' ? 16 : 10)
         : (rarity === 'SSR' ? 60 : rarity === 'SR' ? 32 : 22);
-      const count = IS_MOBILE_GPU ? Math.max(8, Math.round(rawCount * 0.45)) : rawCount;
+      const count = IS_MOBILE_GPU ? Math.max(10, Math.round(rawCount * 0.5)) : rawCount;
       for (let i = 0; i < count; i++) {
         const ang = Math.random() * Math.PI * 2;
         const spd = (isMini ? 110 : 165) + Math.random() * (isMini ? 200 : (rarity === 'SSR' ? 420 : 300));
@@ -866,7 +970,7 @@
         });
       }
       if (!isMini && rarity === 'SSR') {
-        const ssrSparks = IS_MOBILE_GPU ? 14 : 36;
+        const ssrSparks = IS_MOBILE_GPU ? 16 : 36;
         for (let i = 0; i < ssrSparks; i++) {
           const ang = Math.random() * Math.PI * 2;
           const spd = 140 + Math.random() * 380;
@@ -952,6 +1056,39 @@
       c2d.restore();
     }
 
+    // 仅在 rAF 或初始化时把 tearDisplay 写入 CSS 变量（零 getBoundingClientRect，零强制重排）
+    function applyTearVisualState(val, deltaAdvance) {
+      const clamped = Math.max(0, Math.min(1, val));
+      if (Math.abs(clamped - lastPaintedTear) > 0.0002) {
+        lastPaintedTear = clamped;
+        packTilt.style.setProperty('--tear', clamped.toFixed(4));
+      }
+
+      const nextActive = clamped > 0.008;
+      if (nextActive !== tearVisualActive) {
+        tearVisualActive = nextActive;
+        packCavity.classList.toggle('visible', nextActive);
+        flapPeelPiece.classList.toggle('active', nextActive);
+        tearKnob.classList.toggle('idle-pulse', !nextActive);
+      }
+
+      const nextCurl = clamped > 0.012 && clamped < 0.992;
+      if (foilCurlRoll && nextCurl !== tearCurlActive) {
+        tearCurlActive = nextCurl;
+        foilCurlRoll.classList.toggle('active', nextCurl);
+      }
+
+      if (deltaAdvance > 0.0035 && clamped > 0.015 && clamped < 0.99) {
+        const spdFactor = Math.min(1.65, 0.55 + deltaAdvance * 26);
+        playTearTick(clamped, spdFactor);
+        if (tearTrackRect) {
+          const sx = tearTrackRect.left + 14 + clamped * tearUsableW;
+          const sy = tearTrackRect.top + 61;
+          emitTearSparks(sx, sy, deltaAdvance > 0.018 ? 6 : 4);
+        }
+      }
+    }
+
     function stopRenderLoop() {
       if (fxRaf !== null) {
         cancelAnimationFrame(fxRaf);
@@ -974,7 +1111,52 @@
         const dt = Math.min(0.04, (now - fxLastTime) / 1000);
         fxLastTime = now;
 
-        // 1. 驱动双层物理特效画布（无活跃粒子时零清屏重绘，彻底解放 iPhone/iPad GPU）
+        // 0. 驱动第一幕「丝滑拉链撕口」阻尼引擎（60/120fps 自适应柔顺跟手 & 三段式自动破口曲线）
+        if (phase === 'PACK_IDLE' || phase === 'AUTO_TEAR') {
+          const prevTear = tearDisplay;
+
+          if (phase === 'AUTO_TEAR') {
+            const t = Math.max(0, Math.min(1, (now - autoTearStartAt) / autoTearDurationMs));
+            // 三段式物理曲线：先慢破口蓄力 → 中段顺滑拉链加速 → 尾段清脆崩断
+            let curve = 0;
+            if (t < 0.22) {
+              curve = 0.14 * Math.pow(t / 0.22, 1.82);
+            } else if (t < 0.82) {
+              const mid = (t - 0.22) / 0.60;
+              curve = 0.14 + 0.68 * (mid * (1.15 - 0.15 * mid));
+            } else {
+              const endP = (t - 0.82) / 0.18;
+              curve = 0.82 + 0.18 * (1 - Math.pow(1 - endP, 2.6));
+            }
+            tearTarget = autoTearFromVal + (1 - autoTearFromVal) * curve;
+            const autoEase = 1 - Math.pow(1 - 0.44, dt * 60);
+            tearDisplay += (tearTarget - tearDisplay) * autoEase;
+            if (t >= 1 && tearDisplay >= 0.985) {
+              tearDisplay = 1;
+              tearTarget = 1;
+              applyTearVisualState(1, 1 - prevTear);
+              completeTearAndErupt();
+            } else {
+              applyTearVisualState(tearDisplay, Math.max(0, tearDisplay - prevTear));
+              packTilt.style.setProperty('--pry', `${(tearDisplay * 6.5).toFixed(2)}deg`);
+            }
+          } else {
+            const followAlpha = 1 - Math.pow(1 - 0.32, dt * 60);
+            if (Math.abs(tearTarget - tearDisplay) > 0.0003) {
+              tearDisplay += (tearTarget - tearDisplay) * followAlpha;
+              if (Math.abs(tearTarget - tearDisplay) <= 0.0003) {
+                tearDisplay = tearTarget;
+              }
+              const delta = tearDisplay - prevTear;
+              applyTearVisualState(tearDisplay, tearDragging ? Math.max(0, delta) : 0);
+              if (tearDragging) {
+                packTilt.style.setProperty('--pry', `${(tearDisplay * 7.2).toFixed(2)}deg`);
+              }
+            }
+          }
+        }
+
+        // 1. 驱动双层物理特效画布（无活跃粒子时零清屏重绘）
         const hasActiveFx =
           beams.length > 0 ||
           ribbons.length > 0 ||
@@ -1008,6 +1190,7 @@
           for (let i = beams.length - 1; i >= 0; i--) {
             const b = beams[i];
             b.life += dt;
+            if (b.life < 0) continue;
             if (b.life >= b.maxLife) { beams.splice(i, 1); continue; }
             const p = b.life / b.maxLife;
             const env = p < 0.2 ? (p / 0.2) : Math.pow(1 - (p - 0.2) / 0.8, 1.4);
@@ -1064,8 +1247,8 @@
             const r = sw.r + (sw.maxR - sw.r) * ease;
             fgCtx.save();
             fgCtx.strokeStyle = sw.color;
-            fgCtx.globalAlpha = (1 - p) * 0.78;
-            fgCtx.lineWidth = sw.lineW * (1 - p * 0.75);
+            fgCtx.globalAlpha = (1 - p) * 0.82;
+            fgCtx.lineWidth = sw.lineW * (1 - p * 0.72);
             fgCtx.beginPath();
             fgCtx.arc(sw.x, sw.y, r, 0, Math.PI * 2);
             fgCtx.stroke();
@@ -1123,7 +1306,11 @@
         }
 
         // 2. 驱动 3D 主舞台卡片姿态、±14deg 阻尼旋转、LabHolo 全息变量与移动端陀螺仪
-        if (card3DBody && (phase === 'CARD_BACK' || phase === 'CARD_FRONT' || phase === 'FLIPPING')) {
+        if (
+          card3DBody &&
+          !card3DBody.classList.contains('ssr-charging') &&
+          (phase === 'CARD_BACK' || phase === 'CARD_FRONT' || phase === 'FLIPPING')
+        ) {
           if (!pointerActive && phase !== 'FLIPPING' && !reducedMotion) {
             if (gyroActive) {
               tiltTarget.nx = gyroNx;
@@ -1187,11 +1374,12 @@
       lightBurstEl.classList.add(variantClass || 'fire');
     }
 
-    function setSunburstMode(mode) {
+    function setSunburstMode(mode, chargingSpin) {
       if (!sunburstEl) return;
-      sunburstEl.classList.remove('active', 'mode-burst', 'mode-R', 'mode-SR', 'mode-SSR');
+      sunburstEl.classList.remove('active', 'charging-spin', 'mode-burst', 'mode-R', 'mode-SR', 'mode-SSR');
       if (mode) {
         sunburstEl.classList.add('active', `mode-${mode}`);
+        if (chargingSpin) sunburstEl.classList.add('charging-spin');
       }
     }
 
@@ -1213,27 +1401,12 @@
       ssrBannerEl.classList.add('visible');
     }
 
-    function setTearProgress(val, emitSparksFlag) {
-      tearVal = Math.max(0, Math.min(1, val));
-      packTilt.style.setProperty('--tear', tearVal.toFixed(4));
-      tearZone.setAttribute('aria-valuenow', String(Math.round(tearVal * 100)));
-
-      if (tearVal > 0.01) {
-        packCavity.classList.add('visible');
-        flapPeelPiece.classList.add('active');
-        tearKnob.classList.remove('idle-pulse');
-      } else {
-        packCavity.classList.remove('visible');
-        flapPeelPiece.classList.remove('active');
-        tearKnob.classList.add('idle-pulse');
-      }
-
-      if (emitSparksFlag && tearVal > 0.02 && tearVal < 0.99) {
-        const rect = tearZone.getBoundingClientRect();
-        const sx = rect.left + 14 + tearVal * (rect.width - 28);
-        const sy = rect.top + 57;
-        emitTearSparks(sx, sy, 6);
-      }
+    function resetTearImmediately(val) {
+      tearTarget = Math.max(0, Math.min(1, val));
+      tearDisplay = tearTarget;
+      lastPaintedTear = -1;
+      applyTearVisualState(tearDisplay, 0);
+      tearZone.setAttribute('aria-valuenow', String(Math.round(tearDisplay * 100)));
     }
 
     function updateCardTiltFromPointer(clientX, clientY, scale) {
@@ -1250,8 +1423,10 @@
       if (overlay) return;
       overlay = document.createElement('div');
       overlay.className = 'gr-overlay';
+      overlay.style.display = 'none';
       overlay.setAttribute('role', 'dialog');
       overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-hidden', 'true');
       overlay.setAttribute('aria-label', '暗房聚光 3D 镭射卡包');
       overlay.innerHTML = `
         <div class="gr-ambient" id="grAmbient"></div>
@@ -1279,7 +1454,7 @@
                 <span class="gr-step-dot"></span>
                 <span class="gr-step-dot"></span>
               </span>
-              <span id="grStepText">沿封口向右慢慢撕开</span>
+              <span id="grStepText">按住封口向右拉开卡包</span>
             </div>
           </div>
           <div class="gr-studio-brand">
@@ -1312,33 +1487,40 @@
                     <div class="gr-pack-center-tag">MYSTERY FOIL PACK</div>
                     <div class="gr-pack-foot-meta">
                       <span>YUNSHU // HOLO</span>
-                      <span class="gr-pack-count-pill" id="grPackFootCount">内含 3 张典藏闪卡 · 稀有卡压轴</span>
+                      <span class="gr-pack-count-pill" id="grPackFootCount">内含 3 张神秘候选卡 · 凭运气抽出 1 张</span>
                     </div>
                   </div>
                 </div>
                 <div class="gr-pack-bottom-crimp"></div>
               </div>
-              <div class="gr-tear-zone" id="grTearZone" role="slider" aria-label="向右拖动沿封口撕开卡包" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="gr-tear-zone" id="grTearZone" role="slider" aria-label="向右拖动拉开卡包封口" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                 <div class="gr-flap-intact">
-                  <span class="gr-flap-guide-text">向右慢慢撕开封口 ▸▸</span>
+                  <div class="gr-flap-intact-inner">
+                    <span class="gr-flap-guide-text">按住封口向右拉开 ▸▸</span>
+                  </div>
                 </div>
                 <div class="gr-flap-peel-wrap" id="grFlapPeelWrap">
-                  <div class="gr-flap-peel-piece" id="grFlapPeelPiece"></div>
+                  <div class="gr-flap-peel-piece" id="grFlapPeelPiece">
+                    <div class="gr-flap-peel-foil"></div>
+                  </div>
+                  <div class="gr-foil-curl-roll" id="grFoilCurlRoll"></div>
                 </div>
                 <div class="gr-tear-seam-track">
                   <div class="gr-tear-seam-glow"></div>
-                  <div class="gr-tear-knob idle-pulse" id="grTearKnob">✂</div>
+                  <div class="gr-tear-knob idle-pulse" id="grTearKnob">
+                    <span class="gr-tear-knob-core">✂</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="gr-fan-stage" id="grFanStage" aria-label="卡包扇形发牌区"></div>
+          <div class="gr-fan-stage" id="grFanStage" aria-label="3选1神秘候选卡区"></div>
 
           <div class="gr-card-rig" id="grCardRig">
             <div class="gr-card-3d-body rarity-R" id="grCard3DBody" data-rarity="R" data-foil-type="holo">
               <div class="gr-card-edge-flash" id="grCardEdgeFlash"></div>
-              <article class="gr-collector-face gr-collector-back" id="grFaceBack" role="button" tabindex="0" aria-label="轻点卡片翻开闪卡">
+              <article class="gr-collector-face gr-collector-back" id="grFaceBack" role="button" tabindex="0" aria-label="轻点卡片打开闪卡">
                 <div class="gr-frame-sheen"></div>
                 <div class="gr-back-inner" id="grBackInner">
                   ${GUILLOCHE_SVG}
@@ -1352,7 +1534,7 @@
                     <div class="gr-back-emblem-core" id="grBackEmblemCore"></div>
                   </div>
                   <div class="gr-back-bottom-plate">
-                    <div class="gr-back-tap-cta" id="grBackTapCta">✨ 轻点卡片或横滑翻开</div>
+                    <div class="gr-back-tap-cta" id="grBackTapCta">✨ 轻点卡片或横滑打开闪卡！</div>
                     <div class="gr-back-archive-foot" id="grBackArchiveFoot"></div>
                   </div>
                   <div class="gr-foil-clip">
@@ -1386,7 +1568,6 @@
         </div>
 
         <div class="gr-studio-footer">
-          <div class="gr-showcase-bar" id="grShowcaseBar" aria-label="本包卡片快速切换"></div>
           <div class="gr-caption-line" id="grCaption"></div>
           <div class="gr-hud-dock" id="grDock"></div>
         </div>
@@ -1409,7 +1590,6 @@
       muteOverlayBtn = overlay.querySelector('#grMuteTop');
       stageCenter = overlay.querySelector('#grStageCenter');
       fanStage = overlay.querySelector('#grFanStage');
-      showcaseBar = overlay.querySelector('#grShowcaseBar');
       captionEl = overlay.querySelector('#grCaption');
       dockEl = overlay.querySelector('#grDock');
 
@@ -1425,6 +1605,7 @@
       tearZone = overlay.querySelector('#grTearZone');
       flapPeelWrap = overlay.querySelector('#grFlapPeelWrap');
       flapPeelPiece = overlay.querySelector('#grFlapPeelPiece');
+      foilCurlRoll = overlay.querySelector('#grFoilCurlRoll');
       tearKnob = overlay.querySelector('#grTearKnob');
 
       cardRig = overlay.querySelector('#grCardRig');
@@ -1439,7 +1620,6 @@
       backTapCta = overlay.querySelector('#grBackTapCta');
       backArchiveFoot = overlay.querySelector('#grBackArchiveFoot');
       frontArtWindow = overlay.querySelector('#grFrontArtWindow');
-      frontArtImg = overlay.querySelector('#grFrontArtImg');
       frontName = overlay.querySelector('#grFrontName');
       frontThemeTag = overlay.querySelector('#grFrontThemeTag');
       frontDesc = overlay.querySelector('#grFrontDesc');
@@ -1466,35 +1646,29 @@
         if (e.target === overlay) close();
       });
 
-      // A. 顶部撕口：1:1 跟手物理拖动
+      // A. 顶部撕口：pointerdown 一次性缓存几何，pointermove 零 DOM 读取，rAF 柔顺阻尼跟手
       tearZone.addEventListener('pointerdown', (e) => {
         if (phase !== 'PACK_IDLE') return;
         e.stopPropagation();
         ensureCtx();
+        syncTearGeometry();
         tearDragging = true;
         tearStartX = e.clientX;
         tearLastX = e.clientX;
-        tearOriginVal = tearVal;
+        tearDownAt = performance.now();
+        tearOriginVal = tearDisplay;
         packTilt.classList.add('tracking');
         try { tearZone.setPointerCapture(e.pointerId); } catch (_) {}
       });
 
       tearZone.addEventListener('pointermove', (e) => {
         if (!tearDragging || phase !== 'PACK_IDLE') return;
-        const rect = tearZone.getBoundingClientRect();
-        const usableW = Math.max(150, rect.width - 28);
         const dx = e.clientX - tearStartX;
-        const stepDx = Math.abs(e.clientX - tearLastX);
         tearLastX = e.clientX;
+        const nextVal = Math.max(0, Math.min(1, tearOriginVal + dx / (tearUsableW * 0.88)));
+        tearTarget = nextVal;
 
-        const nextVal = Math.max(0, Math.min(1, tearOriginVal + dx / (usableW * 0.88)));
-        if (nextVal > tearVal + 0.008) {
-          playTearTick(nextVal, Math.min(1.6, 0.5 + stepDx / 8));
-        }
-        setTearProgress(nextVal, stepDx > 1.5);
-        packTilt.style.setProperty('--pry', `${(nextVal * 7.5).toFixed(1)}deg`);
-
-        if (nextVal >= 0.78) {
+        if (nextVal >= 0.80) {
           tearDragging = false;
           packTilt.classList.remove('tracking');
           runAutoTear();
@@ -1508,23 +1682,25 @@
         packTilt.style.setProperty('--pry', '0deg');
         if (phase !== 'PACK_IDLE') return;
 
-        if (e && Math.abs(e.clientX - tearStartX) < 10) {
+        const movedPx = e ? Math.abs(e.clientX - tearStartX) : Math.abs(tearLastX - tearStartX);
+        const pressDuration = performance.now() - tearDownAt;
+        if (movedPx < 10 && pressDuration < 450) {
           runAutoTear();
           return;
         }
-        if (tearVal < 0.78) {
-          const fromVal = tearVal;
-          const t0 = performance.now();
-          captionEl.textContent = '再向右多拉一点，把封口完全撕开吧！';
-          function springBack(now) {
-            if (phase !== 'PACK_IDLE' || tearDragging) return;
-            const p = Math.max(0, Math.min(1, (now - t0) / 260));
-            setTearProgress(fromVal * (1 - p), false);
-            if (p < 1) {
-              animRafIds.push(requestAnimationFrame(springBack));
-            }
-          }
-          animRafIds.push(requestAnimationFrame(springBack));
+        if (tearTarget >= 0.62) {
+          runAutoTear();
+          return;
+        }
+        if (tearTarget < 0.14) {
+          tearTarget = 0;
+          tearZone.setAttribute('aria-valuenow', '0');
+          captionEl.textContent = '按住剪刀拉链头，向右慢慢拉到底就能打开卡包啦！';
+        } else {
+          // 真实铝箔撕口驻留手感：撕开一半可停住接着向右拉，不会像橡皮筋一样缩回去
+          tearTarget = tearDisplay;
+          tearZone.setAttribute('aria-valuenow', String(Math.round(tearTarget * 100)));
+          captionEl.textContent = '已经撕开一道口子啦！继续向右拉到底吧！';
         }
       }
       tearZone.addEventListener('pointerup', endTearDrag);
@@ -1550,7 +1726,7 @@
         doShakePack();
       });
 
-      // C. 主舞台 Hero 卡片 3D 倾斜赏玩 + 轻点/横滑翻面（移动端不抢占 pointerCapture，保证点击 100% 灵敏）
+      // C. 主舞台 Hero 卡片 3D 倾斜赏玩 + 轻点/横滑翻面
       card3DBody.addEventListener('pointerdown', (e) => {
         if (phase !== 'CARD_BACK' && phase !== 'CARD_FRONT') return;
         ensureCtx();
@@ -1628,7 +1804,7 @@
       return `<span class="gr-dup-corner">×${drawResult.count || 1}</span>`;
     }
 
-    // 装配主舞台 Hero 单卡（支持拆包压轴卡、切换赏玩卡、单卡检视）
+    // 装配主舞台被抽出的那 1 张单卡（或图鉴近赏单卡）
     function populateHeroCard(drawResult) {
       currentDraw = drawResult;
       const { card: item, pack } = drawResult;
@@ -1668,7 +1844,7 @@
       backRarityPips.textContent = rt.pips;
       backEmblemCore.innerHTML = bt.svg;
       backArchiveFoot.textContent = `${pack.name} · ${bt.badge}`;
-      backTapCta.textContent = isFinalClimaxPending ? '✨ 压轴稀有卡 · 轻点揭晓！' : '✨ 轻点卡片或横滑翻开';
+      backTapCta.textContent = '✨ 轻点卡片或横滑打开闪卡！';
       backTapCta.style.display = '';
 
       const leftBadgeHtml = buildLeftBadgeHtml(drawResult);
@@ -1702,10 +1878,10 @@
       frontRarLabel.textContent = rt.pips;
     }
 
-    // 装配铝箔盲袋外观（含 3 张典藏卡包标注 + 后台预加载本包 3 张立绘与实景）
+    // 装配铝箔盲袋外观（3张神秘候选卡 · 凭运气抽出1张 + 后台预加载候选立绘与实景）
     function populatePackPouch(session) {
-      const { pack, draws, bestDraw } = session;
-      const rt = rarityTheme((bestDraw && bestDraw.card && bestDraw.card.rarity) || 'R');
+      const { pack, candidates, hintRarity } = session;
+      const rt = rarityTheme(hintRarity || 'R');
       const bt = window.LabCards.getPackBackTheme
         ? window.LabCards.getPackBackTheme(pack.id)
         : { code: 'ARCHIVE · S01', badge: pack.name, bg: 'radial-gradient(circle at 50% 42%, #1D3E8A 0%, #08122E 100%)', svg: '' };
@@ -1718,41 +1894,40 @@
 
       packTilt.style.setProperty('--pack-grad', pack.foilGrad);
       packTitleEl.textContent = pack.name;
-      packSubEl.textContent = draws.length > 1
-        ? `${pack.subtitle} · ${draws.length}连典藏盲袋`
-        : `${pack.subtitle} · 典藏盲袋`;
+      packSubEl.textContent = `${pack.subtitle} · 3选1幸运盲袋`;
       if (packFootCountEl) {
-        packFootCountEl.textContent = draws.length > 1
-          ? `内含 ${draws.length} 张典藏闪卡 · 稀有卡压轴`
-          : '随机 1 张闪卡';
+        packFootCountEl.textContent = '内含 3 张神秘候选卡 · 凭运气抽出 1 张';
       }
       packCrestLayer.innerHTML = bt.svg;
 
-      // 预加载本包所有卡片图与实景图
-      draws.forEach((d) => {
-        if (!d || !d.card) return;
+      // 预加载本包候选卡片图与实景图
+      const preloadCards = session.lockedTargetCard
+        ? candidates.concat([session.lockedTargetCard])
+        : candidates;
+      preloadCards.forEach((c) => {
+        if (!c) return;
         const i1 = new Image();
-        i1.src = window.LabCards.resolveImg(d.card.render || d.card.img);
-        if (d.card.scene) {
+        i1.src = window.LabCards.resolveImg(c.render || c.img);
+        if (c.scene) {
           const i2 = new Image();
-          i2.src = window.LabCards.resolveImg(d.card.scene);
+          i2.src = window.LabCards.resolveImg(c.scene);
         }
       });
     }
 
     function dispatchPackCollectedOnce() {
       if (packCollectionDispatched || !currentPackSession) return;
-      const { pack, draws, bestDraw, isPreview } = currentPackSession;
-      if (isPreview || !bestDraw || bestDraw.inspectOnly) return;
+      const picked = currentPackSession.pickedDraw;
+      if (currentPackSession.isPreview || !picked || picked.inspectOnly) return;
       packCollectionDispatched = true;
       window.dispatchEvent(new CustomEvent('lab-card-collected', {
         detail: {
-          card: bestDraw.card,
-          cards: draws.map((d) => d.card),
-          draws,
-          pack,
-          count: bestDraw.count,
-          isNew: bestDraw.isNew,
+          card: picked.card,
+          cards: [picked.card],
+          draws: [picked],
+          pack: picked.pack || currentPackSession.pack,
+          count: picked.count,
+          isNew: picked.isNew,
           isPreview: false,
         },
       }));
@@ -1768,15 +1943,16 @@
       showingFront = false;
       hasRevealedOnce = false;
       isFinalClimaxPending = false;
-      autoFlipSequenceRunning = false;
-      fanFlipped = [false, false, false];
       fanSlotEls = [];
       gyroBaseline = null;
       gyroActive = false;
+      currentDraw = null;
 
       if (faceFront) faceFront.classList.remove('playing-live', 'ssr-exploding');
-      if (card3DBody) card3DBody.classList.remove('final-anticipation', 'ssr-charging', 'ssr-exploding');
-      setSunburstMode(null);
+      if (card3DBody) {
+        card3DBody.classList.remove('extracting-flight', 'final-anticipation', 'ssr-charging', 'ssr-exploding');
+      }
+      setSunburstMode(null, false);
       hideSSRBanner();
       if (lightBurstEl) lightBurstEl.classList.remove('fire', 'gold-burst', 'sr-burst');
 
@@ -1786,10 +1962,6 @@
         fanStage.style.display = 'none';
         fanStage.style.pointerEvents = 'none';
       }
-      if (showcaseBar) {
-        showcaseBar.innerHTML = '';
-        showcaseBar.classList.remove('visible');
-      }
       if (overlay) overlay.classList.remove('has-showcase');
 
       flipAngle = 0;
@@ -1798,6 +1970,9 @@
       pointerActive = false;
       idleSwayEnabled = false;
       tearDragging = false;
+      tearVisualActive = false;
+      tearCurlActive = false;
+      if (foilCurlRoll) foilCurlRoll.classList.remove('active');
 
       faceBack.style.display = 'flex';
       faceFront.style.display = 'none';
@@ -1814,49 +1989,55 @@
       tearZone.style.opacity = '';
       tearZone.style.pointerEvents = '';
       tearKnob.classList.remove('hidden');
+      packTilt.classList.remove('tracking');
       packTilt.style.setProperty('--prx', '0deg');
       packTilt.style.setProperty('--pry', '0deg');
       packTilt.style.setProperty('--psc', '1');
-      setTearProgress(0, false);
+      resetTearImmediately(0);
 
       cardRig.classList.remove('elevated');
       cardRig.style.transition = 'none';
       cardRig.style.opacity = '0';
-      cardRig.style.transform = 'translateY(16px) scale(0.84)';
+      cardRig.style.transform = 'translate3d(0, 16px, 0) scale(0.84)';
       card3DBody.style.transform = 'scale(1) rotateX(0deg) rotateY(0deg)';
     }
 
+    // 第一幕：展示盲袋 & 温柔语音引导向右拉开封口
     function startBoosterSequence(session) {
       clearPending();
       resetStageVisuals();
       currentPackSession = session;
       packCollectionDispatched = false;
       populatePackPouch(session);
-      if (session.bestDraw) {
-        populateHeroCard(session.bestDraw);
-      }
       syncOverlayMuteUI();
 
-      const { pack, draws, isPreview } = session;
+      const { pack, isPreview } = session;
       const stats = window.LabCards.getStats();
       const onAlbumPage = /cards\.html/.test(location.pathname);
 
       phase = 'PACK_IDLE';
       void packRig.offsetWidth;
       packRig.classList.add('pack-enter');
+      syncTearGeometry();
 
-      setStepIndicator(0, isPreview ? '试拆体验 · 沿封口向右撕开' : '沿封口向右慢慢撕开');
+      setStepIndicator(0, isPreview ? '试拆体验 · 按住封口向右拉开' : '按住封口向右拉开卡包');
       captionEl.textContent = isPreview
-        ? `试拆体验（不入册）· 按住虚线向右划开 ${pack.name} ${draws.length}连盲袋`
-        : `按住顶部虚线向右划开 · 内含 ${draws.length} 张${pack.name}闪卡（稀有卡压轴）`;
+        ? `试拆体验（不入册）· 按住封口向右拉开 ${pack.name} 盲袋（3 选 1 抽卡）`
+        : `按住封口向右拉开卡包吧 · 内含 3 张${pack.name}神秘候选卡，凭运气抽出 1 张`;
 
       dockEl.innerHTML = `
         ${!onAlbumPage ? `<a class="gr-hud-btn" href="${albumHref()}">典藏册 ${stats.uniqueCount}/${stats.totalCards}</a>` : ''}
         <button class="gr-hud-btn" id="grShakeBtn" type="button">🔔 摇包验包</button>
-        <button class="gr-hud-btn primary" id="grTearBtn" type="button">✂️ 慢慢撕开封口</button>
+        <button class="gr-hud-btn primary" id="grTearBtn" type="button">✂️ 拉开卡包封口</button>
       `;
       dockEl.querySelector('#grShakeBtn').addEventListener('click', doShakePack);
       dockEl.querySelector('#grTearBtn').addEventListener('click', runAutoTear);
+
+      later(() => {
+        if (phase === 'PACK_IDLE') {
+          speakPackGuide('按住封口向右拉开卡包吧！');
+        }
+      }, 220);
     }
 
     function startDirectInspect(drawResult) {
@@ -1870,7 +2051,7 @@
       const rt = rarityTheme(drawResult.card.rarity);
       ambientEl.style.setProperty('--gr-stage-aura', rt.stageAura);
       ambientEl.classList.add('surge');
-      setSunburstMode(drawResult.card.rarity);
+      setSunburstMode(drawResult.card.rarity, false);
 
       packRig.classList.add('inactive');
       packRig.style.opacity = '0';
@@ -1879,20 +2060,20 @@
 
       cardRig.classList.add('elevated');
       cardRig.style.opacity = '1';
-      cardRig.style.transform = 'translateY(0px) scale(1)';
+      cardRig.style.transform = 'translate3d(0px, 0px, 0px) scale(1)';
 
       hasRevealedOnce = true;
       showingFront = true;
       flipAngle = 180;
       faceBack.style.display = 'none';
       faceFront.style.display = 'flex';
-      enterCardFrontPhase();
+      enterCardFrontPhase(false);
     }
 
     function doShakePack() {
-      if (phase !== 'PACK_IDLE' || !currentPackSession || !currentPackSession.bestDraw) return;
+      if (phase !== 'PACK_IDLE' || !currentPackSession) return;
       ensureCtx();
-      const topRarity = currentPackSession.bestDraw.card.rarity;
+      const topRarity = currentPackSession.hintRarity || 'R';
       const rt = rarityTheme(topRarity);
 
       packRig.classList.remove('shaking');
@@ -1901,12 +2082,14 @@
       playPackShake(topRarity);
 
       packCavity.classList.add('visible');
-      packTilt.style.setProperty('--tear', '0.12');
+      if (tearDisplay < 0.08) {
+        packTilt.style.setProperty('--tear', '0.10');
+      }
       ambientEl.style.setProperty('--gr-stage-aura', rt.stageAura);
-      captionEl.textContent = `验包感应：压轴位透出【${rt.sense}】· 沿顶部向右慢慢撕开`;
+      captionEl.textContent = `验包感应：候选卡中透出【${rt.sense}】· 快拉开封口看看能不能抽中它！`;
 
       later(() => {
-        if (phase === 'PACK_IDLE' && tearVal < 0.02) {
+        if (phase === 'PACK_IDLE' && tearDisplay < 0.02) {
           packCavity.classList.remove('visible');
           packTilt.style.setProperty('--tear', '0');
         }
@@ -1916,59 +2099,44 @@
     function runAutoTear() {
       if (phase !== 'PACK_IDLE' || !currentPackSession) return;
       ensureCtx();
+      syncTearGeometry();
       phase = 'AUTO_TEAR';
+      tearDragging = false;
+      packTilt.classList.remove('tracking');
       tearZone.classList.add('locked');
 
-      setStepIndicator(1, '正在沿着封口一寸寸撕开...');
-      captionEl.textContent = '滋啦… 银色铝箔封口正从左向右缓缓卷开';
-      dockEl.innerHTML = `<button class="gr-hud-btn" disabled type="button">✨ 正在撕开封口...</button>`;
+      setStepIndicator(0, '正在沿着封口丝滑拉开...');
+      captionEl.textContent = '滋啦… 银色铝箔封口正从左向右丝滑卷起剥离';
+      dockEl.innerHTML = `<button class="gr-hud-btn" disabled type="button">✨ 正在拉开封口...</button>`;
 
       packTilt.style.setProperty('--psc', '1.03');
-      const durationMs = isReducedMotion() ? 240 : 1120;
-      const startT = performance.now();
-      const startVal = tearVal;
-
-      function step(now) {
-        if (phase !== 'AUTO_TEAR') return;
-        const t = Math.max(0, Math.min(1, (now - startT) / durationMs));
-        const eased = t < 0.82
-          ? Math.pow(t / 0.82, 1.12) * 0.86
-          : 0.86 + Math.pow((t - 0.82) / 0.18, 0.72) * 0.14;
-        const v = startVal + (1 - startVal) * eased;
-        setTearProgress(v, true);
-        packTilt.style.setProperty('--pry', `${(v * 6.8).toFixed(1)}deg`);
-        playTearTick(v, 0.9 + t * 0.55);
-
-        if (t < 1) {
-          animRafIds.push(requestAnimationFrame(step));
-        } else {
-          completeTearAndErupt();
-        }
-      }
-      animRafIds.push(requestAnimationFrame(step));
+      autoTearFromVal = tearDisplay;
+      autoTearStartAt = performance.now();
+      const remaining = Math.max(0.15, 1 - autoTearFromVal);
+      autoTearDurationMs = isReducedMotion() ? 200 : Math.round(420 + remaining * 620);
     }
 
-    // Phase 2: 光爆爆发 → Phase 3: 130ms 级联飞出扇形发牌
+    // 第二幕前半：白金光爆 + 3D 丝绸彩带喷泉 → 衔接 3 张神秘卡背飞出列阵
     function completeTearAndErupt() {
       if (!currentPackSession) return;
       phase = 'LIGHT_BURST';
       tearZone.classList.add('locked');
-      setTearProgress(1, false);
       tearKnob.classList.add('hidden');
+      if (foilCurlRoll) foilCurlRoll.classList.remove('active');
       tearZone.style.opacity = '0';
       tearZone.style.pointerEvents = 'none';
       packTilt.style.setProperty('--pry', '0deg');
 
-      const bestRarity = (currentPackSession.bestDraw && currentPackSession.bestDraw.card.rarity) || 'R';
-      const rt = rarityTheme(bestRarity);
+      const hintRarity = currentPackSession.hintRarity || 'R';
+      const rt = rarityTheme(hintRarity);
 
       flapPeelWrap.classList.add('fly-off');
       ambientEl.style.setProperty('--gr-stage-aura', rt.stageAura);
       ambientEl.classList.add('surge');
       ringsEl.classList.add('pulse');
-      setSunburstMode('burst');
-      triggerLightBurstVisual(bestRarity === 'SSR' ? 'gold-burst' : 'fire');
-      playLightBurst(bestRarity);
+      setSunburstMode('burst', false);
+      triggerLightBurstVisual(hintRarity === 'SSR' ? 'gold-burst' : 'fire');
+      playLightBurst(hintRarity);
 
       packTilt.style.setProperty('--psc', '0.96');
       later(() => { packTilt.style.setProperty('--psc', '1'); }, 200);
@@ -1978,92 +2146,40 @@
         pouchRect.left + pouchRect.width * 0.5,
         pouchRect.top + 4,
         pouchRect.width,
-        bestRarity
+        hintRarity
       );
 
-      setStepIndicator(1, '光爆喷涌 · 典藏卡即将飞出');
-      captionEl.textContent = '光束冲天而起！3 张典藏闪卡正蓄势待发…';
-      dockEl.innerHTML = `<button class="gr-hud-btn" disabled type="button">💥 光爆开启中...</button>`;
+      setStepIndicator(1, '光爆喷涌 · 3 张神秘闪卡飞出');
+      captionEl.textContent = '白金光束冲天而起！3 张神秘候选闪卡即将列阵…';
+      dockEl.innerHTML = `<button class="gr-hud-btn" disabled type="button">💥 神秘闪卡飞出中...</button>`;
 
-      // 单卡退化兼容（仅当卡包只有 1 张卡时直接走主舞台）
-      if (currentPackSession.draws.length <= 1) {
-        later(() => {
-          if (phase !== 'LIGHT_BURST') return;
-          packFrontShell.classList.add('drop-away');
-          packCavity.classList.remove('visible');
-          packRig.classList.add('inactive');
-          packRig.style.opacity = '0';
-          packRig.style.display = 'none';
-          isFinalClimaxPending = true;
-          heroSlotIndex = 0;
-          populateHeroCard(currentPackSession.draws[0]);
-          enterCardBackPhase(true);
-        }, isReducedMotion() ? 220 : 880);
-        return;
-      }
-
-      // 约 550ms 后启动 Phase 3：卡片 130ms 间隔级联飞出 → 3D 扇形发牌
       later(() => {
         if (phase !== 'LIGHT_BURST') return;
         startCascadeDeal();
-      }, isReducedMotion() ? 160 : 550);
+      }, isReducedMotion() ? 150 : 520);
     }
 
-    function buildFanSlotEl(draw, slotIdx, isFinal) {
-      const item = draw.card;
-      const pk = draw.pack;
+    // 构建纯神秘背面候选卡槽（全部保持背面朝上，底部胶囊「✨ 点我抽出」）
+    function buildMysterySlotEl(pack, slotIdx) {
       const bt = window.LabCards.getPackBackTheme
-        ? window.LabCards.getPackBackTheme(pk.id)
-        : { code: 'ARCHIVE · S01', badge: pk.name, bg: 'radial-gradient(circle at 50% 42%, #1D3E8A 0%, #08122E 100%)', svg: '' };
-      const imgUrl = window.LabCards.resolveImg(item.render || item.img);
-      const foilType = foilTypeForRarity(item.rarity);
-      const liveMotion = (item.visual && item.visual.liveMotion) || 'float-bounce';
-      const leftBadgeHtml = buildLeftBadgeHtml(draw);
+        ? window.LabCards.getPackBackTheme(pack.id)
+        : { code: 'ARCHIVE · S01', badge: pack.name, bg: 'radial-gradient(circle at 50% 42%, #1D3E8A 0%, #08122E 100%)', svg: '' };
 
       const slot = document.createElement('div');
-      slot.className = `gr-fan-slot${isFinal ? ' is-final' : ''}`;
+      slot.className = 'gr-fan-slot';
       slot.setAttribute('data-slot', String(slotIdx));
       slot.setAttribute('role', 'button');
       slot.setAttribute('tabindex', '0');
-      slot.setAttribute('aria-label', isFinal ? '压轴稀有卡（请先翻开前面两张）' : `第 ${slotIdx + 1} 张闪卡，轻点翻开`);
-      applyCardAttributes(slot, item);
-
-      const artHtml = (item.scene && window.LabCards.buildLiveLayersHTML)
-        ? window.LabCards.buildLiveLayersHTML(item, {
-          eager: true,
-          leftBadgeHtml,
-          rightBadgeHtml: `<span class="rarity-foil-pill ${item.rarity}">${item.rarity}</span>`,
-          showScenePill: true,
-          include3DHost: false,
-        })
-        : `<img class="gr-front-art-img" src="${imgUrl}" alt="${item.name}" decoding="async" />${leftBadgeHtml}<span class="rarity-foil-pill ${item.rarity}">${item.rarity}</span>`;
-
-      const visualStyleAttr = (item.scene && window.LabCards.buildLiveVisualStyle)
-        ? `style="${window.LabCards.buildLiveVisualStyle(item)}"`
-        : '';
-
-      const frontFrameStyle = (item.visual && item.visual.frameGradient)
-        ? `style="--gr-frame-metal:${item.visual.frameGradient};--gr-aura-glow:${item.visual.accentGlow || ''};"`
-        : '';
+      slot.setAttribute('aria-label', `第 ${slotIdx + 1} 张神秘闪卡，点我抽出`);
 
       slot.innerHTML = `
-        <div class="gr-fan-card-3d" data-rarity="${item.rarity}" data-foil-type="${foilType}"${item.rarity === 'SSR' ? ` data-ssr-fx="${item.id}"` : ''}>
+        <div class="gr-fan-card-3d">
           <div class="gr-fan-face gr-fan-back">
             <div class="gr-fan-back-inner" style="background:${bt.bg};">
+              <div class="gr-fan-back-sheen"></div>
               <div class="gr-fan-back-code">${bt.code}</div>
               <div class="gr-fan-back-emblem">${bt.svg}</div>
-              <div class="gr-fan-back-pill">${isFinal ? '★ 压轴稀有卡' : `第 ${slotIdx + 1} 张 · 轻点翻开`}</div>
-            </div>
-          </div>
-          <div class="gr-fan-face gr-fan-front motion-${liveMotion}" data-rarity="${item.rarity}" data-foil-type="${foilType}"${item.rarity === 'SSR' ? ` data-ssr-fx="${item.id}"` : ''} ${frontFrameStyle}>
-            <div class="card-outer-foil"></div>
-            <div class="gr-front-art-window live-window" ${visualStyleAttr}>${artHtml}</div>
-            <div class="gr-fan-front-meta">
-              <div class="gr-fan-front-row">
-                <h4 class="gr-fan-front-name">${item.name}</h4>
-                <span class="gr-fan-front-rar">${item.rarity}</span>
-              </div>
-              <p class="gr-fan-front-sub">${item.title || pk.name}</p>
+              <div class="gr-fan-back-pill">✨ 点我抽出</div>
             </div>
           </div>
         </div>
@@ -2071,48 +2187,46 @@
 
       slot.addEventListener('click', (e) => {
         e.stopPropagation();
-        handleFanSlotTap(slotIdx);
+        handlePickCandidate(slotIdx);
       });
       slot.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          handleFanSlotTap(slotIdx);
+          handlePickCandidate(slotIdx);
         }
       });
 
       return slot;
     }
 
+    // 第二幕后半：3 张神秘卡背 130ms 级联飞出列阵 → 进入 PICK_ONE
     function startCascadeDeal() {
       if (!currentPackSession) return;
       phase = 'CASCADE_DEAL';
-      const draws = currentPackSession.draws;
-      fanFlipped = draws.map(() => false);
+      const { pack, candidates } = currentPackSession;
       fanSlotEls = [];
       fanStage.innerHTML = '';
-      fanStage.style.display = '';
-      fanStage.style.pointerEvents = '';
-      fanStage.classList.add('active');
+      fanStage.style.display = 'block';
+      fanStage.style.pointerEvents = 'none';
+      fanStage.classList.remove('active');
 
-      const finalIdx = draws.length - 1;
-      draws.forEach((d, idx) => {
-        const el = buildFanSlotEl(d, idx, idx === finalIdx);
+      for (let idx = 0; idx < candidates.length; idx++) {
+        const el = buildMysterySlotEl(pack, idx);
         fanStage.appendChild(el);
         fanSlotEls.push(el);
-      });
+      }
 
-      setStepIndicator(2, '卡片级联飞出 · 扇形展开');
-      captionEl.textContent = '嗖！嗖！嗖！3 张闪卡依次飞出，稀有卡稳居压轴位！';
+      setStepIndicator(1, '3 张神秘卡背列阵中...');
+      captionEl.textContent = '嗖！嗖！嗖！飞出来 3 张神秘候选闪卡！';
 
       const intervalMs = isReducedMotion() ? 60 : 130;
       const pouchRect = packPouchBody.getBoundingClientRect();
       const originX = pouchRect.left + pouchRect.width * 0.5;
       const originY = pouchRect.top + 10;
 
-      // 0ms, 130ms, 260ms 级联飞出
       fanSlotEls.forEach((slotEl, idx) => {
         later(() => {
-          if (phase !== 'CASCADE_DEAL' && phase !== 'FAN_REVEAL') return;
+          if (phase !== 'CASCADE_DEAL' && phase !== 'PICK_ONE') return;
           playCardDeal(idx);
           emitTearSparks(originX, originY, 5);
           slotEl.classList.add('dealt');
@@ -2121,7 +2235,7 @@
 
       // 空铝箔袋同步向下沉降退场
       later(() => {
-        if (phase !== 'CASCADE_DEAL' && phase !== 'FAN_REVEAL') return;
+        if (phase !== 'CASCADE_DEAL' && phase !== 'PICK_ONE') return;
         packFrontShell.classList.add('drop-away');
         packCavity.classList.remove('visible');
         packRig.classList.add('inactive');
@@ -2131,220 +2245,150 @@
         if (phase !== 'CASCADE_DEAL') return;
         packRig.style.opacity = '0';
         packRig.style.display = 'none';
-        enterFanRevealPhase();
-      }, intervalMs * 2 + (isReducedMotion() ? 180 : 480));
+        enterPickOnePhase();
+      }, intervalMs * 2 + (isReducedMotion() ? 160 : 440));
     }
 
-    function enterFanRevealPhase() {
+    function enterPickOnePhase() {
       if (!currentPackSession) return;
-      phase = 'FAN_REVEAL';
-      setStepIndicator(2, '扇形发牌 · 先翻前面两张');
-      captionEl.textContent = '轻点左、中两张卡片揭晓，把最右侧「压轴稀有卡」留到最后！';
+      phase = 'PICK_ONE';
+      fanStage.style.pointerEvents = 'auto';
+      fanStage.classList.add('active');
+      fanSlotEls.forEach((el) => el.classList.add('pickable'));
+
+      setStepIndicator(1, '3 选 1 幸运抽卡 · 点选一张抽出');
+      captionEl.textContent = '哇，飞出来 3 张神秘闪卡！快点选一张你最喜欢的抽出来吧！';
 
       const stats = window.LabCards.getStats();
       const onAlbumPage = /cards\.html/.test(location.pathname);
       dockEl.innerHTML = `
         ${!onAlbumPage ? `<a class="gr-hud-btn" href="${albumHref()}">典藏册 ${stats.uniqueCount}/${stats.totalCards}</a>` : ''}
-        <button class="gr-hud-btn gold" id="grAutoFlipAllBtn" type="button">✨ 依次翻开</button>
+        <button class="gr-hud-btn gold" id="grRandomPickBtn" type="button">✨ 随机帮我抽一张</button>
       `;
-      dockEl.querySelector('#grAutoFlipAllBtn').addEventListener('click', runGuidedAutoFlip);
-    }
-
-    function handleFanSlotTap(slotIdx) {
-      if (phase !== 'FAN_REVEAL' || !currentPackSession) return;
-      ensureCtx();
-      const draws = currentPackSession.draws;
-      const finalIdx = draws.length - 1;
-
-      if (fanFlipped[slotIdx]) return;
-
-      // 如果点击了最后一张压轴卡，但前面还有未翻开的卡 → 温柔引导提示！
-      if (slotIdx === finalIdx) {
-        const unflippedEarlier = [];
-        for (let i = 0; i < finalIdx; i++) {
-          if (!fanFlipped[i]) unflippedEarlier.push(i);
-        }
-        if (unflippedEarlier.length > 0) {
-          playHintPulse();
-          const finalEl = fanSlotEls[finalIdx];
-          if (finalEl) {
-            finalEl.classList.remove('nudge-deny');
-            void finalEl.offsetWidth;
-            finalEl.classList.add('nudge-deny');
-          }
-          unflippedEarlier.forEach((ei) => {
-            const el = fanSlotEls[ei];
-            if (el) {
-              el.classList.remove('nudge-pick');
-              void el.offsetWidth;
-              el.classList.add('nudge-pick');
-            }
-          });
-          captionEl.textContent = '先翻开前面的卡，把压轴稀有卡留到最后！';
-          return;
-        }
-        elevateFinalCardToHero(true);
-        return;
-      }
-
-      flipFanCardInPlace(slotIdx);
-    }
-
-    function flipFanCardInPlace(slotIdx) {
-      if (!currentPackSession || fanFlipped[slotIdx]) return;
-      const draws = currentPackSession.draws;
-      const draw = draws[slotIdx];
-      const slotEl = fanSlotEls[slotIdx];
-      if (!draw || !slotEl) return;
-
-      fanFlipped[slotIdx] = true;
-      slotEl.classList.remove('nudge-pick');
-      playFlipWhoosh();
-
-      const card3d = slotEl.querySelector('.gr-fan-card-3d');
-      const rect = slotEl.getBoundingClientRect();
-      const cx = rect.left + rect.width * 0.5;
-      const cy = rect.top + rect.height * 0.5;
-
-      // WebKit 零透字两段翻面：先旋至 88° 隐藏背面，再瞬间切显示正面并回弹至 0°
-      if (card3d && !isReducedMotion()) {
-        card3d.classList.add('flip-half-out');
-        later(() => {
-          if (!overlay || !overlay.classList.contains('open')) return;
-          slotEl.classList.add('flipped');
-          card3d.classList.remove('flip-half-out');
-          card3d.style.transform = 'rotateY(-88deg) scale(1.04)';
-          void card3d.offsetWidth;
-          card3d.style.transform = '';
-          card3d.classList.add('flip-half-in');
-          later(() => card3d.classList.remove('flip-half-in'), 280);
-        }, 150);
-      } else {
-        slotEl.classList.add('flipped');
-      }
-
-      later(() => {
-        if (!overlay || !overlay.classList.contains('open')) return;
-        playRevealFanfare(draw.card.rarity === 'SSR' ? 'SR' : draw.card.rarity);
-        spawnRevealCelebration(cx, cy, draw.card.rarity, true);
-        if (!IS_MOBILE_GPU && window.LabSSRFx && typeof window.LabSSRFx.triggerRarityBurst === 'function') {
-          try { window.LabSSRFx.triggerRarityBurst(draw.card.rarity, cx, cy); } catch (_) {}
-        }
-        captionEl.textContent = `揭晓第 ${slotIdx + 1} 张：【${draw.card.name}】(${draw.card.rarity})${draw.isNew ? ' · 新收录！' : ''}`;
-      }, isReducedMotion() ? 40 : 180);
-
-      // 检查前两张是否全部翻开 → 提升最后一张压轴稀有卡到 Hero 主舞台！
-      const finalIdx = draws.length - 1;
-      let allEarlierDone = true;
-      for (let i = 0; i < finalIdx; i++) {
-        if (!fanFlipped[i]) { allEarlierDone = false; break; }
-      }
-      if (allEarlierDone && !autoFlipSequenceRunning) {
-        later(() => {
-          if (phase === 'FAN_REVEAL') {
-            elevateFinalCardToHero(false);
-          }
-        }, isReducedMotion() ? 220 : 620);
-      }
-    }
-
-    function runGuidedAutoFlip() {
-      if (phase !== 'FAN_REVEAL' || !currentPackSession || autoFlipSequenceRunning) return;
-      ensureCtx();
-      autoFlipSequenceRunning = true;
-      dockEl.innerHTML = `<button class="gr-hud-btn gold" disabled type="button">✨ 正在依次揭晓...</button>`;
-
-      const draws = currentPackSession.draws;
-      const finalIdx = draws.length - 1;
-      const toFlip = [];
-      for (let i = 0; i < finalIdx; i++) {
-        if (!fanFlipped[i]) toFlip.push(i);
-      }
-
-      const stepGap = isReducedMotion() ? 180 : 540;
-      toFlip.forEach((slotIdx, step) => {
-        later(() => {
-          if (phase !== 'FAN_REVEAL') return;
-          flipFanCardInPlace(slotIdx);
-        }, step * stepGap);
+      dockEl.querySelector('#grRandomPickBtn').addEventListener('click', () => {
+        if (phase !== 'PICK_ONE' || !fanSlotEls.length) return;
+        const randIdx = Math.floor(Math.random() * fanSlotEls.length);
+        handlePickCandidate(randIdx);
       });
 
-      const afterEarlierMs = toFlip.length * stepGap + (isReducedMotion() ? 180 : 640);
-      later(() => {
-        if (phase !== 'FAN_REVEAL') return;
-        elevateFinalCardToHero(true);
-      }, afterEarlierMs);
+      speakPackGuide('哇，飞出来三张神秘闪卡！快点选一张你最喜欢的抽出来吧！');
     }
 
-    // 把压轴稀有卡（Slot #2）从扇形位平滑飞升至 Hero 主舞台中央
-    function elevateFinalCardToHero(autoFlipAfter) {
-      if (!currentPackSession) return;
-      const draws = currentPackSession.draws;
-      const finalIdx = draws.length - 1;
-      const finalDraw = draws[finalIdx];
-      const finalSlotEl = fanSlotEls[finalIdx];
+    // 第三幕：锁定并抽出被选中的那 1 张卡（专属聚能爆发 + 未选卡沉降消散 + 选中卡 3D 弧线拉升至主舞台中央）
+    function handlePickCandidate(slotIdx) {
+      if (phase !== 'PICK_ONE' || !currentPackSession) return;
+      ensureCtx();
+      phase = 'EXTRACTING_ONE';
 
-      const stageRect = stageCenter.getBoundingClientRect();
-      let startDx = 0;
-      let startDy = 0;
-      let startScale = 0.76;
-      if (finalSlotEl) {
-        const sRect = finalSlotEl.getBoundingClientRect();
-        startDx = (sRect.left + sRect.width * 0.5) - (stageRect.left + stageRect.width * 0.5);
-        startDy = (sRect.top + sRect.height * 0.5) - (stageRect.top + stageRect.height * 0.5);
-        startScale = Math.max(0.5, Math.min(0.95, sRect.width / Math.max(1, stageRect.width)));
-      }
+      // 此时真正决定并收录被选中的这 1 张卡（试拆模式 save:false 不入库）
+      const pickedDraw = commitCandidatePick(currentPackSession, slotIdx);
+      if (!pickedDraw || !pickedDraw.card) return;
 
-      // 压轴卡立即交棒给 Hero 主舞台，前两张柔和退场后彻底清空 fanStage，绝不残留阴影/拦截点击！
-      fanSlotEls.forEach((el, idx) => {
-        if (idx === finalIdx) {
-          el.style.display = 'none';
-          el.classList.add('elevating-hero');
-        } else {
-          el.classList.add('docking-out');
-        }
-      });
+      const pickedCard = pickedDraw.card;
+      const rt = rarityTheme(pickedCard.rarity);
+      const pickedSlotEl = fanSlotEls[slotIdx];
+
       fanStage.classList.remove('active');
       fanStage.style.pointerEvents = 'none';
-      later(() => {
-        if (fanStage && phase !== 'CASCADE_DEAL' && phase !== 'FAN_REVEAL') {
-          fanStage.style.display = 'none';
-          fanStage.innerHTML = '';
-        }
-      }, 360);
 
-      isFinalClimaxPending = true;
-      heroSlotIndex = finalIdx;
-      populateHeroCard(finalDraw);
-
-      const rt = rarityTheme(finalDraw.card.rarity);
-      ambientEl.style.setProperty('--gr-stage-aura', rt.stageAura);
-      setSunburstMode(finalDraw.card.rarity);
-      playCardEmerge();
-
-      cardRig.classList.add('elevated');
-      cardRig.style.transition = 'none';
-      cardRig.style.opacity = '1';
-      cardRig.style.transform = `translate3d(${startDx.toFixed(1)}px, ${startDy.toFixed(1)}px, 0) scale(${startScale.toFixed(3)}) rotateZ(12deg)`;
-      void cardRig.offsetWidth;
-
-      cardRig.style.transition = isReducedMotion()
-        ? 'transform 220ms ease, opacity 200ms ease'
-        : 'transform 560ms cubic-bezier(0.2, 1.08, 0.3, 1), opacity 240ms ease';
-      cardRig.style.transform = 'translate3d(0px, 0px, 0) scale(1) rotateZ(0deg)';
-
-      enterCardBackPhase(true);
-
-      if (autoFlipAfter) {
-        later(() => {
-          if (phase === 'CARD_BACK' && isFinalClimaxPending) {
-            triggerHeroFlip(true, true);
-          }
-        }, isReducedMotion() ? 240 : 620);
+      // 测量被选中卡位与中央主舞台几何中心
+      const stageRect = stageCenter.getBoundingClientRect();
+      const stageCx = stageRect.left + stageRect.width * 0.5;
+      const stageCy = stageRect.top + stageRect.height * 0.5;
+      let slotCx = stageCx;
+      let slotCy = stageCy;
+      if (pickedSlotEl) {
+        const sRect = pickedSlotEl.getBoundingClientRect();
+        slotCx = sRect.left + sRect.width * 0.5;
+        slotCy = sRect.top + sRect.height * 0.5;
       }
+
+      // 1. 触发锁定与抽出音效 + 光环星芒粒子束 + 舞台稀有度圣光
+      playCardExtract(pickedCard.rarity);
+      spawnExtractionBurst(slotCx, slotCy, pickedCard.rarity, stageCx, stageCy);
+      ambientEl.style.setProperty('--gr-stage-aura', rt.stageAura);
+      ambientEl.classList.add('surge');
+      setSunburstMode(pickedCard.rarity, false);
+
+      // 2. 未选中的 2 张卡立即向后缩退、压暗沉降消散；选中的卡锁定发光
+      fanSlotEls.forEach((el, idx) => {
+        el.classList.remove('pickable');
+        if (idx === slotIdx) {
+          el.setAttribute('data-picked-rarity', pickedCard.rarity);
+          el.classList.add('picked-lock');
+          const pill = el.querySelector('.gr-fan-back-pill');
+          if (pill) pill.textContent = '✨ 已锁定抽出！';
+        } else {
+          el.classList.add('unpicked-recede');
+        }
+      });
+
+      // 预先装配中央主舞台卡背与卡面数据
+      isFinalClimaxPending = true;
+      populateHeroCard(pickedDraw);
+
+      setStepIndicator(2, '锁定幸运闪卡 · 正在抽出升空...');
+      captionEl.textContent = `✨ 锁定第 ${slotIdx + 1} 张神秘卡！透出【${rt.sense}】，正在飞向舞台中央…`;
+      dockEl.innerHTML = `<button class="gr-hud-btn gold" disabled type="button">✨ 正在抽出幸运闪卡...</button>`;
+
+      // 3. 短暂锁定聚能高潮（210ms）后，沿 3D 弧线平滑放大飞升到中央主舞台并交棒给 cardRig
+      const lockHoldMs = isReducedMotion() ? 40 : 210;
+      const flightMs = isReducedMotion() ? 200 : 580;
+
+      later(() => {
+        if (phase !== 'EXTRACTING_ONE') return;
+
+        let startDx = slotCx - stageCx;
+        let startDy = slotCy - stageCy;
+        let startScale = 0.68;
+        const startRot = slotIdx === 0 ? -11 : slotIdx === 2 ? 11 : 0;
+
+        if (pickedSlotEl) {
+          const freshRect = pickedSlotEl.getBoundingClientRect();
+          if (freshRect.width > 20) {
+            startDx = (freshRect.left + freshRect.width * 0.5) - stageCx;
+            startDy = (freshRect.top + freshRect.height * 0.5) - stageCy;
+            startScale = Math.max(0.42, Math.min(0.92, freshRect.width / Math.max(1, stageRect.width)));
+          }
+          pickedSlotEl.style.opacity = '0';
+          pickedSlotEl.style.pointerEvents = 'none';
+        }
+
+        showingFront = false;
+        flipAngle = 0;
+        faceBack.style.display = 'flex';
+        faceFront.style.display = 'none';
+        card3DBody.classList.add('extracting-flight', 'final-anticipation');
+        card3DBody.style.transform = 'scale(1) rotateX(0deg) rotateY(0deg)';
+
+        cardRig.classList.add('elevated');
+        cardRig.style.transition = 'none';
+        cardRig.style.opacity = '1';
+        cardRig.style.transform = `translate3d(${startDx.toFixed(1)}px, ${startDy.toFixed(1)}px, 36px) scale(${startScale.toFixed(3)}) rotateZ(${startRot}deg)`;
+        void cardRig.offsetWidth;
+
+        cardRig.style.transition = isReducedMotion()
+          ? `transform ${flightMs}ms ease, opacity 160ms ease`
+          : `transform ${flightMs}ms cubic-bezier(0.18, 1.12, 0.28, 1), opacity 220ms ease`;
+        cardRig.style.transform = 'translate3d(0px, 0px, 0px) scale(1) rotateZ(0deg)';
+
+        later(() => {
+          if (phase !== 'EXTRACTING_ONE') return;
+          card3DBody.classList.remove('extracting-flight');
+          if (fanStage) {
+            fanStage.classList.remove('active');
+            fanStage.style.pointerEvents = 'none';
+            fanStage.style.display = 'none';
+            fanStage.innerHTML = '';
+          }
+          fanSlotEls = [];
+          enterCardBackPhase();
+        }, flightMs);
+      }, lockHoldMs);
     }
 
-    function enterCardBackPhase(isFinalClimax) {
+    // 第四幕前半：抽出的那张卡稳居舞台正中央，等待点击/横滑翻开
+    function enterCardBackPhase() {
       if (!currentDraw) return;
       phase = 'CARD_BACK';
       showingFront = false;
@@ -2355,33 +2399,27 @@
       cardRig.classList.add('elevated');
       faceBack.style.display = 'flex';
       faceFront.style.display = 'none';
+      card3DBody.classList.add('final-anticipation');
+      backTapCta.textContent = '✨ 轻点卡片或横滑打开闪卡！';
       backTapCta.style.display = '';
 
-      if (isFinalClimax) {
-        card3DBody.classList.add('final-anticipation');
-        backTapCta.textContent = '✨ 压轴稀有卡 · 轻点揭晓！';
-      } else {
-        card3DBody.classList.remove('final-anticipation');
-        backTapCta.textContent = '✨ 轻点卡片或横滑翻开';
-      }
-
-      const { pack, card, isPreview } = currentDraw;
+      const { card, isPreview } = currentDraw;
       const rt = rarityTheme(card.rarity);
       const stats = window.LabCards.getStats();
 
-      setStepIndicator(2, isFinalClimax ? '压轴稀有卡就位 · 轻点揭晓' : (isPreview ? '试拆体验 · 轻点卡背翻开' : '精装卡背 · 轻点翻开'));
-      captionEl.textContent = isFinalClimax
-        ? `压轴稀有卡已抵达主舞台 · 感受【${rt.sense}】· 轻点翻开终极惊喜！`
-        : `${pack.name} 专属精装卡背 · ${rt.label} · 轻点揭晓闪卡`;
+      setStepIndicator(2, '幸运闪卡已抽出 · 轻点打开');
+      captionEl.textContent = `抽出来啦！卡背正泛着【${rt.sense}】· 轻点卡片或横滑打开闪卡！`;
 
       dockEl.innerHTML = `
         <span class="gr-hud-btn" style="cursor:default;">${isPreview ? '试拆体验（不入册）' : `典藏册 ${stats.uniqueCount}/${stats.totalCards}`}</span>
-        <button class="gr-hud-btn gold" id="grFlipNowBtn" type="button">✨ ${isFinalClimax ? '揭晓压轴稀有卡' : '翻开实体闪卡'}</button>
+        <button class="gr-hud-btn gold" id="grFlipNowBtn" type="button">✨ 打开这张闪卡</button>
       `;
       dockEl.querySelector('#grFlipNowBtn').addEventListener('click', () => triggerHeroFlip(true, true));
+
+      speakPackGuide('抽出来啦！快点一下卡片把它打开吧！');
     }
 
-    // 触发 SSR 专属爆炸高潮（首次揭晓 & 点击「💥 重放专属大招」共用！）
+    // 触发 SSR 专属爆炸高潮（首次翻开揭晓 & 点击「💥 重放专属大招」共用）
     function triggerSSRClimax(item, isReplay) {
       if (!item || item.rarity !== 'SSR') return;
       ensureCtx();
@@ -2397,7 +2435,7 @@
       card3DBody.classList.add('ssr-exploding');
       faceFront.classList.add('ssr-exploding');
 
-      setSunburstMode('SSR');
+      setSunburstMode('SSR', false);
       triggerLightBurstVisual('gold-burst');
       spawnRevealCelebration(cx, cy, 'SSR', false);
       showSSRBanner(item);
@@ -2426,21 +2464,36 @@
       if (item.rarity === 'SSR') {
         playRevealFanfare('SSR');
         triggerSSRClimax(item, false);
+        later(() => {
+          if (phase === 'CARD_FRONT' && currentDraw && currentDraw.card && currentDraw.card.id === item.id) {
+            speakPackGuide(`${item.name}：${item.line}`);
+          }
+        }, 650);
       } else if (item.rarity === 'SR') {
-        setSunburstMode('SR');
+        setSunburstMode('SR', false);
         triggerLightBurstVisual('sr-burst');
         spawnRevealCelebration(cx, cy, 'SR', false);
         playRevealFanfare('SR');
         if (window.LabSSRFx && typeof window.LabSSRFx.triggerRarityBurst === 'function') {
           try { window.LabSSRFx.triggerRarityBurst('SR', cx, cy); } catch (_) {}
         }
+        later(() => {
+          if (phase === 'CARD_FRONT' && currentDraw && currentDraw.card && currentDraw.card.id === item.id) {
+            speakPackGuide(`${item.name}：${item.line}`);
+          }
+        }, 520);
       } else {
-        setSunburstMode('R');
+        setSunburstMode('R', false);
         spawnRevealCelebration(cx, cy, 'R', false);
         playRevealFanfare('R');
         if (window.LabSSRFx && typeof window.LabSSRFx.triggerRarityBurst === 'function') {
           try { window.LabSSRFx.triggerRarityBurst('R', cx, cy); } catch (_) {}
         }
+        later(() => {
+          if (phase === 'CARD_FRONT' && currentDraw && currentDraw.card && currentDraw.card.id === item.id) {
+            speakPackGuide(`${item.name}：${item.line}`);
+          }
+        }, 500);
       }
     }
 
@@ -2456,14 +2509,22 @@
         idleSwayEnabled = false;
         pointerActive = false;
         card3DBody.classList.remove('final-anticipation');
+        card3DBody.style.transform = '';
         card3DBody.classList.add('ssr-charging');
+        setSunburstMode('SSR', true);
         playSSRChargeUp();
-        captionEl.textContent = '✨ 金光蓄力中… SSR 专属特效即将引爆！';
+
+        const rect = card3DBody.getBoundingClientRect();
+        emitTearSparks(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, IS_MOBILE_GPU ? 12 : 22);
+        captionEl.textContent = '✨ 史诗金光蓄力中… SSR 专属大招即将引爆！';
+        dockEl.innerHTML = `<button class="gr-hud-btn gold" disabled type="button">✨ SSR 金光蓄力中...</button>`;
 
         later(() => {
+          if (phase !== 'FLIPPING') return;
           card3DBody.classList.remove('ssr-charging');
+          setSunburstMode('SSR', false);
           executeFlipAnimation(toFront, withCelebration);
-        }, 240);
+        }, 520);
         return;
       }
 
@@ -2480,7 +2541,6 @@
 
       const item = currentDraw.card;
 
-      // prefers-reduced-motion 简洁淡切
       if (isReducedMotion()) {
         showingFront = toFront;
         flipAngle = toFront ? 180 : 0;
@@ -2489,11 +2549,10 @@
         if (toFront && withCelebration) {
           hasRevealedOnce = true;
           isFinalClimaxPending = false;
-          if (currentPackSession) fanFlipped[heroSlotIndex] = true;
           triggerRarityRevealEffects(item);
           dispatchPackCollectedOnce();
         }
-        if (toFront) enterCardFrontPhase();
+        if (toFront) enterCardFrontPhase(withCelebration);
         else {
           phase = 'CARD_BACK';
           backTapCta.style.display = 'none';
@@ -2509,8 +2568,9 @@
 
       playFlipWhoosh();
 
-      const windupMs = 130;
-      const spinMs = withCelebration ? (item.rarity === 'SSR' ? 720 : 660) : 540;
+      // SSR 采用 140ms 蓄势反拉 + 720ms 厚重翻转 = 860ms 史诗翻面（带侧边金光闪耀）
+      const windupMs = withCelebration && item.rarity === 'SSR' ? 140 : 120;
+      const spinMs = withCelebration ? (item.rarity === 'SSR' ? 720 : 620) : 520;
       const t0 = performance.now();
 
       function animateFlip(now) {
@@ -2534,8 +2594,8 @@
         tiltCurr.sc = 1 + Math.sin(sp * Math.PI) * 0.095;
 
         const distTo90 = Math.abs(flipAngle - 90);
-        if (distTo90 < 24) {
-          cardEdgeFlash.style.opacity = Math.pow(1 - distTo90 / 24, 1.65).toFixed(3);
+        if (distTo90 < 26) {
+          cardEdgeFlash.style.opacity = Math.pow(1 - distTo90 / 26, 1.55).toFixed(3);
         } else {
           cardEdgeFlash.style.opacity = '0';
         }
@@ -2548,7 +2608,6 @@
           if (toFront && withCelebration) {
             hasRevealedOnce = true;
             isFinalClimaxPending = false;
-            if (currentPackSession) fanFlipped[heroSlotIndex] = true;
             triggerRarityRevealEffects(item);
             dispatchPackCollectedOnce();
           }
@@ -2561,7 +2620,7 @@
           tiltCurr.sc = 1;
           cardEdgeFlash.style.opacity = '0';
           if (toFront) {
-            enterCardFrontPhase();
+            enterCardFrontPhase(withCelebration);
           } else {
             phase = 'CARD_BACK';
             idleSwayEnabled = true;
@@ -2574,69 +2633,6 @@
         }
       }
       animRafIds.push(requestAnimationFrame(animateFlip));
-    }
-
-    // 渲染底部 3连抽卡片快速切换陈列条（点击任意卡切到 Hero 3D 主舞台）
-    function renderShowcaseBar() {
-      if (!showcaseBar) return;
-      if (!currentPackSession || currentPackSession.draws.length <= 1) {
-        showcaseBar.innerHTML = '';
-        showcaseBar.classList.remove('visible');
-        overlay.classList.remove('has-showcase');
-        return;
-      }
-
-      const draws = currentPackSession.draws;
-      overlay.classList.add('has-showcase');
-      showcaseBar.classList.add('visible');
-      showcaseBar.innerHTML = draws.map((d, idx) => {
-        const c = d.card;
-        const thumb = window.LabCards.resolveImg(c.render || c.img);
-        const isActive = idx === heroSlotIndex;
-        return `
-          <button type="button" class="gr-showcase-chip rarity-${c.rarity}${isActive ? ' active' : ''}" data-show-idx="${idx}">
-            <img class="gr-showcase-thumb" src="${thumb}" alt="${c.name}" />
-            <span class="gr-showcase-meta">
-              <span class="gr-showcase-name">${c.name}</span>
-              <span class="gr-showcase-tags">
-                <span class="gr-showcase-rar">${c.rarity}</span>
-                ${d.isNew ? '<span class="gr-showcase-new">NEW</span>' : ''}
-              </span>
-            </span>
-          </button>
-        `;
-      }).join('');
-
-      showcaseBar.querySelectorAll('.gr-showcase-chip').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.getAttribute('data-show-idx'));
-          if (!Number.isFinite(idx) || idx === heroSlotIndex) return;
-          selectShowcaseSlot(idx);
-        });
-      });
-    }
-
-    function selectShowcaseSlot(idx) {
-      if (!currentPackSession || !currentPackSession.draws[idx]) return;
-      window.LabSound.pop();
-      heroSlotIndex = idx;
-      const nextDraw = currentPackSession.draws[idx];
-      isFinalClimaxPending = false;
-      hideSSRBanner();
-      populateHeroCard(nextDraw);
-      showingFront = true;
-      flipAngle = 180;
-      faceBack.style.display = 'none';
-      faceFront.style.display = 'flex';
-      setSunburstMode(nextDraw.card.rarity);
-
-      const rt = rarityTheme(nextDraw.card.rarity);
-      ambientEl.style.setProperty('--gr-stage-aura', rt.stageAura);
-
-      if (nextDraw.card.rarity === 'SSR') {
-        showSSRBanner(nextDraw.card);
-      }
-      enterCardFrontPhase();
     }
 
     function enterCardFrontPhase() {
@@ -2662,7 +2658,6 @@
         hideSSRBanner();
       }
 
-      renderShowcaseBar();
       setStepIndicator(3, isPreview ? '试拆体验（不入册）· 拖动/倾斜赏玩' : '实景 Live 闪卡已揭晓 · 拖动/倾斜赏玩');
       captionEl.innerHTML = `<span class="gr-quote-bar gr-tip-box">${item.name}：${item.line}</span>`;
       updateRevealedHUD(true);
@@ -2688,12 +2683,11 @@
         `;
         dockEl.querySelector('#grToggleSideBtn').addEventListener('click', () => triggerHeroFlip(!showingFront, false));
         dockEl.querySelector('#grRetryPreviewBtn').addEventListener('click', () => {
-          const nextSession = drawPackSession({
+          const nextSession = prepareCandidateSession({
             packId: lastShowOpts && lastShowOpts.packId,
             save: false,
             guaranteeSSR: !!(lastShowOpts && lastShowOpts.guaranteeSSR),
             forceCardId: lastShowOpts && lastShowOpts.forceCardId,
-            count: 3,
           });
           if (nextSession) startBoosterSequence(nextSession);
         });
@@ -2717,15 +2711,34 @@
       }
     }
 
+    function openOverlayDisplay() {
+      if (closeHideTimer) {
+        clearTimeout(closeHideTimer);
+        closeHideTimer = null;
+      }
+      overlay.style.display = 'flex';
+      overlay.setAttribute('aria-hidden', 'false');
+      void overlay.offsetWidth;
+      overlay.classList.add('open');
+    }
+
     function close() {
-      // 若真抽包已落库但用户提前点关闭，补发一次收藏刷新事件保持首页/典藏册徽标同步
+      // 若真抽包已点选抽出单卡但用户提前点关闭，补发一次收藏刷新事件保持首页/典藏册徽标同步
       dispatchPackCollectedOnce();
       clearPending();
       stopRenderLoop();
       phase = 'IDLE';
       gyroBaseline = null;
       gyroActive = false;
+      tearDragging = false;
+      pointerActive = false;
       hideSSRBanner();
+
+      if (packSpokeVoice && window.LabTTS && typeof window.LabTTS.stop === 'function') {
+        packSpokeVoice = false;
+        try { window.LabTTS.stop(); } catch (_) {}
+      }
+
       if (window.LabSSRFx && typeof window.LabSSRFx.clear === 'function') {
         try { window.LabSSRFx.clear(); } catch (_) {}
       }
@@ -2734,8 +2747,31 @@
         fgCtx.clearRect(0, 0, W, H);
       }
       canvasHadParticles = false;
+
       if (!overlay) return;
-      overlay.classList.remove('open');
+      overlay.classList.remove('open', 'has-showcase');
+      overlay.setAttribute('aria-hidden', 'true');
+
+      // 立即彻底剥离所有子层交互态，杜绝任何透明子元素拦截底层页面点击！
+      if (cardRig) cardRig.classList.remove('elevated');
+      if (fanStage) {
+        fanStage.classList.remove('active');
+        fanStage.innerHTML = '';
+        fanStage.style.display = 'none';
+        fanStage.style.pointerEvents = 'none';
+      }
+      fanSlotEls = [];
+      if (packRig) packRig.classList.add('inactive');
+      if (tearZone) tearZone.classList.add('locked');
+
+      if (closeHideTimer) clearTimeout(closeHideTimer);
+      closeHideTimer = setTimeout(() => {
+        closeHideTimer = null;
+        if (overlay && !overlay.classList.contains('open')) {
+          overlay.style.display = 'none';
+        }
+      }, 280);
+
       const cb = currentOnClose;
       currentOnClose = null;
       if (typeof cb === 'function') cb();
@@ -2755,19 +2791,18 @@
       currentOnClose = custom?.onClose || null;
 
       ensureDom();
-      overlay.classList.add('open');
+      openOverlayDisplay();
       resizeCanvases();
       startRenderLoop();
 
-      if (window.LabCards && (typeof window.LabCards.drawPack === 'function' || typeof window.LabCards.drawOne === 'function')) {
-        const session = drawPackSession({
+      if (window.LabCards) {
+        const session = prepareCandidateSession({
           packId: custom && custom.packId,
           save: !(custom && custom.preview),
           guaranteeSSR: !!(custom && custom.guaranteeSSR),
           forceCardId: custom && custom.forceCardId,
-          count: 3,
         });
-        if (session && session.draws.length > 0) {
+        if (session && session.candidates.length > 0) {
           startBoosterSequence(session);
         }
       }
@@ -2778,7 +2813,7 @@
       clearPending();
       ensureDom();
       currentOnClose = null;
-      overlay.classList.add('open');
+      openOverlayDisplay();
       resizeCanvases();
       startRenderLoop();
       startDirectInspect({ card: item, pack, count, isNew: false, inspectOnly: true, isPreview: false });
@@ -2863,6 +2898,7 @@
       tone(1567.98, 0.25, 0.28, 'triangle', 0.14);
     },
     playCardDeal,
+    playCardExtract,
     playSSRClimax: () => playRevealFanfare('SSR'),
   };
 

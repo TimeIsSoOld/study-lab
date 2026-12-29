@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>糖果盒拆拆乐 · 破十法与退位判断</title>
-  <link rel="stylesheet" href="../assets/style.css?v=20261229f" />
-  <link rel="stylesheet" href="../assets/holo_cards.css?v=20261229g" />
-  <link rel="stylesheet" href="../assets/ssr_fx.css?v=20261229h" />
-  <link rel="stylesheet" href="../assets/pack_opening.css?v=20261229g" />
+  <link rel="stylesheet" href="../assets/style.css?v=20261230a" />
+  <link rel="stylesheet" href="../assets/holo_cards.css?v=20261230a" />
+  <link rel="stylesheet" href="../assets/ssr_fx.css?v=20261230a" />
+  <link rel="stylesheet" href="../assets/pack_opening.css?v=20261230a" />
   <style>
     .candy-stage {
       display: flex;
       flex-direction: column;
       gap: 14px;
       align-items: center;
-      padding: 12px 6px;
+      padding: 10px 4px;
     }
     .candy-row {
       display: flex;
@@ -25,26 +25,67 @@
       width: 100%;
       flex-wrap: wrap;
     }
-    .ten-box {
+    .ten-box,
+    .loose-tray {
       position: relative;
+      border-radius: 20px;
+      padding: 12px 14px 16px;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease), background 0.3s var(--ease);
+    }
+    .ten-box {
       background: #FFF9F0;
       border: 2.5px solid var(--math);
-      border-radius: 20px;
-      padding: 12px 14px 14px;
-      min-width: 196px;
-      transition: all 0.35s var(--ease);
+      min-width: 202px;
     }
     .ten-box.opened {
       border-style: dashed;
       background: #FFFDF9;
       transform: scale(1.02);
     }
+    .loose-tray {
+      background: #F4F8F6;
+      border: 2.5px dashed var(--hanzi);
+      min-width: 146px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .stage-clickable {
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(96, 68, 40, 0.08);
+    }
+    .stage-clickable:hover {
+      transform: translateY(-2px);
+    }
+    .stage-clickable:active {
+      transform: scale(0.97);
+    }
+    .touch-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(224, 99, 45, 0.28);
+      color: var(--math);
+      box-shadow: 0 2px 8px rgba(224, 99, 45, 0.12);
+    }
+    .loose-tray .touch-pill {
+      border-color: rgba(57, 129, 87, 0.32);
+      color: var(--hanzi);
+      box-shadow: 0 2px 8px rgba(57, 129, 87, 0.12);
+    }
     .ten-box-label {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--math);
       text-align: center;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .candy-grid-10 {
       display: grid;
@@ -52,21 +93,12 @@
       gap: 7px;
       justify-content: center;
     }
-    .loose-tray {
-      background: #F4F8F6;
-      border: 2px dashed var(--hanzi);
-      border-radius: 20px;
-      padding: 12px 14px 14px;
-      min-width: 132px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
     .loose-grid {
       display: grid;
       grid-template-columns: repeat(3, 32px);
       gap: 7px;
       justify-content: center;
+      min-height: 32px;
     }
     .candy {
       width: 30px;
@@ -74,19 +106,260 @@
       border-radius: 50%;
       background: radial-gradient(circle at 32% 30%, #FFAE7A, #E0622D);
       box-shadow: inset 0 -2px 4px rgba(0,0,0,0.16), 0 2px 5px rgba(224,98,45,0.28);
-      transition: transform 0.35s var(--ease), opacity 0.35s var(--ease), background 0.3s;
+      transition: transform 0.35s var(--ease), opacity 0.35s var(--ease), box-shadow 0.3s;
     }
     .candy.loose-c {
       background: radial-gradient(circle at 32% 30%, #7CD6A7, #3B7A57);
       box-shadow: inset 0 -2px 4px rgba(0,0,0,0.16), 0 2px 5px rgba(59,122,87,0.28);
     }
+    .candy.preview-take {
+      opacity: 0.42;
+      outline: 2px dashed rgba(214, 69, 69, 0.55);
+      outline-offset: 2px;
+      transform: scale(0.86);
+    }
     .candy.taken {
-      opacity: 0.18;
-      transform: scale(0.55) translateY(-10px);
+      opacity: 0.16;
+      transform: scale(0.55) translateY(-8px);
     }
     .candy.highlight-merge {
       transform: scale(1.14);
       box-shadow: 0 0 0 3px var(--gold);
+    }
+
+    /* 舞台联动算理闪烁高亮 */
+    @keyframes stageHintGold {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 138, 18, 0); }
+      25%, 75% { transform: scale(1.04); box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.38), 0 10px 24px rgba(245, 158, 11, 0.25); border-color: #F59E0B; }
+      50% { transform: scale(0.99); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22); }
+    }
+    @keyframes stageHintWarn {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(214, 69, 69, 0); }
+      25%, 75% { transform: scale(1.03); box-shadow: 0 0 0 6px rgba(214, 69, 69, 0.30); border-color: var(--danger); background: #FFF5F5; }
+      50% { transform: scale(0.98); }
+    }
+    @keyframes candyCountFlash {
+      0%, 100% { transform: scale(1); box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+      45% { transform: scale(1.28); box-shadow: 0 0 0 5px rgba(250, 204, 21, 0.85), 0 6px 14px rgba(212, 138, 18, 0.45); }
+    }
+    .hint-flash-gold {
+      animation: stageHintGold 1.15s ease-in-out 2;
+    }
+    .hint-flash-warn {
+      animation: stageHintWarn 0.95s ease-in-out 2;
+    }
+    .candy.hint-candy-flash {
+      animation: candyCountFlash 0.78s ease-in-out 2;
+    }
+
+    /* 错误抖动与已排错提示态 */
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-9px); }
+      38% { transform: translateX(9px); }
+      58% { transform: translateX(-6px); }
+      78% { transform: translateX(5px); }
+    }
+    .wrong-shake {
+      animation: wrongShake 0.42s var(--ease) !important;
+      border-color: var(--danger) !important;
+      background: var(--danger-soft) !important;
+      color: #9E2A2A !important;
+      box-shadow: 0 0 0 4px rgba(214, 69, 69, 0.18) !important;
+    }
+    .tried-wrong {
+      border-color: rgba(214, 69, 69, 0.45) !important;
+      background: rgba(253, 238, 238, 0.76) !important;
+      color: var(--ink-2) !important;
+      opacity: 0.82;
+    }
+
+    /* 醒目大号「听题目」喇叭按钮 + 呼吸脉冲 + 声波动画 */
+    .narrator-bar {
+      justify-content: space-between;
+      cursor: pointer;
+      gap: 12px;
+    }
+    .narrator-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+    .speak-prompt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(224, 99, 45, 0.38);
+      background: linear-gradient(160deg, #FFFDF9 0%, #FFEAD9 100%);
+      color: var(--math);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(224, 99, 45, 0.16);
+      animation: speakerBreathe 2.2s ease-in-out infinite;
+      transition: transform 0.16s var(--spring), background 0.2s, color 0.2s;
+    }
+    .speak-prompt-btn:active {
+      transform: scale(0.94);
+    }
+    @keyframes speakerBreathe {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(224, 99, 45, 0.26), 0 4px 12px rgba(224, 99, 45, 0.15); }
+      50% { box-shadow: 0 0 0 6px rgba(224, 99, 45, 0.08), 0 6px 16px rgba(224, 99, 45, 0.24); }
+    }
+    .sound-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 14px;
+    }
+    .sound-bars i {
+      display: block;
+      width: 3px;
+      height: 6px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: height 0.15s;
+    }
+    .sound-bars i:nth-child(2) { height: 11px; }
+    .sound-bars i:nth-child(3) { height: 8px; }
+    body.tts-speaking .speak-prompt-btn {
+      background: linear-gradient(160deg, #F17B45 0%, var(--math) 100%);
+      color: #fff;
+      border-color: var(--math);
+      animation: none;
+      box-shadow: 0 0 0 4px rgba(224, 99, 45, 0.24);
+    }
+    body.tts-speaking .speak-prompt-btn .sound-bars i:nth-child(1) {
+      animation: barDance 0.55s ease-in-out infinite;
+    }
+    body.tts-speaking .speak-prompt-btn .sound-bars i:nth-child(2) {
+      animation: barDance 0.55s ease-in-out 0.15s infinite;
+    }
+    body.tts-speaking .speak-prompt-btn .sound-bars i:nth-child(3) {
+      animation: barDance 0.55s ease-in-out 0.3s infinite;
+    }
+    @keyframes barDance {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    /* 卡片顶部栏与 3 步连贯进度条 */
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .step-track-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .step-node {
+      padding: 7px 6px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(236, 228, 216, 0.55);
+      color: var(--ink-3);
+      border: 1.5px solid transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .step-node.active {
+      background: var(--math-soft);
+      color: var(--math);
+      border-color: var(--math);
+    }
+    .step-node.done {
+      background: var(--hanzi-soft);
+      color: var(--hanzi);
+      border-color: rgba(57, 129, 87, 0.35);
+    }
+
+    /* 带独立「听选项」小喇叭的选项卡片 */
+    .listen-choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .listen-choice-wrap {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .opt-ear-btn {
+      width: 48px;
+      min-height: 54px;
+      border-radius: 16px;
+      border: 1.5px solid var(--pinyin-border);
+      background: var(--pinyin-soft);
+      color: var(--pinyin);
+      font-size: 13px;
+      font-weight: 900;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s var(--spring), background 0.2s;
+    }
+    .opt-ear-btn:active {
+      transform: scale(0.92);
+    }
+    .opt-ear-btn.ear-playing {
+      background: var(--pinyin);
+      color: #fff;
+      box-shadow: 0 0 0 4px rgba(14, 138, 140, 0.22);
+    }
+    .listen-choice-btn {
+      flex: 1;
+      min-height: 56px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      justify-content: flex-start;
+    }
+    .choice-emoji {
+      font-size: 24px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .choice-texts {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .choice-main {
+      font-size: 15.5px;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+    .choice-sub {
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0.86;
+      line-height: 1.3;
     }
 
     /* 纸面同步破十分解树 */
@@ -94,7 +367,7 @@
       background: var(--surface-warm);
       border: 1.5px solid var(--border);
       border-radius: var(--r-md);
-      padding: 16px 12px;
+      padding: 15px 13px;
       text-align: center;
     }
     .eq-big {
@@ -132,28 +405,36 @@
       color: var(--ink);
     }
 
-    .choice-row {
+    .num-opt-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
+    .num-opt-btn {
+      min-height: 60px;
+      font-size: 25px;
+      font-weight: 900;
+      border-radius: 18px;
+    }
+
     .bug-card {
       background: #FFFDF9;
       border: 2px solid var(--border-strong);
       border-radius: var(--r-md);
-      padding: 14px;
-      margin-top: 10px;
+      padding: 13px 14px;
+      margin-top: 8px;
       font-size: 15px;
-      font-weight: 700;
-      line-height: 1.7;
+      font-weight: 800;
+      line-height: 1.65;
+      text-align: left;
     }
     .custom-row {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
       flex-wrap: wrap;
     }
     .num-input {
@@ -167,6 +448,13 @@
       background: var(--surface);
       color: var(--ink);
     }
+    .cta-glow-btn {
+      margin-top: 12px;
+      width: 100%;
+      min-height: 54px;
+      font-size: 16px;
+      animation: speakerBreathe 1.8s ease-in-out infinite;
+    }
   </style>
 </head>
 <body>
@@ -176,13 +464,13 @@
         <a class="back-btn" href="../index.html">← 大厅</a>
         <div style="min-width:0;">
           <div class="topbar-title">🍬 糖果盒拆拆乐（破十法）</div>
-          <div class="topbar-sub">先看个位够不够拿，再决定要不要打开 10 颗盒</div>
+          <div class="topbar-sub">先看散糖够不够拿，再决定要不要打开 10 颗盒</div>
         </div>
       </div>
       <div class="topbar-tools">
         <span id="roundBadge" class="badge badge-gold">第 1 / 4 关</span>
         <select id="rateSelect" class="icon-pill" aria-label="选择播放倍速"></select>
-        <button id="muteBtn" class="icon-pill" type="button">🔊</button>
+        <button id="muteBtn" class="icon-pill" type="button" aria-label="静音切换">🔊</button>
       </div>
     </div>
   </header>
@@ -190,8 +478,8 @@
   <main class="container">
     <div style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
       <div class="seg-track" role="tablist">
-        <button class="seg-btn active" data-mode="demo" type="button">🎬 动画演示</button>
-        <button class="seg-btn" data-mode="play" type="button">✋ 我来演一遍</button>
+        <button class="seg-btn active" data-mode="play" type="button">✋ 动手闯关</button>
+        <button class="seg-btn" data-mode="demo" type="button">🎬 动画演示</button>
         <button class="seg-btn" data-mode="bug" type="button">🕵️ 小老师抓错</button>
         <button class="seg-btn" data-mode="custom" type="button">✏️ 自定义出题</button>
       </div>
@@ -203,23 +491,35 @@
       </div>
     </div>
 
-    <div id="narratorBar" class="narrator-bar">
-      <span class="narrator-dot"></span>
-      <span id="narratorText">点「▶ 自动演一遍」看糖果盒怎么算 13 - 6！</span>
+    <div id="narratorBar" class="narrator-bar" role="button" tabindex="0" aria-label="点击重听当前题目语音">
+      <div class="narrator-main">
+        <span class="narrator-dot"></span>
+        <span id="narratorText">点右边的小喇叭，听听这题怎么玩吧！</span>
+      </div>
+      <button id="btnTopListen" class="speak-prompt-btn" type="button">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>🔊 听题目</span>
+      </button>
     </div>
 
     <div class="lab-layout">
-      <!-- 左：糖果盒视觉舞台 -->
+      <!-- 左：糖果盒视觉舞台（可直接点击交互） -->
       <section class="stage-panel">
         <div class="candy-stage">
           <div class="candy-row">
             <div id="tenBox" class="ten-box">
-              <div id="tenBoxLabel" class="ten-box-label">📦 10 颗糖果盒（合着）</div>
+              <div id="tenBoxLabel" class="ten-box-label">📦 10 颗糖果盒（整盒）</div>
               <div id="tenGrid" class="candy-grid-10"></div>
+              <div id="tenTouchHint" style="text-align:center;display:none;">
+                <span class="touch-pill">👆 不够拿点我打开</span>
+              </div>
             </div>
-            <div class="loose-tray">
+            <div id="looseTray" class="loose-tray">
               <div id="looseLabel" class="ten-box-label" style="color:var(--hanzi);">🍬 散糖：3 颗</div>
               <div id="looseGrid" class="loose-grid"></div>
+              <div id="looseTouchHint" style="text-align:center;display:none;">
+                <span class="touch-pill">👆 够拿直接点我</span>
+              </div>
             </div>
           </div>
           <div id="stagePrompt" style="font-size:14.5px;font-weight:800;color:var(--ink-2);text-align:center;"></div>
@@ -243,7 +543,7 @@
       <div style="font-size:46px;">🌟🌿</div>
       <h2 style="margin:8px 0 6px;font-size:21px;">太棒了！今天已经闯完 4 关</h2>
       <p style="font-size:14px;color:var(--ink-2);margin:0 0 18px;">
-        云书已经看懂了“先看个位够不够减，不够再打开 10 颗盒”！<br/>现在让小眼睛看一看远处，休息一下吧～
+        云书已经掌握了“先看散糖够不够拿，不够再打开 10 颗盒”！<br/>现在让小眼睛看一看远处，休息一下吧～
       </p>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
         <a class="btn btn-primary" href="../index.html">回大厅休息</a>
@@ -252,34 +552,65 @@
     </div>
   </div>
 
-  <script src="../assets/ssr_fx_registry.js?v=20261229h"></script>
-  <script src="../assets/cards_data.js?v=20261229h"></script>
-  <script src="../assets/holo_engine.js?v=20261229f"></script>
-  <script src="../assets/ssr_fx_canvas.js?v=20261229h"></script>
-  <script src="../assets/sound.js?v=20261229f"></script>
-  <script src="../data/narration_manifest.js?v=20261229d"></script>
-  <script src="../assets/tts_player.js?v=20261229d"></script>
-  <script src="../assets/pinyin_helper.js?v=20261229d"></script>
+  <script src="../assets/ssr_fx_registry.js?v=20261230a"></script>
+  <script src="../assets/cards_data.js?v=20261230a"></script>
+  <script src="../assets/holo_engine.js?v=20261230a"></script>
+  <script src="../assets/ssr_fx_canvas.js?v=20261230a"></script>
+  <script src="../assets/sound.js?v=20261230a"></script>
+  <script src="../data/narration_manifest.js?v=20261230a"></script>
+  <script src="../assets/tts_player.js?v=20261230a"></script>
+  <script src="../assets/pinyin_helper.js?v=20261230a"></script>
   <script>
     (function () {
       const params = new URLSearchParams(location.search);
+      const hasUrlAB = params.has('a') || params.has('b');
       let A = Math.max(11, Math.min(19, Number(params.get('a')) || 13));
       let B = Math.max(1, Math.min(9, Number(params.get('b')) || 6));
-      let mode = 'demo';
-      let step = 0; // 0: 初始, 1: 判退位/开盒, 2: 拿走B颗, 3: 合并得出结果
+
+      const PLAY_POOL = [
+        { a: 13, b: 6 },
+        { a: 13, b: 2 },
+        { a: 14, b: 7 },
+        { a: 15, b: 3 },
+        { a: 16, b: 8 },
+        { a: 12, b: 6 },
+      ];
+      if (hasUrlAB) {
+        PLAY_POOL[0] = { a: A, b: B };
+      }
+
+      const validModes = ['play', 'demo', 'bug', 'custom'];
+      const urlMode = params.get('mode');
+      let mode = validModes.includes(urlMode) ? urlMode : (hasUrlAB ? 'demo' : 'play');
+
+      let step = 0;       // 0: 初始, 1: 已判退位/开盒, 2: 已拿走B颗, 3: 合并得出结果
+      let playIdx = 0;
+      let playStage = 0;  // 0: 看散糖够不够, 1: 拿走糖果剩几颗, 2: 合起来算总数, 3: 本题完成
+      let bugIdx = 0;
+      let bugSolved = false;
       let autoPlaying = false;
+      let busyLock = false;
       let roundsDone = 0;
+      let extraPractice = false;
+
+      let currentPromptText = '';
+      let speechEpoch = 0;
+      let gestureUnlocked = false;
 
       const muteBtn = document.getElementById('muteBtn');
       window.LabTTS.bindRateControl(document.getElementById('rateSelect'));
       const roundBadge = document.getElementById('roundBadge');
       const narratorBar = document.getElementById('narratorBar');
       const narratorText = document.getElementById('narratorText');
+      const btnTopListen = document.getElementById('btnTopListen');
       const tenBox = document.getElementById('tenBox');
       const tenBoxLabel = document.getElementById('tenBoxLabel');
       const tenGrid = document.getElementById('tenGrid');
+      const tenTouchHint = document.getElementById('tenTouchHint');
+      const looseTray = document.getElementById('looseTray');
       const looseLabel = document.getElementById('looseLabel');
       const looseGrid = document.getElementById('looseGrid');
+      const looseTouchHint = document.getElementById('looseTouchHint');
       const stagePrompt = document.getElementById('stagePrompt');
       const modeArea = document.getElementById('modeArea');
       const bottomControls = document.getElementById('bottomControls');
@@ -297,72 +628,410 @@
       });
       syncMute();
 
-      function say(text) {
+      function clearEarPlaying() {
+        document.querySelectorAll('.opt-ear-btn.ear-playing').forEach((el) => el.classList.remove('ear-playing'));
+      }
+
+      function say(text, opts) {
+        const o = opts || {};
+        if (!o.keepPrompt) {
+          currentPromptText = text;
+        }
+        clearEarPlaying();
+        if (o.earBtn) o.earBtn.classList.add('ear-playing');
         narratorText.textContent = text;
         narratorBar.classList.add('speaking');
+        document.body.classList.add('tts-speaking');
         return window.LabTTS.play({
           text,
           lang: 'zh',
-          onEnd: () => narratorBar.classList.remove('speaking'),
+          onEnd: () => {
+            narratorBar.classList.remove('speaking');
+            document.body.classList.remove('tts-speaking');
+            if (o.earBtn) o.earBtn.classList.remove('ear-playing');
+          },
         });
       }
 
-      function bumpRound() {
-        roundsDone += 1;
-        roundBadge.textContent = `第 ${Math.min(roundsDone + 1, 4)} / 4 关`;
-        if (roundsDone >= 4) {
-          setTimeout(() => restModal.classList.add('open'), 900);
+      function speakPrompt(text) {
+        speechEpoch += 1;
+        if (text) currentPromptText = text;
+        if (!currentPromptText) return Promise.resolve();
+        return say(currentPromptText);
+      }
+
+      async function praiseThenPrompt(praiseText, nextPromptText) {
+        speechEpoch += 1;
+        const myEpoch = speechEpoch;
+        currentPromptText = nextPromptText;
+        await say(praiseText, { keepPrompt: true });
+        if (myEpoch !== speechEpoch) return;
+        await new Promise((r) => setTimeout(r, 160));
+        if (myEpoch !== speechEpoch) return;
+        await say(nextPromptText);
+      }
+
+      function replayCurrentPrompt(e) {
+        if (e) e.stopPropagation();
+        gestureUnlocked = true;
+        window.LabSound.pop();
+        speakPrompt();
+      }
+      narratorBar.addEventListener('click', replayCurrentPrompt);
+      btnTopListen.addEventListener('click', replayCurrentPrompt);
+
+      // 首次触屏自动解锁音频：若点在空白区自动读出当前题目
+      document.addEventListener('pointerdown', (e) => {
+        if (gestureUnlocked) return;
+        gestureUnlocked = true;
+        if (!e.target.closest('button, a, input, select, .stage-clickable, #narratorBar')) {
+          if (currentPromptText && !window.LabTTS.isSpeaking()) {
+            speakPrompt();
+          }
+        }
+      }, { passive: true });
+
+      function makeCardListenBtnHtml() {
+        return `
+          <button class="speak-prompt-btn card-listen-trigger" type="button">
+            <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>🔊 听题目</span>
+          </button>
+        `;
+      }
+
+      function bindCardListenBtns(container) {
+        container.querySelectorAll('.card-listen-trigger').forEach((btn) => {
+          btn.addEventListener('click', replayCurrentPrompt);
+        });
+      }
+
+      function triggerShake(el) {
+        if (!el) return;
+        el.classList.remove('wrong-shake');
+        void el.offsetWidth;
+        el.classList.add('wrong-shake', 'tried-wrong');
+        setTimeout(() => el.classList.remove('wrong-shake'), 460);
+      }
+
+      function flashBox(el, cls) {
+        if (!el) return;
+        el.classList.remove('hint-flash-gold', 'hint-flash-warn');
+        void el.offsetWidth;
+        el.classList.add(cls || 'hint-flash-gold');
+        setTimeout(() => el.classList.remove('hint-flash-gold', 'hint-flash-warn'), 2300);
+      }
+
+      function flashCandies(selector) {
+        const list = document.querySelectorAll(selector);
+        list.forEach((c, idx) => {
+          c.classList.remove('hint-candy-flash');
+          setTimeout(() => {
+            c.classList.add('hint-candy-flash');
+            setTimeout(() => c.classList.remove('hint-candy-flash'), 1600);
+          }, idx * 85);
+        });
+      }
+
+      function updateRoundBadge() {
+        if (extraPractice) {
+          roundBadge.textContent = `加练第 ${roundsDone + 1} 关`;
+        } else {
+          roundBadge.textContent = `第 ${Math.min(roundsDone + 1, 4)} / 4 关`;
         }
       }
+
       document.getElementById('btnContinueRest').addEventListener('click', () => {
         restModal.classList.remove('open');
         roundsDone = 0;
-        roundBadge.textContent = '加练模式';
+        extraPractice = true;
+        updateRoundBadge();
+        speakPrompt(getActivePrompt());
       });
 
-      function needsBorrow() { return (A % 10) < B; }
+      function winAndAdvance(winSpeech, expectedMode, advanceFn) {
+        speechEpoch += 1;
+        const myEpoch = speechEpoch;
+        busyLock = true;
+        let handled = false;
 
+        const finishRound = () => {
+          if (handled) return;
+          handled = true;
+          busyLock = false;
+          if (mode !== expectedMode) return;
+          roundsDone += 1;
+          updateRoundBadge();
+          advanceFn();
+          if (!extraPractice && roundsDone === 4) {
+            restModal.classList.add('open');
+            say('太棒啦！云书已经连闯 4 关啦！让小眼睛看看远处休息一下，也可以点再玩一题继续闯关哦！', { keepPrompt: true });
+          } else {
+            speakPrompt(getActivePrompt());
+          }
+        };
+
+        const willPack = window.LabSound.win({ onClose: finishRound });
+        say(winSpeech, { keepPrompt: true }).then(() => {
+          if (!willPack && myEpoch === speechEpoch) {
+            setTimeout(() => {
+              if (myEpoch === speechEpoch) finishRound();
+            }, 650);
+          }
+        });
+      }
+
+      function needsBorrow() {
+        return (A % 10) < B;
+      }
+
+      // 生成确定性的 3 个数字选项（避免每次刷新或点错后选项乱跳）
+      function buildThreeChoices(target, altCandidates, seed) {
+        const list = [target];
+        for (const c of altCandidates) {
+          if (c >= 0 && c <= 19 && !list.includes(c)) list.push(c);
+          if (list.length === 3) break;
+        }
+        let d = 1;
+        while (list.length < 3) {
+          if (target + d <= 19 && !list.includes(target + d)) list.push(target + d);
+          if (list.length < 3 && target - d >= 0 && !list.includes(target - d)) list.push(target - d);
+          d += 1;
+        }
+        const shift = Math.abs(seed) % 3;
+        return list.slice(shift).concat(list.slice(0, shift));
+      }
+
+      function getPlayPrompt() {
+        const ones = A % 10;
+        const borrow = needsBorrow();
+        if (playStage === 0) {
+          return `我们来算 ${A} 减 ${B}。你看右边绿色的散糖有 ${ones} 颗，要拿走 ${B} 颗，够不够拿呀？不够拿就点左边的 10 颗糖果盒打开它，够拿就点右边的散糖托盘！`;
+        }
+        if (playStage === 1) {
+          return borrow
+            ? `第二步，从打开的 10 颗糖果盒里拿走 ${B} 颗，盒子里还剩几颗糖呢？点下面的数字选一选！`
+            : `第二步，直接从右边的 ${ones} 颗绿色散糖里拿走 ${B} 颗，散糖还剩几颗呢？点下面的数字选一选！`;
+        }
+        return borrow
+          ? `第三步，盒子里剩下的 ${10 - B} 颗，加上右边原来的 ${ones} 颗散糖，合起来一共是多少颗呢？点出最后答案吧！`
+          : `第三步，左边整盒的 10 颗糖，加上右边剩下的 ${ones - B} 颗散糖，合起来一共是多少颗呢？点出最后答案吧！`;
+      }
+
+      function getDemoPrompt() {
+        const ones = A % 10;
+        const borrow = needsBorrow();
+        if (step === 0) {
+          return `动画演示：我们要算 ${A} 减 ${B}。点下面的带配音演一遍，看糖果盒一步一步演给你看吧！`;
+        }
+        if (step === 1) {
+          return borrow
+            ? `第一步：先看散糖只有 ${ones} 颗，不够拿 ${B} 颗，所以我们打开 10 颗糖果盒！`
+            : `第一步：散糖有 ${ones} 颗，够拿 ${B} 颗，不用拆开 10 颗糖果盒！`;
+        }
+        if (step === 2) {
+          return borrow
+            ? `第二步：从 10 颗盒子里拿走 ${B} 颗，亲眼看看，盒子里还剩 ${10 - B} 颗。`
+            : `第二步：直接从散糖里拿走 ${B} 颗，散糖还剩 ${ones - B} 颗。`;
+        }
+        return borrow
+          ? `第三步：把盒里剩下的 ${10 - B} 颗，和原来散着的 ${ones} 颗合起来，一共是 ${A - B} 颗！看懂了可以点下面轮到我来玩一遍哦！`
+          : `第三步：整盒 10 颗加上剩下的 ${ones - B} 颗，一共是 ${A - B} 颗！看懂了可以点下面轮到我来玩一遍哦！`;
+      }
+
+      // 小老师抓错题库（配语音读题 + 每项独立小喇叭 + 直观图标）
+      const BUG_CASES = [
+        {
+          a: 13, b: 6,
+          robotTitle: '🤖 小机器人算 13 - 6 = 4',
+          robotSay: '“我打开 10 颗盒拿走 6 颗还剩 4 颗，所以 13 - 6 = 4！”',
+          prompt: '云书小老师，听听小机器人是怎么算 13 减 6 的：它打开 10 颗盒拿走 6 颗剩 4 颗，就说得数是 4。它错在哪里啦？点选项左边的小喇叭可以先听一听，再选出对的那一个！',
+          choices: [
+            {
+              icon: '🍬',
+              main: '漏加了原来的 3 颗散糖',
+              sub: '盒里剩 4 颗，还要加 3 颗散糖得 7',
+              earText: '第一个选项：漏加了原来的 3 颗散糖，4 加 3 应该等于 7。',
+              ok: true,
+            },
+            {
+              icon: '📦',
+              main: '不用打开 10 颗糖果盒',
+              sub: '直接从散糖里拿就够了',
+              earText: '第二个选项：不用打开 10 颗糖果盒。',
+              ok: false,
+              wrongSay: '再看看右边的散糖哦！散糖只有 3 颗，不够拿走 6 颗，所以打开 10 颗盒是对的。它真正漏掉的是右边那 3 颗绿色散糖，我们再选一次吧！',
+              flash: 'loose',
+            },
+          ],
+          winMsg: '小老师抓得太准啦！盒子里剩下的 4 颗，还要加上原来散着的 3 颗，一共是 7 颗！',
+        },
+        {
+          a: 15, b: 2,
+          robotTitle: '🤖 小机器人算 15 - 2 = 13',
+          robotSay: '“看到 2 想到 8，我先把 10 颗盒拆开算 10 - 2 = 8，再加 5 等于 13！”',
+          prompt: '云书小老师，听听小机器人是怎么算 15 减 2 的：它不看散糖够不够，直接把 10 颗整盒拆开来算。它哪里做得不好呀？点左边小喇叭听一听选项，再选出来吧！',
+          choices: [
+            {
+              icon: '🍬',
+              main: '散糖够拿，根本不用拆盒',
+              sub: '散糖有 5 颗够拿 2 颗，直接算 5 - 2 = 3',
+              earText: '第一个选项：散糖有 5 颗够拿 2 颗，根本不用拆开 10 颗盒。',
+              ok: true,
+            },
+            {
+              icon: '🔢',
+              main: '最后得数 13 算错了',
+              sub: '15 减 2 不等于 13',
+              earText: '第二个选项：最后的得数 13 算错了。',
+              ok: false,
+              wrongSay: '15 减 2 的得数确实是 13 哦！你看右边有 5 颗绿色散糖，拿走 2 颗本来就够拿啦，小机器人不该乱拆 10 颗整盒。我们再选一次吧！',
+              flash: 'loose',
+            },
+          ],
+          winMsg: '火眼金睛！散糖有 5 颗本来就够拿 2 颗，先看散糖够不够减，才不会乱拆整盒糖果！',
+        },
+        {
+          a: 14, b: 7,
+          robotTitle: '🤖 小机器人算 14 - 7 = 8',
+          robotSay: '“我打开 10 颗盒拿走 7 颗剩 3 颗，3 加上 4 等于 8！”',
+          prompt: '云书小老师，听听小机器人是怎么算 14 减 7 的：它从 10 颗盒里拿走 7 颗剩 3 颗，然后算 3 加 4 等于 8。它错在哪里啦？点左边小喇叭听一听，再选出来吧！',
+          choices: [
+            {
+              icon: '🔢',
+              main: '最后合起来加法算错了',
+              sub: '3 加 4 等于 7，不是 8',
+              earText: '第一个选项：最后合起来算错了，3 加 4 等于 7，不是 8。',
+              ok: true,
+            },
+            {
+              icon: '📦',
+              main: '10 减 7 算错了',
+              sub: '盒子里不是剩 3 颗',
+              earText: '第二个选项：10 减 7 算错了，盒子里不是剩 3 颗。',
+              ok: false,
+              wrongSay: '数一数左边打开的糖果盒，10 颗拿走 7 颗确实还剩 3 颗哦！再数一数盒里剩的 3 颗加上右边 4 颗散糖一共是几颗？我们再选一次吧！',
+              flash: 'both',
+            },
+          ],
+          winMsg: '太棒啦！破十的步骤没问题，但是 3 加 4 等于 7，小老师帮机器人把加法改对啦！',
+        },
+        {
+          a: 12, b: 5,
+          robotTitle: '🤖 小机器人算 12 - 5 = 13',
+          robotSay: '“散糖 2 颗不够减 5，我就反过来用 5 减 2 等于 3，再加 10 等于 13！”',
+          prompt: '云书小老师，听听小机器人是怎么算 12 减 5 的：散糖只有 2 颗不够拿 5 颗，它居然反过来用 5 减 2 等于 3，说还剩 13 颗！它错在哪里啦？点小喇叭听一听选项吧！',
+          choices: [
+            {
+              icon: '📦',
+              main: '散糖不够不能倒着减',
+              sub: '应该打开 10 颗盒算 10 - 5 + 2 = 7',
+              earText: '第一个选项：散糖不够拿不能倒着减，应该打开 10 颗盒拿走 5 颗。',
+              ok: true,
+            },
+            {
+              icon: '🍬',
+              main: '散糖 2 颗够拿 5 颗',
+              sub: '不用打开 10 颗盒',
+              earText: '第二个选项：散糖 2 颗够拿 5 颗，不用拆盒。',
+              ok: false,
+              wrongSay: '你看右边散糖只有 2 颗，怎么够拿走 5 颗呢？12 颗糖拿走 5 颗不可能越拿越多变成 13 颗呀！散糖不够拿应该拆开 10 颗盒，我们再选一次吧！',
+              flash: 'ten',
+            },
+          ],
+          winMsg: '抓得太准啦！12 颗糖拿走 5 颗不会越拿越多，散糖不够减绝不能倒着减，要拆开 10 颗盒算 10 减 5 加 2 等于 7！',
+        },
+      ];
+
+      function getActivePrompt() {
+        if (mode === 'play') return getPlayPrompt();
+        if (mode === 'demo') return getDemoPrompt();
+        if (mode === 'bug') return BUG_CASES[bugIdx].prompt;
+        return '这里是自定义出题区，选好数字后，可以点动手闯关自己做，也可以点动画推演看演示哦！';
+      }
+
+      // 渲染左侧糖果盒舞台
       function renderCandies() {
         const ones = A % 10;
         const borrow = needsBorrow();
         const boxOpened = borrow && step >= 1;
+        const canTouchStage = (mode === 'play' && playStage === 0);
+
         tenBox.classList.toggle('opened', boxOpened);
+        tenBox.classList.toggle('stage-clickable', canTouchStage);
+        looseTray.classList.toggle('stage-clickable', canTouchStage);
+        tenTouchHint.style.display = canTouchStage ? 'block' : 'none';
+        looseTouchHint.style.display = canTouchStage ? 'block' : 'none';
+
         tenBoxLabel.textContent = boxOpened
           ? (step >= 2 ? `📦 10 颗盒已打开（拿走 ${B} 颗，剩 ${10 - B} 颗）` : '📦 10 颗糖果盒（已打开）')
           : '📦 10 颗糖果盒（整盒不动）';
-        looseLabel.textContent = !borrow && step >= 2
-          ? `🍬 散糖：${ones} 拿走 ${B} 剩 ${ones - B} 颗`
+        looseLabel.textContent = (!borrow && step >= 2)
+          ? `🍬 散糖：${ones} 颗拿走 ${B} 颗，剩 ${ones - B} 颗`
           : `🍬 散糖：${ones} 颗`;
+
+        const inPlayStep2Preview = (mode === 'play' && playStage === 1);
 
         let tenHtml = '';
         for (let i = 0; i < 10; i++) {
           const taken = borrow && step >= 2 && i < B;
-          const hl = borrow && step >= 3 && i >= B;
-          tenHtml += `<div class="candy ${taken ? 'taken' : ''} ${hl ? 'highlight-merge' : ''}"></div>`;
+          const previewTake = borrow && inPlayStep2Preview && i < B;
+          const remain = !taken && !previewTake;
+          const hl = step >= 3 && (!borrow || i >= B);
+          tenHtml += `<div class="candy ${taken ? 'taken' : ''} ${previewTake ? 'preview-take' : ''} ${remain ? 'ten-remain' : ''} ${hl ? 'highlight-merge' : ''}"></div>`;
         }
         tenGrid.innerHTML = tenHtml;
 
         let looseHtml = '';
         for (let i = 0; i < ones; i++) {
           const taken = !borrow && step >= 2 && i < B;
+          const previewTake = !borrow && inPlayStep2Preview && i < B;
+          const remain = !taken && !previewTake;
           const hl = step >= 3 && !taken;
-          looseHtml += `<div class="candy loose-c ${taken ? 'taken' : ''} ${hl ? 'highlight-merge' : ''}"></div>`;
+          looseHtml += `<div class="candy loose-c ${taken ? 'taken' : ''} ${previewTake ? 'preview-take' : ''} ${remain ? 'loose-remain' : ''} ${hl ? 'highlight-merge' : ''}"></div>`;
         }
         looseGrid.innerHTML = looseHtml;
 
-        if (step === 0) stagePrompt.textContent = `一共有 ${A} 颗糖（10 颗整盒 + ${ones} 颗散糖），要拿走 ${B} 颗。`;
-        else if (step === 1) stagePrompt.textContent = borrow ? `散糖只有 ${ones} 颗，不够拿 ${B} 颗！打开 10 颗糖盒！` : `散糖有 ${ones} 颗，够拿 ${B} 颗！整盒 10 颗不用拆！`;
-        else if (step === 2) stagePrompt.textContent = borrow ? `从 10 颗盒里拿走 ${B} 颗，盒里还剩 ${10 - B} 颗！` : `直接从散糖里拿走 ${B} 颗，散糖还剩 ${ones - B} 颗！`;
-        else stagePrompt.textContent = borrow ? `盒里剩的 ${10 - B} 颗 + 原来散着的 ${ones} 颗 = ${A - B} 颗！` : `整盒 10 颗 + 剩下的 ${ones - B} 颗 = ${A - B} 颗！`;
+        if (step === 0) {
+          stagePrompt.textContent = `一共有 ${A} 颗糖（左边整盒 10 颗 + 右边散糖 ${ones} 颗），要拿走 ${B} 颗。`;
+        } else if (step === 1) {
+          stagePrompt.textContent = borrow
+            ? `散糖只有 ${ones} 颗，不够拿 ${B} 颗！打开 10 颗糖果盒准备拿走 ${B} 颗！`
+            : `散糖有 ${ones} 颗，够拿 ${B} 颗！整盒 10 颗不用拆，直接从散糖拿走 ${B} 颗！`;
+        } else if (step === 2) {
+          stagePrompt.textContent = borrow
+            ? `从 10 颗盒里拿走 ${B} 颗，盒里还剩 ${10 - B} 颗，右边还有 ${ones} 颗散糖！`
+            : `从散糖里拿走 ${B} 颗，散糖还剩 ${ones - B} 颗，左边还有整盒 10 颗！`;
+        } else {
+          stagePrompt.textContent = borrow
+            ? `盒里剩的 ${10 - B} 颗 + 原来散着的 ${ones} 颗 = ${A - B} 颗！`
+            : `整盒 10 颗 + 剩下的 ${ones - B} 颗 = ${A - B} 颗！`;
+        }
       }
 
-      function renderTreeHtml() {
+      // 舞台实物直接点击（与右侧第 1 步按钮完全等价）
+      tenBox.addEventListener('click', () => {
+        if (mode === 'play' && playStage === 0) {
+          handleStep1Decision(true, document.getElementById('btnNeedOpen'));
+        }
+      });
+      looseTray.addEventListener('click', () => {
+        if (mode === 'play' && playStage === 0) {
+          handleStep1Decision(false, document.getElementById('btnNoOpen'));
+        }
+      });
+
+      function renderTreeHtml(withListenBtn) {
         const ones = A % 10;
         const ans = A - B;
         const borrow = needsBorrow();
         const showAns = step >= 3 ? ans : '?';
         return `
           <div class="tree-card">
+            <div class="card-top-row">
+              <span class="badge badge-math">🎬 破十法同步推演</span>
+              ${withListenBtn ? makeCardListenBtnHtml() : ''}
+            </div>
             <div class="eq-big">${A} - ${B} = <span style="color:var(--math);">${showAns}</span></div>
             ${borrow ? `
             <svg class="tree-svg" viewBox="0 0 280 112" aria-label="破十分解树">
@@ -380,86 +1049,163 @@
               <text x="140" y="106" text-anchor="middle" font-size="15" font-weight="900" fill="#3B7A57" opacity="${step >= 3 ? 1 : 0.15}">最后合起来：${10 - B} + ${ones} = ${ans}</text>
             </svg>` : `
             <div style="margin-top:12px;padding:12px;border-radius:12px;background:var(--hanzi-soft);color:var(--hanzi);font-weight:800;font-size:15px;">
-              不退位！散糖 ${ones} ≥ ${B}，直接算 ${ones} - ${B} = ${ones - B}，再加整盒 10 = ${ans}！
+              不退位！散糖 ${ones} 颗够拿 ${B} 颗，直接算 ${ones} - ${B} = ${ones - B}，再加整盒 10 = ${ans}！
             </div>`}
             <div class="step-pills">
-              <div class="step-item ${step === 1 ? 'active' : ''}">① 先看个位：${ones} ${borrow ? '<' : '≥'} ${B}，${borrow ? '不够减 → 打开 10 颗盒' : '够减 → 不用拆盒！'}</div>
+              <div class="step-item ${step === 1 ? 'active' : ''}">① 看散糖够不够：${ones} ${borrow ? '<' : '≥'} ${B} → ${borrow ? '打开 10 颗盒' : '不用拆盒！'}</div>
               <div class="step-item ${step === 2 ? 'active' : ''}">② 拿走 ${B} 颗：${borrow ? `10 - ${B} = ${10 - B}` : `${ones} - ${B} = ${ones - B}`}</div>
-              <div class="step-item ${step === 3 ? 'active' : ''}">③ 合起来：${borrow ? `${10 - B} + ${ones} = ${ans}` : `10 + ${ones - B} = ${ans}`}</div>
+              <div class="step-item ${step === 3 ? 'active' : ''}">③ 合起来算得数：${borrow ? `${10 - B} + ${ones} = ${ans}` : `10 + ${ones - B} = ${ans}`}</div>
             </div>
+            ${step >= 3 ? `<button id="btnDemoToPlay" class="btn btn-primary cta-glow-btn" type="button">✋ 看懂啦！轮到我来玩一遍</button>` : ''}
           </div>
         `;
       }
 
-      // 动画演示模式
+      // ========== 模式 1：动画演示 ==========
       function renderDemoMode() {
         renderCandies();
-        modeArea.innerHTML = renderTreeHtml();
+        modeArea.innerHTML = renderTreeHtml(true);
+        bindCardListenBtns(modeArea);
+
+        const jumpBtn = document.getElementById('btnDemoToPlay');
+        if (jumpBtn) {
+          jumpBtn.addEventListener('click', () => {
+            autoPlaying = false;
+            PLAY_POOL[playIdx] = { a: A, b: B };
+            mode = 'play';
+            step = 0;
+            playStage = 0;
+            busyLock = false;
+            syncModeTabs();
+            window.LabSound.pop();
+            renderAll();
+            speakPrompt(getPlayPrompt());
+          });
+        }
+
         bottomControls.innerHTML = `
           <button id="btnAutoPlay" class="btn btn-primary" type="button">▶ 带配音演一遍</button>
-          <button id="btnNextStep" class="btn btn-soft" type="button">下一步 (${step}/3)</button>
-          <button id="btnReplay" class="btn btn-soft" type="button">↺ 重来</button>
+          <button id="btnNextStep" class="btn btn-soft" type="button">${step < 3 ? `下一步 (${step}/3)` : '↺ 重新演示'}</button>
+          <button id="btnGoHandsOn" class="btn btn-hanzi" type="button">✋ 我自己做这题</button>
         `;
         document.getElementById('btnAutoPlay').addEventListener('click', runAutoPlay);
         document.getElementById('btnNextStep').addEventListener('click', () => {
           autoPlaying = false;
-          if (step < 3) { step += 1; window.LabSound.pop(); speakCurrentStep(); renderAll(); }
-          else { step = 0; renderAll(); }
+          if (step < 3) {
+            step += 1;
+            window.LabSound.pop();
+            if (step === 3) window.LabSound.win({ showCard: false });
+            renderAll();
+            speakPrompt(getDemoPrompt());
+          } else {
+            step = 0;
+            window.LabSound.pop();
+            renderAll();
+            speakPrompt(getDemoPrompt());
+          }
         });
-        document.getElementById('btnReplay').addEventListener('click', () => {
-          autoPlaying = false; step = 0; window.LabTTS.stop(); renderAll();
+        document.getElementById('btnGoHandsOn').addEventListener('click', () => {
+          autoPlaying = false;
+          PLAY_POOL[playIdx] = { a: A, b: B };
+          mode = 'play';
+          step = 0;
+          playStage = 0;
+          busyLock = false;
+          syncModeTabs();
+          window.LabSound.pop();
+          renderAll();
+          speakPrompt(getPlayPrompt());
         });
-      }
-
-      function speakCurrentStep() {
-        const ones = A % 10;
-        const borrow = needsBorrow();
-        if (step === 1) {
-          return say(borrow
-            ? `先看散糖只有 ${ones} 颗，不够拿 ${B} 颗，所以我们打开 10 颗糖果盒！`
-            : `哇！散糖有 ${ones} 颗，够拿 ${B} 颗！不用拆 10 颗盒，真省事！`);
-        }
-        if (step === 2) {
-          return say(borrow
-            ? `从 10 颗盒子里拿走 ${B} 颗，亲眼看看，盒子里还剩 ${10 - B} 颗。`
-            : `直接从散糖里拿走 ${B} 颗，散糖还剩 ${ones - B} 颗。`);
-        }
-        if (step === 3) {
-          window.LabSound.win({ showCard: false });
-          return say(borrow
-            ? `把盒里剩下的 ${10 - B} 颗，和原来散着的 ${ones} 颗合起来，一共是 ${A - B} 颗！`
-            : `整盒 10 颗加上剩下的 ${ones - B} 颗，一共是 ${A - B} 颗！`);
-        }
-        return Promise.resolve();
       }
 
       async function runAutoPlay() {
+        speechEpoch += 1;
+        const myEpoch = speechEpoch;
         autoPlaying = true;
         step = 0;
         renderAll();
-        await say(`我们来看看 ${A} 减 ${B} 怎么算。`);
+        await say(`我们来看看 ${A} 减 ${B} 怎么算。`, { keepPrompt: true });
         for (let s = 1; s <= 3; s++) {
-          if (!autoPlaying || mode !== 'demo') return;
+          if (!autoPlaying || mode !== 'demo' || myEpoch !== speechEpoch) return;
           step = s;
           window.LabSound.pop();
+          if (s === 3) window.LabSound.win({ showCard: false });
           renderAll();
-          await speakCurrentStep();
-          await new Promise((r) => setTimeout(r, 420));
+          const line = getDemoPrompt();
+          currentPromptText = line;
+          await say(line);
+          if (!autoPlaying || mode !== 'demo' || myEpoch !== speechEpoch) return;
+          await new Promise((r) => setTimeout(r, 380));
         }
         autoPlaying = false;
       }
 
-      // 我来演一遍模式（先判要不要拆盒，防机械口诀！）
-      const PLAY_POOL = [
-        { a: 13, b: 6 },
-        { a: 13, b: 2 },
-        { a: 14, b: 7 },
-        { a: 15, b: 3 },
-        { a: 16, b: 8 },
-        { a: 12, b: 6 },
-      ];
-      let playIdx = 0;
-      let playStage = 0; // 0: 判断要不要拆盒, 1: 选拿走后剩几颗, 2: 选最终答案
+      // ========== 模式 2：动手闯关（3 步连贯 + 舞台实物直接点 + 做错抖动讲算理） ==========
+      function renderStepTrackHtml() {
+        const s0 = playStage === 0 ? 'active' : 'done';
+        const s1 = playStage === 1 ? 'active' : (playStage > 1 ? 'done' : '');
+        const s2 = playStage >= 2 ? (playStage === 3 ? 'done' : 'active') : '';
+        return `
+          <div class="step-track-3" aria-label="闯关三步进度">
+            <div class="step-node ${s0}">① 看散糖够不够</div>
+            <div class="step-node ${s1}">② 拿走糖果</div>
+            <div class="step-node ${s2}">③ 合起来算得数</div>
+          </div>
+        `;
+      }
+
+      function handleStep1Decision(wantOpenBox, clickedBtn) {
+        if (busyLock || mode !== 'play' || playStage !== 0) return;
+        const ones = A % 10;
+        const borrow = needsBorrow();
+
+        if (wantOpenBox) {
+          if (borrow) {
+            step = 1;
+            playStage = 1;
+            window.LabSound.chime();
+            renderAll();
+            praiseThenPrompt(
+              `判断对啦！散糖只有 ${ones} 颗不够拿 ${B} 颗，我们把 10 颗糖果盒打开！`,
+              getPlayPrompt()
+            );
+          } else {
+            window.LabSound.bounce();
+            triggerShake(clickedBtn);
+            flashBox(looseTray, 'hint-flash-gold');
+            flashCandies('#looseGrid .candy');
+            speechEpoch += 1;
+            say(`先别急着拆盒子哦！你看右边散糖有 ${ones} 颗，要拿走 ${B} 颗已经够拿啦！散糖够拿就不用拆整盒 10 颗，我们再选一次吧！`, { keepPrompt: true });
+          }
+        } else {
+          if (!borrow) {
+            step = 1;
+            playStage = 1;
+            window.LabSound.chime();
+            renderAll();
+            praiseThenPrompt(
+              `火眼金睛！散糖有 ${ones} 颗，够拿走 ${B} 颗，整盒 10 颗不用拆！`,
+              getPlayPrompt()
+            );
+          } else {
+            window.LabSound.bounce();
+            triggerShake(clickedBtn);
+            flashBox(looseTray, 'hint-flash-warn');
+            flashBox(tenBox, 'hint-flash-gold');
+            speechEpoch += 1;
+            say(`哎呀，这样不够拿哦！你看右边绿色的散糖只有 ${ones} 颗，要拿走 ${B} 颗根本不够呀。散糖不够拿的时候，就要先点左边的 10 颗糖果盒把它打开！我们再选一次吧！`, { keepPrompt: true });
+          }
+        }
+      }
+
+      function advanceNextPlayRound() {
+        playIdx = (playIdx + 1) % PLAY_POOL.length;
+        A = PLAY_POOL[playIdx].a;
+        B = PLAY_POOL[playIdx].b;
+        step = 0;
+        playStage = 0;
+        renderAll();
+      }
 
       function renderPlayMode() {
         renderCandies();
@@ -470,186 +1216,308 @@
         if (playStage === 0) {
           modeArea.innerHTML = `
             <div class="tree-card">
-              <span class="badge badge-math">第 1 步 · 先当小裁判</span>
-              <div class="eq-big" style="margin-top:8px;">${A} - ${B} = ?</div>
-              <p style="font-size:15px;font-weight:800;margin:10px 0 0;">散糖有 ${ones} 颗，要拿走 ${B} 颗。<br/>要不要打开 10 颗糖果盒？</p>
-              <div class="choice-row">
-                <button class="btn btn-primary" id="btnNeedOpen" type="button">📦 要打开 10 颗盒</button>
-                <button class="btn btn-hanzi" id="btnNoOpen" type="button">✋ 不用拆，直接拿</button>
+              <div class="card-top-row">
+                <span class="badge badge-math">第 1 步 · 先看散糖够不够拿</span>
+                ${makeCardListenBtnHtml()}
               </div>
-            </div>`;
-          document.getElementById('btnNeedOpen').addEventListener('click', () => {
-            if (borrow) {
-              step = 1; playStage = 1; window.LabSound.chime();
-              say(`判断对了！${ones} 颗不够拿 ${B} 颗，打开 10 颗盒！`);
-              renderAll();
-            } else {
-              window.LabSound.bounce();
-              say(`再看看散糖哦！散糖有 ${ones} 颗，拿走 ${B} 颗够不够呢？不用拆盒哦！`);
-            }
+              ${renderStepTrackHtml()}
+              <div class="eq-big">${A} - ${B} = ?</div>
+              <p style="font-size:15px;font-weight:800;margin:8px 0 4px;color:var(--ink);">
+                右边散糖有 <b style="color:var(--hanzi);">${ones}</b> 颗，要拿走 <b style="color:var(--math);">${B}</b> 颗。<br/>点左边糖果盒，或者点下面按钮选一选！
+              </p>
+              <div class="listen-choice-list">
+                <div class="listen-choice-wrap">
+                  <button class="opt-ear-btn" data-say="打开 10 颗糖果盒" type="button" aria-label="听选项一">🔊<span>听</span></button>
+                  <button class="btn btn-primary listen-choice-btn" id="btnNeedOpen" type="button">
+                    <span class="choice-emoji">📦</span>
+                    <span class="choice-texts">
+                      <span class="choice-main">打开 10 颗糖果盒</span>
+                      <span class="choice-sub">散糖不够拿，拆整盒</span>
+                    </span>
+                  </button>
+                </div>
+                <div class="listen-choice-wrap">
+                  <button class="opt-ear-btn" data-say="不用拆盒，直接拿散糖" type="button" aria-label="听选项二">🔊<span>听</span></button>
+                  <button class="btn btn-hanzi listen-choice-btn" id="btnNoOpen" type="button">
+                    <span class="choice-emoji">🍬</span>
+                    <span class="choice-texts">
+                      <span class="choice-main">不用拆盒，直接拿散糖</span>
+                      <span class="choice-sub">散糖够拿，整盒不动</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+          bindCardListenBtns(modeArea);
+          modeArea.querySelectorAll('.opt-ear-btn').forEach((ear) => {
+            ear.addEventListener('click', (e) => {
+              e.stopPropagation();
+              speechEpoch += 1;
+              window.LabSound.pop();
+              say(ear.dataset.say, { keepPrompt: true, earBtn: ear });
+            });
           });
-          document.getElementById('btnNoOpen').addEventListener('click', () => {
-            if (!borrow) {
-              step = 2; playStage = 2; window.LabSound.chime();
-              say(`火眼金睛！散糖 ${ones} 颗够拿 ${B} 颗，不用拆盒！现在还剩几颗？`);
-              renderAll();
-            } else {
-              window.LabSound.bounce();
-              say(`哎呀，散糖只有 ${ones} 颗，不够拿走 ${B} 颗，必须打开 10 颗盒！`);
-            }
+          document.getElementById('btnNeedOpen').addEventListener('click', (e) => {
+            handleStep1Decision(true, e.currentTarget);
+          });
+          document.getElementById('btnNoOpen').addEventListener('click', (e) => {
+            handleStep1Decision(false, e.currentTarget);
           });
         } else if (playStage === 1) {
-          const target = 10 - B;
-          const opts = [target, target + 1, Math.max(1, target - 1), B].filter((v, i, arr) => arr.indexOf(v) === i).slice(0, 3).sort(() => Math.random() - 0.5);
+          const target = borrow ? (10 - B) : (ones - B);
+          const opts = buildThreeChoices(target, [target + 1, Math.max(0, target - 1), B], A + B + 1);
           modeArea.innerHTML = `
             <div class="tree-card">
-              <span class="badge badge-math">第 2 步 · 盒里拿走 ${B} 颗</span>
-              <div class="eq-big" style="margin-top:8px;">10 - ${B} = ?</div>
-              <p style="font-size:14.5px;font-weight:700;color:var(--ink-2);">打开 10 颗盒拿走 ${B} 颗，盒里还剩几颗？</p>
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;">
-                ${opts.map((v) => `<button class="btn btn-soft opt-s1" data-v="${v}" type="button" style="font-size:22px;">${v}</button>`).join('')}
+              <div class="card-top-row">
+                <span class="badge badge-math">第 2 步 · 拿走 ${B} 颗剩几颗</span>
+                ${makeCardListenBtnHtml()}
               </div>
-            </div>`;
+              ${renderStepTrackHtml()}
+              <div class="eq-big">${borrow ? `10 - ${B}` : `${ones} - ${B}`} = ?</div>
+              <p style="font-size:14.5px;font-weight:800;color:var(--ink-2);margin:8px 0 0;">
+                ${borrow ? `从打开的 10 颗盒里拿走 ${B} 颗，盒里还剩几颗？` : `从 ${ones} 颗绿色散糖里拿走 ${B} 颗，散糖还剩几颗？`}
+              </p>
+              <div class="num-opt-grid">
+                ${opts.map((v) => `<button class="btn btn-soft num-opt-btn opt-s1" data-v="${v}" type="button">${v}</button>`).join('')}
+              </div>
+            </div>
+          `;
+          bindCardListenBtns(modeArea);
           modeArea.querySelectorAll('.opt-s1').forEach((btn) => {
             btn.addEventListener('click', () => {
+              if (busyLock) return;
               if (Number(btn.dataset.v) === target) {
-                step = 2; playStage = 2; window.LabSound.chime();
-                say(`对了！10 拿走 ${B} 剩 ${target} 颗！别忘了还有 ${ones} 颗散糖，合起来一共几颗？`);
+                step = 2;
+                playStage = 2;
+                window.LabSound.chime();
                 renderAll();
+                praiseThenPrompt(
+                  borrow
+                    ? `算对啦！10 减 ${B} 等于 ${target}，盒子里还剩 ${target} 颗！`
+                    : `太棒啦！${ones} 颗散糖拿走 ${B} 颗，还剩 ${target} 颗！`,
+                  getPlayPrompt()
+                );
               } else {
                 window.LabSound.bounce();
-                say(`想想 ${B} 的凑十好朋友是谁呢？10 拿走 ${B} 还剩几？`);
+                triggerShake(btn);
+                speechEpoch += 1;
+                if (borrow) {
+                  flashBox(tenBox, 'hint-flash-gold');
+                  flashCandies('#tenGrid .candy.ten-remain');
+                  say(`差一点点哦！你看左边打开的糖果盒，10 颗拿走了 ${B} 颗，数一数闪亮的橙色糖果还剩几颗？想想 ${B} 和几凑成 10，我们再选一次吧！`, { keepPrompt: true });
+                } else {
+                  flashBox(looseTray, 'hint-flash-gold');
+                  flashCandies('#looseGrid .candy.loose-remain');
+                  say(`再看一看右边的散糖托盘哦！${ones} 颗散糖拿走 ${B} 颗，数一数闪亮的绿色散糖还剩几颗？我们再选一次吧！`, { keepPrompt: true });
+                }
               }
             });
           });
         } else {
-          const opts = [ans, ans - 1, ans + 1, borrow ? (10 - B) : (ones - B)]
-            .filter((v, i, arr) => v > 0 && arr.indexOf(v) === i)
-            .slice(0, 3)
-            .sort(() => Math.random() - 0.5);
+          const partA = borrow ? (10 - B) : 10;
+          const partB = borrow ? ones : (ones - B);
+          const opts = buildThreeChoices(ans, [ans - 1, ans + 1, borrow ? (10 - B) : (ones - B)], A * 2 + B);
           modeArea.innerHTML = `
             <div class="tree-card">
-              <span class="badge badge-hanzi">第 3 步 · 算出最后总数</span>
-              <div class="eq-big" style="margin-top:8px;">${borrow ? `${10 - B} + ${ones}` : `10 + ${ones - B}`} = ?</div>
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;">
-                ${opts.map((v) => `<button class="btn btn-soft opt-s2" data-v="${v}" type="button" style="font-size:22px;">${v}</button>`).join('')}
+              <div class="card-top-row">
+                <span class="badge badge-hanzi">第 3 步 · 两部分合起来</span>
+                ${makeCardListenBtnHtml()}
               </div>
-            </div>`;
+              ${renderStepTrackHtml()}
+              <div class="eq-big">${partA} + ${partB} = <span style="color:var(--math);">${playStage === 3 ? ans : '?'}</span></div>
+              <p style="font-size:14.5px;font-weight:800;color:var(--ink-2);margin:8px 0 0;">
+                ${borrow
+                  ? `盒里剩下的 ${10 - B} 颗 + 原来的 ${ones} 颗散糖，一共几颗？`
+                  : `整盒 10 颗 + 剩下的 ${ones - B} 颗散糖，一共几颗？`}
+              </p>
+              <div class="num-opt-grid">
+                ${opts.map((v) => `<button class="btn ${playStage === 3 && v === ans ? 'btn-hanzi' : 'btn-soft'} num-opt-btn opt-s2" data-v="${v}" type="button">${v}</button>`).join('')}
+              </div>
+            </div>
+          `;
+          bindCardListenBtns(modeArea);
           modeArea.querySelectorAll('.opt-s2').forEach((btn) => {
             btn.addEventListener('click', () => {
+              if (busyLock || playStage === 3) return;
               if (Number(btn.dataset.v) === ans) {
-                step = 3; window.LabSound.win();
-                say(`完全正确！${A} 减 ${B} 等于 ${ans}！云书真棒！`);
-                bumpRound();
+                step = 3;
+                playStage = 3;
                 renderAll();
-                setTimeout(() => {
-                  if (mode === 'play') {
-                    playIdx = (playIdx + 1) % PLAY_POOL.length;
-                    A = PLAY_POOL[playIdx].a; B = PLAY_POOL[playIdx].b;
-                    step = 0; playStage = 0;
-                    renderAll();
-                  }
-                }, 1700);
+                winAndAdvance(`完全正确！${A} 减 ${B} 等于 ${ans}！云书真棒！`, 'play', advanceNextPlayRound);
               } else {
                 window.LabSound.bounce();
-                say(`差一点点，数一数剩下的糖果合起来是多少颗？`);
+                triggerShake(btn);
+                speechEpoch += 1;
+                flashBox(tenBox, 'hint-flash-gold');
+                flashBox(looseTray, 'hint-flash-gold');
+                flashCandies('#tenGrid .candy.ten-remain, #looseGrid .candy.loose-remain');
+                if (borrow) {
+                  say(`别着急，我们把两部分合起来数一数！左边盒子里剩 ${10 - B} 颗，右边托盘里还有 ${ones} 颗散糖，${10 - B} 加 ${ones} 等于几呢？我们再选一次吧！`, { keepPrompt: true });
+                } else {
+                  say(`看一看左边还有整整一盒 10 颗糖，右边还剩 ${ones - B} 颗散糖，10 加 ${ones - B} 等于十几呢？我们再选一次吧！`, { keepPrompt: true });
+                }
               }
             });
           });
         }
-        bottomControls.innerHTML = `<button id="btnNextQ" class="btn btn-soft" type="button">换一题 →</button>`;
+
+        bottomControls.innerHTML = `
+          <button id="btnWatchThisDemo" class="btn btn-soft" type="button">🎬 先看这题演示</button>
+          <button id="btnNextQ" class="btn btn-soft" type="button">换一题 →</button>
+        `;
+        document.getElementById('btnWatchThisDemo').addEventListener('click', () => {
+          busyLock = false;
+          mode = 'demo';
+          step = 0;
+          syncModeTabs();
+          runAutoPlay();
+        });
         document.getElementById('btnNextQ').addEventListener('click', () => {
-          playIdx = (playIdx + 1) % PLAY_POOL.length;
-          A = PLAY_POOL[playIdx].a; B = PLAY_POOL[playIdx].b;
-          step = 0; playStage = 0; window.LabSound.pop(); renderAll();
+          busyLock = false;
+          advanceNextPlayRound();
+          window.LabSound.pop();
+          speakPrompt(getPlayPrompt());
         });
       }
 
-      // 小老师抓错模式
-      const BUG_CASES = [
-        {
-          a: 13, b: 6,
-          robotSay: '🤖 小机器人算 13 - 6：我打开 10 颗盒拿走 6 颗剩 4 颗，所以 13 - 6 = 4！',
-          choices: [
-            { text: '漏加了原来的 3 颗散糖！（应是 4+3=7）', ok: true },
-            { text: '不用打开 10 颗盒', ok: false },
-          ],
-          winMsg: '小老师抓得太准了！盒里剩 4 颗，还要加上原来散着的 3 颗，一共是 7 颗！',
-        },
-        {
-          a: 15, b: 2,
-          robotSay: '🤖 小机器人算 15 - 2：看到 2 想到 8，我打开 10 颗盒算 10-2=8，再加 5 等于 13！',
-          choices: [
-            { text: '散糖有 5 颗够拿 2 颗，根本不用拆盒！（直接 5-2=3，得 13）', ok: true },
-            { text: '最后得数算错了', ok: false },
-          ],
-          winMsg: '火眼金睛！虽然得数也是 13，但散糖 5 颗本来就够拿 2 颗，先看个位才不会盲目拆盒！',
-        },
-        {
-          a: 14, b: 7,
-          robotSay: '🤖 小机器人算 14 - 7：10 拿走 7 剩 3，3 加上 4 等于 8！',
-          choices: [
-            { text: '3 加 4 等于 7，不是 8！', ok: true },
-            { text: '10 减 7 算错了', ok: false },
-          ],
-          winMsg: '太棒了！破十步骤没错，但 3 + 4 = 7，小老师帮机器人改对了！',
-        },
-      ];
-      let bugIdx = 0;
-
+      // ========== 模式 3：小老师抓错（语音读题 + 每项独立小喇叭 + 舞台联动） ==========
       function renderBugMode() {
         const cur = BUG_CASES[bugIdx];
-        A = cur.a; B = cur.b; step = 2;
+        A = cur.a;
+        B = cur.b;
+        step = bugSolved ? 3 : 2;
         renderCandies();
+
         modeArea.innerHTML = `
           <div class="tree-card" style="text-align:left;">
-            <span class="badge badge-math">🕵️ 小老师抓错（第 ${bugIdx + 1} / ${BUG_CASES.length} 题）</span>
-            <div class="bug-card">${cur.robotSay}</div>
-            <div style="font-size:14px;font-weight:800;margin-top:12px;">云书小老师，机器人哪里做错了？</div>
-            <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
-              ${cur.choices.map((c, idx) => `<button class="btn btn-soft bug-opt" data-ok="${c.ok ? 1 : 0}" type="button" style="text-align:left;justify-content:flex-start;padding:12px 14px;height:auto;">${c.text}</button>`).join('')}
+            <div class="card-top-row">
+              <span class="badge badge-math">🕵️ 小老师抓错（第 ${bugIdx + 1} / ${BUG_CASES.length} 题）</span>
+              ${makeCardListenBtnHtml()}
             </div>
-          </div>`;
+            <div class="bug-card">
+              <div style="color:var(--math);font-size:16px;font-weight:900;margin-bottom:4px;">${cur.robotTitle}</div>
+              <div>${cur.robotSay}</div>
+            </div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--ink-2);margin-top:10px;">
+              👈 点选项左边的「🔊 听」可以先听内容，再点右边选出答案：
+            </div>
+            <div class="listen-choice-list">
+              ${cur.choices.map((c, idx) => `
+                <div class="listen-choice-wrap">
+                  <button class="opt-ear-btn bug-ear" data-idx="${idx}" type="button" aria-label="听第 ${idx + 1} 个选项">🔊<span>听</span></button>
+                  <button class="btn ${bugSolved && c.ok ? 'btn-hanzi' : 'btn-soft'} listen-choice-btn bug-opt" data-idx="${idx}" type="button">
+                    <span class="choice-emoji">${c.icon}</span>
+                    <span class="choice-texts">
+                      <span class="choice-main">${c.main}</span>
+                      <span class="choice-sub">${c.sub}</span>
+                    </span>
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        bindCardListenBtns(modeArea);
+
+        modeArea.querySelectorAll('.bug-ear').forEach((ear) => {
+          ear.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const c = cur.choices[Number(ear.dataset.idx)];
+            speechEpoch += 1;
+            window.LabSound.pop();
+            say(c.earText, { keepPrompt: true, earBtn: ear });
+          });
+        });
+
         modeArea.querySelectorAll('.bug-opt').forEach((btn) => {
           btn.addEventListener('click', () => {
-            if (btn.dataset.ok === '1') {
-              step = 3; renderCandies();
-              window.LabSound.win();
-              say(cur.winMsg);
-              bumpRound();
-              setTimeout(() => {
-                if (mode === 'bug') { bugIdx = (bugIdx + 1) % BUG_CASES.length; renderAll(); }
-              }, 2200);
+            if (busyLock || bugSolved) return;
+            const c = cur.choices[Number(btn.dataset.idx)];
+            if (c.ok) {
+              bugSolved = true;
+              step = 3;
+              renderAll();
+              winAndAdvance(cur.winMsg, 'bug', () => {
+                bugIdx = (bugIdx + 1) % BUG_CASES.length;
+                bugSolved = false;
+                renderAll();
+              });
             } else {
               window.LabSound.bounce();
-              say('再仔细看看左边糖果盒，机器人真正错在哪里呢？');
+              triggerShake(btn);
+              speechEpoch += 1;
+              if (c.flash === 'loose') {
+                flashBox(looseTray, 'hint-flash-gold');
+                flashCandies('#looseGrid .candy');
+              } else if (c.flash === 'ten') {
+                flashBox(tenBox, 'hint-flash-gold');
+              } else {
+                flashBox(tenBox, 'hint-flash-gold');
+                flashBox(looseTray, 'hint-flash-gold');
+                flashCandies('#tenGrid .candy.ten-remain, #looseGrid .candy.loose-remain');
+              }
+              say(c.wrongSay, { keepPrompt: true });
             }
           });
         });
-        bottomControls.innerHTML = `<button id="btnNextBug" class="btn btn-soft" type="button">下一位机器人 →</button>`;
+
+        bottomControls.innerHTML = `<button id="btnNextBug" class="btn btn-soft" type="button">下一位小机器人 →</button>`;
         document.getElementById('btnNextBug').addEventListener('click', () => {
-          bugIdx = (bugIdx + 1) % BUG_CASES.length; window.LabSound.pop(); renderAll();
+          busyLock = false;
+          bugSolved = false;
+          bugIdx = (bugIdx + 1) % BUG_CASES.length;
+          window.LabSound.pop();
+          renderAll();
+          speakPrompt(BUG_CASES[bugIdx].prompt);
         });
       }
 
-      // 家长自定义出题
+      // ========== 模式 4：家长自定义出题 ==========
       function renderCustomMode() {
         renderCandies();
         modeArea.innerHTML = `
           <div class="tree-card">
-            <span class="badge badge-gold">✏️ 家长自定义出题（11~19 减 1~9）</span>
+            <div class="card-top-row">
+              <span class="badge badge-gold">✏️ 家长自定义出题（11~19 减 1~9）</span>
+              ${makeCardListenBtnHtml()}
+            </div>
             <div class="custom-row">
               <input id="inA" class="num-input" type="number" min="11" max="19" value="${A}" />
               <span style="font-size:26px;font-weight:900;">−</span>
               <input id="inB" class="num-input" type="number" min="1" max="9" value="${B}" />
-              <button id="btnGoCustom" class="btn btn-primary" type="button">生成动画推演 ▶</button>
             </div>
-            <p style="font-size:13px;color:var(--ink-3);margin-top:10px;">输入今天卡壳的新算式，立即用糖果盒演一遍！</p>
-          </div>`;
-        document.getElementById('btnGoCustom').addEventListener('click', () => {
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;">
+              <button id="btnCustomPlay" class="btn btn-primary" type="button">✋ 用这题动手闯关</button>
+              <button id="btnGoCustom" class="btn btn-soft" type="button">🎬 看动画推演</button>
+            </div>
+            <p style="font-size:13px;color:var(--ink-3);margin-top:10px;">输入今天练习的算式，直接让云书动手闯关或看糖果盒演示！</p>
+          </div>
+        `;
+        bindCardListenBtns(modeArea);
+        const readCustomAB = () => {
           const na = Math.max(11, Math.min(19, Number(document.getElementById('inA').value) || 13));
           const nb = Math.max(1, Math.min(9, Number(document.getElementById('inB').value) || 6));
-          A = na; B = nb; mode = 'demo'; step = 0;
+          A = na;
+          B = nb;
+          PLAY_POOL[playIdx] = { a: na, b: nb };
+        };
+        document.getElementById('btnCustomPlay').addEventListener('click', () => {
+          readCustomAB();
+          mode = 'play';
+          step = 0;
+          playStage = 0;
+          busyLock = false;
+          syncModeTabs();
+          window.LabSound.pop();
+          renderAll();
+          speakPrompt(getPlayPrompt());
+        });
+        document.getElementById('btnGoCustom').addEventListener('click', () => {
+          readCustomAB();
+          mode = 'demo';
+          step = 0;
+          busyLock = false;
           syncModeTabs();
           runAutoPlay();
         });
@@ -661,6 +1529,7 @@
       }
 
       function renderAll() {
+        syncModeTabs();
         if (mode === 'demo') renderDemoMode();
         else if (mode === 'play') renderPlayMode();
         else if (mode === 'bug') renderBugMode();
@@ -670,23 +1539,38 @@
       document.querySelectorAll('.seg-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           autoPlaying = false;
+          busyLock = false;
+          bugSolved = false;
           window.LabTTS.stop();
           mode = btn.dataset.mode;
-          step = 0; playStage = 0;
-          syncModeTabs();
+          if (mode === 'play') {
+            A = PLAY_POOL[playIdx].a;
+            B = PLAY_POOL[playIdx].b;
+          }
+          step = 0;
+          playStage = 0;
           window.LabSound.pop();
           renderAll();
+          speakPrompt(getActivePrompt());
         });
       });
 
       document.querySelectorAll('.preset-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           autoPlaying = false;
-          A = Number(btn.dataset.a); B = Number(btn.dataset.b);
-          step = 0; playStage = 0;
-          if (mode === 'bug' || mode === 'custom') { mode = 'demo'; syncModeTabs(); }
+          busyLock = false;
+          bugSolved = false;
+          A = Number(btn.dataset.a);
+          B = Number(btn.dataset.b);
+          PLAY_POOL[playIdx] = { a: A, b: B };
+          step = 0;
+          playStage = 0;
+          if (mode === 'bug' || mode === 'custom') {
+            mode = 'play';
+          }
           window.LabSound.pop();
           renderAll();
+          speakPrompt(getActivePrompt());
         });
       });
 
@@ -697,11 +1581,15 @@
           const btn = document.getElementById('btnNextStep');
           if (btn) btn.click();
         } else if (e.key.toLowerCase() === 'r' && mode === 'demo') {
-          step = 0; renderAll();
+          step = 0;
+          renderAll();
+          speakPrompt(getDemoPrompt());
         }
       });
 
+      updateRoundBadge();
       renderAll();
+      speakPrompt(getActivePrompt());
     })();
   </script>
 </body>
