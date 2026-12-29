@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="云书 3D 卡包台" />
   <title>暗房聚光 · 3D 镭射卡包展示台 · 虞云书思维实验室</title>
-  <link rel="stylesheet" href="assets/style.css?v=20261229b" />
+  <link rel="stylesheet" href="assets/style.css?v=20261229c" />
   <style>
     html:has(body.dark-studio),
     body.dark-studio {
@@ -282,17 +282,32 @@
       overflow: hidden;
     }
 
+    /* 统一精装卡胚材质（与拆包弹窗 100% 同步：正反面共用稀有度金属厚框） */
+    .cf-slot.rarity-R {
+      --slot-frame: linear-gradient(145deg, #FBFDFF 0%, #EDF3FA 48%, #DCE7F5 100%);
+      --slot-rim: rgba(186, 230, 253, 0.92);
+    }
+    .cf-slot.rarity-SR {
+      --slot-frame: linear-gradient(145deg, #FDFBFF 0%, #F1E8FC 48%, #DFCEFA 100%);
+      --slot-rim: rgba(233, 213, 255, 0.95);
+    }
+    .cf-slot.rarity-SSR {
+      --slot-frame: linear-gradient(145deg, #FFFDF5 0%, #FBF0CE 44%, #ECCE82 100%);
+      --slot-rim: rgba(254, 240, 138, 0.96);
+    }
+
     .cf-front {
       transform: rotateY(0deg) translateZ(1px);
-      background: #FFFFFF;
-      border: 2px solid #FFFFFF;
+      background: var(--slot-frame, linear-gradient(145deg, #FFFDF9 0%, #F4ECE0 48%, #E8DDCE 100%));
+      border: 1.5px solid var(--slot-rim, #FFFFFF);
       box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
         0 22px 46px rgba(0, 0, 0, 0.58),
-        0 0 22px var(--slot-glow, rgba(56, 189, 248, 0.22));
-      padding: 11px;
+        0 0 24px var(--slot-glow, rgba(56, 189, 248, 0.24));
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
       color: #181615;
     }
 
@@ -378,27 +393,42 @@
     .cf-lock-badge strong { font-size: 13px; }
     .cf-lock-badge span { font-size: 10.5px; opacity: 0.76; }
 
-    /* 主题专属特效卡背（翻转背面） */
+    /* 主题专属精装卡背（与正面共用稀有度金属厚框 + 内芯天鹅绒玑镂，翻转零割裂！） */
     .cf-back {
       transform: rotateY(180deg) translateZ(1px);
-      border: 2px solid var(--slot-border, rgba(56, 189, 248, 0.8));
-      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.65), 0 0 24px var(--slot-glow, rgba(56, 189, 248, 0.36));
-      padding: 16px 14px;
+      background: var(--slot-frame, linear-gradient(145deg, #FFFDF9 0%, #F4ECE0 48%, #E8DDCE 100%));
+      border: 1.5px solid var(--slot-rim, rgba(255, 255, 255, 0.92));
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+        0 22px 46px rgba(0, 0, 0, 0.65),
+        0 0 26px var(--slot-glow, rgba(56, 189, 248, 0.36));
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+    .cf-back-inner {
+      position: relative;
+      flex: 1;
+      border-radius: 13px;
+      overflow: hidden;
+      padding: 14px 12px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       text-align: center;
       color: #fff;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.52), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
     }
     .cf-back-emblem {
-      width: 112px;
-      height: 112px;
+      width: 108px;
+      height: 108px;
       position: relative;
       z-index: 2;
       display: flex;
       align-items: center;
       justify-content: center;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
     }
     .cf-back-emblem svg { width: 100%; height: 100%; }
 
@@ -729,11 +759,11 @@
     </section>
   </main>
 
-  <script src="assets/cards_data.js?v=20261229b"></script>
-  <script src="assets/sound.js?v=20261229b"></script>
-  <script src="data/narration_manifest.js?v=20261229b"></script>
-  <script src="assets/tts_player.js?v=20261229b"></script>
-  <script src="assets/pinyin_helper.js?v=20261229b"></script>
+  <script src="assets/cards_data.js?v=20261229c"></script>
+  <script src="assets/sound.js?v=20261229c"></script>
+  <script src="data/narration_manifest.js?v=20261229c"></script>
+  <script src="assets/tts_player.js?v=20261229c"></script>
+  <script src="assets/pinyin_helper.js?v=20261229c"></script>
   <script>
     (function () {
       const rateSelect = document.getElementById('rateSelect');
@@ -1129,7 +1159,7 @@
           const rm = rarityMeta(c.rarity);
           const numStr = String(c.num).padStart(3, '0');
           const el = document.createElement('div');
-          el.className = `cf-slot ${unlocked ? '' : 'is-locked'}`;
+          el.className = `cf-slot rarity-${c.rarity} ${unlocked ? '' : 'is-locked'}`;
           el.dataset.idx = String(idx);
           el.style.setProperty('--slot-border', rm.border);
           el.style.setProperty('--slot-glow', rm.glow);
@@ -1146,6 +1176,7 @@
                        <div class="cf-lock-badge"><strong>🔒 神秘未获得</strong><span>答对题目拆盲袋解锁</span></div>`}
                   <div class="gr-foil-clip">
                     <div class="gr-holo-rainbow"></div>
+                    <div class="gr-holo-sparkle"></div>
                     <div class="gr-holo-glare"></div>
                   </div>
                 </div>
@@ -1154,24 +1185,26 @@
                     <h3 class="gr-meta-name" style="font-size:18px;">${unlocked ? c.name : `神秘角色 #${c.num}`}</h3>
                     <span class="gr-theme-tag">${pack.name}</span>
                   </div>
-                  <p class="gr-meta-desc">${unlocked ? `${c.title} · ${c.line}` : `属于${pack.name} · ${rm.cn}典藏卡`}</p>
+                  <p class="gr-meta-desc">${unlocked ? `${c.title} · ${bt.badge}` : `属于${pack.name} · ${rm.cn}典藏卡`}</p>
                   <div class="gr-meta-foot">
                     <span>NO. ${numStr}/${totalStr}</span>
-                    <span>••• ${rm.label}</span>
+                    <span>${c.rarity === 'SSR' ? '✦✦✦' : c.rarity === 'SR' ? '✦✦' : '✦'} ${rm.label}</span>
                   </div>
                 </div>
               </div>
-              <div class="cf-face cf-back" style="background:${bt.bg};">
-                <div class="gr-back-sheen"></div>
-                <div class="gr-back-frame"></div>
-                <div class="gr-back-top">${bt.code}</div>
-                <div class="cf-back-emblem">${bt.svg}</div>
-                <div style="position:relative;z-index:2;padding:0 6px;">
-                  <div style="font-size:18px;font-weight:900;margin-bottom:4px;">${unlocked ? c.name : `${pack.name} · #${c.num}`}</div>
-                  <div style="font-size:11px;color:#FACC15;font-weight:800;margin-bottom:8px;">${rm.label} · ${bt.badge}</div>
-                  <div class="gr-tip-box" style="background:rgba(12,12,24,0.45);border:1px solid rgba(255,255,255,0.18);border-radius:12px;padding:8px 10px;font-size:12px;color:rgba(255,255,255,0.92);line-height:1.45;">${unlocked ? c.line : '答对题目拆开神秘盲袋，即可解锁这张 3D 镭射闪卡！'}</div>
+              <div class="cf-face cf-back">
+                <div class="cf-back-inner" style="background:${bt.bg};">
+                  <div class="gr-back-sheen"></div>
+                  <div class="gr-back-frame" style="inset:8px;border-color:rgba(254,240,138,0.28);"></div>
+                  <div class="gr-back-top">${bt.code}</div>
+                  <div class="cf-back-emblem">${bt.svg}</div>
+                  <div style="position:relative;z-index:2;padding:0 4px;">
+                    <div style="font-size:17px;font-weight:900;margin-bottom:3px;">${unlocked ? c.name : `${pack.name} · #${c.num}`}</div>
+                    <div style="font-size:10.5px;color:#FEF08A;font-weight:800;margin-bottom:7px;">${rm.label} · ${bt.badge}</div>
+                    <div class="gr-tip-box" style="background:rgba(12,12,24,0.48);border:1px solid rgba(255,255,255,0.2);border-radius:11px;padding:7px 9px;font-size:11.5px;color:rgba(255,255,255,0.92);line-height:1.42;">${unlocked ? c.line : '答对题目拆开神秘盲袋，即可解锁这张 3D 镭射闪卡！'}</div>
+                  </div>
+                  <div class="gr-back-bot">${pack.name} · ${bt.badge}</div>
                 </div>
-                <div class="gr-back-bot">${pack.name} COLLECTION</div>
               </div>
             </div>
           `;
