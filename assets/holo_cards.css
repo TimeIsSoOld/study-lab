@@ -40,9 +40,9 @@
   --outer-foil-op: 0;
 }
 
+/* 注意：.cf-front 与 .gr-collector-front 依赖父级 .cf-face / .gr-collector-face 的 position: absolute; inset: 0; 绝对不能被覆盖为 relative */
 .live-card,
-.cf-front,
-.gr-collector-front {
+.holo-card {
   position: relative;
 }
 

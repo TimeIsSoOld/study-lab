@@ -7,7 +7,9 @@
 /* ---------------- 1. 通用 SSR 容器与图层基础契约 ---------------- */
 .live-card[data-ssr-fx],
 .cf-slot[data-ssr-fx],
-.gr-collector-front[data-ssr-fx] {
+.cf-front[data-ssr-fx],
+.gr-collector-front[data-ssr-fx],
+.gr-fan-front[data-ssr-fx] {
   --frame-grad: var(--ssr-border-grad, linear-gradient(135deg, #fde047, #f59e0b, #38bdf8));
   --card-glow: var(--ssr-aura-primary, rgba(250, 204, 21, 0.56));
   box-shadow:
@@ -19,7 +21,9 @@
 /* 独立动态棱镜流光外框束（mask 镂空，零遮挡内容） */
 .live-card[data-ssr-fx]::before,
 .cf-slot[data-ssr-fx]::before,
-.gr-collector-front[data-ssr-fx]::before {
+.cf-front[data-ssr-fx]::before,
+.gr-collector-front[data-ssr-fx]::before,
+.gr-fan-front[data-ssr-fx]::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -40,7 +44,9 @@
 /* 爆裂超载冲击光环层（静默隐藏，.ssr-exploding 时炸裂释放） */
 .live-card[data-ssr-fx]::after,
 .cf-slot[data-ssr-fx]::after,
-.gr-collector-front[data-ssr-fx]::after {
+.cf-front[data-ssr-fx]::after,
+.gr-collector-front[data-ssr-fx]::after,
+.gr-fan-front[data-ssr-fx]::after {
   content: '';
   position: absolute;
   inset: -10px;
@@ -114,10 +120,14 @@
   animation: ssrLiveCardBurst 1.4s cubic-bezier(0.2, 1.05, 0.32, 1) both;
 }
 .cf-slot[data-ssr-fx].ssr-exploding,
-.gr-collector-front[data-ssr-fx].ssr-exploding {
+.cf-front[data-ssr-fx].ssr-exploding,
+.gr-collector-front[data-ssr-fx].ssr-exploding,
+.gr-fan-front[data-ssr-fx].ssr-exploding {
   animation: ssrFlatCardBurst 1.4s cubic-bezier(0.2, 1.05, 0.32, 1) both;
 }
 .live-card[data-ssr-fx].ssr-exploding::before,
+.cf-front[data-ssr-fx].ssr-exploding::before,
+.gr-fan-front[data-ssr-fx].ssr-exploding::before,
 .cf-slot[data-ssr-fx].ssr-exploding::before,
 .gr-collector-front[data-ssr-fx].ssr-exploding::before {
   animation: ssrBorderOverdrive 1.4s ease-out both;

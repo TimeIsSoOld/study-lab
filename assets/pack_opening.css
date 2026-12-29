@@ -214,9 +214,9 @@
   perspective: 1400px;
   --fan-w: 204px;
   --fan-h: 292px;
-  --fan-dx: 168px;
+  --fan-dx: 196px;
   --fan-dy: 16px;
-  --fan-rot: 14deg;
+  --fan-rot: 13deg;
 }
 
 .gr-fan-stage.active {

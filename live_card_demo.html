@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>云书卡包 · 7大主题 × 10张专属动画实景 Live 镭射展台</title>
-  <link rel="stylesheet" href="assets/style.css?v=20261229d" />
+  <link rel="stylesheet" href="assets/style.css?v=20261229e" />
+  <link rel="stylesheet" href="assets/holo_cards.css?v=20261229e" />
+  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261229e" />
+  <link rel="stylesheet" href="assets/pack_opening.css?v=20261229e" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -186,10 +189,6 @@
       touch-action: none;
     }
     .live-stage:active { cursor: grabbing; }
-    .live-stage.mode-3d {
-      cursor: default;
-      touch-action: auto;
-    }
 
     .live-card {
       position: relative;
@@ -213,9 +212,6 @@
     .live-card.swaying,
     .live-card.dragging {
       transition: none !important;
-    }
-    .live-card.is-3d-active {
-      transform: rotateX(0deg) rotateY(0deg) scale(1) !important;
     }
 
     .live-card-shell {
@@ -312,15 +308,42 @@
       border-color: rgba(253, 224, 71, 0.65);
       color: #FEF08A;
     }
-    .mode-btn.is-3d-ready {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.26));
-      border-color: rgba(125, 211, 252, 0.52);
-      color: #E0F2FE;
+    .mode-btn.is-ssr-burst {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.24), rgba(244, 114, 182, 0.26));
+      border-color: rgba(253, 224, 71, 0.65);
+      color: #FEF08A;
     }
-    .mode-btn.is-3d-ready.active {
-      background: linear-gradient(135deg, #0284C7, #6366F1);
-      border-color: #BAE6FD;
-      color: #fff;
+    .mode-btn.is-ssr-burst:hover {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.38), rgba(244, 114, 182, 0.40));
+      border-color: #FDE047;
+    }
+    .mode-btn.is-pack-try {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(236, 72, 153, 0.24));
+      border-color: rgba(216, 180, 254, 0.52);
+      color: #F3E8FF;
+    }
+    .mode-btn.is-pack-try:hover {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.36), rgba(236, 72, 153, 0.38));
+    }
+    .ssr-fx-pill {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: rgba(250, 204, 21, 0.10);
+      border: 1px solid rgba(253, 224, 71, 0.34);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #FEF08A;
+    }
+    .ssr-fx-pill em {
+      font-style: normal;
+      font-size: 9.5px;
+      color: rgba(255, 255, 255, 0.66);
+      font-weight: 700;
     }
     .mode-btn:disabled {
       opacity: 0.48;
@@ -334,12 +357,14 @@
       <div>
         <h1>✨ 云书卡包 · 7 大主题 × 10 张专属动画实景 Live 镭射展台</h1>
         <p>
-          全 7 大主题每主题精选 10 张（共 70 张）官方透明立绘 × 单帧动画实景 × 5 层立体 Live 镭射闪卡。
-          支持手指拖动体验前-中-后五层景深与角色呼吸/弹跳律动；带真 3D 模型的角色还可单卡按需切入 360° 互动。
+          全主题每主题精选 10 张官方透明立绘 × 单帧动画实景 × 5 层立体 Live 镭射闪卡。
+          100% 本地离线流畅运行，支持手指拖动体验前-中-后五层景深与角色呼吸/弹跳律动，轻点卡片可触发全息大招特效。
         </p>
       </div>
       <div class="demo-actions">
-        <button class="gr-hud-btn primary" id="btnReplayLive" type="button">◉ 触发当前全卡 LIVE 出场</button>
+        <button class="gr-hud-btn gold" id="btnTrySSRPack" type="button">💎 必出 SSR 三连拆包</button>
+        <button class="gr-hud-btn primary" id="btnReplayLive" type="button">💥 触发全卡大招</button>
+        <button class="gr-hud-btn" id="btnGyro" type="button">📱 开启陀螺仪</button>
         <button class="gr-hud-btn" id="btnToggleSway" type="button">🌊 暂停自动微动</button>
         <a class="gr-hud-btn" href="cards.html">返回正式卡包台 →</a>
       </div>
@@ -355,7 +380,11 @@
     <div class="cards-grid" id="liveGrid"></div>
   </div>
 
-  <script src="assets/cards_data.js?v=20261229d"></script>
+  <script src="assets/ssr_fx_registry.js?v=20261229e"></script>
+  <script src="assets/cards_data.js?v=20261229e"></script>
+  <script src="assets/holo_engine.js?v=20261229e"></script>
+  <script src="assets/ssr_fx_canvas.js?v=20261229e"></script>
+  <script src="assets/sound.js?v=20261229e"></script>
   <script>
     (function () {
       const params = new URLSearchParams(location.search);
@@ -369,12 +398,12 @@
       const sectionSub = document.getElementById('sectionSub');
 
       const initThemeParam = params.get('theme');
-      let activeTab = initThemeParam && (initThemeParam === 'flagship' || window.LabCards.PACK_MAP[initThemeParam])
+      let activeTab = initThemeParam && (initThemeParam === 'ssr_all' || initThemeParam === 'flagship' || window.LabCards.PACK_MAP[initThemeParam])
         ? initThemeParam
-        : 'flagship';
+        : 'ssr_all';
 
       let liveCards = [];
-      let swayOn = !isStatic;
+      let swayOn = !isStatic && !(window.LabHolo && window.LabHolo.prefersReducedMotion());
 
       const initAngles = [
         [-0.42, -0.16], [0.40, -0.18], [-0.34, 0.16], [0.42, 0.15], [-0.36, -0.14],
@@ -382,26 +411,38 @@
       ];
 
       function applyTilt(cardEl, nx, ny, sc) {
-        if (cardEl.classList.contains('is-3d-active')) return;
+        if (window.LabHolo && typeof window.LabHolo.applyVars === 'function') {
+          window.LabHolo.applyVars(cardEl, nx, ny, { scale: sc || 1 });
+          return;
+        }
         const cx = Math.max(-1, Math.min(1, nx));
         const cy = Math.max(-1, Math.min(1, ny));
-        cardEl.style.setProperty('--ry', `${(cx * 18).toFixed(2)}deg`);
-        cardEl.style.setProperty('--rx', `${(-cy * 13).toFixed(2)}deg`);
-        cardEl.style.setProperty('--px', `${(cx * 10.5).toFixed(1)}px`);
-        cardEl.style.setProperty('--py', `${(cy * 8.5).toFixed(1)}px`);
-        cardEl.style.setProperty('--bgx', `${(50 + cx * 54).toFixed(1)}%`);
-        cardEl.style.setProperty('--bgy', `${(50 + cy * 54).toFixed(1)}%`);
-        cardEl.style.setProperty('--hue', `${Math.round(cx * 75 + cy * 36)}deg`);
-        cardEl.style.setProperty('--shx', `${Math.round(-cx * 15)}px`);
+        const pfc = Math.min(1, Math.hypot(cx, cy));
+        cardEl.style.setProperty('--mx', `${((cx + 1) * 50).toFixed(2)}%`);
+        cardEl.style.setProperty('--my', `${((cy + 1) * 50).toFixed(2)}%`);
+        cardEl.style.setProperty('--pointer-from-center', pfc.toFixed(3));
+        cardEl.style.setProperty('--ry', `${(cx * 14).toFixed(2)}deg`);
+        cardEl.style.setProperty('--rx', `${(-cy * 14).toFixed(2)}deg`);
+        cardEl.style.setProperty('--px', `${(cx * 10).toFixed(1)}px`);
+        cardEl.style.setProperty('--py', `${(cy * 8).toFixed(1)}px`);
+        cardEl.style.setProperty('--bgx', `${(50 + cx * 75).toFixed(1)}%`);
+        cardEl.style.setProperty('--bgy', `${(50 + cy * 75).toFixed(1)}%`);
+        cardEl.style.setProperty('--foil-x', `${(50 - cx * 48).toFixed(1)}%`);
+        cardEl.style.setProperty('--foil-y', `${(50 - cy * 48).toFixed(1)}%`);
+        cardEl.style.setProperty('--hue', `${Math.round(cx * 85 + cy * 42)}deg`);
+        cardEl.style.setProperty('--shx', `${Math.round(-cx * 14)}px`);
         cardEl.style.setProperty('--shy', `${Math.round(-cy * 9)}px`);
-        cardEl.style.setProperty('--holo-op', (0.28 + Math.min(0.46, Math.hypot(cx, cy) * 0.52)).toFixed(2));
-        cardEl.style.setProperty('--glare-op', (0.24 + Math.min(0.56, Math.hypot(cx, cy) * 0.64)).toFixed(2));
+        cardEl.style.setProperty('--holo-op', (0.26 + pfc * 0.68).toFixed(2));
+        cardEl.style.setProperty('--glare-op', (0.20 + pfc * 0.72).toFixed(2));
         cardEl.style.setProperty('--sc', String(sc || 1));
       }
 
+      const totalSSRs = window.LabCards.ALL_CARDS.filter((c) => c.rarity === 'SSR').length;
+
       function renderTabs() {
         const tabs = [
-          { id: 'flagship', name: '全 7 主题旗舰', count: PACKS.length, accent: '#FACC15' },
+          { id: 'ssr_all', name: '💎 21 张 SSR 独立特效', count: totalSSRs, accent: '#FACC15' },
+          { id: 'flagship', name: '🌟 全 7 主题旗舰', count: PACKS.length, accent: '#38BDF8' },
           ...PACKS.map((p) => ({ id: p.id, name: p.name, count: p.cards.length, accent: p.accent })),
         ];
         themeTabs.innerHTML = tabs.map((t) => `
@@ -423,15 +464,13 @@
 
       function buildCardUnit(c, pack, idx) {
         const v = c.visual || {};
-        const sf = c.sketchfab;
+        const isSSR = c.rarity === 'SSR';
+        const foilType = window.LabCards.getFoilType ? window.LabCards.getFoilType(c) : (isSSR ? 'etched' : c.rarity === 'SR' ? 'reverse-holo' : 'holo');
+        const ssrMeta = isSSR && window.LabSSRRegistry ? window.LabSSRRegistry.getMeta(c.id) : null;
         const shortScene = (c.sceneName || '').split('·')[0].trim();
         const headerTitle = pack.name === c.name
           ? c.name
           : (pack.name.length + c.name.length > 10 ? `#${c.num} ${c.name}` : `${pack.name} · ${c.name}`);
-
-        const btn3DLabel = sf
-          ? (sf.animationCount > 0 ? `🧊 真3D (${sf.animationCount}动画)` : '🧊 真3D (360°)')
-          : '🎬 实景 Live 专属';
 
         const unit = document.createElement('div');
         unit.className = 'card-unit';
@@ -440,14 +479,16 @@
             <div class="unit-tag"><span class="unit-dot" style="background:${v.accentColor || pack.accent}"></span>${headerTitle}</div>
             <span class="unit-scene-chip" title="${c.sceneName || ''}">📍 ${shortScene}</span>
           </div>
+          ${ssrMeta ? `<div class="ssr-fx-pill"><span>✦ ${ssrMeta.fxName}</span><em>${ssrMeta.foilStyle}</em></div>` : ''}
           <div class="live-stage">
-            <div class="live-card motion-${v.liveMotion || 'float-bounce'}" style="${window.LabCards.buildLiveVisualStyle(c)}">
+            <div class="live-card motion-${v.liveMotion || 'float-bounce'}" data-rarity="${c.rarity}" data-foil-type="${foilType}"${isSSR ? ` data-ssr-fx="${c.id}"` : ''} style="${window.LabCards.buildLiveVisualStyle(c)}">
+              <div class="card-outer-foil"></div>
               <div class="live-card-shell">
                 <div class="live-window">
                   ${window.LabCards.buildLiveLayersHTML(c, {
-                    eager: true,
+                    eager: idx < 8,
                     showScenePill: true,
-                    include3DHost: !!sf,
+                    include3DHost: false,
                   })}
                 </div>
                 <div class="live-meta">
@@ -458,106 +499,72 @@
                   <p class="live-meta-desc">${c.line}</p>
                   <div class="live-meta-foot">
                     <span>${c.cardNo}</span>
-                    <span>${(c.rarityLabel || '').split('·')[0].trim()}</span>
+                    <span>${ssrMeta ? `✦ ${ssrMeta.fxName}` : (c.rarityLabel || '').split('·')[0].trim()}</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="unit-controls">
-            <button type="button" class="mode-btn active" data-act="2d">✨ 2.5D 实景</button>
-            <button type="button" class="mode-btn ${sf ? 'is-3d-ready' : ''}" data-act="3d" ${sf ? '' : 'disabled'}>${btn3DLabel}</button>
-          </div>
+          ${isSSR ? `<div class="unit-controls">
+            <button type="button" class="mode-btn is-ssr-burst" data-act="burst">💥 释放大招</button>
+            <button type="button" class="mode-btn is-pack-try" data-act="pack">🎁 拆这张</button>
+          </div>` : ''}
         `;
 
         const stage = unit.querySelector('.live-stage');
         const card = unit.querySelector('.live-card');
-        const host3d = unit.querySelector('.layer-3d-host');
-        const exit3d = unit.querySelector('.layer-3d-exit');
-        const btn2d = unit.querySelector('[data-act="2d"]');
-        const btn3d = unit.querySelector('[data-act="3d"]');
+        const btnBurst = unit.querySelector('[data-act="burst"]');
+        const btnPack = unit.querySelector('[data-act="pack"]');
 
         const ang = initAngles[idx % initAngles.length];
-        const state = { card, stage, host3d, btn2d, btn3d, data: c, phase: idx * 0.95, dragging: false, ang };
+        const state = { card, stage, data: c, phase: idx * 0.95, dragging: false, ang };
         applyTilt(card, ang[0], ang[1], 1);
 
-        function enter2D() {
-          card.classList.remove('is-3d-active');
-          stage.classList.remove('mode-3d');
-          if (host3d) {
-            const oldIframe = host3d.querySelector('iframe');
-            if (oldIframe) oldIframe.remove();
-            const oldLoader = host3d.querySelector('.layer-3d-loading');
-            if (oldLoader) oldLoader.remove();
-          }
-          btn2d.classList.add('active');
-          if (btn3d) btn3d.classList.remove('active');
-          applyTilt(card, ang[0], ang[1], 1);
+        if (window.LabHolo && typeof window.LabHolo.registerGyroTarget === 'function') {
+          window.LabHolo.registerGyroTarget(card, () => !state.dragging);
         }
 
-        function enter3D() {
-          if (!sf || !host3d) return;
-          // 保护 2017 iPad Pro 显存：同一时间只保留 1 个活动 WebGL 上下文
-          liveCards.forEach((other) => {
-            if (other !== state && other.card.classList.contains('is-3d-active')) {
-              other.enter2D();
+        if (btnBurst) {
+          btnBurst.addEventListener('click', () => {
+            triggerBurst(card, c);
+          });
+        }
+        if (btnPack) {
+          btnPack.addEventListener('click', () => {
+            if (window.LabSound) {
+              window.LabSound.win({ force: true, preview: true, packId: pack.id, forceCardId: c.id });
             }
           });
-          card.classList.add('is-3d-active');
-          stage.classList.add('mode-3d');
-          btn2d.classList.remove('active');
-          btn3d.classList.add('active');
-          if (!host3d.querySelector('iframe')) {
-            const loader = document.createElement('div');
-            loader.className = 'layer-3d-loading';
-            loader.textContent = sf.animationCount > 0 ? '正在唤醒真 3D 骨骼动画…' : '正在加载真 3D 模型…';
-            host3d.appendChild(loader);
-            const ifr = document.createElement('iframe');
-            ifr.src = sf.embedUrl;
-            ifr.title = `${c.name} 3D 模型`;
-            ifr.allow = 'autoplay; fullscreen; xr-spatial-tracking';
-            ifr.addEventListener('load', () => setTimeout(() => loader.classList.add('done'), 900));
-            host3d.appendChild(ifr);
-          }
         }
 
-        state.enter2D = enter2D;
-        state.enter3D = enter3D;
-
-        btn2d.addEventListener('click', enter2D);
-        if (sf && btn3d) btn3d.addEventListener('click', enter3D);
-        if (exit3d) exit3d.addEventListener('click', (e) => { e.stopPropagation(); enter2D(); });
-
-        // 拖动与悬停体验 5 层视差
+        // 拖动与悬停体验 3 层全息折射 + 5 层视差
         let downX = 0, downY = 0;
         stage.addEventListener('pointerdown', (e) => {
-          if (card.classList.contains('is-3d-active')) return;
           state.dragging = true;
           downX = e.clientX;
           downY = e.clientY;
           card.classList.add('dragging');
           try { stage.setPointerCapture(e.pointerId); } catch (_) {}
           const rect = stage.getBoundingClientRect();
-          applyTilt(card, ((e.clientX - rect.left) / rect.width) * 2 - 1, ((e.clientY - rect.top) / rect.height) * 2 - 1, 1.035);
+          applyTilt(card, ((e.clientX - rect.left) / rect.width) * 2 - 1, ((e.clientY - rect.top) / rect.height) * 2 - 1, 1.03);
         });
         stage.addEventListener('pointermove', (e) => {
-          if (card.classList.contains('is-3d-active')) return;
           if (!state.dragging && e.pointerType !== 'mouse') return;
           const rect = stage.getBoundingClientRect();
-          applyTilt(card, ((e.clientX - rect.left) / rect.width) * 2 - 1, ((e.clientY - rect.top) / rect.height) * 2 - 1, state.dragging ? 1.035 : 1.02);
+          applyTilt(card, ((e.clientX - rect.left) / rect.width) * 2 - 1, ((e.clientY - rect.top) / rect.height) * 2 - 1, state.dragging ? 1.03 : 1.02);
         });
         function endDrag(e) {
           if (!state.dragging) return;
           state.dragging = false;
           card.classList.remove('dragging');
           if (e && Math.hypot(e.clientX - downX, e.clientY - downY) < 12) {
-            triggerBurst(card);
+            triggerBurst(card, c);
           }
         }
         stage.addEventListener('pointerup', endDrag);
         stage.addEventListener('pointercancel', endDrag);
         stage.addEventListener('pointerleave', () => {
-          if (!state.dragging && !card.classList.contains('is-3d-active')) {
+          if (!state.dragging) {
             applyTilt(card, ang[0], ang[1], 1);
           }
         });
@@ -566,29 +573,49 @@
         return unit;
       }
 
-      function triggerBurst(card) {
-        if (card.classList.contains('is-3d-active')) return;
+      function triggerBurst(card, cardData) {
         card.classList.remove('playing-live');
         void card.offsetWidth;
         card.classList.add('playing-live');
         setTimeout(() => card.classList.remove('playing-live'), 2150);
+
+        if (cardData && cardData.rarity === 'SSR' && window.LabSSRFx) {
+          window.LabSSRFx.burstOnElement(card, cardData.id);
+          if (window.LabSound) window.LabSound.magic();
+        } else if (cardData && window.LabSSRFx) {
+          const rect = card.getBoundingClientRect();
+          window.LabSSRFx.triggerRarityBurst(cardData.rarity, rect.left + rect.width * 0.5, rect.top + rect.height * 0.5);
+          if (window.LabSound) window.LabSound.chime();
+        }
       }
 
       function renderCards() {
-        liveCards.forEach((s) => s.enter2D && s.enter2D());
+        liveCards.forEach((s) => {
+          if (window.LabHolo && typeof window.LabHolo.unregisterGyroTarget === 'function') {
+            window.LabHolo.unregisterGyroTarget(s.card);
+          }
+        });
         liveCards = [];
         liveGrid.innerHTML = '';
 
         let list = [];
-        if (activeTab === 'flagship') {
-          sectionTitle.textContent = '全 7 大主题旗舰卡 · 专属动画主题实景 + 5 层立体 Live 镭射';
-          sectionSub.textContent = '点上方任意主题标签，即可查看该主题全部 10 张专属实景 Live 闪卡（7 主题 × 10 张 = 共 70 张）';
+        if (activeTab === 'ssr_all') {
+          sectionTitle.textContent = `💎 全站 ${totalSSRs} 张 SSR · 每张 100% 独立定制全息箔材 + 专属爆炸特效`;
+          sectionSub.textContent = '轻点任意 SSR 卡面或点「💥 释放大招」触发该角色独一无二的爆炸特效；点「🎁 拆这张」直接体验三连拆包压轴揭晓！';
+          PACKS.forEach((p) => {
+            p.cards.forEach((c) => {
+              if (c.rarity === 'SSR') list.push({ card: c, pack: p });
+            });
+          });
+        } else if (activeTab === 'flagship') {
+          sectionTitle.textContent = '全主题旗舰卡 · 专属动画主题实景 + 3 层全息镭射';
+          sectionSub.textContent = '点上方任意主题标签查看该主题全部 10 张闪卡（R 银箔 / SR 金箔+闪粉 / SSR 独立棱镜蚀刻+爆炸特效）';
           list = PACKS.map((p) => ({ card: p.cards[0], pack: p }));
         } else {
           const pack = window.LabCards.PACK_MAP[activeTab];
-          const count3D = pack.cards.filter((c) => !!c.sketchfab).length;
-          sectionTitle.textContent = `${pack.name} · 全套 10 张专属动画实景 Live 闪卡`;
-          sectionSub.textContent = `${pack.subtitle} · 10 张官方透明立绘 + 专属实景${count3D > 0 ? ` · 其中 ${count3D} 张支持单卡切换真 3D` : ''}`;
+          const countSSR = pack.cards.filter((c) => c.rarity === 'SSR').length;
+          sectionTitle.textContent = `${pack.name} · 全套 10 张专属实景镭射闪卡（含 ${countSSR} 张独立 SSR）`;
+          sectionSub.textContent = `${pack.subtitle} · R 银箔弱光 / SR 金箔闪粉 / SSR 独立蚀刻+爆炸特效`;
           list = pack.cards.map((c) => ({ card: c, pack }));
         }
 
@@ -599,18 +626,19 @@
         liveGrid.appendChild(frag);
       }
 
-      // 柔和自动微动循环（每帧节流 32ms，2017 iPad Pro 满帧无压力）
+      // 柔和自动微动循环（陀螺仪激活时自动让位给陀螺仪；每帧节流 32ms，2017 iPad Pro 满帧无压力）
       const t0 = performance.now();
       let lastTick = 0;
       function tick(now) {
-        if (swayOn && !isStatic && now - lastTick >= 32) {
+        const gyroRunning = window.LabHolo && window.LabHolo.isGyroActive && window.LabHolo.isGyroActive();
+        if (swayOn && !isStatic && !gyroRunning && now - lastTick >= 32) {
           lastTick = now;
           const elapsed = (now - t0) * 0.001;
           liveCards.forEach((st) => {
-            if (st.dragging || st.card.classList.contains('is-3d-active')) return;
+            if (st.dragging) return;
             st.card.classList.add('swaying');
-            const nx = Math.sin(elapsed * 0.85 + st.phase) * 0.44;
-            const ny = Math.cos(elapsed * 0.65 + st.phase * 1.1) * 0.22;
+            const nx = Math.sin(elapsed * 0.85 + st.phase) * 0.48;
+            const ny = Math.cos(elapsed * 0.65 + st.phase * 1.1) * 0.24;
             applyTilt(st.card, nx, ny, 1);
           });
         }
@@ -618,13 +646,29 @@
       }
       requestAnimationFrame(tick);
 
+      document.getElementById('btnTrySSRPack').addEventListener('click', () => {
+        const packArg = window.LabCards.PACK_MAP[activeTab] ? activeTab : undefined;
+        if (window.LabSound) {
+          window.LabSound.win({ force: true, preview: true, guaranteeSSR: true, packId: packArg });
+        }
+      });
+
       document.getElementById('btnReplayLive').addEventListener('click', () => {
-        liveCards.forEach((st, i) => {
-          setTimeout(() => triggerBurst(st.card), i * 85);
+        const targets = liveCards.slice(0, 6);
+        targets.forEach((st, i) => {
+          setTimeout(() => triggerBurst(st.card, st.data), i * 180);
         });
       });
 
+      const btnGyro = document.getElementById('btnGyro');
+      if (btnGyro && window.LabHolo && typeof window.LabHolo.bindGyroButton === 'function') {
+        window.LabHolo.bindGyroButton(btnGyro);
+      } else if (btnGyro) {
+        btnGyro.style.display = 'none';
+      }
+
       const btnToggleSway = document.getElementById('btnToggleSway');
+      btnToggleSway.textContent = swayOn ? '🌊 暂停自动微动' : '🌊 恢复自动微动';
       btnToggleSway.addEventListener('click', () => {
         swayOn = !swayOn;
         btnToggleSway.textContent = swayOn ? '🌊 暂停自动微动' : '🌊 恢复自动微动';

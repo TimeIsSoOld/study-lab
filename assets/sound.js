@@ -513,7 +513,6 @@
     let frontDesc = null;
     let frontNum = null;
     let frontRarLabel = null;
-    let modal3DActive = false;
 
     // 双层物理画布引擎状态（仅在弹窗打开时运行 rAF，零闲置功耗）
     let bgCanvas = null, fgCanvas = null, bgCtx = null, fgCtx = null;
@@ -674,7 +673,7 @@
 
     function handleDeviceOrientation(e) {
       if (!overlay || !overlay.classList.contains('open')) return;
-      if (isReducedMotion() || modal3DActive || pointerActive) return;
+      if (isReducedMotion() || pointerActive) return;
       if (phase !== 'CARD_FRONT' && phase !== 'CARD_BACK') return;
       if (e.gamma == null || e.beta == null) return;
 
@@ -1106,7 +1105,7 @@
         }
 
         // 2. 驱动 3D 主舞台卡片姿态、±14deg 阻尼旋转、LabHolo 全息变量与移动端陀螺仪
-        if (card3DBody && !modal3DActive && (phase === 'CARD_BACK' || phase === 'CARD_FRONT' || phase === 'FLIPPING')) {
+        if (card3DBody && (phase === 'CARD_BACK' || phase === 'CARD_FRONT' || phase === 'FLIPPING')) {
           if (!pointerActive && phase !== 'FLIPPING' && !reducedMotion) {
             if (gyroActive) {
               tiltTarget.nx = gyroNx;
@@ -1531,7 +1530,6 @@
 
       // C. 主舞台 Hero 卡片 3D 倾斜赏玩 + 轻点/横滑翻面
       card3DBody.addEventListener('pointerdown', (e) => {
-        if (modal3DActive) return;
         if (phase !== 'CARD_BACK' && phase !== 'CARD_FRONT') return;
         ensureCtx();
         pointerActive = true;
@@ -1544,7 +1542,6 @@
       });
 
       card3DBody.addEventListener('pointermove', (e) => {
-        if (modal3DActive) return;
         if (phase !== 'CARD_BACK' && phase !== 'CARD_FRONT') return;
         if (pointerActive) {
           updateCardTiltFromPointer(e.clientX, e.clientY, 1.035);
@@ -1591,51 +1588,6 @@
           close();
         }
       });
-    }
-
-    function exitModal3D() {
-      modal3DActive = false;
-      if (faceFront) faceFront.classList.remove('is-3d-active');
-      if (frontArtWindow) {
-        const host = frontArtWindow.querySelector('.layer-3d-host');
-        if (host) {
-          const ifr = host.querySelector('iframe');
-          if (ifr) ifr.remove();
-          const ld = host.querySelector('.layer-3d-loading');
-          if (ld) ld.remove();
-        }
-      }
-      if (phase === 'CARD_FRONT') {
-        idleSwayEnabled = true;
-        swayStartAt = performance.now();
-        updateRevealedHUD(true);
-      }
-    }
-
-    function enterModal3D() {
-      if (!currentDraw || !currentDraw.card || !currentDraw.card.sketchfab || !frontArtWindow) return;
-      const sf = currentDraw.card.sketchfab;
-      const host = frontArtWindow.querySelector('.layer-3d-host');
-      if (!host) return;
-      modal3DActive = true;
-      idleSwayEnabled = false;
-      tiltTarget = { nx: 0, ny: 0, sc: 1 };
-      tiltCurr = { nx: 0, ny: 0, sc: 1 };
-      card3DBody.style.transform = 'scale(1) rotateX(0deg) rotateY(0deg)';
-      faceFront.classList.add('is-3d-active');
-      if (!host.querySelector('iframe')) {
-        const loader = document.createElement('div');
-        loader.className = 'layer-3d-loading';
-        loader.textContent = sf.animationCount > 0 ? '正在唤醒真 3D 骨骼动画…' : '正在加载真 3D 模型…';
-        host.appendChild(loader);
-        const ifr = document.createElement('iframe');
-        ifr.src = sf.embedUrl;
-        ifr.title = `${currentDraw.card.name} 3D 模型`;
-        ifr.allow = 'autoplay; fullscreen; xr-spatial-tracking';
-        ifr.addEventListener('load', () => setTimeout(() => loader.classList.add('done'), 900));
-        host.appendChild(ifr);
-      }
-      updateRevealedHUD(true);
     }
 
     function buildLeftBadgeHtml(drawResult) {
@@ -1696,15 +1648,8 @@
           leftBadgeHtml,
           rightBadgeHtml: `<span class="rarity-foil-pill ${item.rarity}">${item.rarity} 闪卡</span>`,
           showScenePill: true,
-          include3DHost: !!item.sketchfab,
+          include3DHost: false,
         });
-        const exitBtn = frontArtWindow.querySelector('.layer-3d-exit');
-        if (exitBtn) {
-          exitBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            exitModal3D();
-          });
-        }
       } else if (frontArtWindow) {
         frontArtWindow.removeAttribute('style');
         frontArtWindow.innerHTML = `
@@ -1791,7 +1736,6 @@
 
       showingFront = false;
       hasRevealedOnce = false;
-      modal3DActive = false;
       isFinalClimaxPending = false;
       autoFlipSequenceRunning = false;
       fanFlipped = [false, false, false];
@@ -1799,7 +1743,7 @@
       gyroBaseline = null;
       gyroActive = false;
 
-      if (faceFront) faceFront.classList.remove('is-3d-active', 'playing-live', 'ssr-exploding');
+      if (faceFront) faceFront.classList.remove('playing-live', 'ssr-exploding');
       if (card3DBody) card3DBody.classList.remove('final-anticipation', 'ssr-charging', 'ssr-exploding');
       setSunburstMode(null);
       hideSSRBanner();
@@ -2431,7 +2375,6 @@
 
     function triggerHeroFlip(toFront, withCelebration) {
       if (phase === 'FLIPPING' || !currentDraw) return;
-      if (modal3DActive) exitModal3D();
       ensureCtx();
 
       const item = currentDraw.card;
@@ -2604,7 +2547,6 @@
 
     function selectShowcaseSlot(idx) {
       if (!currentPackSession || !currentPackSession.draws[idx]) return;
-      if (modal3DActive) exitModal3D();
       window.LabSound.pop();
       heroSlotIndex = idx;
       const nextDraw = currentPackSession.draws[idx];
@@ -2660,21 +2602,16 @@
       const { card: item, inspectOnly, isPreview } = currentDraw;
       const stats = window.LabCards.getStats();
       const onAlbumPage = /cards\.html/.test(location.pathname);
-      const has3D = !!(isOnFront && item && item.sketchfab);
       const isSSR = !!(isOnFront && item && item.rarity === 'SSR');
 
       const btnSSRHtml = isSSR
         ? `<button class="gr-hud-btn gold gr-ssr-replay-btn" id="grReplaySSRBtn" type="button">💥 重放专属大招</button>`
-        : '';
-      const btn3DHtml = has3D
-        ? `<button class="gr-hud-btn ${modal3DActive ? 'gold' : ''}" id="grToggle3DBtn" type="button">${modal3DActive ? '✨ 返回实景 Live' : (item.sketchfab.animationCount > 0 ? `🧊 真3D (${item.sketchfab.animationCount}动画)` : '🧊 真3D (360°)')}</button>`
         : '';
 
       if (isPreview) {
         dockEl.innerHTML = `
           ${btnSSRHtml}
           <button class="gr-hud-btn" id="grToggleSideBtn" type="button">🔄 ${isOnFront ? '翻看卡背' : '翻回正面'}</button>
-          ${btn3DHtml}
           <button class="gr-hud-btn" id="grRetryPreviewBtn" type="button">✨ 再试拆一包</button>
           <button class="gr-hud-btn primary" id="grDoneBtn" type="button">关闭（不入册）</button>
         `;
@@ -2694,7 +2631,6 @@
         dockEl.innerHTML = `
           ${btnSSRHtml}
           <button class="gr-hud-btn" id="grToggleSideBtn" type="button">🔄 ${isOnFront ? '翻看卡背' : '翻回正面'}</button>
-          ${btn3DHtml}
           ${!onAlbumPage ? `<a class="gr-hud-btn" href="${albumHref()}">典藏册 ${stats.uniqueCount}/${stats.totalCards}</a>` : ''}
           <button class="gr-hud-btn primary" id="grDoneBtn" type="button">${inspectOnly ? '返回展示台' : '收入典藏册 · 继续'}</button>
         `;
@@ -2705,16 +2641,7 @@
       const btnSSR = dockEl.querySelector('#grReplaySSRBtn');
       if (btnSSR) {
         btnSSR.addEventListener('click', () => {
-          if (modal3DActive) exitModal3D();
           triggerSSRClimax(item, true);
-        });
-      }
-
-      const btn3D = dockEl.querySelector('#grToggle3DBtn');
-      if (btn3D) {
-        btn3D.addEventListener('click', () => {
-          if (modal3DActive) exitModal3D();
-          else enterModal3D();
         });
       }
     }
@@ -2722,7 +2649,6 @@
     function close() {
       // 若真抽包已落库但用户提前点关闭，补发一次收藏刷新事件保持首页/典藏册徽标同步
       dispatchPackCollectedOnce();
-      exitModal3D();
       clearPending();
       stopRenderLoop();
       phase = 'IDLE';

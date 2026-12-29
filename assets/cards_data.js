@@ -3068,6 +3068,13 @@
     ].join(';');
   }
 
+  function getFoilType(card) {
+    const r = typeof card === 'string' ? card : (card && card.rarity) || 'R';
+    if (r === 'SSR') return 'etched';
+    if (r === 'SR') return 'reverse-holo';
+    return 'holo';
+  }
+
   function buildLiveLayersHTML(card, opts) {
     const o = opts || {};
     const v = card.visual || {};
@@ -3084,7 +3091,12 @@
       ? o.rightBadgeHtml
       : `<span class="rarity-foil-pill ${card.rarity}">${card.rarity} 闪卡</span>`;
     const showScenePill = o.showScenePill !== false;
-    const include3DHost = o.include3DHost !== false;
+    const ssrInner = (card.rarity === 'SSR' && window.LabSSRRegistry && typeof window.LabSSRRegistry.buildSSRLayerHTML === 'function')
+      ? window.LabSSRRegistry.buildSSRLayerHTML(card.id)
+      : '';
+    const ssrLayerHtml = card.rarity === 'SSR'
+      ? `<div class="layer-ssr-fx" data-ssr-fx="${card.id}">${ssrInner}</div>`
+      : '';
     return `
       <div class="layer-scene">
         <img src="${sceneUrl}" alt="${card.sceneName || card.name}" loading="${o.eager ? 'eager' : 'lazy'}" />
@@ -3092,17 +3104,34 @@
         <div class="layer-scene-rays"></div>
       </div>
       <div class="layer-holo-foil"></div>
+      <div class="layer-holo-etched"></div>
       <div class="layer-floor-shadow"></div>
       <div class="layer-subject">
         <img src="${renderUrl}" alt="${card.name}" loading="${o.eager ? 'eager' : 'lazy'}" />
       </div>
+      ${ssrLayerHtml}
       <div class="layer-fg-particles">${particlesHtml}</div>
       <div class="layer-glare"></div>
       ${leftBadge}
       ${rightBadge}
       ${showScenePill ? `<span class="scene-bottom-pill">📍 ${card.sceneName || ''}</span>` : ''}
-      ${include3DHost ? `<div class="layer-3d-host"><button type="button" class="layer-3d-exit">✕ 返回 2.5D Live</button></div>` : ''}
     `;
+  }
+
+  function rarityRank(r) {
+    return r === 'SSR' ? 3 : r === 'SR' ? 2 : 1;
+  }
+
+  function pickWeightedCard(pool) {
+    if (!pool || !pool.length) return ALL_CARDS[0];
+    const weights = pool.map((c) => (c.rarity === 'SSR' ? 15 : c.rarity === 'SR' ? 33 : 52));
+    const sum = weights.reduce((a, b) => a + b, 0);
+    let r = Math.random() * sum;
+    for (let i = 0; i < pool.length; i++) {
+      r -= weights[i];
+      if (r <= 0) return pool[i];
+    }
+    return pool[pool.length - 1];
   }
 
   // 随机抽取 1 张卡（允许重复，R 52% / SR 33% / SSR 15%；options.save === false 时为试拆体验不入册）
@@ -3111,16 +3140,15 @@
     const pool = optionalPackId && PACK_MAP[optionalPackId]
       ? PACK_MAP[optionalPackId].cards.map((c) => CARD_MAP[c.id])
       : ALL_CARDS;
-    const weights = pool.map((c) => (c.rarity === 'SSR' ? 15 : c.rarity === 'SR' ? 33 : 52));
-    const sum = weights.reduce((a, b) => a + b, 0);
-    let r = Math.random() * sum;
-    let picked = pool[0];
-    for (let i = 0; i < pool.length; i++) {
-      r -= weights[i];
-      if (r <= 0) {
-        picked = pool[i];
-        break;
-      }
+    let picked = null;
+    if (options && options.forceCardId && CARD_MAP[options.forceCardId]) {
+      picked = CARD_MAP[options.forceCardId];
+    } else if (options && options.guaranteeSSR) {
+      const ssrPool = pool.filter((c) => c.rarity === 'SSR');
+      const srcPool = ssrPool.length ? ssrPool : ALL_CARDS.filter((c) => c.rarity === 'SSR');
+      picked = srcPool[Math.floor(Math.random() * srcPool.length)];
+    } else {
+      picked = pickWeightedCard(pool);
     }
     const col = loadCollection();
     const prev = Number(col[picked.id] || 0);
@@ -3139,6 +3167,78 @@
     };
   }
 
+  // 3 连抽盲袋引擎：同包去重 + 稀有度升序排列（最稀有 / 指定卡永远压轴最后翻！）
+  function drawPack(optionalPackId, options) {
+    const opts = options || {};
+    const count = Math.max(1, Math.min(5, Number(opts.count) || 3));
+    const shouldSave = opts.save !== false;
+    const forced = opts.forceCardId && CARD_MAP[opts.forceCardId] ? CARD_MAP[opts.forceCardId] : null;
+    const resolvedPackId = (forced && forced.packId)
+      || (optionalPackId && PACK_MAP[optionalPackId] ? optionalPackId : null)
+      || PACKS[Math.floor(Math.random() * PACKS.length)].id;
+    const pack = PACK_MAP[resolvedPackId] || PACKS[0];
+    const pool = pack.cards.map((c) => CARD_MAP[c.id]);
+
+    const chosen = [];
+    const usedIds = new Set();
+
+    // 预留压轴槽：forceCardId 或 guaranteeSSR
+    let climaxCard = null;
+    if (forced) {
+      climaxCard = forced;
+      usedIds.add(forced.id);
+    } else if (opts.guaranteeSSR) {
+      const ssrPool = pool.filter((c) => c.rarity === 'SSR');
+      const src = ssrPool.length ? ssrPool : ALL_CARDS.filter((c) => c.rarity === 'SSR');
+      climaxCard = src[Math.floor(Math.random() * src.length)];
+      usedIds.add(climaxCard.id);
+    }
+
+    const neededBefore = climaxCard ? count - 1 : count;
+    for (let i = 0; i < neededBefore; i++) {
+      let candidates = pool.filter((c) => !usedIds.has(c.id));
+      // 若已锁定压轴卡，前两张优先抽 R/SR 制造递进悬念
+      if (climaxCard) {
+        const nonSsr = candidates.filter((c) => c.rarity !== 'SSR');
+        if (nonSsr.length) candidates = nonSsr;
+      }
+      if (!candidates.length) candidates = ALL_CARDS.filter((c) => !usedIds.has(c.id));
+      const pick = pickWeightedCard(candidates);
+      usedIds.add(pick.id);
+      chosen.push(pick);
+    }
+
+    // 升序排序（R -> SR -> SSR），若有指定/保底压轴卡则严格放在最后
+    chosen.sort((a, b) => rarityRank(a.rarity) - rarityRank(b.rarity));
+    if (climaxCard) {
+      chosen.push(climaxCard);
+    }
+
+    const col = loadCollection();
+    const draws = chosen.map((c) => {
+      const prev = Number(col[c.id] || 0);
+      let next = prev;
+      if (shouldSave) {
+        next = prev + 1;
+        col[c.id] = next;
+      }
+      return {
+        card: c,
+        pack: PACK_MAP[c.packId] || pack,
+        count: next,
+        isNew: shouldSave ? prev === 0 : false,
+        isPreview: !shouldSave,
+      };
+    });
+    if (shouldSave) saveCollection(col);
+
+    return {
+      pack,
+      draws,
+      isPreview: !shouldSave,
+    };
+  }
+
   window.LabCards = {
     PACKS,
     ALL_CARDS,
@@ -3146,6 +3246,7 @@
     PACK_MAP,
     PACK_BACK_THEMES,
     getPackBackTheme,
+    getFoilType,
     buildLiveVisualStyle,
     buildLiveLayersHTML,
     resolveImg,
@@ -3153,5 +3254,6 @@
     getCount,
     getStats,
     drawOne,
+    drawPack,
   };
 })();

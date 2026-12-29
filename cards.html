@@ -7,7 +7,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="云书 3D 卡包台" />
   <title>暗房聚光 · 3D 实景 Live 镭射卡包展示台 · 虞云书思维实验室</title>
-  <link rel="stylesheet" href="assets/style.css?v=20261229d" />
+  <link rel="stylesheet" href="assets/style.css?v=20261229e" />
+  <link rel="stylesheet" href="assets/holo_cards.css?v=20261229e" />
+  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261229e" />
+  <link rel="stylesheet" href="assets/pack_opening.css?v=20261229e" />
   <style>
     html:has(body.dark-studio),
     body.dark-studio {
@@ -719,6 +722,7 @@
         </div>
       </div>
       <div class="topbar-tools">
+        <button id="gyroTopBtn" class="icon-pill" type="button" title="移动端陀螺仪体感">📱 陀螺仪</button>
         <select id="rateSelect" class="icon-pill" aria-label="选择播放倍速"></select>
         <button id="muteBtn" class="icon-pill" type="button" title="声音开关" aria-label="声音开关">🔊</button>
       </div>
@@ -737,8 +741,9 @@
           </div>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <button id="demoPackBtn" class="gr-hud-btn primary" type="button" title="试拆体验不会存入典藏册">✨ 试拆一包（体验）</button>
-          <a class="gr-hud-btn" href="live_card_demo.html">🌟 70卡实景展台</a>
+          <button id="demoPackBtn" class="gr-hud-btn primary" type="button" title="试拆三连盲袋，不会存入典藏册">✨ 三连试拆体验</button>
+          <button id="demoSSRPackBtn" class="gr-hud-btn gold" type="button" title="必出当前主题独立 SSR 压轴大招">💎 必出 SSR 试拆</button>
+          <a class="gr-hud-btn" href="live_card_demo.html">🌟 21 SSR & 70卡展台</a>
           <a class="gr-hud-btn" href="index.html">去做题赢真卡 →</a>
         </div>
       </div>
@@ -762,6 +767,7 @@
           <span class="stage-stat-pill" id="idxPill">1 / 5</span>
           <button class="gr-hud-btn" id="btnFlip" type="button">🔄 翻看主题卡背</button>
           <button class="gr-hud-btn" id="btnInspect" type="button">🔍 聚光近赏</button>
+          <button class="gr-hud-btn gold" id="btnSSRBurst" type="button" style="display:none;">💥 释放专属大招</button>
           <button class="stage-arrow" id="btnNext" type="button" aria-label="向右旋转">›</button>
         </div>
 
@@ -775,11 +781,14 @@
     </section>
   </main>
 
-  <script src="assets/cards_data.js?v=20261229d"></script>
-  <script src="assets/sound.js?v=20261229d"></script>
-  <script src="data/narration_manifest.js?v=20261229d"></script>
-  <script src="assets/tts_player.js?v=20261229d"></script>
-  <script src="assets/pinyin_helper.js?v=20261229d"></script>
+  <script src="assets/ssr_fx_registry.js?v=20261229e"></script>
+  <script src="assets/cards_data.js?v=20261229e"></script>
+  <script src="assets/holo_engine.js?v=20261229e"></script>
+  <script src="assets/ssr_fx_canvas.js?v=20261229e"></script>
+  <script src="assets/sound.js?v=20261229e"></script>
+  <script src="data/narration_manifest.js?v=20261229e"></script>
+  <script src="assets/tts_player.js?v=20261229e"></script>
+  <script src="assets/pinyin_helper.js?v=20261229e"></script>
   <script>
     (function () {
       const rateSelect = document.getElementById('rateSelect');
@@ -819,8 +828,15 @@
       const pagerDock = document.getElementById('pagerDock');
       const btnFlip = document.getElementById('btnFlip');
       const btnInspect = document.getElementById('btnInspect');
+      const btnSSRBurst = document.getElementById('btnSSRBurst');
+      const gyroTopBtn = document.getElementById('gyroTopBtn');
       const view3DBtn = document.getElementById('view3DBtn');
       const viewBinderBtn = document.getElementById('viewBinderBtn');
+      if (gyroTopBtn && window.LabHolo && typeof window.LabHolo.bindGyroButton === 'function') {
+        window.LabHolo.bindGyroButton(gyroTopBtn);
+      } else if (gyroTopBtn) {
+        gyroTopBtn.style.display = 'none';
+      }
 
       let slotEls = [];
       let filteredCards = [];
@@ -874,25 +890,32 @@
         let lastPaint = 0;
         function tick(now) {
           if (activeView !== 'stage') { swayRaf = null; return; }
-          if (!dragActive && !hoverActive && !flipped && !document.querySelector('.gr-overlay.open')) {
+          const gyroRunning = window.LabHolo && window.LabHolo.isGyroActive && window.LabHolo.isGyroActive();
+          if (!dragActive && !hoverActive && !flipped && !gyroRunning && !document.querySelector('.gr-overlay.open')) {
             const slot = slotEls[activeIdx];
             if (slot && !slot.classList.contains('is-locked') && now - lastPaint >= 36) {
               lastPaint = now;
               const elapsed = now - t0;
-              const nx = Math.sin(elapsed * 0.00115) * 0.44;
-              const ny = Math.sin(elapsed * 0.0008 + 0.7) * 0.22;
+              const nx = Math.sin(elapsed * 0.00115) * 0.48;
+              const ny = Math.sin(elapsed * 0.0008 + 0.7) * 0.24;
               const flipper = slot.querySelector('.cf-flipper');
+              const frontFace = slot.querySelector('.cf-front');
               if (flipper) {
                 flipper.classList.add('tilting');
-                flipper.style.setProperty('--ry', `${(nx * 14).toFixed(1)}deg`);
-                flipper.style.setProperty('--rx', `${(-ny * 10).toFixed(1)}deg`);
-                slot.style.setProperty('--px', `${(nx * 10).toFixed(1)}px`);
-                slot.style.setProperty('--py', `${(ny * 8).toFixed(1)}px`);
-                slot.style.setProperty('--bgx', `${(50 + nx * 50).toFixed(1)}%`);
-                slot.style.setProperty('--bgy', `${(50 + ny * 50).toFixed(1)}%`);
-                slot.style.setProperty('--hue', `${Math.round(nx * 60 + ny * 30)}deg`);
-                slot.style.setProperty('--holo-op', '0.52');
-                slot.style.setProperty('--glare-op', '0.56');
+                if (window.LabHolo && typeof window.LabHolo.applyVars === 'function') {
+                  window.LabHolo.applyVars(flipper, nx, ny, { scale: 1 });
+                  if (frontFace) window.LabHolo.applyVars(frontFace, nx, ny, { scale: 1 });
+                } else {
+                  flipper.style.setProperty('--ry', `${(nx * 14).toFixed(1)}deg`);
+                  flipper.style.setProperty('--rx', `${(-ny * 14).toFixed(1)}deg`);
+                  slot.style.setProperty('--px', `${(nx * 10).toFixed(1)}px`);
+                  slot.style.setProperty('--py', `${(ny * 8).toFixed(1)}px`);
+                  slot.style.setProperty('--bgx', `${(50 + nx * 75).toFixed(1)}%`);
+                  slot.style.setProperty('--bgy', `${(50 + ny * 75).toFixed(1)}%`);
+                  slot.style.setProperty('--hue', `${Math.round(nx * 85 + ny * 42)}deg`);
+                  slot.style.setProperty('--holo-op', '0.58');
+                  slot.style.setProperty('--glare-op', '0.62');
+                }
               }
             }
           }
@@ -1021,6 +1044,10 @@
         const unlocked = curCard && window.LabCards.getCount(curCard.id) > 0;
         btnInspect.disabled = !unlocked;
         btnInspect.style.opacity = unlocked ? '1' : '0.4';
+        if (btnSSRBurst) {
+          const showBurst = !!(unlocked && curCard && curCard.rarity === 'SSR');
+          btnSSRBurst.style.display = showBurst ? '' : 'none';
+        }
         if (!dragPx) startStageSway();
       }
 
@@ -1245,9 +1272,17 @@
                 </div>
               </div>`;
 
+          const foilType = window.LabCards.getFoilType ? window.LabCards.getFoilType(c) : (c.rarity === 'SSR' ? 'etched' : c.rarity === 'SR' ? 'reverse-holo' : 'holo');
+          const frontAttrs = unlocked
+            ? `data-rarity="${c.rarity}" data-foil-type="${foilType}"${c.rarity === 'SSR' ? ` data-ssr-fx="${c.id}"` : ''}`
+            : '';
+
           el.innerHTML = `
             <div class="cf-flipper">
-              <div class="cf-face cf-front" data-no-speak="1">${frontInnerHtml}</div>
+              <div class="cf-face cf-front" data-no-speak="1" ${frontAttrs}>
+                ${unlocked ? '<div class="card-outer-foil"></div>' : ''}
+                ${frontInnerHtml}
+              </div>
               <div class="cf-face cf-back">
                 <div class="cf-back-inner" style="background:${bt.bg};">
                   <div class="gr-back-sheen"></div>
@@ -1266,6 +1301,13 @@
           `;
 
           const flipper = el.querySelector('.cf-flipper');
+          const frontFace = el.querySelector('.cf-front');
+          if (unlocked && window.LabHolo && typeof window.LabHolo.registerGyroTarget === 'function') {
+            window.LabHolo.registerGyroTarget(flipper, () => activeView === 'stage' && idx === activeIdx && !dragActive && !hoverActive && !flipped && !document.querySelector('.gr-overlay.open'));
+            if (frontFace) {
+              window.LabHolo.registerGyroTarget(frontFace, () => activeView === 'stage' && idx === activeIdx && !dragActive && !hoverActive && !flipped && !document.querySelector('.gr-overlay.open'));
+            }
+          }
           el.addEventListener('pointermove', (e) => {
             if (dragActive || idx !== activeIdx || flipped || !unlocked) return;
             if (e.pointerType !== 'mouse') return;
@@ -1273,27 +1315,37 @@
             const rect = el.getBoundingClientRect();
             const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
             const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-            const mag = Math.hypot(nx, ny);
             flipper.classList.add('tilting');
-            flipper.style.setProperty('--ry', `${(nx * 18).toFixed(1)}deg`);
-            flipper.style.setProperty('--rx', `${(-ny * 14).toFixed(1)}deg`);
-            el.style.setProperty('--px', `${(nx * 10.5).toFixed(1)}px`);
-            el.style.setProperty('--py', `${(ny * 8.5).toFixed(1)}px`);
-            el.style.setProperty('--bgx', `${(50 + nx * 55).toFixed(1)}%`);
-            el.style.setProperty('--bgy', `${(50 + ny * 55).toFixed(1)}%`);
-            el.style.setProperty('--hue', `${Math.round(nx * 72 + ny * 36)}deg`);
-            el.style.setProperty('--holo-op', Math.min(0.82, mag * 0.9).toFixed(2));
-            el.style.setProperty('--glare-op', Math.min(0.86, mag * 0.95).toFixed(2));
+            if (window.LabHolo && typeof window.LabHolo.applyVars === 'function') {
+              window.LabHolo.applyVars(flipper, nx, ny, { scale: 1 });
+              if (frontFace) window.LabHolo.applyVars(frontFace, nx, ny, { scale: 1 });
+            } else {
+              const mag = Math.hypot(nx, ny);
+              flipper.style.setProperty('--ry', `${(nx * 14).toFixed(1)}deg`);
+              flipper.style.setProperty('--rx', `${(-ny * 14).toFixed(1)}deg`);
+              el.style.setProperty('--px', `${(nx * 10).toFixed(1)}px`);
+              el.style.setProperty('--py', `${(ny * 8).toFixed(1)}px`);
+              el.style.setProperty('--bgx', `${(50 + nx * 75).toFixed(1)}%`);
+              el.style.setProperty('--bgy', `${(50 + ny * 75).toFixed(1)}%`);
+              el.style.setProperty('--hue', `${Math.round(nx * 85 + ny * 42)}deg`);
+              el.style.setProperty('--holo-op', Math.min(0.88, 0.22 + mag * 0.72).toFixed(2));
+              el.style.setProperty('--glare-op', Math.min(0.88, 0.16 + mag * 0.78).toFixed(2));
+            }
           });
           el.addEventListener('pointerleave', () => {
             hoverActive = false;
             flipper.classList.remove('tilting');
-            flipper.style.setProperty('--ry', '0deg');
-            flipper.style.setProperty('--rx', '0deg');
-            el.style.setProperty('--px', '0px');
-            el.style.setProperty('--py', '0px');
-            el.style.setProperty('--holo-op', '0');
-            el.style.setProperty('--glare-op', '0');
+            if (window.LabHolo && typeof window.LabHolo.resetVars === 'function') {
+              window.LabHolo.resetVars(flipper, 0, 0);
+              if (frontFace) window.LabHolo.resetVars(frontFace, 0, 0);
+            } else {
+              flipper.style.setProperty('--ry', '0deg');
+              flipper.style.setProperty('--rx', '0deg');
+              el.style.setProperty('--px', '0px');
+              el.style.setProperty('--py', '0px');
+              el.style.setProperty('--holo-op', '0');
+              el.style.setProperty('--glare-op', '0');
+            }
           });
 
           arena.appendChild(el);
@@ -1390,7 +1442,20 @@
         window.LabGlassReward.inspectCard({ card: curCard, pack, count });
       });
 
-      // 试拆体验：preview: true，不保存到典藏册！
+      if (btnSSRBurst) {
+        btnSSRBurst.addEventListener('click', () => {
+          const curCard = filteredCards[activeIdx];
+          const slot = slotEls[activeIdx];
+          if (!curCard || curCard.rarity !== 'SSR' || !slot) return;
+          const frontFace = slot.querySelector('.cf-front') || slot;
+          if (window.LabSSRFx) {
+            window.LabSSRFx.burstOnElement(frontFace, curCard.id);
+          }
+          window.LabSound.magic();
+        });
+      }
+
+      // 三连试拆体验：preview: true，不保存到典藏册！
       document.getElementById('demoPackBtn').addEventListener('click', () => {
         window.LabSound.win({
           force: true,
@@ -1398,6 +1463,18 @@
           packId: activePackId,
         });
       });
+
+      const demoSSRPackBtn = document.getElementById('demoSSRPackBtn');
+      if (demoSSRPackBtn) {
+        demoSSRPackBtn.addEventListener('click', () => {
+          window.LabSound.win({
+            force: true,
+            preview: true,
+            guaranteeSSR: true,
+            packId: activePackId,
+          });
+        });
+      }
 
       window.addEventListener('keydown', (e) => {
         if (document.querySelector('.gr-overlay.open') || activeView !== 'stage') return;

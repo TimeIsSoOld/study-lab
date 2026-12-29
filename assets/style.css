@@ -2293,61 +2293,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   text-overflow: ellipsis;
 }
 
-.layer-3d-host {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  display: none;
-}
-.is-3d-active .layer-3d-host {
-  display: block;
-}
-.is-3d-active .layer-subject,
-.is-3d-active .layer-floor-shadow,
-.is-3d-active .layer-glare {
-  opacity: 0;
-  pointer-events: none;
-}
-.layer-3d-host iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
-  background: transparent;
-}
-.layer-3d-exit {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 12;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  background: rgba(12, 14, 24, 0.84);
-  color: #fff;
-  font-size: 10.5px;
-  font-weight: 800;
-  padding: 4px 9px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-.layer-3d-loading {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 10;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: rgba(10, 14, 28, 0.86);
-  border: 1px solid rgba(125, 211, 252, 0.55);
-  color: #E0F2FE;
-  font-size: 11.5px;
-  font-weight: 800;
-  white-space: nowrap;
-  pointer-events: none;
-  transition: opacity 0.35s ease;
-}
-.layer-3d-loading.done { opacity: 0; }
-
 /* 图鉴缩略图 & 卡槽迷你预览：实景打底 + 透明立绘居中叠加 */
 .thumb-live-box {
   position: relative;
