@@ -9,7 +9,7 @@
   <title>暗房聚光 · 3D 实景 Live 镭射卡包展示台 · 虞云书思维实验室</title>
   <link rel="stylesheet" href="assets/style.css?v=20261229e" />
   <link rel="stylesheet" href="assets/holo_cards.css?v=20261229g" />
-  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261229g" />
+  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261229h" />
   <link rel="stylesheet" href="assets/pack_opening.css?v=20261229g" />
   <style>
     html:has(body.dark-studio),
@@ -139,6 +139,12 @@
       padding: 4px 2px 10px;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
+    }
+    @media (min-width: 768px) {
+      .theme-rail {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
     }
     .theme-rail::-webkit-scrollbar { display: none; }
     .theme-chip {
@@ -718,7 +724,7 @@
         <a class="back-btn" href="index.html">← 大厅</a>
         <div>
           <div class="topbar-title">暗房聚光 · 3D 实景 Live 卡包</div>
-          <div class="topbar-sub">7 大主题 × 10 张专属实景闪卡 · 图鉴卡册总览 · 主题专属特效卡背</div>
+          <div class="topbar-sub">10 大主题 × 10 张专属实景闪卡 · 图鉴卡册总览 · 主题专属特效卡背</div>
         </div>
       </div>
       <div class="topbar-tools">
@@ -733,7 +739,7 @@
     <section class="stage-shell" id="stageShell">
       <div class="stage-top">
         <div class="stage-stat">
-          <span class="stage-stat-pill" id="statPill">典藏册 0 / 70</span>
+          <span class="stage-stat-pill" id="statPill">典藏册 0 / 100</span>
           <span class="stage-stat-pill" id="drawPill">已拆 0 包</span>
           <div class="view-seg" role="tablist" aria-label="切换浏览模式">
             <button class="view-seg-btn active" id="view3DBtn" data-view="stage" type="button">✨ 3D 舞台</button>
@@ -743,7 +749,7 @@
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <button id="demoPackBtn" class="gr-hud-btn primary" type="button" title="试拆三连盲袋，不会存入典藏册">✨ 三连试拆体验</button>
           <button id="demoSSRPackBtn" class="gr-hud-btn gold" type="button" title="必出当前主题独立 SSR 压轴大招">💎 必出 SSR 试拆</button>
-          <a class="gr-hud-btn" href="live_card_demo.html">🌟 21 SSR & 70卡展台</a>
+          <a class="gr-hud-btn" href="live_card_demo.html">🌟 26 SSR & 100卡展台</a>
           <a class="gr-hud-btn" href="index.html">去做题赢真卡 →</a>
         </div>
       </div>
@@ -781,10 +787,10 @@
     </section>
   </main>
 
-  <script src="assets/ssr_fx_registry.js?v=20261229e"></script>
-  <script src="assets/cards_data.js?v=20261229e"></script>
+  <script src="assets/ssr_fx_registry.js?v=20261229h"></script>
+  <script src="assets/cards_data.js?v=20261229h"></script>
   <script src="assets/holo_engine.js?v=20261229e"></script>
-  <script src="assets/ssr_fx_canvas.js?v=20261229e"></script>
+  <script src="assets/ssr_fx_canvas.js?v=20261229h"></script>
   <script src="assets/sound.js?v=20261229e"></script>
   <script src="data/narration_manifest.js?v=20261229e"></script>
   <script src="assets/tts_player.js?v=20261229e"></script>

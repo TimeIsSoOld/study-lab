@@ -1,0 +1,75 @@
+{
+  "series": "ultraman",
+  "card_id": "ult_02",
+  "cn_name": "赛罗奥特曼",
+  "en_name": "Ultraman Zero",
+  "copyright_owner": "Tsuburaya Productions (圆谷制作)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © Tsuburaya Productions",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T19:28:00+08:00",
+  "updated_at": "2026-12-29T19:28:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://ultra.fandom.com/wiki/Ultraman_Zero",
+      "source_url": "https://static.wikia.nocookie.net/ultra/images/3/33/Zero_profil_I.png/revision/latest?cb=20200720071455",
+      "original_resolution": "461x926",
+      "saved_resolution": "318x640",
+      "format": "png",
+      "has_alpha": true,
+      "alpha_transparent_pct": 68.5,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size_bytes": 162350,
+      "license": "Official Ultraman Hero Render © Tsuburaya Productions (via Ultra Wiki, CC-BY-SA)",
+      "verified": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "scene_name": "宇宙警备队总部 · Space Garrison HQ",
+      "wiki_page": "https://ultra.fandom.com/wiki/Land_of_Light",
+      "source_url": "https://static.wikia.nocookie.net/ultra/images/6/64/InterGalacticDefenceForceBaseScreen.jpg/revision/latest?cb=20200501142928",
+      "original_resolution": "1920x1080",
+      "saved_resolution": "760x427",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 135114,
+      "license": "Official Ultraman Series Still © Tsuburaya Productions (via Ultra Wiki, CC-BY-SA)",
+      "fetched_at": "2026-12-29T19:28:00+08:00",
+      "verified": true
+    }
+  ],
+  "model_sheets": [],
+  "3d": [
+    {
+      "provider": "sketchfab",
+      "uid": "946279d05b3c40c6b4492bee8596f588",
+      "title": "Zero Shining",
+      "author": "Ultraman Dyna",
+      "author_username": "434994",
+      "author_url": "https://sketchfab.com/434994",
+      "license": "CC Attribution",
+      "license_full_name": "Creative Commons Attribution",
+      "license_slug": "by",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "animation_count": 0,
+      "is_downloadable": true,
+      "no_ai": false,
+      "vertex_count": 15975,
+      "face_count": 31946,
+      "published_at": "2026-04-26T10:22:59.533412",
+      "api_url": "https://api.sketchfab.com/v3/models/946279d05b3c40c6b4492bee8596f588",
+      "model_url": "https://sketchfab.com/3d-models/zero-shining-946279d05b3c40c6b4492bee8596f588",
+      "embed_url": "https://sketchfab.com/models/946279d05b3c40c6b4492bee8596f588/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "thumbnail_url": "https://media.sketchfab.com/models/946279d05b3c40c6b4492bee8596f588/thumbnails/7ede29bcb2194247a42af6b61443d1d2/7f040a99f41945e1a98bf9fa7b8fb2bb.jpeg",
+      "thumbnail_resolution": "1920x1080",
+      "verified_at": "2026-12-29T19:28:00+08:00"
+    }
+  ]
+}

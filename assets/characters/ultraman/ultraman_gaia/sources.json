@@ -1,0 +1,75 @@
+{
+  "series": "ultraman",
+  "card_id": "ult_04",
+  "cn_name": "盖亚奥特曼",
+  "en_name": "Ultraman Gaia",
+  "copyright_owner": "Tsuburaya Productions (圆谷制作)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © Tsuburaya Productions",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T19:28:00+08:00",
+  "updated_at": "2026-12-29T19:28:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://ultra.fandom.com/wiki/Ultraman_Gaia_(character)",
+      "source_url": "https://static.wikia.nocookie.net/ultra/images/e/e5/Gaia_V2_rendered.png/revision/latest?cb=20211129232027",
+      "original_resolution": "1251x2699",
+      "saved_resolution": "296x640",
+      "format": "png",
+      "has_alpha": true,
+      "alpha_transparent_pct": 62.3,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size_bytes": 171441,
+      "license": "Official Ultraman Hero Render © Tsuburaya Productions (via Ultra Wiki, CC-BY-SA)",
+      "verified": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "scene_name": "大地蔚蓝行星 · Planet Earth (Gaia)",
+      "wiki_page": "https://ultra.fandom.com/wiki/Planet_Earth",
+      "source_url": "https://static.wikia.nocookie.net/ultra/images/6/60/Earth_Gaia.png/revision/latest?cb=20240420095429",
+      "original_resolution": "1612x1212",
+      "saved_resolution": "760x571",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 190335,
+      "license": "Official Ultraman Series Still © Tsuburaya Productions (via Ultra Wiki, CC-BY-SA)",
+      "fetched_at": "2026-12-29T19:28:00+08:00",
+      "verified": true
+    }
+  ],
+  "model_sheets": [],
+  "3d": [
+    {
+      "provider": "sketchfab",
+      "uid": "9300eb3ffa924c55a0d25c8311946ffd",
+      "title": "Ultraman Gaia",
+      "author": "aquanort",
+      "author_username": "aquanort",
+      "author_url": "https://sketchfab.com/aquanort",
+      "license": "CC Attribution",
+      "license_full_name": "Creative Commons Attribution",
+      "license_slug": "by",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "animation_count": 0,
+      "is_downloadable": true,
+      "no_ai": false,
+      "vertex_count": 1526,
+      "face_count": 3044,
+      "published_at": "2017-06-26T11:54:26.410363",
+      "api_url": "https://api.sketchfab.com/v3/models/9300eb3ffa924c55a0d25c8311946ffd",
+      "model_url": "https://sketchfab.com/3d-models/ultraman-gaia-9300eb3ffa924c55a0d25c8311946ffd",
+      "embed_url": "https://sketchfab.com/models/9300eb3ffa924c55a0d25c8311946ffd/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "thumbnail_url": "https://media.sketchfab.com/models/9300eb3ffa924c55a0d25c8311946ffd/thumbnails/eb704f07d0a248248c2fa388d5d3dafd/1024x576.jpeg",
+      "thumbnail_resolution": "1024x576",
+      "verified_at": "2026-12-29T19:28:00+08:00"
+    }
+  ]
+}

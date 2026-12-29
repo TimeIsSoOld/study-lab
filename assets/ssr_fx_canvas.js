@@ -1368,7 +1368,7 @@
     return { makeContext, clear, ensureCanvas };
   }
 
-  /* ==================== 21 张 SSR 独立爆炸编舞表 ==================== */
+  /* ==================== 26 张 SSR 独立爆炸编舞表 ==================== */
   const SSR_ACCENT_MAP = {
     lab_01: '#f59e0b',
     lab_05: '#38bdf8',
@@ -1390,7 +1390,12 @@
     mlp_03: '#0ea5e9',
     mlp_08: '#f59e0b',
     pep_01: '#fb7185',
-    pep_02: '#38bdf8'
+    pep_02: '#38bdf8',
+    blu_01: '#38bdf8',
+    blu_02: '#fb923c',
+    swg_01: '#ef4444',
+    swg_02: '#f472b6',
+    ult_01: '#a855f7'
   };
 
   const SSR_EXPLOSIONS = {
@@ -3522,6 +3527,317 @@
             twinkle: 12
           };
         });
+      });
+    },
+
+    /* 22. 布鲁伊：布里斯班阳光气球彩虹跃动爆发 */
+    blu_01(fx) {
+      const s = fx.scale;
+      fx.shake(7 * s, 0.25);
+      fx.add({
+        kind: 'flash',
+        x: fx.x,
+        y: fx.y,
+        r0: 20 * s,
+        r1: 350 * s,
+        colorInner: '#ffffff',
+        colorMid: '#38bdf8',
+        colorOuter: '#fb7185',
+        fullscreenWash: fx.full,
+        life: 0.85
+      });
+      fx.add({
+        kind: 'ring',
+        shape: 'rainbow7',
+        x: fx.x,
+        y: fx.y,
+        r0: 18 * s,
+        r1: 340 * s,
+        lw0: 10 * s,
+        lw1: 2,
+        bandGap: 9 * s,
+        life: 1.05
+      });
+      fx.spawn(72, () => {
+        const a = rand(0, TAU);
+        const spd = rand(140, 440) * s;
+        return {
+          shape: pick(['spark4', 'star5', 'confetti', 'diamond']),
+          x: fx.x,
+          y: fx.y,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd - 70 * s,
+          size: rand(6, 13) * s,
+          color: pick(['#38bdf8', '#fb7185', '#fde047', '#7dd3fc', '#ffffff']),
+          life: rand(0.9, 1.45),
+          drag: 0.95,
+          gravity: 160 * s,
+          additive: Math.random() < 0.5,
+          rot: rand(0, TAU),
+          vrot: rand(-7, 7),
+          flipPhase: rand(0, TAU),
+          flipSpeed: rand(7, 13)
+        };
+      });
+    },
+
+    /* 23. 宾果：暖橙太阳系星辰轨道旋涡爆发 */
+    blu_02(fx) {
+      const s = fx.scale;
+      fx.shake(6 * s, 0.22);
+      fx.add({
+        kind: 'flash',
+        x: fx.x,
+        y: fx.y,
+        r0: 18 * s,
+        r1: 340 * s,
+        colorInner: '#ffffff',
+        colorMid: '#fb923c',
+        colorOuter: '#a855f7',
+        fullscreenWash: fx.full,
+        life: 0.9
+      });
+      fx.add({
+        kind: 'beam',
+        x: fx.x,
+        y: fx.y,
+        count: 14,
+        len0: 40 * s,
+        len1: 420 * s,
+        spread: 0.06,
+        colors: ['#fde047', '#fb923c', '#c084fc'],
+        rotSpeed: 0.55,
+        life: 1.3
+      });
+      fx.add({
+        kind: 'ring',
+        shape: 'circle',
+        x: fx.x,
+        y: fx.y,
+        r0: 20 * s,
+        r1: 330 * s,
+        lw0: 10 * s,
+        lw1: 1.5,
+        color: '#fb923c',
+        coreColor: '#fef08a',
+        life: 0.95
+      });
+      fx.spawn(68, () => {
+        const a = rand(0, TAU);
+        const spd = rand(130, 420) * s;
+        return {
+          shape: pick(['star5', 'spark4', 'diamond']),
+          x: fx.x,
+          y: fx.y,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd,
+          size: rand(5.5, 12.5) * s,
+          color: pick(['#fef08a', '#fb923c', '#f59e0b', '#c084fc', '#ffffff']),
+          life: rand(0.9, 1.5),
+          drag: 0.94,
+          additive: true,
+          rot: rand(0, TAU),
+          vrot: rand(-6, 6),
+          twinkle: 14
+        };
+      });
+    },
+
+    /* 24. 乐迪：环球超音速赤红音爆冲刺爆发 */
+    swg_01(fx) {
+      const s = fx.scale;
+      fx.shake(8 * s, 0.28);
+      fx.add({
+        kind: 'flash',
+        x: fx.x,
+        y: fx.y,
+        r0: 22 * s,
+        r1: 370 * s,
+        colorInner: '#ffffff',
+        colorMid: '#ef4444',
+        colorOuter: '#38bdf8',
+        fullscreenWash: fx.full,
+        life: 0.85
+      });
+      fx.add({
+        kind: 'beam',
+        x: fx.x,
+        y: fx.y,
+        count: 16,
+        len0: 50 * s,
+        len1: 460 * s,
+        spread: 0.055,
+        colors: ['#ef4444', '#fef08a', '#38bdf8'],
+        rotSpeed: 0.65,
+        life: 1.25
+      });
+      fx.add({
+        kind: 'ring',
+        shape: 'circle',
+        x: fx.x,
+        y: fx.y,
+        r0: 18 * s,
+        r1: 370 * s,
+        lw0: 12 * s,
+        lw1: 1.5,
+        color: '#ef4444',
+        coreColor: '#fef08a',
+        life: 0.85
+      });
+      fx.spawn(76, () => {
+        const a = rand(0, TAU);
+        const spd = rand(180, 520) * s;
+        return {
+          shape: pick(['spark4', 'diamond', 'star5']),
+          x: fx.x,
+          y: fx.y,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd,
+          size: rand(6, 13) * s,
+          color: pick(['#ef4444', '#fef08a', '#38bdf8', '#ffffff']),
+          life: rand(0.8, 1.35),
+          drag: 0.94,
+          additive: true,
+          rot: rand(0, TAU),
+          vrot: rand(-8, 8)
+        };
+      });
+    },
+
+    /* 25. 小爱：粉色救援旋翼星光爆发 */
+    swg_02(fx) {
+      const s = fx.scale;
+      fx.shake(6 * s, 0.24);
+      fx.add({
+        kind: 'flash',
+        x: fx.x,
+        y: fx.y,
+        r0: 18 * s,
+        r1: 340 * s,
+        colorInner: '#ffffff',
+        colorMid: '#f472b6',
+        colorOuter: '#7dd3fc',
+        fullscreenWash: fx.full,
+        life: 0.85
+      });
+      fx.add({
+        kind: 'beam',
+        x: fx.x,
+        y: fx.y,
+        count: 12,
+        len0: 42 * s,
+        len1: 400 * s,
+        spread: 0.07,
+        colors: ['#f472b6', '#fbcfe8', '#7dd3fc'],
+        rotSpeed: 0.72,
+        life: 1.25
+      });
+      fx.add({
+        kind: 'ring',
+        shape: 'circle',
+        x: fx.x,
+        y: fx.y,
+        r0: 16 * s,
+        r1: 330 * s,
+        lw0: 10 * s,
+        lw1: 1.5,
+        color: '#f472b6',
+        coreColor: '#fce7f3',
+        life: 0.95
+      });
+      fx.spawn(70, () => {
+        const a = rand(0, TAU);
+        const spd = rand(130, 420) * s;
+        return {
+          shape: pick(['star5', 'spark4', 'confetti']),
+          x: fx.x,
+          y: fx.y,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd - 40 * s,
+          size: rand(6, 12.5) * s,
+          color: pick(['#f472b6', '#fbcfe8', '#fef08a', '#7dd3fc', '#ffffff']),
+          life: rand(0.9, 1.45),
+          drag: 0.95,
+          gravity: 130 * s,
+          additive: Math.random() < 0.65,
+          rot: rand(0, TAU),
+          vrot: rand(-7, 7)
+        };
+      });
+    },
+
+    /* 26. 迪迦奥特曼：紫红金三色光之巨人 + 哉佩利敖光束大招爆发 */
+    ult_01(fx) {
+      const s = fx.scale;
+      fx.shake(10 * s, 0.34);
+      fx.add({
+        kind: 'flash',
+        x: fx.x,
+        y: fx.y,
+        r0: 26 * s,
+        r1: 420 * s,
+        colorInner: '#ffffff',
+        colorMid: '#fde047',
+        colorOuter: '#a855f7',
+        fullscreenWash: fx.full,
+        life: 1.0
+      });
+      fx.add({
+        kind: 'beam',
+        x: fx.x,
+        y: fx.y,
+        count: 20,
+        len0: 55 * s,
+        len1: 520 * s,
+        spread: 0.06,
+        colors: ['#c084fc', '#fde047', '#ef4444', '#38bdf8'],
+        rotSpeed: 0.52,
+        life: 1.45
+      });
+      fx.add({
+        kind: 'ring',
+        shape: 'circle',
+        x: fx.x,
+        y: fx.y,
+        r0: 18 * s,
+        r1: 390 * s,
+        lw0: 13 * s,
+        lw1: 2,
+        color: '#a855f7',
+        coreColor: '#fde047',
+        life: 0.95
+      });
+      fx.add({
+        kind: 'ring',
+        shape: 'circle',
+        x: fx.x,
+        y: fx.y,
+        r0: 12 * s,
+        r1: 320 * s,
+        lw0: 9 * s,
+        lw1: 1.5,
+        color: '#38bdf8',
+        coreColor: '#ffffff',
+        life: 1.15
+      });
+      fx.spawn(96, () => {
+        const a = rand(0, TAU);
+        const spd = rand(170, 560) * s;
+        return {
+          shape: pick(['spark4', 'diamond', 'star5']),
+          x: fx.x,
+          y: fx.y,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd,
+          size: rand(6.5, 14.5) * s,
+          color: pick(['#c084fc', '#ef4444', '#fde047', '#38bdf8', '#ffffff']),
+          life: rand(0.95, 1.6),
+          drag: 0.94,
+          additive: true,
+          rot: rand(0, TAU),
+          vrot: rand(-9, 9),
+          twinkle: 16
+        };
       });
     }
   };

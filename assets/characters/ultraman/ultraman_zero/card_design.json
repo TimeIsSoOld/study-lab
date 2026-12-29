@@ -1,0 +1,51 @@
+{
+  "cardId": "ult_02",
+  "num": "02",
+  "id": "ultraman_zero",
+  "series": "ultraman",
+  "seriesName": "奥特曼",
+  "name": "赛罗奥特曼",
+  "enName": "Ultraman Zero",
+  "title": "光之国最强战士",
+  "rarity": "SR",
+  "rarityLabel": "SUPER RARE · 实景动态闪卡",
+  "cardNo": "NO. 002/010",
+  "sceneName": "宇宙警备队总部 · Space Garrison HQ",
+  "quote": "你还早两万年呢！不过这道题你答得太帅了，赛罗给你点赞！",
+  "assets": {
+    "render": "assets/characters/ultraman/ultraman_zero/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/ultraman/ultraman_zero/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #0b193d 0%, #1d4ed8 30%, #dc2626 54%, #38bdf8 74%, #1e3a8a 90%, #09132e 100%)",
+    "accentColor": "#3b82f6",
+    "accentGlow": "rgba(59, 130, 246, 0.60)",
+    "sceneFilter": "saturate(1.14) contrast(1.08) brightness(0.90)",
+    "scenePosition": "center 45%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(11, 25, 61, 0.30) 0%, rgba(37, 99, 235, 0.08) 38%, rgba(15, 23, 42, 0.44) 72%, rgba(7, 15, 38, 0.88) 100%)",
+    "holoHue": "zero-plasma",
+    "charScale": 0.94,
+    "charBottomPct": 13,
+    "charShadow": "drop-shadow(0 16px 26px rgba(7, 15, 38, 0.72)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.52))",
+    "particles": [
+      "⚡",
+      "💥",
+      "✨",
+      "🌟"
+    ],
+    "liveMotion": "hero-breath"
+  },
+  "sketchfab": {
+    "uid": "946279d05b3c40c6b4492bee8596f588",
+    "title": "Zero Shining",
+    "author": "Ultraman Dyna",
+    "license": "CC Attribution",
+    "animationCount": 0,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/946279d05b3c40c6b4492bee8596f588/thumbnails/7ede29bcb2194247a42af6b61443d1d2/7f040a99f41945e1a98bf9fa7b8fb2bb.jpeg",
+    "embedUrl": "https://sketchfab.com/models/946279d05b3c40c6b4492bee8596f588/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+    "modelUrl": "https://sketchfab.com/3d-models/zero-shining-946279d05b3c40c6b4492bee8596f588"
+  }
+}

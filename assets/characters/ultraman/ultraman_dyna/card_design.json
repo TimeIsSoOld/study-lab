@@ -1,0 +1,51 @@
+{
+  "cardId": "ult_03",
+  "num": "03",
+  "id": "ultraman_dyna",
+  "series": "ultraman",
+  "seriesName": "奥特曼",
+  "name": "戴拿奥特曼",
+  "enName": "Ultraman Dyna",
+  "title": "闪亮奇迹战士",
+  "rarity": "SR",
+  "rarityLabel": "SUPER RARE · 实景动态闪卡",
+  "cardNo": "NO. 003/010",
+  "sceneName": "TPC 海上基地 · TPC Dive Hangar",
+  "quote": "真正的战斗现在才开始！戴拿奥特曼为你闪耀勇敢之星！",
+  "assets": {
+    "render": "assets/characters/ultraman/ultraman_dyna/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/ultraman/ultraman_dyna/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #0c1b47 0%, #2563eb 28%, #e11d48 52%, #facc15 72%, #1d4ed8 88%, #0a1538 100%)",
+    "accentColor": "#2563eb",
+    "accentGlow": "rgba(37, 99, 235, 0.58)",
+    "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.92)",
+    "scenePosition": "center 45%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(12, 27, 71, 0.26) 0%, rgba(37, 99, 235, 0.08) 38%, rgba(12, 27, 71, 0.42) 72%, rgba(8, 16, 44, 0.88) 100%)",
+    "holoHue": "dyna-flash",
+    "charScale": 0.95,
+    "charBottomPct": 12,
+    "charShadow": "drop-shadow(0 16px 26px rgba(8, 16, 44, 0.72)) drop-shadow(0 0 18px rgba(96, 165, 250, 0.52))",
+    "particles": [
+      "🌟",
+      "⚡",
+      "✨",
+      "💫"
+    ],
+    "liveMotion": "regal-glide"
+  },
+  "sketchfab": {
+    "uid": "dc0873dbe26244fa967e53c4267557ac",
+    "title": "Ultraman Dyna",
+    "author": "aquanort",
+    "license": "CC Attribution",
+    "animationCount": 1,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/dc0873dbe26244fa967e53c4267557ac/thumbnails/bb5588465fbc4f36840bf5042a1ae9f1/1024x576.jpeg",
+    "embedUrl": "https://sketchfab.com/models/dc0873dbe26244fa967e53c4267557ac/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+    "modelUrl": "https://sketchfab.com/3d-models/ultraman-dyna-dc0873dbe26244fa967e53c4267557ac"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "cardId": "ult_06",
+  "num": "06",
+  "id": "ultraman",
+  "series": "ultraman",
+  "seriesName": "奥特曼",
+  "name": "初代奥特曼",
+  "enName": "Ultraman",
+  "title": "光之国初代英雄",
+  "rarity": "R",
+  "rarityLabel": "RARE · 实景动态闪卡",
+  "cardNo": "NO. 006/010",
+  "sceneName": "M78 光之国水晶都市 · Land of Light",
+  "quote": "来自 M78 星云的赞美！初代奥特曼为你发射胜利光线！",
+  "assets": {
+    "render": "assets/characters/ultraman/ultraman/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/ultraman/ultraman/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #3f0a0a 0%, #dc2626 30%, #e2e8f0 52%, #10b981 70%, #b91c1c 88%, #260606 100%)",
+    "accentColor": "#ef4444",
+    "accentGlow": "rgba(239, 68, 68, 0.55)",
+    "sceneFilter": "saturate(1.18) contrast(1.06) brightness(0.90)",
+    "scenePosition": "center 45%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(6, 78, 59, 0.28) 0%, rgba(16, 185, 129, 0.08) 38%, rgba(30, 27, 46, 0.42) 72%, rgba(15, 10, 24, 0.88) 100%)",
+    "holoHue": "m78-classic",
+    "charScale": 0.95,
+    "charBottomPct": 12,
+    "charShadow": "drop-shadow(0 16px 24px rgba(24, 8, 8, 0.74)) drop-shadow(0 0 18px rgba(248, 113, 113, 0.48))",
+    "particles": [
+      "✨",
+      "⭐",
+      "💫",
+      "🌟"
+    ],
+    "liveMotion": "hero-breath"
+  },
+  "sketchfab": {
+    "uid": "394da5473c9f414f8e71f599b90d5dc1",
+    "title": "Ultraman (Override 2 Ultraman Deluxe Edition)",
+    "author": "Zeztz777",
+    "license": "CC Attribution",
+    "animationCount": 0,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/394da5473c9f414f8e71f599b90d5dc1/thumbnails/fe8bb85ddee441278b2c4db52d9812b6/f59ad9c15568493091ad5b21aeef5e24.jpeg",
+    "embedUrl": "https://sketchfab.com/models/394da5473c9f414f8e71f599b90d5dc1/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+    "modelUrl": "https://sketchfab.com/3d-models/ultraman-override-2-ultraman-deluxe-edition-394da5473c9f414f8e71f599b90d5dc1"
+  }
+}

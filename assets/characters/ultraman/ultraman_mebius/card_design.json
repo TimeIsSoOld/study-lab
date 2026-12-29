@@ -1,0 +1,51 @@
+{
+  "cardId": "ult_08",
+  "num": "08",
+  "id": "ultraman_mebius",
+  "series": "ultraman",
+  "seriesName": "奥特曼",
+  "name": "梦比优斯奥特曼",
+  "enName": "Ultraman Mebius",
+  "title": "宇宙警备队新星",
+  "rarity": "R",
+  "rarityLabel": "RARE · 实景动态闪卡",
+  "cardNo": "NO. 008/010",
+  "sceneName": "GUYS 凤凰巢基地 · Phoenix Nest",
+  "quote": "牵绊就是无限力量！梦比优斯为你点燃灿烂的勇气火花！",
+  "assets": {
+    "render": "assets/characters/ultraman/ultraman_mebius/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/ultraman/ultraman_mebius/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #431407 0%, #dc2626 30%, #f97316 52%, #fde047 70%, #b91c1c 88%, #2b0904 100%)",
+    "accentColor": "#f97316",
+    "accentGlow": "rgba(249, 115, 22, 0.56)",
+    "sceneFilter": "saturate(1.14) contrast(1.06) brightness(0.92)",
+    "scenePosition": "center 45%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(67, 20, 7, 0.26) 0%, rgba(249, 115, 22, 0.08) 38%, rgba(67, 20, 7, 0.42) 72%, rgba(32, 9, 4, 0.88) 100%)",
+    "holoHue": "mebius-flame",
+    "charScale": 0.95,
+    "charBottomPct": 12,
+    "charShadow": "drop-shadow(0 16px 24px rgba(45, 12, 4, 0.72)) drop-shadow(0 0 18px rgba(251, 146, 60, 0.52))",
+    "particles": [
+      "🔥",
+      "✨",
+      "🌟",
+      "💫"
+    ],
+    "liveMotion": "magic-hover"
+  },
+  "sketchfab": {
+    "uid": "eba229bcb1b74442bbf1578ec85d66fd",
+    "title": "Ultraman Mebius Phoenix Brave",
+    "author": "streak",
+    "license": "CC Attribution",
+    "animationCount": 0,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/eba229bcb1b74442bbf1578ec85d66fd/thumbnails/dcc9ab19ad8144729a1fe647dc52c6d5/8cb4c12be1a643c19fcdc77a3d24eb05.jpeg",
+    "embedUrl": "https://sketchfab.com/models/eba229bcb1b74442bbf1578ec85d66fd/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+    "modelUrl": "https://sketchfab.com/3d-models/ultraman-mebius-phoenix-brave-eba229bcb1b74442bbf1578ec85d66fd"
+  }
+}

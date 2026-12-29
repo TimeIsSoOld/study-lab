@@ -1,0 +1,50 @@
+{
+  "series": "ultraman",
+  "card_id": "ult_09",
+  "cn_name": "欧布奥特曼",
+  "en_name": "Ultraman Orb",
+  "copyright_owner": "Tsuburaya Productions (圆谷制作)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © Tsuburaya Productions",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T19:28:00+08:00",
+  "updated_at": "2026-12-29T19:28:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://ultra.fandom.com/wiki/Ultraman_Orb_(character)",
+      "source_url": "https://static.wikia.nocookie.net/ultra/images/0/05/Orb_Origin.png/revision/latest?cb=20180317130742",
+      "original_resolution": "321x912",
+      "saved_resolution": "225x640",
+      "format": "png",
+      "has_alpha": true,
+      "alpha_transparent_pct": 56.0,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size_bytes": 148611,
+      "license": "Official Ultraman Hero Render © Tsuburaya Productions (via Ultra Wiki, CC-BY-SA)",
+      "verified": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "scene_name": "行星 O-50 战士之巅 · Planet O-50",
+      "wiki_page": "https://ultra.fandom.com/wiki/Planet_O-50",
+      "source_url": "https://static.wikia.nocookie.net/ultra/images/5/56/Planet_O50_001.png/revision/latest?cb=20240319190049",
+      "original_resolution": "2136x1184",
+      "saved_resolution": "760x421",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 56178,
+      "license": "Official Ultraman Series Still © Tsuburaya Productions (via Ultra Wiki, CC-BY-SA)",
+      "fetched_at": "2026-12-29T19:28:00+08:00",
+      "verified": true
+    }
+  ],
+  "model_sheets": [],
+  "3d": []
+}

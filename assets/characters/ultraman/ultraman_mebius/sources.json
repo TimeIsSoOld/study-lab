@@ -1,0 +1,75 @@
+{
+  "series": "ultraman",
+  "card_id": "ult_08",
+  "cn_name": "梦比优斯奥特曼",
+  "en_name": "Ultraman Mebius",
+  "copyright_owner": "Tsuburaya Productions (圆谷制作)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © Tsuburaya Productions",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T19:28:00+08:00",
+  "updated_at": "2026-12-29T19:28:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://ultra.fandom.com/wiki/Ultraman_Mebius_(character)",
+      "source_url": "https://static.wikia.nocookie.net/ultra/images/5/5e/Mebius_Info.png/revision/latest?cb=20191117031627",
+      "original_resolution": "400x896",
+      "saved_resolution": "285x640",
+      "format": "png",
+      "has_alpha": true,
+      "alpha_transparent_pct": 60.8,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size_bytes": 179110,
+      "license": "Official Ultraman Hero Render © Tsuburaya Productions (via Ultra Wiki, CC-BY-SA)",
+      "verified": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "scene_name": "GUYS 凤凰巢基地 · Phoenix Nest",
+      "wiki_page": "https://ultra.fandom.com/wiki/File:Phoenix_Nest_HD.jpeg",
+      "source_url": "https://static.wikia.nocookie.net/ultra/images/7/74/Phoenix_Nest_HD.jpeg/revision/latest?cb=20230127044358",
+      "original_resolution": "1891x1080",
+      "saved_resolution": "760x434",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 87194,
+      "license": "Official Ultraman Series Still © Tsuburaya Productions (via Ultra Wiki, CC-BY-SA)",
+      "fetched_at": "2026-12-29T19:28:00+08:00",
+      "verified": true
+    }
+  ],
+  "model_sheets": [],
+  "3d": [
+    {
+      "provider": "sketchfab",
+      "uid": "eba229bcb1b74442bbf1578ec85d66fd",
+      "title": "Ultraman Mebius Phoenix Brave",
+      "author": "streak",
+      "author_username": "streakgaming",
+      "author_url": "https://sketchfab.com/streakgaming",
+      "license": "CC Attribution",
+      "license_full_name": "Creative Commons Attribution",
+      "license_slug": "by",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "animation_count": 0,
+      "is_downloadable": true,
+      "no_ai": false,
+      "vertex_count": 1482,
+      "face_count": 2883,
+      "published_at": "2024-06-20T09:53:41.498663",
+      "api_url": "https://api.sketchfab.com/v3/models/eba229bcb1b74442bbf1578ec85d66fd",
+      "model_url": "https://sketchfab.com/3d-models/ultraman-mebius-phoenix-brave-eba229bcb1b74442bbf1578ec85d66fd",
+      "embed_url": "https://sketchfab.com/models/eba229bcb1b74442bbf1578ec85d66fd/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "thumbnail_url": "https://media.sketchfab.com/models/eba229bcb1b74442bbf1578ec85d66fd/thumbnails/dcc9ab19ad8144729a1fe647dc52c6d5/8cb4c12be1a643c19fcdc77a3d24eb05.jpeg",
+      "thumbnail_resolution": "1920x1080",
+      "verified_at": "2026-12-29T19:28:00+08:00"
+    }
+  ]
+}

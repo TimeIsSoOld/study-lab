@@ -1,0 +1,75 @@
+{
+  "series": "ultraman",
+  "card_id": "ult_07",
+  "cn_name": "赛文奥特曼",
+  "en_name": "Ultraseven",
+  "copyright_owner": "Tsuburaya Productions (圆谷制作)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © Tsuburaya Productions",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T19:28:00+08:00",
+  "updated_at": "2026-12-29T19:28:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://ultra.fandom.com/wiki/Ultraseven_(character)",
+      "source_url": "https://static.wikia.nocookie.net/ultra/images/3/39/Ultraseven_awsome.png/revision/latest?cb=20210919005819",
+      "original_resolution": "1150x2649",
+      "saved_resolution": "278x640",
+      "format": "png",
+      "has_alpha": true,
+      "alpha_transparent_pct": 61.8,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size_bytes": 151904,
+      "license": "Official Ultraman Hero Render © Tsuburaya Productions (via Ultra Wiki, CC-BY-SA)",
+      "verified": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "scene_name": "等离子火花塔 · Plasma Spark Tower",
+      "wiki_page": "https://ultra.fandom.com/wiki/Plasma_Spark",
+      "source_url": "https://static.wikia.nocookie.net/ultra/images/f/fa/FER_Plasma_Spark_Tower.png/revision/latest?cb=20241216051522",
+      "original_resolution": "1239x793",
+      "saved_resolution": "760x486",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 122839,
+      "license": "Official Ultraman Series Still © Tsuburaya Productions (via Ultra Wiki, CC-BY-SA)",
+      "fetched_at": "2026-12-29T19:28:00+08:00",
+      "verified": true
+    }
+  ],
+  "model_sheets": [],
+  "3d": [
+    {
+      "provider": "sketchfab",
+      "uid": "ebfaf719cdc14d78be0f2cbc7bf735a0",
+      "title": "Ultraman seven",
+      "author": "Craft Tama",
+      "author_username": "rizky08",
+      "author_url": "https://sketchfab.com/rizky08",
+      "license": "CC Attribution",
+      "license_full_name": "Creative Commons Attribution",
+      "license_slug": "by",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "animation_count": 0,
+      "is_downloadable": true,
+      "no_ai": false,
+      "vertex_count": 1275,
+      "face_count": 2530,
+      "published_at": "2022-05-28T13:44:47.990528",
+      "api_url": "https://api.sketchfab.com/v3/models/ebfaf719cdc14d78be0f2cbc7bf735a0",
+      "model_url": "https://sketchfab.com/3d-models/ultraman-seven-ebfaf719cdc14d78be0f2cbc7bf735a0",
+      "embed_url": "https://sketchfab.com/models/ebfaf719cdc14d78be0f2cbc7bf735a0/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "thumbnail_url": "https://media.sketchfab.com/models/ebfaf719cdc14d78be0f2cbc7bf735a0/thumbnails/6693fb2add8541d088f0fe05bd52fad2/b9532d8a0ae64c8f94cd85413aef73a7.jpeg",
+      "thumbnail_resolution": "1920x1080",
+      "verified_at": "2026-12-29T19:28:00+08:00"
+    }
+  ]
+}

@@ -1,0 +1,490 @@
+[
+  {
+    "cardId": "ult_01",
+    "num": "01",
+    "id": "ultraman_tiga",
+    "series": "ultraman",
+    "seriesName": "奥特曼",
+    "name": "迪迦奥特曼",
+    "enName": "Ultraman Tiga",
+    "title": "光之巨人 · 复合型",
+    "rarity": "SSR",
+    "rarityLabel": "SECRET RARE · 光之巨人实景闪卡",
+    "cardNo": "NO. 001/010",
+    "sceneName": "迪迦金字塔圣地 · Tiga's Pyramid",
+    "quote": "你也可以变成光！迪迦奥特曼为你点亮最耀眼的希望之光！",
+    "assets": {
+      "render": "assets/characters/ultraman/ultraman_tiga/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/ultraman/ultraman_tiga/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #2e1065 0%, #4c1d95 22%, #dc2626 46%, #f59e0b 68%, #fde047 84%, #4c1d95 100%)",
+      "accentColor": "#f59e0b",
+      "accentGlow": "rgba(250, 204, 21, 0.75)",
+      "sceneFilter": "saturate(1.18) contrast(1.08) brightness(0.92)",
+      "scenePosition": "center 45%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(46, 16, 101, 0.30) 0%, rgba(124, 58, 237, 0.10) 36%, rgba(127, 29, 29, 0.32) 70%, rgba(15, 7, 36, 0.88) 100%)",
+      "holoHue": "tiga-light",
+      "charScale": 0.96,
+      "charBottomPct": 12,
+      "charShadow": "drop-shadow(0 18px 28px rgba(15, 7, 36, 0.78)) drop-shadow(0 0 22px rgba(253, 224, 71, 0.65)) drop-shadow(0 0 12px rgba(167, 139, 250, 0.55))",
+      "particles": [
+        "✨",
+        "⚡",
+        "🌟",
+        "💫"
+      ],
+      "liveMotion": "hero-breath"
+    },
+    "sketchfab": {
+      "uid": "2d62138f99684ab783d1c212b6b6ad42",
+      "title": "Ultraman Tiga",
+      "author": "aquanort",
+      "license": "CC Attribution",
+      "animationCount": 1,
+      "isDownloadable": true,
+      "noAI": false,
+      "thumbnail": "https://media.sketchfab.com/models/2d62138f99684ab783d1c212b6b6ad42/thumbnails/d1dcd5b568d64ca2bfbd4dd4fbd46b15/dd03509bf1ba436f8a33448d6bab385d.jpeg",
+      "embedUrl": "https://sketchfab.com/models/2d62138f99684ab783d1c212b6b6ad42/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "modelUrl": "https://sketchfab.com/3d-models/ultraman-tiga-2d62138f99684ab783d1c212b6b6ad42"
+    }
+  },
+  {
+    "cardId": "ult_02",
+    "num": "02",
+    "id": "ultraman_zero",
+    "series": "ultraman",
+    "seriesName": "奥特曼",
+    "name": "赛罗奥特曼",
+    "enName": "Ultraman Zero",
+    "title": "光之国最强战士",
+    "rarity": "SR",
+    "rarityLabel": "SUPER RARE · 实景动态闪卡",
+    "cardNo": "NO. 002/010",
+    "sceneName": "宇宙警备队总部 · Space Garrison HQ",
+    "quote": "你还早两万年呢！不过这道题你答得太帅了，赛罗给你点赞！",
+    "assets": {
+      "render": "assets/characters/ultraman/ultraman_zero/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/ultraman/ultraman_zero/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #0b193d 0%, #1d4ed8 30%, #dc2626 54%, #38bdf8 74%, #1e3a8a 90%, #09132e 100%)",
+      "accentColor": "#3b82f6",
+      "accentGlow": "rgba(59, 130, 246, 0.60)",
+      "sceneFilter": "saturate(1.14) contrast(1.08) brightness(0.90)",
+      "scenePosition": "center 45%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(11, 25, 61, 0.30) 0%, rgba(37, 99, 235, 0.08) 38%, rgba(15, 23, 42, 0.44) 72%, rgba(7, 15, 38, 0.88) 100%)",
+      "holoHue": "zero-plasma",
+      "charScale": 0.94,
+      "charBottomPct": 13,
+      "charShadow": "drop-shadow(0 16px 26px rgba(7, 15, 38, 0.72)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.52))",
+      "particles": [
+        "⚡",
+        "💥",
+        "✨",
+        "🌟"
+      ],
+      "liveMotion": "hero-breath"
+    },
+    "sketchfab": {
+      "uid": "946279d05b3c40c6b4492bee8596f588",
+      "title": "Zero Shining",
+      "author": "Ultraman Dyna",
+      "license": "CC Attribution",
+      "animationCount": 0,
+      "isDownloadable": true,
+      "noAI": false,
+      "thumbnail": "https://media.sketchfab.com/models/946279d05b3c40c6b4492bee8596f588/thumbnails/7ede29bcb2194247a42af6b61443d1d2/7f040a99f41945e1a98bf9fa7b8fb2bb.jpeg",
+      "embedUrl": "https://sketchfab.com/models/946279d05b3c40c6b4492bee8596f588/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "modelUrl": "https://sketchfab.com/3d-models/zero-shining-946279d05b3c40c6b4492bee8596f588"
+    }
+  },
+  {
+    "cardId": "ult_03",
+    "num": "03",
+    "id": "ultraman_dyna",
+    "series": "ultraman",
+    "seriesName": "奥特曼",
+    "name": "戴拿奥特曼",
+    "enName": "Ultraman Dyna",
+    "title": "闪亮奇迹战士",
+    "rarity": "SR",
+    "rarityLabel": "SUPER RARE · 实景动态闪卡",
+    "cardNo": "NO. 003/010",
+    "sceneName": "TPC 海上基地 · TPC Dive Hangar",
+    "quote": "真正的战斗现在才开始！戴拿奥特曼为你闪耀勇敢之星！",
+    "assets": {
+      "render": "assets/characters/ultraman/ultraman_dyna/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/ultraman/ultraman_dyna/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #0c1b47 0%, #2563eb 28%, #e11d48 52%, #facc15 72%, #1d4ed8 88%, #0a1538 100%)",
+      "accentColor": "#2563eb",
+      "accentGlow": "rgba(37, 99, 235, 0.58)",
+      "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.92)",
+      "scenePosition": "center 45%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(12, 27, 71, 0.26) 0%, rgba(37, 99, 235, 0.08) 38%, rgba(12, 27, 71, 0.42) 72%, rgba(8, 16, 44, 0.88) 100%)",
+      "holoHue": "dyna-flash",
+      "charScale": 0.95,
+      "charBottomPct": 12,
+      "charShadow": "drop-shadow(0 16px 26px rgba(8, 16, 44, 0.72)) drop-shadow(0 0 18px rgba(96, 165, 250, 0.52))",
+      "particles": [
+        "🌟",
+        "⚡",
+        "✨",
+        "💫"
+      ],
+      "liveMotion": "regal-glide"
+    },
+    "sketchfab": {
+      "uid": "dc0873dbe26244fa967e53c4267557ac",
+      "title": "Ultraman Dyna",
+      "author": "aquanort",
+      "license": "CC Attribution",
+      "animationCount": 1,
+      "isDownloadable": true,
+      "noAI": false,
+      "thumbnail": "https://media.sketchfab.com/models/dc0873dbe26244fa967e53c4267557ac/thumbnails/bb5588465fbc4f36840bf5042a1ae9f1/1024x576.jpeg",
+      "embedUrl": "https://sketchfab.com/models/dc0873dbe26244fa967e53c4267557ac/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "modelUrl": "https://sketchfab.com/3d-models/ultraman-dyna-dc0873dbe26244fa967e53c4267557ac"
+    }
+  },
+  {
+    "cardId": "ult_04",
+    "num": "04",
+    "id": "ultraman_gaia",
+    "series": "ultraman",
+    "seriesName": "奥特曼",
+    "name": "盖亚奥特曼",
+    "enName": "Ultraman Gaia",
+    "title": "大地红光守护者",
+    "rarity": "SR",
+    "rarityLabel": "SUPER RARE · 实景动态闪卡",
+    "cardNo": "NO. 004/010",
+    "sceneName": "大地蔚蓝行星 · Planet Earth (Gaia)",
+    "quote": "汇聚大地的力量！盖亚奥特曼称赞你沉着又聪明！",
+    "assets": {
+      "render": "assets/characters/ultraman/ultraman_gaia/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/ultraman/ultraman_gaia/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #3b0808 0%, #dc2626 30%, #f59e0b 54%, #18181b 72%, #b91c1c 88%, #270505 100%)",
+      "accentColor": "#dc2626",
+      "accentGlow": "rgba(220, 38, 38, 0.60)",
+      "sceneFilter": "saturate(1.18) contrast(1.08) brightness(0.92)",
+      "scenePosition": "center 45%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(15, 23, 42, 0.28) 0%, rgba(220, 38, 38, 0.08) 38%, rgba(45, 10, 10, 0.42) 72%, rgba(24, 5, 5, 0.88) 100%)",
+      "holoHue": "gaia-earth",
+      "charScale": 0.95,
+      "charBottomPct": 12,
+      "charShadow": "drop-shadow(0 16px 26px rgba(38, 6, 6, 0.76)) drop-shadow(0 0 18px rgba(245, 158, 11, 0.54))",
+      "particles": [
+        "🔥",
+        "⚡",
+        "🌍",
+        "✨"
+      ],
+      "liveMotion": "hero-breath"
+    },
+    "sketchfab": {
+      "uid": "9300eb3ffa924c55a0d25c8311946ffd",
+      "title": "Ultraman Gaia",
+      "author": "aquanort",
+      "license": "CC Attribution",
+      "animationCount": 0,
+      "isDownloadable": true,
+      "noAI": false,
+      "thumbnail": "https://media.sketchfab.com/models/9300eb3ffa924c55a0d25c8311946ffd/thumbnails/eb704f07d0a248248c2fa388d5d3dafd/1024x576.jpeg",
+      "embedUrl": "https://sketchfab.com/models/9300eb3ffa924c55a0d25c8311946ffd/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "modelUrl": "https://sketchfab.com/3d-models/ultraman-gaia-9300eb3ffa924c55a0d25c8311946ffd"
+    }
+  },
+  {
+    "cardId": "ult_05",
+    "num": "05",
+    "id": "ultraman_z",
+    "series": "ultraman",
+    "seriesName": "奥特曼",
+    "name": "泽塔奥特曼",
+    "enName": "Ultraman Z",
+    "title": "热血超级战士",
+    "rarity": "SR",
+    "rarityLabel": "SUPER RARE · 实景动态闪卡",
+    "cardNo": "NO. 005/010",
+    "sceneName": "璀璨地球轨道 · Earth Space Orbit",
+    "quote": "请大声喊出我的名字！泽塔奥特曼觉得你简直是超级学霸！",
+    "assets": {
+      "render": "assets/characters/ultraman/ultraman_z/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/ultraman/ultraman_z/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #082f49 0%, #0284c7 30%, #38bdf8 52%, #e0f2fe 68%, #0369a1 86%, #062135 100%)",
+      "accentColor": "#0ea5e9",
+      "accentGlow": "rgba(14, 165, 233, 0.62)",
+      "sceneFilter": "saturate(1.16) contrast(1.08) brightness(0.92)",
+      "scenePosition": "center 42%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(8, 47, 73, 0.26) 0%, rgba(14, 165, 233, 0.08) 38%, rgba(8, 47, 73, 0.42) 72%, rgba(5, 27, 46, 0.88) 100%)",
+      "holoHue": "z-ultra",
+      "charScale": 0.96,
+      "charBottomPct": 12,
+      "charShadow": "drop-shadow(0 16px 26px rgba(5, 27, 46, 0.78)) drop-shadow(0 0 20px rgba(56, 189, 248, 0.60))",
+      "particles": [
+        "⚡",
+        "💠",
+        "✨",
+        "🌟"
+      ],
+      "liveMotion": "magic-hover"
+    },
+    "sketchfab": null
+  },
+  {
+    "cardId": "ult_06",
+    "num": "06",
+    "id": "ultraman",
+    "series": "ultraman",
+    "seriesName": "奥特曼",
+    "name": "初代奥特曼",
+    "enName": "Ultraman",
+    "title": "光之国初代英雄",
+    "rarity": "R",
+    "rarityLabel": "RARE · 实景动态闪卡",
+    "cardNo": "NO. 006/010",
+    "sceneName": "M78 光之国水晶都市 · Land of Light",
+    "quote": "来自 M78 星云的赞美！初代奥特曼为你发射胜利光线！",
+    "assets": {
+      "render": "assets/characters/ultraman/ultraman/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/ultraman/ultraman/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #3f0a0a 0%, #dc2626 30%, #e2e8f0 52%, #10b981 70%, #b91c1c 88%, #260606 100%)",
+      "accentColor": "#ef4444",
+      "accentGlow": "rgba(239, 68, 68, 0.55)",
+      "sceneFilter": "saturate(1.18) contrast(1.06) brightness(0.90)",
+      "scenePosition": "center 45%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(6, 78, 59, 0.28) 0%, rgba(16, 185, 129, 0.08) 38%, rgba(30, 27, 46, 0.42) 72%, rgba(15, 10, 24, 0.88) 100%)",
+      "holoHue": "m78-classic",
+      "charScale": 0.95,
+      "charBottomPct": 12,
+      "charShadow": "drop-shadow(0 16px 24px rgba(24, 8, 8, 0.74)) drop-shadow(0 0 18px rgba(248, 113, 113, 0.48))",
+      "particles": [
+        "✨",
+        "⭐",
+        "💫",
+        "🌟"
+      ],
+      "liveMotion": "hero-breath"
+    },
+    "sketchfab": {
+      "uid": "394da5473c9f414f8e71f599b90d5dc1",
+      "title": "Ultraman (Override 2 Ultraman Deluxe Edition)",
+      "author": "Zeztz777",
+      "license": "CC Attribution",
+      "animationCount": 0,
+      "isDownloadable": true,
+      "noAI": false,
+      "thumbnail": "https://media.sketchfab.com/models/394da5473c9f414f8e71f599b90d5dc1/thumbnails/fe8bb85ddee441278b2c4db52d9812b6/f59ad9c15568493091ad5b21aeef5e24.jpeg",
+      "embedUrl": "https://sketchfab.com/models/394da5473c9f414f8e71f599b90d5dc1/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "modelUrl": "https://sketchfab.com/3d-models/ultraman-override-2-ultraman-deluxe-edition-394da5473c9f414f8e71f599b90d5dc1"
+    }
+  },
+  {
+    "cardId": "ult_07",
+    "num": "07",
+    "id": "ultraseven",
+    "series": "ultraman",
+    "seriesName": "奥特曼",
+    "name": "赛文奥特曼",
+    "enName": "Ultraseven",
+    "title": "冰斧红族英雄",
+    "rarity": "R",
+    "rarityLabel": "RARE · 实景动态闪卡",
+    "cardNo": "NO. 007/010",
+    "sceneName": "等离子火花塔 · Plasma Spark Tower",
+    "quote": "冷静观察才能克敌制胜！赛文奥特曼为你送上满分肯定！",
+    "assets": {
+      "render": "assets/characters/ultraman/ultraseven/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/ultraman/ultraseven/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #450a0a 0%, #b91c1c 32%, #cbd5e1 52%, #22c55e 70%, #991b1b 88%, #2a0606 100%)",
+      "accentColor": "#dc2626",
+      "accentGlow": "rgba(220, 38, 38, 0.55)",
+      "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.92)",
+      "scenePosition": "center 38%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(5, 46, 22, 0.26) 0%, rgba(34, 197, 94, 0.08) 38%, rgba(55, 12, 12, 0.42) 72%, rgba(28, 6, 6, 0.88) 100%)",
+      "holoHue": "seven-crimson",
+      "charScale": 0.95,
+      "charBottomPct": 12,
+      "charShadow": "drop-shadow(0 16px 24px rgba(42, 6, 6, 0.72)) drop-shadow(0 0 16px rgba(74, 222, 128, 0.45))",
+      "particles": [
+        "⚡",
+        "✨",
+        "🌟",
+        "💫"
+      ],
+      "liveMotion": "regal-glide"
+    },
+    "sketchfab": {
+      "uid": "ebfaf719cdc14d78be0f2cbc7bf735a0",
+      "title": "Ultraman seven",
+      "author": "Craft Tama",
+      "license": "CC Attribution",
+      "animationCount": 0,
+      "isDownloadable": true,
+      "noAI": false,
+      "thumbnail": "https://media.sketchfab.com/models/ebfaf719cdc14d78be0f2cbc7bf735a0/thumbnails/6693fb2add8541d088f0fe05bd52fad2/b9532d8a0ae64c8f94cd85413aef73a7.jpeg",
+      "embedUrl": "https://sketchfab.com/models/ebfaf719cdc14d78be0f2cbc7bf735a0/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "modelUrl": "https://sketchfab.com/3d-models/ultraman-seven-ebfaf719cdc14d78be0f2cbc7bf735a0"
+    }
+  },
+  {
+    "cardId": "ult_08",
+    "num": "08",
+    "id": "ultraman_mebius",
+    "series": "ultraman",
+    "seriesName": "奥特曼",
+    "name": "梦比优斯奥特曼",
+    "enName": "Ultraman Mebius",
+    "title": "宇宙警备队新星",
+    "rarity": "R",
+    "rarityLabel": "RARE · 实景动态闪卡",
+    "cardNo": "NO. 008/010",
+    "sceneName": "GUYS 凤凰巢基地 · Phoenix Nest",
+    "quote": "牵绊就是无限力量！梦比优斯为你点燃灿烂的勇气火花！",
+    "assets": {
+      "render": "assets/characters/ultraman/ultraman_mebius/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/ultraman/ultraman_mebius/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #431407 0%, #dc2626 30%, #f97316 52%, #fde047 70%, #b91c1c 88%, #2b0904 100%)",
+      "accentColor": "#f97316",
+      "accentGlow": "rgba(249, 115, 22, 0.56)",
+      "sceneFilter": "saturate(1.14) contrast(1.06) brightness(0.92)",
+      "scenePosition": "center 45%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(67, 20, 7, 0.26) 0%, rgba(249, 115, 22, 0.08) 38%, rgba(67, 20, 7, 0.42) 72%, rgba(32, 9, 4, 0.88) 100%)",
+      "holoHue": "mebius-flame",
+      "charScale": 0.95,
+      "charBottomPct": 12,
+      "charShadow": "drop-shadow(0 16px 24px rgba(45, 12, 4, 0.72)) drop-shadow(0 0 18px rgba(251, 146, 60, 0.52))",
+      "particles": [
+        "🔥",
+        "✨",
+        "🌟",
+        "💫"
+      ],
+      "liveMotion": "magic-hover"
+    },
+    "sketchfab": {
+      "uid": "eba229bcb1b74442bbf1578ec85d66fd",
+      "title": "Ultraman Mebius Phoenix Brave",
+      "author": "streak",
+      "license": "CC Attribution",
+      "animationCount": 0,
+      "isDownloadable": true,
+      "noAI": false,
+      "thumbnail": "https://media.sketchfab.com/models/eba229bcb1b74442bbf1578ec85d66fd/thumbnails/dcc9ab19ad8144729a1fe647dc52c6d5/8cb4c12be1a643c19fcdc77a3d24eb05.jpeg",
+      "embedUrl": "https://sketchfab.com/models/eba229bcb1b74442bbf1578ec85d66fd/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "modelUrl": "https://sketchfab.com/3d-models/ultraman-mebius-phoenix-brave-eba229bcb1b74442bbf1578ec85d66fd"
+    }
+  },
+  {
+    "cardId": "ult_09",
+    "num": "09",
+    "id": "ultraman_orb",
+    "series": "ultraman",
+    "seriesName": "奥特曼",
+    "name": "欧布奥特曼",
+    "enName": "Ultraman Orb",
+    "title": "银河浪客光之英雄",
+    "rarity": "R",
+    "rarityLabel": "RARE · 实景动态闪卡",
+    "cardNo": "NO. 009/010",
+    "sceneName": "行星 O-50 战士之巅 · Planet O-50",
+    "quote": "借用智慧的光芒吧！欧布奥特曼为你吹响胜利的旋律！",
+    "assets": {
+      "render": "assets/characters/ultraman/ultraman_orb/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/ultraman/ultraman_orb/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #18181b 0%, #be123c 30%, #e2e8f0 52%, #38bdf8 70%, #881337 88%, #09090b 100%)",
+      "accentColor": "#e11d48",
+      "accentGlow": "rgba(225, 29, 72, 0.55)",
+      "sceneFilter": "saturate(1.15) contrast(1.08) brightness(0.92)",
+      "scenePosition": "center 40%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(24, 24, 27, 0.30) 0%, rgba(56, 189, 248, 0.08) 38%, rgba(24, 24, 27, 0.44) 72%, rgba(9, 9, 11, 0.88) 100%)",
+      "holoHue": "orb-origin",
+      "charScale": 0.96,
+      "charBottomPct": 12,
+      "charShadow": "drop-shadow(0 16px 24px rgba(9, 9, 11, 0.74)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.48))",
+      "particles": [
+        "💫",
+        "⚡",
+        "✨",
+        "🌟"
+      ],
+      "liveMotion": "regal-glide"
+    },
+    "sketchfab": null
+  },
+  {
+    "cardId": "ult_10",
+    "num": "10",
+    "id": "ultraman_geed",
+    "series": "ultraman",
+    "seriesName": "奥特曼",
+    "name": "捷德奥特曼",
+    "enName": "Ultraman Geed",
+    "title": "改写命运光之子",
+    "rarity": "R",
+    "rarityLabel": "RARE · 实景动态闪卡",
+    "cardNo": "NO. 010/010",
+    "sceneName": "宇宙极光怪兽墓场 · Monster Graveyard",
+    "quote": "遇到困难绝不放弃！捷德奥特曼为你欢呼，你真是小英雄！",
+    "assets": {
+      "render": "assets/characters/ultraman/ultraman_geed/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/ultraman/ultraman_geed/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #1f0510 0%, #9f1239 28%, #18181b 50%, #38bdf8 70%, #be123c 88%, #0f0308 100%)",
+      "accentColor": "#f43f5e",
+      "accentGlow": "rgba(244, 63, 94, 0.58)",
+      "sceneFilter": "saturate(1.18) contrast(1.08) brightness(0.92)",
+      "scenePosition": "center 40%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(12, 24, 38, 0.28) 0%, rgba(190, 18, 60, 0.08) 38%, rgba(24, 10, 20, 0.44) 72%, rgba(12, 4, 10, 0.88) 100%)",
+      "holoHue": "geed-primitive",
+      "charScale": 0.96,
+      "charBottomPct": 12,
+      "charShadow": "drop-shadow(0 16px 26px rgba(15, 3, 8, 0.78)) drop-shadow(0 0 18px rgba(244, 63, 94, 0.55))",
+      "particles": [
+        "⚡",
+        "🔥",
+        "✨",
+        "⭐"
+      ],
+      "liveMotion": "hero-breath"
+    },
+    "sketchfab": {
+      "uid": "af003083fc5f443c880cb3974a39a969",
+      "title": "Ultraman Geed",
+      "author": "See ya next time..",
+      "license": "CC Attribution",
+      "animationCount": 1,
+      "isDownloadable": true,
+      "noAI": false,
+      "thumbnail": "https://media.sketchfab.com/models/af003083fc5f443c880cb3974a39a969/thumbnails/5d285aa08ad84a21a15d8f94a1989886/77d5e206a617455682a8b154618fd7ab.jpeg",
+      "embedUrl": "https://sketchfab.com/models/af003083fc5f443c880cb3974a39a969/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "modelUrl": "https://sketchfab.com/3d-models/ultraman-geed-af003083fc5f443c880cb3974a39a969"
+    }
+  }
+]

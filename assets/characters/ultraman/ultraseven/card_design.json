@@ -1,0 +1,51 @@
+{
+  "cardId": "ult_07",
+  "num": "07",
+  "id": "ultraseven",
+  "series": "ultraman",
+  "seriesName": "奥特曼",
+  "name": "赛文奥特曼",
+  "enName": "Ultraseven",
+  "title": "冰斧红族英雄",
+  "rarity": "R",
+  "rarityLabel": "RARE · 实景动态闪卡",
+  "cardNo": "NO. 007/010",
+  "sceneName": "等离子火花塔 · Plasma Spark Tower",
+  "quote": "冷静观察才能克敌制胜！赛文奥特曼为你送上满分肯定！",
+  "assets": {
+    "render": "assets/characters/ultraman/ultraseven/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/ultraman/ultraseven/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #450a0a 0%, #b91c1c 32%, #cbd5e1 52%, #22c55e 70%, #991b1b 88%, #2a0606 100%)",
+    "accentColor": "#dc2626",
+    "accentGlow": "rgba(220, 38, 38, 0.55)",
+    "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.92)",
+    "scenePosition": "center 38%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(5, 46, 22, 0.26) 0%, rgba(34, 197, 94, 0.08) 38%, rgba(55, 12, 12, 0.42) 72%, rgba(28, 6, 6, 0.88) 100%)",
+    "holoHue": "seven-crimson",
+    "charScale": 0.95,
+    "charBottomPct": 12,
+    "charShadow": "drop-shadow(0 16px 24px rgba(42, 6, 6, 0.72)) drop-shadow(0 0 16px rgba(74, 222, 128, 0.45))",
+    "particles": [
+      "⚡",
+      "✨",
+      "🌟",
+      "💫"
+    ],
+    "liveMotion": "regal-glide"
+  },
+  "sketchfab": {
+    "uid": "ebfaf719cdc14d78be0f2cbc7bf735a0",
+    "title": "Ultraman seven",
+    "author": "Craft Tama",
+    "license": "CC Attribution",
+    "animationCount": 0,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/ebfaf719cdc14d78be0f2cbc7bf735a0/thumbnails/6693fb2add8541d088f0fe05bd52fad2/b9532d8a0ae64c8f94cd85413aef73a7.jpeg",
+    "embedUrl": "https://sketchfab.com/models/ebfaf719cdc14d78be0f2cbc7bf735a0/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+    "modelUrl": "https://sketchfab.com/3d-models/ultraman-seven-ebfaf719cdc14d78be0f2cbc7bf735a0"
+  }
+}

@@ -1,6 +1,6 @@
 /**
- * 虞云书 · 7 大主题互动收藏卡包数据与本地收集引擎（7 × 10 = 70 张专属动画实景 + 5 层立体 Live 镭射卡）
- * 主题：1.安全警长啦咘啦哆(10)  2.爱心萌可(10)  3.汪汪队(10)  4.迪士尼角色(10)  5.三丽鸥角色(10)  6.小马宝莉(10)  7.小猪佩奇(10)
+ * 虞云书 · 10 大主题互动收藏卡包数据与本地收集引擎（10 × 10 = 100 张专属动画实景 + 5 层立体 Live 镭射卡）
+ * 主题：1.安全警长啦咘啦哆(10)  2.爱心萌可(10)  3.汪汪队(10)  4.迪士尼角色(10)  5.三丽鸥角色(10)  6.小马宝莉(10)  7.小猪佩奇(10)  8.布鲁伊(10)  9.超级飞侠(10)  10.奥特曼(10)
  */
 (function () {
   const STORAGE_KEY = 'lab_card_collection_v1';
@@ -2868,6 +2868,1189 @@
         "sketchfab": null
       }
     ]
+  },
+  {
+    "id": "bluey",
+    "name": "布鲁伊",
+    "subtitle": "布里斯班快乐蓝犬一家",
+    "accent": "#0284C7",
+    "soft": "rgba(224, 242, 254, 0.9)",
+    "glow": "rgba(2, 132, 199, 0.50)",
+    "foilGrad": "linear-gradient(145deg, #38BDF8 0%, #0284C7 52%, #1E3A8A 100%)",
+    "cards": [
+      {
+        "id": "blu_01",
+        "slug": "bluey",
+        "num": "01",
+        "cardNo": "NO. 001/010",
+        "name": "布鲁伊",
+        "enName": "Bluey Heeler",
+        "title": "活力小蓝犬主角",
+        "rarity": "SSR",
+        "rarityLabel": "ULTRA RARE · 实景动态闪卡",
+        "img": "assets/characters/bluey/bluey/renders/render.png",
+        "render": "assets/characters/bluey/bluey/renders/render.png",
+        "scene": "assets/characters/bluey/bluey/screenshots/scene.jpg",
+        "sceneName": "希勒家阳光小红屋 · Heeler House",
+        "line": "太棒啦！布鲁伊要和你玩一局最开心的新游戏！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #0c234d 0%, #2563eb 30%, #60a5fa 50%, #fde047 68%, #1d4ed8 86%, #0a1936 100%)",
+          "accentColor": "#3b82f6",
+          "accentGlow": "rgba(59, 130, 246, 0.58)",
+          "sceneFilter": "saturate(1.16) contrast(1.05) brightness(0.97)",
+          "scenePosition": "center 42%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(14, 42, 94, 0.24) 0%, rgba(59, 130, 246, 0.08) 38%, rgba(12, 35, 77, 0.38) 72%, rgba(8, 22, 52, 0.86) 100%)",
+          "holoHue": "brisbane-azure",
+          "charScale": 0.9,
+          "charBottomPct": 18,
+          "charShadow": "drop-shadow(0 16px 26px rgba(10, 25, 54, 0.62)) drop-shadow(0 0 18px rgba(96, 165, 250, 0.52))",
+          "particles": [
+            "🎈",
+            "☀️",
+            "💙",
+            "✨"
+          ],
+          "liveMotion": "playful-hop"
+        },
+        "sketchfab": {
+          "uid": "04656d2587dc405281eadd1a410ed90b",
+          "title": "Bluey - Bluey",
+          "author": "Jacob Quintana",
+          "animationCount": 0,
+          "embedUrl": "https://sketchfab.com/models/04656d2587dc405281eadd1a410ed90b/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+          "modelUrl": "https://sketchfab.com/3d-models/bluey-bluey-04656d2587dc405281eadd1a410ed90b"
+        }
+      },
+      {
+        "id": "blu_02",
+        "slug": "bingo",
+        "num": "02",
+        "cardNo": "NO. 002/010",
+        "name": "宾果",
+        "enName": "Bingo Heeler",
+        "title": "温柔橙色小妹妹",
+        "rarity": "SSR",
+        "rarityLabel": "ULTRA RARE · 实景动态闪卡",
+        "img": "assets/characters/bluey/bingo/renders/render.png",
+        "render": "assets/characters/bluey/bingo/renders/render.png",
+        "scene": "assets/characters/bluey/bingo/screenshots/scene.jpg",
+        "sceneName": "希勒家彩色游戏室 · Heeler Playroom",
+        "line": "哇哦！宾果为你轻轻鼓掌，你思考的样子真认真！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #431407 0%, #ea580c 30%, #fb923c 50%, #fef08a 68%, #c2410c 86%, #2e0d05 100%)",
+          "accentColor": "#f97316",
+          "accentGlow": "rgba(249, 115, 22, 0.58)",
+          "sceneFilter": "saturate(1.15) contrast(1.04) brightness(0.96)",
+          "scenePosition": "center 48%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(67, 20, 7, 0.22) 0%, rgba(249, 115, 22, 0.08) 38%, rgba(67, 20, 7, 0.38) 72%, rgba(38, 12, 5, 0.86) 100%)",
+          "holoHue": "honey-tangerine",
+          "charScale": 0.88,
+          "charBottomPct": 18,
+          "charShadow": "drop-shadow(0 16px 26px rgba(67, 20, 7, 0.60)) drop-shadow(0 0 18px rgba(251, 146, 60, 0.52))",
+          "particles": [
+            "🧡",
+            "🧸",
+            "🌟",
+            "✨"
+          ],
+          "liveMotion": "float-bounce"
+        },
+        "sketchfab": {
+          "uid": "28d6c79f6d0643b39d80de8f9c8f9f0b",
+          "title": "Bingo (bluey)",
+          "author": "you407857",
+          "animationCount": 0,
+          "embedUrl": "https://sketchfab.com/models/28d6c79f6d0643b39d80de8f9c8f9f0b/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+          "modelUrl": "https://sketchfab.com/3d-models/bingo-bluey-28d6c79f6d0643b39d80de8f9c8f9f0b"
+        }
+      },
+      {
+        "id": "blu_03",
+        "slug": "bandit",
+        "num": "03",
+        "cardNo": "NO. 003/010",
+        "name": "班底特",
+        "enName": "Bandit Heeler",
+        "title": "幽默创意好爸爸",
+        "rarity": "SR",
+        "rarityLabel": "SUPER RARE · 实景动态闪卡",
+        "img": "assets/characters/bluey/bandit/renders/render.png",
+        "render": "assets/characters/bluey/bandit/renders/render.png",
+        "scene": "assets/characters/bluey/bandit/screenshots/scene.jpg",
+        "sceneName": "希勒家凤凰木后院 · Heeler Backyard",
+        "line": "干得漂亮小家伙！爸爸为你上演一段搞怪庆祝舞！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #0f172a 0%, #1e40af 32%, #38bdf8 52%, #fbbf24 68%, #1e3a8a 86%, #091124 100%)",
+          "accentColor": "#2563eb",
+          "accentGlow": "rgba(37, 99, 235, 0.54)",
+          "sceneFilter": "saturate(1.16) contrast(1.05) brightness(0.95)",
+          "scenePosition": "center 45%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(15, 23, 42, 0.24) 0%, rgba(30, 64, 175, 0.08) 38%, rgba(15, 23, 42, 0.40) 72%, rgba(9, 17, 36, 0.86) 100%)",
+          "holoHue": "cobalt-backyard",
+          "charScale": 0.9,
+          "charBottomPct": 17,
+          "charShadow": "drop-shadow(0 16px 26px rgba(15, 23, 42, 0.64)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.44))",
+          "particles": [
+            "🎸",
+            "🌳",
+            "⭐",
+            "✨"
+          ],
+          "liveMotion": "hero-breath"
+        },
+        "sketchfab": null
+      },
+      {
+        "id": "blu_04",
+        "slug": "chilli",
+        "num": "04",
+        "cardNo": "NO. 004/010",
+        "name": "奇莉",
+        "enName": "Chilli Heeler",
+        "title": "温暖智慧好妈妈",
+        "rarity": "SR",
+        "rarityLabel": "SUPER RARE · 实景动态闪卡",
+        "img": "assets/characters/bluey/chilli/renders/render.png",
+        "render": "assets/characters/bluey/chilli/renders/render.png",
+        "scene": "assets/characters/bluey/chilli/screenshots/scene.jpg",
+        "sceneName": "布里斯班阳光露台 · Brisbane Veranda",
+        "line": "妈妈为你骄傲！一步一步慢慢来，你做得太棒啦！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #451a03 0%, #d97706 32%, #fbbf24 52%, #fed7aa 68%, #b45309 86%, #2c1002 100%)",
+          "accentColor": "#d97706",
+          "accentGlow": "rgba(217, 119, 6, 0.55)",
+          "sceneFilter": "saturate(1.14) contrast(1.04) brightness(0.96)",
+          "scenePosition": "center 40%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(69, 26, 3, 0.22) 0%, rgba(217, 119, 6, 0.08) 38%, rgba(69, 26, 3, 0.38) 72%, rgba(36, 14, 3, 0.86) 100%)",
+          "holoHue": "amber-veranda",
+          "charScale": 0.9,
+          "charBottomPct": 17,
+          "charShadow": "drop-shadow(0 16px 26px rgba(69, 26, 3, 0.60)) drop-shadow(0 0 18px rgba(251, 191, 36, 0.48))",
+          "particles": [
+            "🌻",
+            "☀️",
+            "💛",
+            "✨"
+          ],
+          "liveMotion": "regal-glide"
+        },
+        "sketchfab": null
+      },
+      {
+        "id": "blu_05",
+        "slug": "muffin",
+        "num": "05",
+        "cardNo": "NO. 005/010",
+        "name": "玛芬",
+        "enName": "Muffin Heeler",
+        "title": "元气可爱小表妹",
+        "rarity": "SR",
+        "rarityLabel": "SUPER RARE · 实景动态闪卡",
+        "img": "assets/characters/bluey/muffin/renders/render.png",
+        "render": "assets/characters/bluey/muffin/renders/render.png",
+        "scene": "assets/characters/bluey/muffin/screenshots/scene.jpg",
+        "sceneName": "玛芬家阳光小院 · Stripe's House",
+        "line": "我是火烈鸟女王！玛芬宣布你今天答得超级厉害！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #3b0764 0%, #c026d3 32%, #f472b6 52%, #fde047 68%, #9333ea 86%, #240542 100%)",
+          "accentColor": "#d946ef",
+          "accentGlow": "rgba(217, 70, 239, 0.56)",
+          "sceneFilter": "saturate(1.16) contrast(1.05) brightness(0.96)",
+          "scenePosition": "center 45%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(59, 7, 100, 0.24) 0%, rgba(217, 70, 239, 0.08) 38%, rgba(59, 7, 100, 0.40) 72%, rgba(30, 5, 56, 0.86) 100%)",
+          "holoHue": "flamingo-pop",
+          "charScale": 0.9,
+          "charBottomPct": 18,
+          "charShadow": "drop-shadow(0 16px 24px rgba(59, 7, 100, 0.60)) drop-shadow(0 0 18px rgba(244, 114, 182, 0.50))",
+          "particles": [
+            "🦩",
+            "👑",
+            "💖",
+            "✨"
+          ],
+          "liveMotion": "playful-hop"
+        },
+        "sketchfab": null
+      },
+      {
+        "id": "blu_06",
+        "slug": "socks",
+        "num": "06",
+        "cardNo": "NO. 006/010",
+        "name": "袜子",
+        "enName": "Socks Heeler",
+        "title": "软萌好奇小宝宝",
+        "rarity": "R",
+        "rarityLabel": "RARE · 实景动态闪卡",
+        "img": "assets/characters/bluey/socks/renders/render.png",
+        "render": "assets/characters/bluey/socks/renders/render.png",
+        "scene": "assets/characters/bluey/socks/screenshots/scene.jpg",
+        "sceneName": "温暖奇趣儿童房 · Heeler Kids' Room",
+        "line": "汪呜！小袜子摇着尾巴跑过来给你点个大大的赞！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #1e1b4b 0%, #6366f1 32%, #a5b4fc 52%, #f9a8d4 68%, #4f46e5 86%, #141236 100%)",
+          "accentColor": "#6366f1",
+          "accentGlow": "rgba(99, 102, 241, 0.54)",
+          "sceneFilter": "saturate(1.12) contrast(1.04) brightness(0.96)",
+          "scenePosition": "center 45%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(30, 27, 75, 0.24) 0%, rgba(99, 102, 241, 0.08) 38%, rgba(30, 27, 75, 0.40) 72%, rgba(16, 14, 48, 0.86) 100%)",
+          "holoHue": "periwinkle-cloud",
+          "charScale": 0.86,
+          "charBottomPct": 18,
+          "charShadow": "drop-shadow(0 16px 24px rgba(30, 27, 75, 0.60)) drop-shadow(0 0 18px rgba(165, 180, 252, 0.48))",
+          "particles": [
+            "🐾",
+            "🍼",
+            "⭐",
+            "✨"
+          ],
+          "liveMotion": "float-bounce"
+        },
+        "sketchfab": null
+      },
+      {
+        "id": "blu_07",
+        "slug": "chloe",
+        "num": "07",
+        "cardNo": "NO. 007/010",
+        "name": "克洛伊",
+        "enName": "Chloe",
+        "title": "斑点狗好闺蜜",
+        "rarity": "R",
+        "rarityLabel": "RARE · 实景动态闪卡",
+        "img": "assets/characters/bluey/chloe/renders/render.png",
+        "render": "assets/characters/bluey/chloe/renders/render.png",
+        "scene": "assets/characters/bluey/chloe/screenshots/scene.jpg",
+        "sceneName": "玻璃屋森林小学 · Glasshouse Primary School",
+        "line": "克洛伊最喜欢和你一起动脑筋了，这题解得真巧妙！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #064e3b 0%, #10b981 32%, #6ee7b7 52%, #fef08a 68%, #059669 86%, #042f24 100%)",
+          "accentColor": "#10b981",
+          "accentGlow": "rgba(16, 185, 129, 0.54)",
+          "sceneFilter": "saturate(1.14) contrast(1.05) brightness(0.95)",
+          "scenePosition": "center 45%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(6, 78, 59, 0.24) 0%, rgba(16, 185, 129, 0.08) 38%, rgba(6, 78, 59, 0.40) 72%, rgba(4, 42, 32, 0.86) 100%)",
+          "holoHue": "mint-meadow",
+          "charScale": 0.9,
+          "charBottomPct": 18,
+          "charShadow": "drop-shadow(0 16px 24px rgba(6, 78, 59, 0.62)) drop-shadow(0 0 18px rgba(110, 231, 183, 0.46))",
+          "particles": [
+            "🐙",
+            "📚",
+            "🌿",
+            "✨"
+          ],
+          "liveMotion": "magic-hover"
+        },
+        "sketchfab": null
+      },
+      {
+        "id": "blu_08",
+        "slug": "mackenzie",
+        "num": "08",
+        "cardNo": "NO. 008/010",
+        "name": "麦肯齐",
+        "enName": "Mackenzie",
+        "title": "帅气边牧冒险家",
+        "rarity": "R",
+        "rarityLabel": "RARE · 实景动态闪卡",
+        "img": "assets/characters/bluey/mackenzie/renders/render.png",
+        "render": "assets/characters/bluey/mackenzie/renders/render.png",
+        "scene": "assets/characters/bluey/mackenzie/screenshots/scene.jpg",
+        "sceneName": "布里斯班星空山坡 · Brisbane Starry Night",
+        "line": "边境牧羊犬冲呀！麦肯齐夸你思路清晰又勇敢！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #042f2e 0%, #0d9488 32%, #2dd4bf 52%, #e2e8f0 68%, #0f766e 86%, #021f1e 100%)",
+          "accentColor": "#14b8a6",
+          "accentGlow": "rgba(20, 184, 166, 0.56)",
+          "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.95)",
+          "scenePosition": "center 40%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(4, 47, 46, 0.26) 0%, rgba(20, 184, 166, 0.08) 38%, rgba(4, 47, 46, 0.42) 72%, rgba(2, 28, 28, 0.88) 100%)",
+          "holoHue": "creek-emerald",
+          "charScale": 0.9,
+          "charBottomPct": 18,
+          "charShadow": "drop-shadow(0 16px 26px rgba(4, 47, 46, 0.66)) drop-shadow(0 0 18px rgba(45, 212, 191, 0.46))",
+          "particles": [
+            "🧭",
+            "🌊",
+            "🍃",
+            "✨"
+          ],
+          "liveMotion": "hero-breath"
+        },
+        "sketchfab": null
+      },
+      {
+        "id": "blu_09",
+        "slug": "rusty",
+        "num": "09",
+        "cardNo": "NO. 009/010",
+        "name": "罗斯蒂",
+        "enName": "Rusty",
+        "title": "勇敢红犬好伙伴",
+        "rarity": "R",
+        "rarityLabel": "RARE · 实景动态闪卡",
+        "img": "assets/characters/bluey/rusty/renders/render.png",
+        "render": "assets/characters/bluey/rusty/renders/render.png",
+        "scene": "assets/characters/bluey/rusty/screenshots/scene.jpg",
+        "sceneName": "布里斯班欢乐大卖场 · Hammerbarn",
+        "line": "好球！罗斯蒂向你敬礼，小小勇敢家表现满分！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #450a0a 0%, #c2410c 32%, #f97316 52%, #fde047 68%, #9a3412 86%, #2c0707 100%)",
+          "accentColor": "#ea580c",
+          "accentGlow": "rgba(234, 88, 12, 0.56)",
+          "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.95)",
+          "scenePosition": "center 42%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(69, 10, 10, 0.24) 0%, rgba(234, 88, 12, 0.08) 38%, rgba(69, 10, 10, 0.40) 72%, rgba(36, 7, 7, 0.86) 100%)",
+          "holoHue": "outback-terracotta",
+          "charScale": 0.9,
+          "charBottomPct": 18,
+          "charShadow": "drop-shadow(0 16px 26px rgba(69, 10, 10, 0.64)) drop-shadow(0 0 18px rgba(249, 115, 22, 0.48))",
+          "particles": [
+            "🏏",
+            "🏅",
+            "⭐",
+            "✨"
+          ],
+          "liveMotion": "hero-breath"
+        },
+        "sketchfab": null
+      },
+      {
+        "id": "blu_10",
+        "slug": "coco",
+        "num": "10",
+        "cardNo": "NO. 010/010",
+        "name": "可可",
+        "enName": "Coco",
+        "title": "粉色卷毛贵宾犬",
+        "rarity": "R",
+        "rarityLabel": "RARE · 实景动态闪卡",
+        "img": "assets/characters/bluey/coco/renders/render.png",
+        "render": "assets/characters/bluey/coco/renders/render.png",
+        "scene": "assets/characters/bluey/coco/screenshots/scene.jpg",
+        "sceneName": "希勒家温馨大客厅 · Heeler Living Room",
+        "line": "可可转个圈为你欢呼！你真是又细心又聪明！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #500724 0%, #ec4899 32%, #f9a8d4 52%, #38bdf8 68%, #db2777 86%, #36051a 100%)",
+          "accentColor": "#ec4899",
+          "accentGlow": "rgba(236, 72, 153, 0.56)",
+          "sceneFilter": "saturate(1.15) contrast(1.04) brightness(0.96)",
+          "scenePosition": "center 46%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(80, 7, 36, 0.22) 0%, rgba(236, 72, 153, 0.08) 38%, rgba(80, 7, 36, 0.38) 72%, rgba(42, 5, 22, 0.86) 100%)",
+          "holoHue": "coral-poodle",
+          "charScale": 0.9,
+          "charBottomPct": 18,
+          "charShadow": "drop-shadow(0 16px 24px rgba(80, 7, 36, 0.58)) drop-shadow(0 0 18px rgba(244, 114, 182, 0.50))",
+          "particles": [
+            "🎀",
+            "🐚",
+            "💖",
+            "✨"
+          ],
+          "liveMotion": "regal-glide"
+        },
+        "sketchfab": null
+      }
+    ]
+  },
+  {
+    "id": "superwings",
+    "name": "超级飞侠",
+    "subtitle": "每时每刻准时送达",
+    "accent": "#DC2626",
+    "soft": "rgba(254, 226, 226, 0.9)",
+    "glow": "rgba(220, 38, 38, 0.50)",
+    "foilGrad": "linear-gradient(145deg, #F87171 0%, #DC2626 52%, #7F1D1D 100%)",
+    "cards": [
+      {
+        "id": "swg_01",
+        "slug": "jett",
+        "num": "01",
+        "cardNo": "NO. 001/010",
+        "name": "乐迪",
+        "enName": "Jett",
+        "title": "极速红色小飞机",
+        "rarity": "SSR",
+        "rarityLabel": "ULTRA RARE · 实景动态闪卡",
+        "img": "assets/characters/superwings/jett/renders/render.png",
+        "render": "assets/characters/superwings/jett/renders/render.png",
+        "scene": "assets/characters/superwings/jett/screenshots/scene.jpg",
+        "sceneName": "世界机场总部 · World Airport",
+        "line": "我是乐迪，每时每刻准时送达！你的聪明答案满分到达！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #450a0a 0%, #dc2626 30%, #f87171 48%, #f8fafc 64%, #38bdf8 80%, #7f1d1d 100%)",
+          "accentColor": "#ef4444",
+          "accentGlow": "rgba(239, 68, 68, 0.58)",
+          "sceneFilter": "saturate(1.14) contrast(1.06) brightness(0.95)",
+          "scenePosition": "center 45%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(69, 10, 10, 0.22) 0%, rgba(239, 68, 68, 0.08) 38%, rgba(30, 41, 59, 0.42) 72%, rgba(24, 12, 16, 0.88) 100%)",
+          "holoHue": "supersonic-red",
+          "charScale": 0.92,
+          "charBottomPct": 16,
+          "charShadow": "drop-shadow(0 16px 26px rgba(69, 10, 10, 0.65)) drop-shadow(0 0 18px rgba(248, 113, 113, 0.48))",
+          "particles": [
+            "✈️",
+            "📦",
+            "⚡",
+            "✨"
+          ],
+          "liveMotion": "hero-breath"
+        },
+        "sketchfab": null
+      },
+      {
+        "id": "swg_02",
+        "slug": "dizzy",
+        "num": "02",
+        "cardNo": "NO. 002/010",
+        "name": "小爱",
+        "enName": "Dizzy",
+        "title": "粉色救援直升机",
+        "rarity": "SSR",
+        "rarityLabel": "ULTRA RARE · 实景动态闪卡",
+        "img": "assets/characters/superwings/dizzy/renders/render.png",
+        "render": "assets/characters/superwings/dizzy/renders/render.png",
+        "scene": "assets/characters/superwings/dizzy/screenshots/scene.jpg",
+        "sceneName": "小爱粉色救援基地 · Dizzy's Rescue Base",
+        "line": "我是小爱，我就是救援飞侠！给你送上温暖的胜利欢呼！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #500724 0%, #ec4899 32%, #f9a8d4 52%, #fef08a 68%, #db2777 86%, #3b071e 100%)",
+          "accentColor": "#ec4899",
+          "accentGlow": "rgba(236, 72, 153, 0.58)",
+          "sceneFilter": "saturate(1.14) contrast(1.05) brightness(0.96)",
+          "scenePosition": "center 42%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(80, 7, 36, 0.22) 0%, rgba(236, 72, 153, 0.08) 38%, rgba(80, 7, 36, 0.40) 72%, rgba(45, 6, 28, 0.86) 100%)",
+          "holoHue": "sakura-rescue",
+          "charScale": 0.94,
+          "charBottomPct": 15,
+          "charShadow": "drop-shadow(0 16px 26px rgba(80, 7, 36, 0.62)) drop-shadow(0 0 18px rgba(244, 114, 182, 0.52))",
+          "particles": [
+            "🚁",
+            "🩷",
+            "⛑️",
+            "✨"
+          ],
+          "liveMotion": "magic-hover"
+        },
+        "sketchfab": null
+      },
+      {
+        "id": "swg_03",
+        "slug": "donnie",
+        "num": "03",
+        "cardNo": "NO. 003/010",
+        "name": "多多",
+        "enName": "Donnie",
+        "title": "黄金工具发明家",
+        "rarity": "SR",
+        "rarityLabel": "SUPER RARE · 实景动态闪卡",
+        "img": "assets/characters/superwings/donnie/renders/render.png",
+        "render": "assets/characters/superwings/donnie/renders/render.png",
+        "scene": "assets/characters/superwings/donnie/screenshots/scene.jpg",
+        "sceneName": "多多黄金工程基地 · Donnie's Engineering Base",
+        "line": "我是多多，没有什么修不好！你的解题工具箱太厉害啦！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #422006 0%, #eab308 32%, #fde047 52%, #3b82f6 70%, #ca8a04 86%, #2e1504 100%)",
+          "accentColor": "#eab308",
+          "accentGlow": "rgba(234, 179, 8, 0.56)",
+          "sceneFilter": "saturate(1.12) contrast(1.06) brightness(0.95)",
+          "scenePosition": "center 45%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(66, 32, 6, 0.24) 0%, rgba(234, 179, 8, 0.08) 38%, rgba(30, 41, 59, 0.42) 72%, rgba(36, 17, 4, 0.88) 100%)",
+          "holoHue": "golden-inventor",
+          "charScale": 0.94,
+          "charBottomPct": 14,
+          "charShadow": "drop-shadow(0 16px 24px rgba(66, 32, 6, 0.64)) drop-shadow(0 0 18px rgba(250, 204, 21, 0.48))",
+          "particles": [
+            "🔧",
+            "⚙️",
+            "💡",
+            "✨"
+          ],
+          "liveMotion": "float-bounce"
+        },
+        "sketchfab": null
+      },
+      {
+        "id": "swg_04",
+        "slug": "jerome",
+        "num": "04",
+        "cardNo": "NO. 004/010",
+        "name": "酷飞",
+        "enName": "Jerome",
+        "title": "特技舞蹈战斗机",
+        "rarity": "SR",
+        "rarityLabel": "SUPER RARE · 实景动态闪卡",
+        "img": "assets/characters/superwings/jerome/renders/render.png",
+        "render": "assets/characters/superwings/jerome/renders/render.png",
+        "scene": "assets/characters/superwings/jerome/screenshots/scene.jpg",
+        "sceneName": "酷飞特技云端塔 · Jerome's Stunt Tower",
+        "line": "酷飞时间到！跳一段空中特技舞庆祝你答对啦！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #0b193d 0%, #1d4ed8 32%, #38bdf8 52%, #facc15 68%, #2563eb 86%, #09132e 100%)",
+          "accentColor": "#2563eb",
+          "accentGlow": "rgba(37, 99, 235, 0.56)",
+          "sceneFilter": "saturate(1.14) contrast(1.06) brightness(0.96)",
+          "scenePosition": "center 40%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(11, 25, 61, 0.24) 0%, rgba(56, 189, 248, 0.08) 38%, rgba(11, 25, 61, 0.42) 72%, rgba(7, 16, 40, 0.88) 100%)",
+          "holoHue": "aerobatic-azure",
+          "charScale": 1.04,
+          "charBottomPct": 16,
+          "charShadow": "drop-shadow(0 16px 26px rgba(7, 19, 54, 0.65)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.50))",
+          "particles": [
+            "⚡",
+            "🎵",
+            "✈️",
+            "⭐"
+          ],
+          "liveMotion": "playful-hop"
+        },
+        "sketchfab": null
+      },
+      {
+        "id": "swg_05",
+        "slug": "paul",
+        "num": "05",
+        "cardNo": "NO. 005/010",
+        "name": "包警长",
+        "enName": "Paul",
+        "title": "蓝白守护警车侠",
+        "rarity": "SR",
+        "rarityLabel": "SUPER RARE · 实景动态闪卡",
+        "img": "assets/characters/superwings/paul/renders/render.png",
+        "render": "assets/characters/superwings/paul/renders/render.png",
+        "scene": "assets/characters/superwings/paul/screenshots/scene.jpg",
+        "sceneName": "包警长守护警局 · Paul's Police Station",
+        "line": "包警长来执勤啦！细致认真又守规则，给你颁发金星勋章！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #0f172a 0%, #1e3a8a 30%, #e2e8f0 50%, #3b82f6 68%, #f59e0b 84%, #0c1427 100%)",
+          "accentColor": "#1d4ed8",
+          "accentGlow": "rgba(29, 78, 216, 0.56)",
+          "sceneFilter": "saturate(1.12) contrast(1.06) brightness(0.95)",
+          "scenePosition": "center 45%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(15, 23, 42, 0.26) 0%, rgba(30, 58, 138, 0.08) 38%, rgba(15, 23, 42, 0.44) 72%, rgba(9, 14, 28, 0.88) 100%)",
+          "holoHue": "patrol-cobalt",
+          "charScale": 0.94,
+          "charBottomPct": 15,
+          "charShadow": "drop-shadow(0 16px 26px rgba(15, 23, 42, 0.68)) drop-shadow(0 0 18px rgba(96, 165, 250, 0.48))",
+          "particles": [
+            "🛡️",
+            "🚓",
+            "🏅",
+            "✨"
+          ],
+          "liveMotion": "hero-breath"
+        },
+        "sketchfab": null
+      },
+      {
+        "id": "swg_06",
+        "slug": "mira",
+        "num": "06",
+        "cardNo": "NO. 006/010",
+        "name": "小青",
+        "enName": "Mira",
+        "title": "深海探险潜水艇",
+        "rarity": "R",
+        "rarityLabel": "RARE · 实景动态闪卡",
+        "img": "assets/characters/superwings/mira/renders/render.png",
+        "render": "assets/characters/superwings/mira/renders/render.png",
+        "scene": "assets/characters/superwings/mira/screenshots/scene.jpg",
+        "sceneName": "小青深海珊瑚基地 · Mira's Underwater Base",
+        "line": "我是小青，水下世界任我游！你的思考像海浪一样灵动！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #042f2e 0%, #16a34a 30%, #4ade80 50%, #22d3ee 68%, #0d9488 86%, #022c22 100%)",
+          "accentColor": "#10b981",
+          "accentGlow": "rgba(16, 185, 129, 0.56)",
+          "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.96)",
+          "scenePosition": "center 44%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(4, 47, 46, 0.24) 0%, rgba(16, 185, 129, 0.08) 38%, rgba(4, 47, 46, 0.42) 72%, rgba(2, 34, 34, 0.88) 100%)",
+          "holoHue": "ocean-emerald",
+          "charScale": 0.94,
+          "charBottomPct": 15,
+          "charShadow": "drop-shadow(0 16px 24px rgba(4, 47, 46, 0.65)) drop-shadow(0 0 18px rgba(74, 222, 128, 0.48))",
+          "particles": [
+            "🌊",
+            "🫧",
+            "🐠",
+            "✨"
+          ],
+          "liveMotion": "regal-glide"
+        },
+        "sketchfab": null
+      },
+      {
+        "id": "swg_07",
+        "slug": "bello",
+        "num": "07",
+        "cardNo": "NO. 007/010",
+        "name": "卡文",
+        "enName": "Bello",
+        "title": "丛林动物沟通侠",
+        "rarity": "R",
+        "rarityLabel": "RARE · 实景动态闪卡",
+        "img": "assets/characters/superwings/bello/renders/render.png",
+        "render": "assets/characters/superwings/bello/renders/render.png",
+        "scene": "assets/characters/superwings/bello/screenshots/scene.jpg",
+        "sceneName": "肯尼亚草原自然村 · Kenya Safari Village",
+        "line": "卡文和森林小动物一起为你鼓掌，你真是个观察小天才！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #271506 0%, #92400e 30%, #f59e0b 50%, #84cc16 68%, #65a30d 86%, #1a2e05 100%)",
+          "accentColor": "#b45309",
+          "accentGlow": "rgba(180, 83, 9, 0.56)",
+          "sceneFilter": "saturate(1.14) contrast(1.06) brightness(0.95)",
+          "scenePosition": "center 45%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(39, 21, 6, 0.26) 0%, rgba(180, 83, 9, 0.08) 38%, rgba(26, 46, 5, 0.42) 72%, rgba(20, 14, 6, 0.88) 100%)",
+          "holoHue": "safari-savanna",
+          "charScale": 1.04,
+          "charBottomPct": 16,
+          "charShadow": "drop-shadow(0 16px 24px rgba(39, 21, 6, 0.65)) drop-shadow(0 0 18px rgba(245, 158, 11, 0.46))",
+          "particles": [
+            "🦒",
+            "🌿",
+            "🧭",
+            "✨"
+          ],
+          "liveMotion": "playful-hop"
+        },
+        "sketchfab": null
+      },
+      {
+        "id": "swg_08",
+        "slug": "grand_albert",
+        "num": "08",
+        "cardNo": "NO. 008/010",
+        "name": "胡须爷爷",
+        "enName": "Grand Albert",
+        "title": "博学双翼老飞机",
+        "rarity": "R",
+        "rarityLabel": "RARE · 实景动态闪卡",
+        "img": "assets/characters/superwings/grand_albert/renders/render.png",
+        "render": "assets/characters/superwings/grand_albert/renders/render.png",
+        "scene": "assets/characters/superwings/grand_albert/screenshots/scene.jpg",
+        "sceneName": "云端世界超级飞艇 · World Aircraft",
+        "line": "哈哈，胡须爷爷走遍全世界，最佩服爱动脑筋的你！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #431407 0%, #ea580c 32%, #fb923c 52%, #fde047 68%, #c2410c 86%, #270c04 100%)",
+          "accentColor": "#ea580c",
+          "accentGlow": "rgba(234, 88, 12, 0.56)",
+          "sceneFilter": "saturate(1.14) contrast(1.05) brightness(0.96)",
+          "scenePosition": "center 40%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(12, 74, 110, 0.22) 0%, rgba(234, 88, 12, 0.08) 38%, rgba(67, 20, 7, 0.40) 72%, rgba(28, 12, 6, 0.88) 100%)",
+          "holoHue": "vintage-amber",
+          "charScale": 0.96,
+          "charBottomPct": 16,
+          "charShadow": "drop-shadow(0 16px 24px rgba(67, 20, 7, 0.64)) drop-shadow(0 0 18px rgba(251, 146, 60, 0.48))",
+          "particles": [
+            "🛩️",
+            "🗺️",
+            "☁️",
+            "⭐"
+          ],
+          "liveMotion": "regal-glide"
+        },
+        "sketchfab": null
+      },
+      {
+        "id": "swg_09",
+        "slug": "astra",
+        "num": "09",
+        "cardNo": "NO. 009/010",
+        "name": "米莉",
+        "enName": "Astra",
+        "title": "银河星际太空侠",
+        "rarity": "R",
+        "rarityLabel": "RARE · 实景动态闪卡",
+        "img": "assets/characters/superwings/astra/renders/render.png",
+        "render": "assets/characters/superwings/astra/renders/render.png",
+        "scene": "assets/characters/superwings/astra/screenshots/scene.jpg",
+        "sceneName": "银河世界太空站 · World Spaceport",
+        "line": "我是米莉，银河系都在为你闪烁，这一题回答太耀眼了！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #0f172a 0%, #4f46e5 30%, #38bdf8 50%, #e0f2fe 68%, #7c3aed 86%, #090d1f 100%)",
+          "accentColor": "#6366f1",
+          "accentGlow": "rgba(99, 102, 241, 0.58)",
+          "sceneFilter": "saturate(1.18) contrast(1.08) brightness(0.96)",
+          "scenePosition": "center 45%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(15, 23, 42, 0.24) 0%, rgba(99, 102, 241, 0.10) 38%, rgba(15, 23, 42, 0.42) 72%, rgba(9, 13, 31, 0.88) 100%)",
+          "holoHue": "cosmic-starlight",
+          "charScale": 0.94,
+          "charBottomPct": 15,
+          "charShadow": "drop-shadow(0 16px 26px rgba(15, 23, 42, 0.72)) drop-shadow(0 0 20px rgba(56, 189, 248, 0.52))",
+          "particles": [
+            "🚀",
+            "🪐",
+            "🌟",
+            "✨"
+          ],
+          "liveMotion": "magic-hover"
+        },
+        "sketchfab": null
+      },
+      {
+        "id": "swg_10",
+        "slug": "todd",
+        "num": "10",
+        "cardNo": "NO. 010/010",
+        "name": "淘淘",
+        "enName": "Todd",
+        "title": "钻地冒险工程侠",
+        "rarity": "R",
+        "rarityLabel": "RARE · 实景动态闪卡",
+        "img": "assets/characters/superwings/todd/renders/render.png",
+        "render": "assets/characters/superwings/todd/renders/render.png",
+        "scene": "assets/characters/superwings/todd/screenshots/scene.jpg",
+        "sceneName": "苏格兰岩石山谷 · Scottish Highlands",
+        "line": "钻进难题深处挖出宝藏！淘淘为你送上超级大拇指！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #291408 0%, #b45309 32%, #f59e0b 52%, #fde047 68%, #9a3412 86%, #1c0d05 100%)",
+          "accentColor": "#d97706",
+          "accentGlow": "rgba(217, 119, 6, 0.56)",
+          "sceneFilter": "saturate(1.14) contrast(1.06) brightness(0.95)",
+          "scenePosition": "center 40%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(41, 20, 8, 0.24) 0%, rgba(217, 119, 6, 0.08) 38%, rgba(41, 20, 8, 0.42) 72%, rgba(24, 12, 5, 0.88) 100%)",
+          "holoHue": "canyon-amber",
+          "charScale": 1.06,
+          "charBottomPct": 16,
+          "charShadow": "drop-shadow(0 16px 24px rgba(41, 20, 8, 0.65)) drop-shadow(0 0 18px rgba(245, 158, 11, 0.48))",
+          "particles": [
+            "⛏️",
+            "💎",
+            "🪨",
+            "✨"
+          ],
+          "liveMotion": "float-bounce"
+        },
+        "sketchfab": null
+      }
+    ]
+  },
+  {
+    "id": "ultraman",
+    "name": "奥特曼",
+    "subtitle": "光之国英雄 · 迪迦传奇",
+    "accent": "#D97706",
+    "soft": "rgba(254, 243, 199, 0.9)",
+    "glow": "rgba(217, 119, 6, 0.54)",
+    "foilGrad": "linear-gradient(145deg, #FDE047 0%, #D97706 48%, #4C1D95 100%)",
+    "cards": [
+      {
+        "id": "ult_01",
+        "slug": "ultraman_tiga",
+        "num": "01",
+        "cardNo": "NO. 001/010",
+        "name": "迪迦奥特曼",
+        "enName": "Ultraman Tiga",
+        "title": "光之巨人 · 复合型",
+        "rarity": "SSR",
+        "rarityLabel": "SECRET RARE · 光之巨人实景闪卡",
+        "img": "assets/characters/ultraman/ultraman_tiga/renders/render.png",
+        "render": "assets/characters/ultraman/ultraman_tiga/renders/render.png",
+        "scene": "assets/characters/ultraman/ultraman_tiga/screenshots/scene.jpg",
+        "sceneName": "迪迦金字塔圣地 · Tiga's Pyramid",
+        "line": "你也可以变成光！迪迦奥特曼为你点亮最耀眼的希望之光！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #2e1065 0%, #4c1d95 22%, #dc2626 46%, #f59e0b 68%, #fde047 84%, #4c1d95 100%)",
+          "accentColor": "#f59e0b",
+          "accentGlow": "rgba(250, 204, 21, 0.75)",
+          "sceneFilter": "saturate(1.18) contrast(1.08) brightness(0.92)",
+          "scenePosition": "center 45%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(46, 16, 101, 0.30) 0%, rgba(124, 58, 237, 0.10) 36%, rgba(127, 29, 29, 0.32) 70%, rgba(15, 7, 36, 0.88) 100%)",
+          "holoHue": "tiga-light",
+          "charScale": 0.96,
+          "charBottomPct": 12,
+          "charShadow": "drop-shadow(0 18px 28px rgba(15, 7, 36, 0.78)) drop-shadow(0 0 22px rgba(253, 224, 71, 0.65)) drop-shadow(0 0 12px rgba(167, 139, 250, 0.55))",
+          "particles": [
+            "✨",
+            "⚡",
+            "🌟",
+            "💫"
+          ],
+          "liveMotion": "hero-breath"
+        },
+        "sketchfab": {
+          "uid": "2d62138f99684ab783d1c212b6b6ad42",
+          "title": "Ultraman Tiga",
+          "author": "aquanort",
+          "animationCount": 1,
+          "embedUrl": "https://sketchfab.com/models/2d62138f99684ab783d1c212b6b6ad42/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+          "modelUrl": "https://sketchfab.com/3d-models/ultraman-tiga-2d62138f99684ab783d1c212b6b6ad42"
+        }
+      },
+      {
+        "id": "ult_02",
+        "slug": "ultraman_zero",
+        "num": "02",
+        "cardNo": "NO. 002/010",
+        "name": "赛罗奥特曼",
+        "enName": "Ultraman Zero",
+        "title": "光之国最强战士",
+        "rarity": "SR",
+        "rarityLabel": "SUPER RARE · 实景动态闪卡",
+        "img": "assets/characters/ultraman/ultraman_zero/renders/render.png",
+        "render": "assets/characters/ultraman/ultraman_zero/renders/render.png",
+        "scene": "assets/characters/ultraman/ultraman_zero/screenshots/scene.jpg",
+        "sceneName": "宇宙警备队总部 · Space Garrison HQ",
+        "line": "你还早两万年呢！不过这道题你答得太帅了，赛罗给你点赞！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #0b193d 0%, #1d4ed8 30%, #dc2626 54%, #38bdf8 74%, #1e3a8a 90%, #09132e 100%)",
+          "accentColor": "#3b82f6",
+          "accentGlow": "rgba(59, 130, 246, 0.60)",
+          "sceneFilter": "saturate(1.14) contrast(1.08) brightness(0.90)",
+          "scenePosition": "center 45%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(11, 25, 61, 0.30) 0%, rgba(37, 99, 235, 0.08) 38%, rgba(15, 23, 42, 0.44) 72%, rgba(7, 15, 38, 0.88) 100%)",
+          "holoHue": "zero-plasma",
+          "charScale": 0.94,
+          "charBottomPct": 13,
+          "charShadow": "drop-shadow(0 16px 26px rgba(7, 15, 38, 0.72)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.52))",
+          "particles": [
+            "⚡",
+            "💥",
+            "✨",
+            "🌟"
+          ],
+          "liveMotion": "hero-breath"
+        },
+        "sketchfab": {
+          "uid": "946279d05b3c40c6b4492bee8596f588",
+          "title": "Zero Shining",
+          "author": "Ultraman Dyna",
+          "animationCount": 0,
+          "embedUrl": "https://sketchfab.com/models/946279d05b3c40c6b4492bee8596f588/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+          "modelUrl": "https://sketchfab.com/3d-models/zero-shining-946279d05b3c40c6b4492bee8596f588"
+        }
+      },
+      {
+        "id": "ult_03",
+        "slug": "ultraman_dyna",
+        "num": "03",
+        "cardNo": "NO. 003/010",
+        "name": "戴拿奥特曼",
+        "enName": "Ultraman Dyna",
+        "title": "闪亮奇迹战士",
+        "rarity": "SR",
+        "rarityLabel": "SUPER RARE · 实景动态闪卡",
+        "img": "assets/characters/ultraman/ultraman_dyna/renders/render.png",
+        "render": "assets/characters/ultraman/ultraman_dyna/renders/render.png",
+        "scene": "assets/characters/ultraman/ultraman_dyna/screenshots/scene.jpg",
+        "sceneName": "TPC 海上基地 · TPC Dive Hangar",
+        "line": "真正的战斗现在才开始！戴拿奥特曼为你闪耀勇敢之星！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #0c1b47 0%, #2563eb 28%, #e11d48 52%, #facc15 72%, #1d4ed8 88%, #0a1538 100%)",
+          "accentColor": "#2563eb",
+          "accentGlow": "rgba(37, 99, 235, 0.58)",
+          "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.92)",
+          "scenePosition": "center 45%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(12, 27, 71, 0.26) 0%, rgba(37, 99, 235, 0.08) 38%, rgba(12, 27, 71, 0.42) 72%, rgba(8, 16, 44, 0.88) 100%)",
+          "holoHue": "dyna-flash",
+          "charScale": 0.95,
+          "charBottomPct": 12,
+          "charShadow": "drop-shadow(0 16px 26px rgba(8, 16, 44, 0.72)) drop-shadow(0 0 18px rgba(96, 165, 250, 0.52))",
+          "particles": [
+            "🌟",
+            "⚡",
+            "✨",
+            "💫"
+          ],
+          "liveMotion": "regal-glide"
+        },
+        "sketchfab": {
+          "uid": "dc0873dbe26244fa967e53c4267557ac",
+          "title": "Ultraman Dyna",
+          "author": "aquanort",
+          "animationCount": 1,
+          "embedUrl": "https://sketchfab.com/models/dc0873dbe26244fa967e53c4267557ac/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+          "modelUrl": "https://sketchfab.com/3d-models/ultraman-dyna-dc0873dbe26244fa967e53c4267557ac"
+        }
+      },
+      {
+        "id": "ult_04",
+        "slug": "ultraman_gaia",
+        "num": "04",
+        "cardNo": "NO. 004/010",
+        "name": "盖亚奥特曼",
+        "enName": "Ultraman Gaia",
+        "title": "大地红光守护者",
+        "rarity": "SR",
+        "rarityLabel": "SUPER RARE · 实景动态闪卡",
+        "img": "assets/characters/ultraman/ultraman_gaia/renders/render.png",
+        "render": "assets/characters/ultraman/ultraman_gaia/renders/render.png",
+        "scene": "assets/characters/ultraman/ultraman_gaia/screenshots/scene.jpg",
+        "sceneName": "大地蔚蓝行星 · Planet Earth (Gaia)",
+        "line": "汇聚大地的力量！盖亚奥特曼称赞你沉着又聪明！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #3b0808 0%, #dc2626 30%, #f59e0b 54%, #18181b 72%, #b91c1c 88%, #270505 100%)",
+          "accentColor": "#dc2626",
+          "accentGlow": "rgba(220, 38, 38, 0.60)",
+          "sceneFilter": "saturate(1.18) contrast(1.08) brightness(0.92)",
+          "scenePosition": "center 45%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(15, 23, 42, 0.28) 0%, rgba(220, 38, 38, 0.08) 38%, rgba(45, 10, 10, 0.42) 72%, rgba(24, 5, 5, 0.88) 100%)",
+          "holoHue": "gaia-earth",
+          "charScale": 0.95,
+          "charBottomPct": 12,
+          "charShadow": "drop-shadow(0 16px 26px rgba(38, 6, 6, 0.76)) drop-shadow(0 0 18px rgba(245, 158, 11, 0.54))",
+          "particles": [
+            "🔥",
+            "⚡",
+            "🌍",
+            "✨"
+          ],
+          "liveMotion": "hero-breath"
+        },
+        "sketchfab": {
+          "uid": "9300eb3ffa924c55a0d25c8311946ffd",
+          "title": "Ultraman Gaia",
+          "author": "aquanort",
+          "animationCount": 0,
+          "embedUrl": "https://sketchfab.com/models/9300eb3ffa924c55a0d25c8311946ffd/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+          "modelUrl": "https://sketchfab.com/3d-models/ultraman-gaia-9300eb3ffa924c55a0d25c8311946ffd"
+        }
+      },
+      {
+        "id": "ult_05",
+        "slug": "ultraman_z",
+        "num": "05",
+        "cardNo": "NO. 005/010",
+        "name": "泽塔奥特曼",
+        "enName": "Ultraman Z",
+        "title": "热血超级战士",
+        "rarity": "SR",
+        "rarityLabel": "SUPER RARE · 实景动态闪卡",
+        "img": "assets/characters/ultraman/ultraman_z/renders/render.png",
+        "render": "assets/characters/ultraman/ultraman_z/renders/render.png",
+        "scene": "assets/characters/ultraman/ultraman_z/screenshots/scene.jpg",
+        "sceneName": "璀璨地球轨道 · Earth Space Orbit",
+        "line": "请大声喊出我的名字！泽塔奥特曼觉得你简直是超级学霸！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #082f49 0%, #0284c7 30%, #38bdf8 52%, #e0f2fe 68%, #0369a1 86%, #062135 100%)",
+          "accentColor": "#0ea5e9",
+          "accentGlow": "rgba(14, 165, 233, 0.62)",
+          "sceneFilter": "saturate(1.16) contrast(1.08) brightness(0.92)",
+          "scenePosition": "center 42%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(8, 47, 73, 0.26) 0%, rgba(14, 165, 233, 0.08) 38%, rgba(8, 47, 73, 0.42) 72%, rgba(5, 27, 46, 0.88) 100%)",
+          "holoHue": "z-ultra",
+          "charScale": 0.96,
+          "charBottomPct": 12,
+          "charShadow": "drop-shadow(0 16px 26px rgba(5, 27, 46, 0.78)) drop-shadow(0 0 20px rgba(56, 189, 248, 0.60))",
+          "particles": [
+            "⚡",
+            "💠",
+            "✨",
+            "🌟"
+          ],
+          "liveMotion": "magic-hover"
+        },
+        "sketchfab": null
+      },
+      {
+        "id": "ult_06",
+        "slug": "ultraman",
+        "num": "06",
+        "cardNo": "NO. 006/010",
+        "name": "初代奥特曼",
+        "enName": "Ultraman",
+        "title": "光之国初代英雄",
+        "rarity": "R",
+        "rarityLabel": "RARE · 实景动态闪卡",
+        "img": "assets/characters/ultraman/ultraman/renders/render.png",
+        "render": "assets/characters/ultraman/ultraman/renders/render.png",
+        "scene": "assets/characters/ultraman/ultraman/screenshots/scene.jpg",
+        "sceneName": "M78 光之国水晶都市 · Land of Light",
+        "line": "来自 M78 星云的赞美！初代奥特曼为你发射胜利光线！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #3f0a0a 0%, #dc2626 30%, #e2e8f0 52%, #10b981 70%, #b91c1c 88%, #260606 100%)",
+          "accentColor": "#ef4444",
+          "accentGlow": "rgba(239, 68, 68, 0.55)",
+          "sceneFilter": "saturate(1.18) contrast(1.06) brightness(0.90)",
+          "scenePosition": "center 45%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(6, 78, 59, 0.28) 0%, rgba(16, 185, 129, 0.08) 38%, rgba(30, 27, 46, 0.42) 72%, rgba(15, 10, 24, 0.88) 100%)",
+          "holoHue": "m78-classic",
+          "charScale": 0.95,
+          "charBottomPct": 12,
+          "charShadow": "drop-shadow(0 16px 24px rgba(24, 8, 8, 0.74)) drop-shadow(0 0 18px rgba(248, 113, 113, 0.48))",
+          "particles": [
+            "✨",
+            "⭐",
+            "💫",
+            "🌟"
+          ],
+          "liveMotion": "hero-breath"
+        },
+        "sketchfab": {
+          "uid": "394da5473c9f414f8e71f599b90d5dc1",
+          "title": "Ultraman (Override 2 Ultraman Deluxe Edition)",
+          "author": "Zeztz777",
+          "animationCount": 0,
+          "embedUrl": "https://sketchfab.com/models/394da5473c9f414f8e71f599b90d5dc1/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+          "modelUrl": "https://sketchfab.com/3d-models/ultraman-override-2-ultraman-deluxe-edition-394da5473c9f414f8e71f599b90d5dc1"
+        }
+      },
+      {
+        "id": "ult_07",
+        "slug": "ultraseven",
+        "num": "07",
+        "cardNo": "NO. 007/010",
+        "name": "赛文奥特曼",
+        "enName": "Ultraseven",
+        "title": "冰斧红族英雄",
+        "rarity": "R",
+        "rarityLabel": "RARE · 实景动态闪卡",
+        "img": "assets/characters/ultraman/ultraseven/renders/render.png",
+        "render": "assets/characters/ultraman/ultraseven/renders/render.png",
+        "scene": "assets/characters/ultraman/ultraseven/screenshots/scene.jpg",
+        "sceneName": "等离子火花塔 · Plasma Spark Tower",
+        "line": "冷静观察才能克敌制胜！赛文奥特曼为你送上满分肯定！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #450a0a 0%, #b91c1c 32%, #cbd5e1 52%, #22c55e 70%, #991b1b 88%, #2a0606 100%)",
+          "accentColor": "#dc2626",
+          "accentGlow": "rgba(220, 38, 38, 0.55)",
+          "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.92)",
+          "scenePosition": "center 38%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(5, 46, 22, 0.26) 0%, rgba(34, 197, 94, 0.08) 38%, rgba(55, 12, 12, 0.42) 72%, rgba(28, 6, 6, 0.88) 100%)",
+          "holoHue": "seven-crimson",
+          "charScale": 0.95,
+          "charBottomPct": 12,
+          "charShadow": "drop-shadow(0 16px 24px rgba(42, 6, 6, 0.72)) drop-shadow(0 0 16px rgba(74, 222, 128, 0.45))",
+          "particles": [
+            "⚡",
+            "✨",
+            "🌟",
+            "💫"
+          ],
+          "liveMotion": "regal-glide"
+        },
+        "sketchfab": {
+          "uid": "ebfaf719cdc14d78be0f2cbc7bf735a0",
+          "title": "Ultraman seven",
+          "author": "Craft Tama",
+          "animationCount": 0,
+          "embedUrl": "https://sketchfab.com/models/ebfaf719cdc14d78be0f2cbc7bf735a0/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+          "modelUrl": "https://sketchfab.com/3d-models/ultraman-seven-ebfaf719cdc14d78be0f2cbc7bf735a0"
+        }
+      },
+      {
+        "id": "ult_08",
+        "slug": "ultraman_mebius",
+        "num": "08",
+        "cardNo": "NO. 008/010",
+        "name": "梦比优斯奥特曼",
+        "enName": "Ultraman Mebius",
+        "title": "宇宙警备队新星",
+        "rarity": "R",
+        "rarityLabel": "RARE · 实景动态闪卡",
+        "img": "assets/characters/ultraman/ultraman_mebius/renders/render.png",
+        "render": "assets/characters/ultraman/ultraman_mebius/renders/render.png",
+        "scene": "assets/characters/ultraman/ultraman_mebius/screenshots/scene.jpg",
+        "sceneName": "GUYS 凤凰巢基地 · Phoenix Nest",
+        "line": "牵绊就是无限力量！梦比优斯为你点燃灿烂的勇气火花！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #431407 0%, #dc2626 30%, #f97316 52%, #fde047 70%, #b91c1c 88%, #2b0904 100%)",
+          "accentColor": "#f97316",
+          "accentGlow": "rgba(249, 115, 22, 0.56)",
+          "sceneFilter": "saturate(1.14) contrast(1.06) brightness(0.92)",
+          "scenePosition": "center 45%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(67, 20, 7, 0.26) 0%, rgba(249, 115, 22, 0.08) 38%, rgba(67, 20, 7, 0.42) 72%, rgba(32, 9, 4, 0.88) 100%)",
+          "holoHue": "mebius-flame",
+          "charScale": 0.95,
+          "charBottomPct": 12,
+          "charShadow": "drop-shadow(0 16px 24px rgba(45, 12, 4, 0.72)) drop-shadow(0 0 18px rgba(251, 146, 60, 0.52))",
+          "particles": [
+            "🔥",
+            "✨",
+            "🌟",
+            "💫"
+          ],
+          "liveMotion": "magic-hover"
+        },
+        "sketchfab": {
+          "uid": "eba229bcb1b74442bbf1578ec85d66fd",
+          "title": "Ultraman Mebius Phoenix Brave",
+          "author": "streak",
+          "animationCount": 0,
+          "embedUrl": "https://sketchfab.com/models/eba229bcb1b74442bbf1578ec85d66fd/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+          "modelUrl": "https://sketchfab.com/3d-models/ultraman-mebius-phoenix-brave-eba229bcb1b74442bbf1578ec85d66fd"
+        }
+      },
+      {
+        "id": "ult_09",
+        "slug": "ultraman_orb",
+        "num": "09",
+        "cardNo": "NO. 009/010",
+        "name": "欧布奥特曼",
+        "enName": "Ultraman Orb",
+        "title": "银河浪客光之英雄",
+        "rarity": "R",
+        "rarityLabel": "RARE · 实景动态闪卡",
+        "img": "assets/characters/ultraman/ultraman_orb/renders/render.png",
+        "render": "assets/characters/ultraman/ultraman_orb/renders/render.png",
+        "scene": "assets/characters/ultraman/ultraman_orb/screenshots/scene.jpg",
+        "sceneName": "行星 O-50 战士之巅 · Planet O-50",
+        "line": "借用智慧的光芒吧！欧布奥特曼为你吹响胜利的旋律！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #18181b 0%, #be123c 30%, #e2e8f0 52%, #38bdf8 70%, #881337 88%, #09090b 100%)",
+          "accentColor": "#e11d48",
+          "accentGlow": "rgba(225, 29, 72, 0.55)",
+          "sceneFilter": "saturate(1.15) contrast(1.08) brightness(0.92)",
+          "scenePosition": "center 40%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(24, 24, 27, 0.30) 0%, rgba(56, 189, 248, 0.08) 38%, rgba(24, 24, 27, 0.44) 72%, rgba(9, 9, 11, 0.88) 100%)",
+          "holoHue": "orb-origin",
+          "charScale": 0.96,
+          "charBottomPct": 12,
+          "charShadow": "drop-shadow(0 16px 24px rgba(9, 9, 11, 0.74)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.48))",
+          "particles": [
+            "💫",
+            "⚡",
+            "✨",
+            "🌟"
+          ],
+          "liveMotion": "regal-glide"
+        },
+        "sketchfab": null
+      },
+      {
+        "id": "ult_10",
+        "slug": "ultraman_geed",
+        "num": "10",
+        "cardNo": "NO. 010/010",
+        "name": "捷德奥特曼",
+        "enName": "Ultraman Geed",
+        "title": "改写命运光之子",
+        "rarity": "R",
+        "rarityLabel": "RARE · 实景动态闪卡",
+        "img": "assets/characters/ultraman/ultraman_geed/renders/render.png",
+        "render": "assets/characters/ultraman/ultraman_geed/renders/render.png",
+        "scene": "assets/characters/ultraman/ultraman_geed/screenshots/scene.jpg",
+        "sceneName": "宇宙极光怪兽墓场 · Monster Graveyard",
+        "line": "遇到困难绝不放弃！捷德奥特曼为你欢呼，你真是小英雄！",
+        "visual": {
+          "frameGradient": "linear-gradient(145deg, #1f0510 0%, #9f1239 28%, #18181b 50%, #38bdf8 70%, #be123c 88%, #0f0308 100%)",
+          "accentColor": "#f43f5e",
+          "accentGlow": "rgba(244, 63, 94, 0.58)",
+          "sceneFilter": "saturate(1.18) contrast(1.08) brightness(0.92)",
+          "scenePosition": "center 40%",
+          "sceneOverlay": "linear-gradient(180deg, rgba(12, 24, 38, 0.28) 0%, rgba(190, 18, 60, 0.08) 38%, rgba(24, 10, 20, 0.44) 72%, rgba(12, 4, 10, 0.88) 100%)",
+          "holoHue": "geed-primitive",
+          "charScale": 0.96,
+          "charBottomPct": 12,
+          "charShadow": "drop-shadow(0 16px 26px rgba(15, 3, 8, 0.78)) drop-shadow(0 0 18px rgba(244, 63, 94, 0.55))",
+          "particles": [
+            "⚡",
+            "🔥",
+            "✨",
+            "⭐"
+          ],
+          "liveMotion": "hero-breath"
+        },
+        "sketchfab": {
+          "uid": "af003083fc5f443c880cb3974a39a969",
+          "title": "Ultraman Geed",
+          "author": "See ya next time..",
+          "animationCount": 1,
+          "embedUrl": "https://sketchfab.com/models/af003083fc5f443c880cb3974a39a969/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+          "modelUrl": "https://sketchfab.com/3d-models/ultraman-geed-af003083fc5f443c880cb3974a39a969"
+        }
+      }
+    ]
   }
 ];
 
@@ -2931,7 +4114,7 @@
     return { uniqueCount, totalCards: ALL_CARDS.length, totalDraws, byPack, collection: col };
   }
 
-  // 7 大主题专属特效卡背体系（零外网依赖、轻量化矢量金属浮雕，兼顾 2017 iPad Pro 满帧流畅）
+  // 10 大主题专属特效卡背体系（零外网依赖、轻量化矢量金属浮雕，兼顾 2017 iPad Pro 满帧流畅）
   const PACK_BACK_THEMES = {
     labrador: {
       code: 'SAFETY GUARD · S01',
@@ -3037,6 +4220,52 @@
         <ellipse cx="90" cy="132" rx="46" ry="13" fill="rgba(253,224,71,0.28)" stroke="#FDE68A" stroke-width="1.8"/>
         <circle cx="64" cy="126" r="3.5" fill="#FDE68A"/>
         <circle cx="116" cy="124" r="4" fill="#FBCFE8"/>
+      </svg>`,
+    },
+    bluey: {
+      code: 'HEELER PLAY · S08',
+      badge: '布里斯班快乐气球',
+      bg: 'radial-gradient(circle at 50% 42%, #0C5E9E 0%, #0A3764 58%, #051A36 100%)',
+      accent: '#38BDF8',
+      accentSoft: 'rgba(56, 189, 248, 0.34)',
+      svg: `<svg class="gr-back-emblem-svg" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <circle cx="90" cy="90" r="70" stroke="rgba(125,211,252,0.26)" stroke-width="1.2" stroke-dasharray="4 5"/>
+        <circle cx="132" cy="48" r="12" fill="#FDE047" fill-opacity="0.9"/>
+        <ellipse cx="90" cy="78" rx="30" ry="36" fill="rgba(251,113,133,0.82)" stroke="#FEF08A" stroke-width="2.2"/>
+        <ellipse cx="79" cy="64" rx="7" ry="12" transform="rotate(-18 79 64)" fill="rgba(255,255,255,0.42)"/>
+        <path d="M84 114 L96 114 L90 122 Z" fill="#FDE047"/>
+        <path d="M90 122 C84 134 98 142 88 156" stroke="#BAE6FD" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="48" cy="60" r="3.5" fill="#7DD3FC"/>
+        <circle cx="134" cy="116" r="4" fill="#FDE68A"/>
+      </svg>`,
+    },
+    superwings: {
+      code: 'WORLD AIRPORT · S09',
+      badge: '环球飞侠航线徽',
+      bg: 'radial-gradient(circle at 50% 42%, #8F1722 0%, #520D17 58%, #25050B 100%)',
+      accent: '#F87171',
+      accentSoft: 'rgba(248, 113, 113, 0.34)',
+      svg: `<svg class="gr-back-emblem-svg" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <circle cx="90" cy="90" r="66" stroke="rgba(252,165,165,0.28)" stroke-width="1.3" stroke-dasharray="4 4"/>
+        <circle cx="90" cy="90" r="44" fill="rgba(56,189,248,0.18)" stroke="#7DD3FC" stroke-width="1.8"/>
+        <ellipse cx="90" cy="90" rx="22" ry="44" stroke="rgba(186,230,253,0.45)" stroke-width="1.2"/>
+        <line x1="46" y1="90" x2="134" y2="90" stroke="rgba(186,230,253,0.45)" stroke-width="1.2"/>
+        <path d="M26 98 L78 82 L90 44 L102 82 L154 98 L104 104 L90 132 L76 104 Z" fill="rgba(239,68,68,0.85)" stroke="#FEF08A" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="90" cy="90" r="7" fill="#FEF08A"/>
+      </svg>`,
+    },
+    ultraman: {
+      code: 'LAND OF LIGHT · S10',
+      badge: '光之巨人彩色计时器',
+      bg: 'radial-gradient(circle at 50% 42%, #3B1B75 0%, #1F1147 56%, #0B061E 100%)',
+      accent: '#FACC15',
+      accentSoft: 'rgba(250, 204, 21, 0.36)',
+      svg: `<svg class="gr-back-emblem-svg" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <circle cx="90" cy="90" r="72" stroke="rgba(253,224,71,0.28)" stroke-width="1.2" stroke-dasharray="3 5"/>
+        <path d="M90 16 L98 66 L160 52 L114 90 L160 128 L98 114 L90 164 L82 114 L20 128 L66 90 L20 52 L82 66 Z" fill="rgba(250,204,21,0.12)" stroke="rgba(253,224,71,0.42)" stroke-width="1.2"/>
+        <path d="M40 58 L90 36 L140 58 L124 94 L90 144 L56 94 Z" fill="rgba(220,38,38,0.28)" stroke="#FACC15" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M90 54 L114 90 L90 126 L66 90 Z" fill="rgba(56,189,248,0.86)" stroke="#FEF08A" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M90 66 L103 90 L90 114 L77 90 Z" fill="#E0F2FE" fill-opacity="0.92"/>
       </svg>`,
     },
   };

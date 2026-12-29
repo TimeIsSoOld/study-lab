@@ -1,0 +1,51 @@
+{
+  "cardId": "ult_01",
+  "num": "01",
+  "id": "ultraman_tiga",
+  "series": "ultraman",
+  "seriesName": "奥特曼",
+  "name": "迪迦奥特曼",
+  "enName": "Ultraman Tiga",
+  "title": "光之巨人 · 复合型",
+  "rarity": "SSR",
+  "rarityLabel": "SECRET RARE · 光之巨人实景闪卡",
+  "cardNo": "NO. 001/010",
+  "sceneName": "迪迦金字塔圣地 · Tiga's Pyramid",
+  "quote": "你也可以变成光！迪迦奥特曼为你点亮最耀眼的希望之光！",
+  "assets": {
+    "render": "assets/characters/ultraman/ultraman_tiga/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/ultraman/ultraman_tiga/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #2e1065 0%, #4c1d95 22%, #dc2626 46%, #f59e0b 68%, #fde047 84%, #4c1d95 100%)",
+    "accentColor": "#f59e0b",
+    "accentGlow": "rgba(250, 204, 21, 0.75)",
+    "sceneFilter": "saturate(1.18) contrast(1.08) brightness(0.92)",
+    "scenePosition": "center 45%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(46, 16, 101, 0.30) 0%, rgba(124, 58, 237, 0.10) 36%, rgba(127, 29, 29, 0.32) 70%, rgba(15, 7, 36, 0.88) 100%)",
+    "holoHue": "tiga-light",
+    "charScale": 0.96,
+    "charBottomPct": 12,
+    "charShadow": "drop-shadow(0 18px 28px rgba(15, 7, 36, 0.78)) drop-shadow(0 0 22px rgba(253, 224, 71, 0.65)) drop-shadow(0 0 12px rgba(167, 139, 250, 0.55))",
+    "particles": [
+      "✨",
+      "⚡",
+      "🌟",
+      "💫"
+    ],
+    "liveMotion": "hero-breath"
+  },
+  "sketchfab": {
+    "uid": "2d62138f99684ab783d1c212b6b6ad42",
+    "title": "Ultraman Tiga",
+    "author": "aquanort",
+    "license": "CC Attribution",
+    "animationCount": 1,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/2d62138f99684ab783d1c212b6b6ad42/thumbnails/d1dcd5b568d64ca2bfbd4dd4fbd46b15/dd03509bf1ba436f8a33448d6bab385d.jpeg",
+    "embedUrl": "https://sketchfab.com/models/2d62138f99684ab783d1c212b6b6ad42/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+    "modelUrl": "https://sketchfab.com/3d-models/ultraman-tiga-2d62138f99684ab783d1c212b6b6ad42"
+  }
+}

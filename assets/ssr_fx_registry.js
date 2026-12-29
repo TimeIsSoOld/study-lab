@@ -1,5 +1,5 @@
 /**
- * 云书卡包 · 21 张 SSR 独立专属特效注册表 (window.LabSSRRegistry)
+ * 云书卡包 · 26 张 SSR 独立专属特效注册表 (window.LabSSRRegistry)
  * 每张 SSR 拥有完全独立的材质配色、专属矢量 SVG 蚀刻/星阵/光效图层与爆裂揭晓描述。
  * 零外部依赖、零外链，支持任意尺寸卡片与同卡多实例无冲突渲染。
  */
@@ -16,6 +16,9 @@
     'san_01', 'san_06', 'san_07',
     'mlp_01', 'mlp_03', 'mlp_08',
     'pep_01', 'pep_02',
+    'blu_01', 'blu_02',
+    'swg_01', 'swg_02',
+    'ult_01',
   ];
 
   const SSR_META = {
@@ -207,6 +210,51 @@
       secondary: '#F59E0B',
       tertiary: '#38BDF8',
       burstDesc: '远古星陨裂纹觉醒 · 震波流星齐发',
+    },
+    blu_01: {
+      id: 'blu_01',
+      fxName: '天空气球棱镜',
+      foilStyle: 'Sky Balloon Holo',
+      primary: '#38BDF8',
+      secondary: '#FB7185',
+      tertiary: '#FDE047',
+      burstDesc: '红气球腾空跃动 · 布里斯班阳光彩虹绽放',
+    },
+    blu_02: {
+      id: 'blu_02',
+      fxName: '暖橙星辰轨道',
+      foilStyle: 'Solar Orbit Foil',
+      primary: '#FB923C',
+      secondary: '#FDE047',
+      tertiary: '#A855F7',
+      burstDesc: '暖橙行星轨道苏醒 · 梦境星尘温柔环绕',
+    },
+    swg_01: {
+      id: 'swg_01',
+      fxName: '环球超音速音爆',
+      foilStyle: 'Supersonic Foil',
+      primary: '#EF4444',
+      secondary: '#38BDF8',
+      tertiary: '#FEF08A',
+      burstDesc: '每时每刻准时送达 · 超音速赤红音爆冲刺',
+    },
+    swg_02: {
+      id: 'swg_02',
+      fxName: '粉色救援星光',
+      foilStyle: 'Sakura Rescue Holo',
+      primary: '#F472B6',
+      secondary: '#7DD3FC',
+      tertiary: '#FEF08A',
+      burstDesc: '粉色旋翼光环升空 · 守护星光爱心降临',
+    },
+    ult_01: {
+      id: 'ult_01',
+      fxName: '哉佩利敖光辉',
+      foilStyle: 'Zeperion Prism',
+      primary: '#A855F7',
+      secondary: '#EF4444',
+      tertiary: '#FACC15',
+      burstDesc: '紫红金三色光辉觉醒 · 哉佩利敖光束破晓降临',
     },
   };
 
@@ -969,6 +1017,146 @@
           ${star4(76, 66, 7.5, '#FDE047', 0.95, 'ssr-twinkle-a')}
           ${star4(214, 88, 7.5, '#5EEAD4', 0.95, 'ssr-twinkle-b')}
           ${star4(134, 244, 8, '#38BDF8', 0.94, 'ssr-twinkle-c')}
+        </svg>
+      `;
+    },
+
+    /* 22. blu_01 布鲁伊 — 布里斯班天空气球棱镜 */
+    blu_01(u) {
+      return `
+        <div class="ssr-el blu01-sunburst"></div>
+        <svg class="ssr-svg blu01-balloon-svg" viewBox="0 0 260 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="g-blu01-${u}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7DD3FC"/>
+              <stop offset="50%" stop-color="#FDE047"/>
+              <stop offset="100%" stop-color="#FB7185"/>
+            </linearGradient>
+          </defs>
+          <circle class="blu01-ring" cx="130" cy="138" r="78" fill="none" stroke="url(#g-blu01-${u})" stroke-width="2.2" stroke-dasharray="10 7" opacity="0.72"/>
+          <g class="blu01-balloon" opacity="0.78">
+            <ellipse cx="46" cy="74" rx="16" ry="20" fill="rgba(251,113,133,0.42)" stroke="#FDA4AF" stroke-width="1.8"/>
+            <path d="M46 94 C42 110 52 122 46 138" fill="none" stroke="#BAE6FD" stroke-width="1.4" stroke-linecap="round"/>
+            <ellipse cx="216" cy="88" rx="14" ry="18" fill="rgba(56,189,248,0.38)" stroke="#7DD3FC" stroke-width="1.8"/>
+            <path d="M216 106 C220 120 210 132 216 146" fill="none" stroke="#FEF08A" stroke-width="1.4" stroke-linecap="round"/>
+          </g>
+          ${star4(130, 32, 9.5, '#FEF08A', 0.96, 'ssr-twinkle-a')}
+          ${star4(42, 232, 7.5, '#7DD3FC', 0.94, 'ssr-twinkle-b')}
+          ${star4(218, 224, 8, '#FDA4AF', 0.95, 'ssr-twinkle-c')}
+        </svg>
+      `;
+    },
+
+    /* 23. blu_02 宾果 — 暖橙太阳系星辰梦境 */
+    blu_02(u) {
+      return `
+        <div class="ssr-el blu02-nebula"></div>
+        <svg class="ssr-svg blu02-orbit-svg" viewBox="0 0 260 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="g-blu02-${u}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FEF08A"/>
+              <stop offset="50%" stop-color="#FB923C"/>
+              <stop offset="100%" stop-color="#C084FC"/>
+            </linearGradient>
+          </defs>
+          <g class="blu02-orbits" fill="none" stroke="url(#g-blu02-${u})">
+            <ellipse cx="130" cy="146" rx="98" ry="42" transform="rotate(-18 130 146)" stroke-width="2" opacity="0.72"/>
+            <ellipse cx="130" cy="146" rx="74" ry="30" transform="rotate(22 130 146)" stroke-width="1.6" stroke-dasharray="6 5" opacity="0.65"/>
+          </g>
+          <circle cx="212" cy="116" r="9" fill="rgba(251,146,60,0.65)" stroke="#FEF08A" stroke-width="1.6"/>
+          <circle cx="52" cy="176" r="6.5" fill="rgba(192,132,252,0.65)" stroke="#E9D5FF" stroke-width="1.4"/>
+          ${star4(130, 34, 9, '#FEF08A', 0.96, 'ssr-twinkle-a')}
+          ${star4(46, 76, 7, '#FDBA74', 0.94, 'ssr-twinkle-b')}
+          ${star4(212, 232, 7.5, '#E9D5FF', 0.94, 'ssr-twinkle-c')}
+        </svg>
+      `;
+    },
+
+    /* 24. swg_01 乐迪 — 环球超音速赤红音爆 */
+    swg_01(u) {
+      return `
+        <div class="ssr-el swg01-mach m1"></div>
+        <div class="ssr-el swg01-mach m2"></div>
+        <svg class="ssr-svg swg01-jet-svg" viewBox="0 0 260 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="g-swg01-${u}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#EF4444" stop-opacity="0.1"/>
+              <stop offset="50%" stop-color="#FEF08A" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.9"/>
+            </linearGradient>
+          </defs>
+          <g class="swg01-streaks" fill="none" stroke="url(#g-swg01-${u})" stroke-linecap="round">
+            <path d="M12 84 L118 46" stroke-width="3.2" opacity="0.78"/>
+            <path d="M142 46 L248 84" stroke-width="3.2" opacity="0.78"/>
+            <path d="M18 242 L242 242" stroke-width="2" stroke-dasharray="14 8" opacity="0.62"/>
+          </g>
+          <circle class="swg01-globe" cx="130" cy="144" r="76" fill="none" stroke="rgba(125,211,252,0.58)" stroke-width="1.8" stroke-dasharray="8 6"/>
+          ${star4(130, 32, 10, '#FEF08A', 0.98, 'ssr-twinkle-a')}
+          ${star4(42, 144, 7.5, '#FCA5A5', 0.95, 'ssr-twinkle-b')}
+          ${star4(218, 144, 7.5, '#7DD3FC', 0.95, 'ssr-twinkle-c')}
+        </svg>
+      `;
+    },
+
+    /* 25. swg_02 小爱 — 粉色救援螺旋星光 */
+    swg_02(u) {
+      return `
+        <div class="ssr-el swg02-rotor"></div>
+        <svg class="ssr-svg swg02-rescue-svg" viewBox="0 0 260 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="g-swg02-${u}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FBCFE8"/>
+              <stop offset="50%" stop-color="#F472B6"/>
+              <stop offset="100%" stop-color="#7DD3FC"/>
+            </linearGradient>
+          </defs>
+          <circle class="swg02-halo" cx="130" cy="142" r="78" fill="none" stroke="url(#g-swg02-${u})" stroke-width="2.4" opacity="0.78"/>
+          <circle cx="130" cy="142" r="62" fill="none" stroke="#FDE047" stroke-width="1.2" stroke-dasharray="5 6" opacity="0.62"/>
+          <path d="M130 56 C130 56 112 43 112 31 C112 24 118 20 124 20 C127 20 129 22 130 25 C131 22 133 20 136 20 C142 20 148 24 148 31 C148 43 130 56 130 56 Z" fill="rgba(244,114,182,0.58)" stroke="#FEF08A" stroke-width="1.6"/>
+          ${star4(46, 76, 8, '#FBCFE8', 0.96, 'ssr-twinkle-a')}
+          ${star4(214, 76, 8, '#7DD3FC', 0.96, 'ssr-twinkle-b')}
+          ${star4(130, 266, 8.5, '#FEF08A', 0.95, 'ssr-twinkle-c')}
+        </svg>
+      `;
+    },
+
+    /* 26. ult_01 迪迦奥特曼 — 哉佩利敖光之巨人圣辉 */
+    ult_01(u) {
+      let rays = '';
+      for (let i = 0; i < 16; i += 1) {
+        const ang = (i * 22.5 * Math.PI) / 180;
+        const r1 = i % 2 === 0 ? 50 : 62;
+        const r2 = i % 2 === 0 ? 116 : 94;
+        const x1 = (130 + Math.cos(ang) * r1).toFixed(1);
+        const y1 = (140 + Math.sin(ang) * r1).toFixed(1);
+        const x2 = (130 + Math.cos(ang) * r2).toFixed(1);
+        const y2 = (140 + Math.sin(ang) * r2).toFixed(1);
+        rays += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${i % 2 === 0 ? 2.4 : 1.3}"/>`;
+      }
+      return `
+        <div class="ssr-el ult01-zeperion"></div>
+        <div class="ssr-el ult01-pulse p1"></div>
+        <div class="ssr-el ult01-pulse p2"></div>
+        <svg class="ssr-svg ult01-tiga-svg" viewBox="0 0 260 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="g-ult01-${u}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#C084FC"/>
+              <stop offset="38%" stop-color="#FDE047"/>
+              <stop offset="72%" stop-color="#EF4444"/>
+              <stop offset="100%" stop-color="#38BDF8"/>
+            </linearGradient>
+          </defs>
+          <g class="ult01-rays" stroke="url(#g-ult01-${u})" stroke-linecap="round" opacity="0.78">
+            ${rays}
+          </g>
+          <!-- 迪迦胸甲金翼与光之菱形彩色计时器星阵 -->
+          <polygon class="ult01-timer" points="130,86 164,140 130,194 96,140" fill="rgba(56,189,248,0.14)" stroke="#FDE047" stroke-width="2.4"/>
+          <polygon points="130,104 150,140 130,176 110,140" fill="none" stroke="#7DD3FC" stroke-width="1.5" opacity="0.82"/>
+          <path d="M22 66 L74 44 M238 66 L186 44 M22 254 L74 276 M238 254 L186 276" stroke="#FACC15" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+          ${star4(130, 28, 11, '#FFFFFF', 0.98, 'ssr-twinkle-a')}
+          ${star4(38, 140, 8.5, '#C084FC', 0.96, 'ssr-twinkle-b')}
+          ${star4(222, 140, 8.5, '#38BDF8', 0.96, 'ssr-twinkle-c')}
+          ${star4(130, 272, 9, '#FDE047', 0.96, 'ssr-twinkle-a')}
         </svg>
       `;
     },

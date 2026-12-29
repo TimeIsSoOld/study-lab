@@ -1,0 +1,75 @@
+{
+  "series": "ultraman",
+  "card_id": "ult_06",
+  "cn_name": "初代奥特曼",
+  "en_name": "Ultraman",
+  "copyright_owner": "Tsuburaya Productions (圆谷制作)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © Tsuburaya Productions",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T19:28:00+08:00",
+  "updated_at": "2026-12-29T19:28:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://ultra.fandom.com/wiki/Ultraman_(character)",
+      "source_url": "https://static.wikia.nocookie.net/ultra/images/3/37/UltramanCType.png/revision/latest?cb=20210919005838",
+      "original_resolution": "1145x2642",
+      "saved_resolution": "277x640",
+      "format": "png",
+      "has_alpha": true,
+      "alpha_transparent_pct": 58.4,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size_bytes": 163833,
+      "license": "Official Ultraman Hero Render © Tsuburaya Productions (via Ultra Wiki, CC-BY-SA)",
+      "verified": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "scene_name": "M78 光之国水晶都市 · Land of Light",
+      "wiki_page": "https://ultra.fandom.com/wiki/Land_of_Light",
+      "source_url": "https://static.wikia.nocookie.net/ultra/images/2/29/Land_of_Light_2010_05.png/revision/latest?cb=20240630162551",
+      "original_resolution": "2150x1198",
+      "saved_resolution": "760x423",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 111104,
+      "license": "Official Ultraman Series Still © Tsuburaya Productions (via Ultra Wiki, CC-BY-SA)",
+      "fetched_at": "2026-12-29T19:28:00+08:00",
+      "verified": true
+    }
+  ],
+  "model_sheets": [],
+  "3d": [
+    {
+      "provider": "sketchfab",
+      "uid": "394da5473c9f414f8e71f599b90d5dc1",
+      "title": "Ultraman (Override 2 Ultraman Deluxe Edition)",
+      "author": "Zeztz777",
+      "author_username": "Zeztz777",
+      "author_url": "https://sketchfab.com/Zeztz777",
+      "license": "CC Attribution",
+      "license_full_name": "Creative Commons Attribution",
+      "license_slug": "by",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "animation_count": 0,
+      "is_downloadable": true,
+      "no_ai": false,
+      "vertex_count": 33288,
+      "face_count": 59524,
+      "published_at": "2022-08-03T05:12:48.465205",
+      "api_url": "https://api.sketchfab.com/v3/models/394da5473c9f414f8e71f599b90d5dc1",
+      "model_url": "https://sketchfab.com/3d-models/ultraman-override-2-ultraman-deluxe-edition-394da5473c9f414f8e71f599b90d5dc1",
+      "embed_url": "https://sketchfab.com/models/394da5473c9f414f8e71f599b90d5dc1/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "thumbnail_url": "https://media.sketchfab.com/models/394da5473c9f414f8e71f599b90d5dc1/thumbnails/fe8bb85ddee441278b2c4db52d9812b6/f59ad9c15568493091ad5b21aeef5e24.jpeg",
+      "thumbnail_resolution": "1920x1080",
+      "verified_at": "2026-12-29T19:28:00+08:00"
+    }
+  ]
+}

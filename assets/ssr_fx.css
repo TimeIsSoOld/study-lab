@@ -1,5 +1,5 @@
 /* ============================================================================
- * 云书卡包 · 21 张 SSR 独立定制特效引擎样式 (ssr_fx.css)
+ * 云书卡包 · 26 张 SSR 独立定制特效引擎样式 (ssr_fx.css)
  * 覆盖容器：.live-card / .cf-slot / .gr-collector-front 及内部 .layer-ssr-fx
  * 性能铁律：仅对 transform / opacity / background-position 做动画，确保 iPad 60fps
  * ========================================================================== */
@@ -1150,6 +1150,151 @@
   0%, 100% { opacity: 0.56; }
   50% { opacity: 1; }
 }
+
+/* ----------------------------------------------------------------------------
+ * #22 blu_01 — 布鲁伊：布里斯班天空气球棱镜 (Brisbane Sky Balloon Holo)
+ * -------------------------------------------------------------------------- */
+[data-ssr-fx="blu_01"] {
+  --ssr-foil-grad: radial-gradient(circle at 28% 24%, rgba(56, 189, 248, 0.34) 0%, transparent 56%),
+    radial-gradient(circle at 76% 74%, rgba(251, 113, 133, 0.28) 0%, transparent 54%);
+  --ssr-sweep-grad: linear-gradient(122deg, transparent 20%, rgba(125, 211, 252, 0.56) 44%, rgba(253, 224, 71, 0.56) 56%, rgba(251, 113, 133, 0.46) 68%, transparent 84%);
+  --ssr-aura-primary: rgba(56, 189, 248, 0.72);
+  --ssr-aura-secondary: rgba(251, 113, 133, 0.52);
+  --ssr-border-grad: linear-gradient(132deg, #7dd3fc 0%, #0284c7 30%, #fde047 58%, #fb7185 82%, #bae6fd 100%);
+  --ssr-border-speed: 3.6s;
+}
+.layer-ssr-fx[data-ssr-fx="blu_01"] .blu01-sunburst {
+  inset: -12%;
+  background: conic-gradient(from 0deg at 50% 42%, transparent 0deg, rgba(253, 224, 71, 0.16) 18deg, transparent 36deg, rgba(56, 189, 248, 0.16) 72deg, transparent 108deg, rgba(251, 113, 133, 0.14) 144deg, transparent 180deg);
+  mix-blend-mode: screen;
+  animation: ssrSpinSlow 18s linear infinite;
+}
+.layer-ssr-fx[data-ssr-fx="blu_01"] .blu01-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ssrSpinSlow 14s linear infinite;
+}
+.layer-ssr-fx[data-ssr-fx="blu_01"] .blu01-balloon {
+  animation: blu01Float 3.4s ease-in-out infinite;
+}
+@keyframes blu01Float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+
+/* ----------------------------------------------------------------------------
+ * #23 blu_02 — 宾果：暖橙太阳系星辰梦境 (Sleepytime Solar Orbit Foil)
+ * -------------------------------------------------------------------------- */
+[data-ssr-fx="blu_02"] {
+  --ssr-foil-grad: radial-gradient(circle at 50% 44%, rgba(251, 146, 60, 0.34) 0%, transparent 58%),
+    radial-gradient(circle at 75% 75%, rgba(168, 85, 247, 0.28) 0%, transparent 54%);
+  --ssr-sweep-grad: linear-gradient(124deg, transparent 22%, rgba(253, 224, 71, 0.58) 46%, rgba(251, 146, 60, 0.56) 58%, rgba(192, 132, 252, 0.44) 70%, transparent 86%);
+  --ssr-aura-primary: rgba(251, 146, 60, 0.72);
+  --ssr-aura-secondary: rgba(168, 85, 247, 0.48);
+  --ssr-border-grad: linear-gradient(132deg, #fef08a 0%, #fb923c 32%, #ea580c 58%, #c084fc 84%, #fde68a 100%);
+  --ssr-border-speed: 3.8s;
+}
+.layer-ssr-fx[data-ssr-fx="blu_02"] .blu02-nebula {
+  inset: -8%;
+  background: radial-gradient(circle at 50% 44%, rgba(251, 146, 60, 0.24) 0%, rgba(168, 85, 247, 0.14) 48%, transparent 74%);
+  mix-blend-mode: screen;
+  animation: pep01ArchGlow 3.6s ease-in-out infinite;
+}
+.layer-ssr-fx[data-ssr-fx="blu_02"] .blu02-orbits {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ssrSpinSlow 20s linear infinite;
+}
+
+/* ----------------------------------------------------------------------------
+ * #24 swg_01 — 乐迪：环球超音速赤红音爆 (Supersonic Jetstream Foil)
+ * -------------------------------------------------------------------------- */
+[data-ssr-fx="swg_01"] {
+  --ssr-foil-grad: repeating-linear-gradient(116deg, rgba(239, 68, 68, 0.26) 0 4px, transparent 4px 14px),
+    radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.28) 0%, transparent 60%);
+  --ssr-sweep-grad: linear-gradient(118deg, transparent 20%, rgba(248, 113, 113, 0.6) 44%, rgba(254, 240, 138, 0.62) 54%, rgba(56, 189, 248, 0.54) 68%, transparent 84%);
+  --ssr-aura-primary: rgba(239, 68, 68, 0.74);
+  --ssr-aura-secondary: rgba(56, 189, 248, 0.52);
+  --ssr-border-grad: linear-gradient(130deg, #fef08a 0%, #ef4444 30%, #dc2626 55%, #38bdf8 80%, #fde047 100%);
+  --ssr-border-speed: 3.0s;
+}
+.layer-ssr-fx[data-ssr-fx="swg_01"] .swg01-mach {
+  inset: 16% 12%;
+  border-radius: 50%;
+  border: 2px solid rgba(254, 240, 138, 0.78);
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.68);
+  mix-blend-mode: screen;
+  animation: pep02SeismicRing 2.4s ease-out infinite;
+}
+.layer-ssr-fx[data-ssr-fx="swg_01"] .swg01-mach.m2 { animation-delay: 1.2s; }
+.layer-ssr-fx[data-ssr-fx="swg_01"] .swg01-globe {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ssrSpinSlow 16s linear infinite;
+}
+
+/* ----------------------------------------------------------------------------
+ * #25 swg_02 — 小爱：粉色救援螺旋星光 (Sakura Rotor Rescue Holo)
+ * -------------------------------------------------------------------------- */
+[data-ssr-fx="swg_02"] {
+  --ssr-foil-grad: radial-gradient(circle at 50% 42%, rgba(244, 114, 182, 0.34) 0%, transparent 56%),
+    radial-gradient(circle at 26% 72%, rgba(125, 211, 252, 0.28) 0%, transparent 54%);
+  --ssr-sweep-grad: linear-gradient(124deg, transparent 22%, rgba(251, 207, 232, 0.62) 45%, rgba(244, 114, 182, 0.54) 56%, rgba(125, 211, 252, 0.48) 68%, transparent 84%);
+  --ssr-aura-primary: rgba(244, 114, 182, 0.74);
+  --ssr-aura-secondary: rgba(125, 211, 252, 0.52);
+  --ssr-border-grad: linear-gradient(132deg, #fce7f3 0%, #ec4899 34%, #f472b6 58%, #7dd3fc 84%, #fef08a 100%);
+  --ssr-border-speed: 3.5s;
+}
+.layer-ssr-fx[data-ssr-fx="swg_02"] .swg02-rotor {
+  inset: -14%;
+  background: conic-gradient(from 0deg at 50% 44%, transparent 0deg, rgba(244, 114, 182, 0.20) 30deg, transparent 60deg, rgba(125, 211, 252, 0.18) 120deg, transparent 150deg, rgba(254, 240, 138, 0.16) 210deg, transparent 240deg);
+  mix-blend-mode: screen;
+  animation: ssrSpinSlow 10s linear infinite;
+}
+.layer-ssr-fx[data-ssr-fx="swg_02"] .swg02-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pep01ArchGlow 3.0s ease-in-out infinite;
+}
+
+/* ----------------------------------------------------------------------------
+ * #26 ult_01 — 迪迦奥特曼：哉佩利敖光之巨人圣辉 (Zeperion Light-Giant Prism)
+ * -------------------------------------------------------------------------- */
+[data-ssr-fx="ult_01"] {
+  --ssr-foil-grad: conic-gradient(from 30deg at 50% 45%, rgba(168, 85, 247, 0.30), rgba(239, 68, 68, 0.24), rgba(250, 204, 21, 0.30), rgba(56, 189, 248, 0.26), rgba(168, 85, 247, 0.30));
+  --ssr-sweep-grad: linear-gradient(120deg, transparent 18%, rgba(192, 132, 252, 0.62) 40%, rgba(254, 240, 138, 0.72) 50%, rgba(239, 68, 68, 0.56) 60%, rgba(56, 189, 248, 0.56) 72%, transparent 86%);
+  --ssr-aura-primary: rgba(250, 204, 21, 0.80);
+  --ssr-aura-secondary: rgba(168, 85, 247, 0.62);
+  --ssr-border-grad: linear-gradient(132deg, #c084fc 0%, #7c3aed 22%, #ef4444 46%, #fde047 70%, #38bdf8 88%, #c084fc 100%);
+  --ssr-border-speed: 2.8s;
+}
+.layer-ssr-fx[data-ssr-fx="ult_01"] .ult01-zeperion {
+  inset: -14%;
+  background: conic-gradient(from 0deg at 50% 44%, transparent 0deg, rgba(253, 224, 71, 0.22) 22deg, transparent 44deg, rgba(168, 85, 247, 0.22) 90deg, transparent 114deg, rgba(56, 189, 248, 0.22) 180deg, transparent 204deg, rgba(239, 68, 68, 0.20) 270deg, transparent 294deg);
+  mix-blend-mode: screen;
+  animation: ssrSpinSlow 14s linear infinite;
+}
+.layer-ssr-fx[data-ssr-fx="ult_01"] .ult01-pulse {
+  inset: 14% 10%;
+  border-radius: 50%;
+  border: 2.2px solid rgba(253, 224, 71, 0.85);
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.75), inset 0 0 14px rgba(56, 189, 248, 0.55);
+  mix-blend-mode: screen;
+  animation: pep02SeismicRing 2.6s ease-out infinite;
+}
+.layer-ssr-fx[data-ssr-fx="ult_01"] .ult01-pulse.p2 { animation-delay: 1.3s; }
+.layer-ssr-fx[data-ssr-fx="ult_01"] .ult01-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ssrSpinSlow 24s linear infinite;
+}
+.layer-ssr-fx[data-ssr-fx="ult_01"] .ult01-timer {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pep01ArchGlow 2.4s ease-in-out infinite;
+}
+.ssr-exploding .layer-ssr-fx[data-ssr-fx="ult_01"] .ult01-pulse { animation-duration: 0.7s; }
+.ssr-exploding .layer-ssr-fx[data-ssr-fx="ult_01"] .ult01-zeperion { animation-duration: 3.2s; }
 
 /* ---------------- 4. 共享高频旋转关键帧 ---------------- */
 @keyframes ssrSpinSlow {

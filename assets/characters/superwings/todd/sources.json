@@ -26,14 +26,14 @@
   "screenshots": [
     {
       "file": "scene.jpg",
-      "scene_name": "红岩峡谷冒险基地 · Canyon Adventure Base",
-      "wiki_page": "https://super-wings.fandom.com/wiki/Dino_Base",
-      "source_url": "https://static.wikia.nocookie.net/super-wings/images/d/d6/Dino_Wings_Base.jpeg/revision/latest?cb=20251115082420",
-      "original_resolution": "2160x1215",
+      "scene_name": "苏格兰岩石山谷 · Scottish Highlands",
+      "wiki_page": "https://super-wings.fandom.com/wiki/Scotland",
+      "source_url": "https://static.wikia.nocookie.net/super-wings/images/0/03/Scotland5.png/revision/latest?cb=20161108132126",
+      "original_resolution": "1280x720",
       "saved_resolution": "760x427",
       "format": "jpeg",
       "has_alpha": false,
-      "size_bytes": 125599,
+      "size_bytes": 120853,
       "license": "Official IP Animation Frame © FunnyFlux / Alpha Group (via Super Wings Wiki, CC-BY-SA)",
       "fetched_at": "2026-12-29T18:56:00+08:00",
       "verified": true

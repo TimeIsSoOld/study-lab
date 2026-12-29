@@ -1,0 +1,50 @@
+{
+  "series": "ultraman",
+  "card_id": "ult_05",
+  "cn_name": "泽塔奥特曼",
+  "en_name": "Ultraman Z",
+  "copyright_owner": "Tsuburaya Productions (圆谷制作)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © Tsuburaya Productions",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T19:28:00+08:00",
+  "updated_at": "2026-12-29T19:28:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://ultra.fandom.com/wiki/Ultraman_Z_(character)",
+      "source_url": "https://static.wikia.nocookie.net/ultra/images/6/6f/Zetto2render.png/revision/latest?cb=20200424165828",
+      "original_resolution": "1426x3625",
+      "saved_resolution": "251x640",
+      "format": "png",
+      "has_alpha": true,
+      "alpha_transparent_pct": 54.9,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size_bytes": 172638,
+      "license": "Official Ultraman Hero Render © Tsuburaya Productions (via Ultra Wiki, CC-BY-SA)",
+      "verified": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "scene_name": "璀璨地球轨道 · Earth Space Orbit",
+      "wiki_page": "https://ultra.fandom.com/wiki/Planet_Earth",
+      "source_url": "https://static.wikia.nocookie.net/ultra/images/7/7d/Earth_Blazar.png/revision/latest?cb=20230923120203",
+      "original_resolution": "1240x1294",
+      "saved_resolution": "728x760",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 81866,
+      "license": "Official Ultraman Series Still © Tsuburaya Productions (via Ultra Wiki, CC-BY-SA)",
+      "fetched_at": "2026-12-29T19:28:00+08:00",
+      "verified": true
+    }
+  ],
+  "model_sheets": [],
+  "3d": []
+}

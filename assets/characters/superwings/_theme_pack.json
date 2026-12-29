@@ -371,7 +371,7 @@
     "rarity": "R",
     "rarityLabel": "RARE · 实景动态闪卡",
     "cardNo": "NO. 010/010",
-    "sceneName": "红岩峡谷冒险基地 · Canyon Adventure Base",
+    "sceneName": "苏格兰岩石山谷 · Scottish Highlands",
     "quote": "钻进难题深处挖出宝藏！淘淘为你送上超级大拇指！",
     "assets": {
       "render": "assets/characters/superwings/todd/renders/render.png",
@@ -383,10 +383,10 @@
       "accentColor": "#d97706",
       "accentGlow": "rgba(217, 119, 6, 0.56)",
       "sceneFilter": "saturate(1.14) contrast(1.06) brightness(0.95)",
-      "scenePosition": "center 45%",
+      "scenePosition": "center 40%",
       "sceneOverlay": "linear-gradient(180deg, rgba(41, 20, 8, 0.24) 0%, rgba(217, 119, 6, 0.08) 38%, rgba(41, 20, 8, 0.42) 72%, rgba(24, 12, 5, 0.88) 100%)",
       "holoHue": "canyon-amber",
-      "charScale": 1.04,
+      "charScale": 1.06,
       "charBottomPct": 16,
       "charShadow": "drop-shadow(0 16px 24px rgba(41, 20, 8, 0.65)) drop-shadow(0 0 18px rgba(245, 158, 11, 0.48))",
       "particles": [

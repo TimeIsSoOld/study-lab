@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>云书卡包 · 7大主题 × 10张专属动画实景 Live 镭射展台</title>
+  <title>云书卡包 · 10大主题 × 10张专属动画实景 Live 镭射展台</title>
   <link rel="stylesheet" href="assets/style.css?v=20261229e" />
   <link rel="stylesheet" href="assets/holo_cards.css?v=20261229g" />
-  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261229g" />
+  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261229h" />
   <link rel="stylesheet" href="assets/pack_opening.css?v=20261229g" />
   <style>
     * { box-sizing: border-box; }
@@ -56,7 +56,7 @@
       flex-wrap: wrap;
     }
 
-    /* 7 主题 + 全旗舰切换胶囊栏 */
+    /* 10 主题 + 全旗舰切换胶囊栏 */
     .theme-tabs {
       display: flex;
       align-items: center;
@@ -65,6 +65,12 @@
       padding: 6px 2px 12px;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
+    }
+    @media (min-width: 768px) {
+      .theme-tabs {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
     }
     .theme-tabs::-webkit-scrollbar { display: none; }
     .theme-tab-btn {
@@ -358,7 +364,7 @@
   <div class="demo-wrap">
     <div class="demo-head">
       <div>
-        <h1>✨ 云书卡包 · 7 大主题 × 10 张专属动画实景 Live 镭射展台</h1>
+        <h1>✨ 云书卡包 · 10 大主题 × 10 张专属动画实景 Live 镭射展台</h1>
         <p>
           全主题每主题精选 10 张官方透明立绘 × 单帧动画实景 × 5 层立体 Live 镭射闪卡。
           100% 本地离线流畅运行，支持手指拖动体验前-中-后五层景深与角色呼吸/弹跳律动，轻点卡片可触发全息大招特效。
@@ -376,17 +382,17 @@
     <div class="theme-tabs" id="themeTabs" role="tablist" aria-label="选择主题展区"></div>
 
     <div class="section-kicker">
-      <h2 id="sectionTitle">全 7 大主题旗舰卡 · 专属动画主题实景 + 5 层立体 Live 镭射</h2>
+      <h2 id="sectionTitle">全 10 大主题旗舰卡 · 专属动画主题实景 + 5 层立体 Live 镭射</h2>
       <span id="sectionSub">每张卡独立配场景景深 + 专属角色呼吸/弹跳律动 + 透明官方立绘（零 AI 崩脸）</span>
     </div>
 
     <div class="cards-grid" id="liveGrid"></div>
   </div>
 
-  <script src="assets/ssr_fx_registry.js?v=20261229e"></script>
-  <script src="assets/cards_data.js?v=20261229e"></script>
+  <script src="assets/ssr_fx_registry.js?v=20261229h"></script>
+  <script src="assets/cards_data.js?v=20261229h"></script>
   <script src="assets/holo_engine.js?v=20261229e"></script>
-  <script src="assets/ssr_fx_canvas.js?v=20261229e"></script>
+  <script src="assets/ssr_fx_canvas.js?v=20261229h"></script>
   <script src="assets/sound.js?v=20261229e"></script>
   <script>
     (function () {
@@ -444,8 +450,8 @@
 
       function renderTabs() {
         const tabs = [
-          { id: 'ssr_all', name: '💎 21 张 SSR 独立特效', count: totalSSRs, accent: '#FACC15' },
-          { id: 'flagship', name: '🌟 全 7 主题旗舰', count: PACKS.length, accent: '#38BDF8' },
+          { id: 'ssr_all', name: `💎 ${totalSSRs} 张 SSR 独立特效`, count: totalSSRs, accent: '#FACC15' },
+          { id: 'flagship', name: `🌟 全 ${PACKS.length} 主题旗舰`, count: PACKS.length, accent: '#38BDF8' },
           ...PACKS.map((p) => ({ id: p.id, name: p.name, count: p.cards.length, accent: p.accent })),
         ];
         themeTabs.innerHTML = tabs.map((t) => `
@@ -489,7 +495,7 @@
               <div class="live-card-shell">
                 <div class="live-window">
                   ${window.LabCards.buildLiveLayersHTML(c, {
-                    eager: idx < 8,
+                    eager: idx < 10,
                     showScenePill: true,
                     include3DHost: false,
                   })}
