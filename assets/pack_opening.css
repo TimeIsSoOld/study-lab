@@ -493,66 +493,8 @@
 }
 
 /* ----------------------------------------------------------------------------
- * 4. 外框全息箔层（card-outer-foil）与 SSR 蓄力/爆发态
+ * 4. 外框全息箔层（统一由 holo_cards.css 边框蒙版驱动，此处仅保留 SSR 蓄力/爆发态，绝不叠加全卡白雾）
  * -------------------------------------------------------------------------- */
-.card-outer-foil {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 8;
-  opacity: calc(0.14 + var(--holo-op, 0.22) * 0.62);
-  background: linear-gradient(
-    125deg,
-    transparent 16%,
-    rgba(255, 255, 255, 0.36) 36%,
-    rgba(125, 211, 252, 0.28) 48%,
-    rgba(249, 168, 212, 0.28) 58%,
-    rgba(254, 240, 138, 0.34) 68%,
-    transparent 84%
-  );
-  background-size: 260% 260%;
-  background-position: var(--foil-x, var(--bgx, 50%)) var(--foil-y, var(--bgy, 50%));
-  mix-blend-mode: color-dodge;
-  filter: hue-rotate(var(--hue, 0deg)) saturate(1.3);
-}
-
-[data-foil-type="etched"] > .card-outer-foil,
-[data-rarity="SSR"] > .card-outer-foil {
-  background:
-    repeating-linear-gradient(
-      -45deg,
-      rgba(254, 240, 138, 0.14) 0px,
-      rgba(254, 240, 138, 0.14) 1.5px,
-      transparent 1.5px,
-      transparent 7px
-    ),
-    linear-gradient(
-      118deg,
-      transparent 12%,
-      rgba(254, 240, 138, 0.56) 34%,
-      rgba(255, 255, 255, 0.68) 48%,
-      rgba(244, 114, 182, 0.44) 62%,
-      rgba(56, 189, 248, 0.44) 74%,
-      transparent 90%
-    );
-  background-size: 100% 100%, 260% 260%;
-  background-position: center, var(--foil-x, var(--bgx, 50%)) var(--foil-y, var(--bgy, 50%));
-  opacity: calc(0.28 + var(--holo-op, 0.28) * 0.72);
-}
-
-[data-foil-type="reverse-holo"] > .card-outer-foil {
-  background: linear-gradient(
-    132deg,
-    transparent 18%,
-    rgba(216, 180, 254, 0.46) 40%,
-    rgba(255, 255, 255, 0.42) 52%,
-    rgba(253, 224, 71, 0.36) 66%,
-    transparent 86%
-  );
-  background-size: 240% 240%;
-  background-position: var(--foil-x, var(--bgx, 50%)) var(--foil-y, var(--bgy, 50%));
-}
 
 /* 压轴稀有卡蓄力与 SSR 爆炸光环 */
 .gr-card-3d-body.final-anticipation::after {

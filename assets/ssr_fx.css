@@ -64,21 +64,21 @@
   mix-blend-mode: screen;
 }
 
-/* 覆盖底材镭射箔与扫光，使每张 SSR 的底材也 100% 独立 */
+/* 覆盖底材镭射箔与扫光，使每张 SSR 的底材也 100% 独立（置于角色后方，保持通透高对比） */
 [data-ssr-fx] .layer-holo-foil {
   background-image:
     var(--ssr-foil-grad, linear-gradient(118deg, transparent 20%, rgba(253, 224, 71, 0.45) 50%, transparent 80%)),
     var(--ssr-sweep-grad, linear-gradient(118deg, transparent 32%, rgba(255, 255, 255, 0.48) 50%, transparent 68%));
   background-size: 160% 160%, 240% 240%;
   background-position: var(--bgx, 50%) var(--bgy, 50%), calc(100% - var(--bgx, 50%)) var(--bgy, 50%);
-  opacity: calc(var(--holo-op, 0.42) + 0.14);
+  opacity: clamp(0.18, calc(var(--holo-op, 0.34) * 0.72), 0.66);
 }
 
-/* 独立 SSR 矢量与粒子图层容器 */
+/* 独立 SSR 矢量与粒子图层容器：置于角色立绘后方 (z:3 < .layer-subject z:4)，彻底消除糊脸与玻璃雾感 */
 .layer-ssr-fx {
   position: absolute;
   inset: 0;
-  z-index: 5;
+  z-index: 3;
   pointer-events: none;
   overflow: hidden;
   border-radius: inherit;
