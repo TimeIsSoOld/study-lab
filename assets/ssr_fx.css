@@ -83,7 +83,6 @@
   overflow: hidden;
   border-radius: inherit;
   transform: translate3d(calc(var(--px, 0px) * 0.42), calc(var(--py, 0px) * 0.42), 0);
-  will-change: transform;
 }
 .layer-ssr-fx .ssr-el,
 .layer-ssr-fx .ssr-svg {

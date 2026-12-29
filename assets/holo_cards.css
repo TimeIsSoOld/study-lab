@@ -51,11 +51,12 @@
   isolation: isolate;
 }
 
-/* 保留现有 5 层景深视差，增强 GPU 合成流畅度 */
+/* 保留现有 5 层景深视差（避免 21 张卡同时声明过多 will-change 造成 GPU 纹理溢出频闪） */
 .layer-scene,
 .layer-subject,
 .layer-fg-particles {
-  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 /* ---------- 2. Shine 层 (.layer-holo-foil)：多段彩虹衍射 + 反向棱镜 ---------- */
@@ -106,12 +107,7 @@
     calc(var(--holo-op, 0.34) * var(--holo-intensity, 0.92) * (0.76 + var(--pointer-from-center, 0) * 0.42)),
     1
   );
-  filter:
-    hue-rotate(var(--hue, 0deg))
-    brightness(calc(0.92 + var(--pointer-from-center, 0) * 0.22))
-    contrast(1.16)
-    saturate(1.36);
-  will-change: background-position, opacity, filter;
+  filter: saturate(1.38) contrast(1.12);
 }
 
 /* ---------- 3. Etched / Sparkle / Cosmos 层 (.layer-holo-etched)：置于角色后方 (z:3)，绝不发白遮挡角色 ---------- */
@@ -146,7 +142,6 @@
     calc(var(--holo-op, 0.34) * var(--etched-intensity, 0.68) * (0.62 + var(--pointer-from-center, 0) * 0.56)),
     0.96
   );
-  will-change: background-position, opacity;
 }
 
 .layer-holo-etched::before,
@@ -180,7 +175,6 @@
     calc(var(--glare-op, 0.24) * var(--glare-intensity, 0.45)),
     0.58
   );
-  will-change: opacity;
 }
 
 /* ---------- 5. Outer Frame Foil (.card-outer-foil)：外卡框全息覆膜层 ---------- */
@@ -238,7 +232,7 @@
   background-size: 100% 100%, 280% 280%;
   background-position: 0 0, var(--bgx, 50%) var(--bgy, 50%);
   mix-blend-mode: color-dodge;
-  filter: hue-rotate(calc(var(--hue, 0deg) * 0.25)) saturate(0.82) contrast(1.08);
+  filter: saturate(0.88) contrast(1.06);
 }
 
 [data-rarity="R"] .layer-holo-etched {
@@ -307,7 +301,7 @@
     var(--bgx, 50%) var(--bgy, 50%),
     var(--foil-x, 50%) var(--foil-y, 50%);
   mix-blend-mode: color-dodge;
-  filter: hue-rotate(calc(var(--hue, 0deg) * 0.65)) saturate(1.42) contrast(1.16);
+  filter: saturate(1.42) contrast(1.12);
 }
 
 /* SR 闪粉微粒双层莫尔闪烁 */
@@ -448,11 +442,7 @@
     var(--bgx, 50%) var(--bgy, 50%),
     var(--foil-x, 50%) var(--foil-y, 50%);
   mix-blend-mode: color-dodge;
-  filter:
-    hue-rotate(var(--hue, 0deg))
-    brightness(calc(0.88 + var(--pointer-from-center, 0) * 0.16))
-    contrast(1.16)
-    saturate(1.48);
+  filter: saturate(1.48) contrast(1.14);
 }
 
 /* SSR 星空银河闪点 + 反向蚀刻莫尔纹理 */
@@ -511,7 +501,7 @@
   animation: holoLightSweep 4.6s cubic-bezier(0.36, 0.08, 0.24, 1) infinite;
 }
 
-/* SSR 多层虹光边框光环 */
+/* SSR 多层虹光边框光环（静态多层柔光，避免 21 卡同时 box-shadow 动画引发主线程重绘频闪） */
 .live-card[data-rarity="SSR"],
 .cf-front[data-rarity="SSR"],
 .gr-collector-front[data-rarity="SSR"],
@@ -522,7 +512,6 @@
     0 0 22px var(--ssr-aura-primary, rgba(250, 204, 21, 0.60)),
     0 0 46px var(--ssr-aura-secondary, rgba(168, 85, 247, 0.48)),
     inset 0 0 0 1.5px rgba(255, 255, 255, 0.72);
-  animation: holoSsrAuraPulse 4.2s ease-in-out infinite;
 }
 
 /* ============================================================================
@@ -571,7 +560,7 @@
   mask-composite: exclude;
   mix-blend-mode: color-dodge;
   opacity: clamp(0.28, calc(0.32 + var(--pointer-from-center, 0) * 0.62), 0.96);
-  filter: hue-rotate(calc(var(--hue, 0deg) * 0.55)) saturate(1.38);
+  filter: saturate(1.38);
 }
 
 /* 反向全息卡壳与底部信息牌箔膜蒙版（画窗区域柔和透出，卡壳/下底牌强反光） */
@@ -653,7 +642,7 @@
   mask-composite: exclude;
   mix-blend-mode: color-dodge;
   opacity: clamp(0.38, calc(0.42 + var(--pointer-from-center, 0) * 0.52), 0.94);
-  filter: hue-rotate(var(--hue, 0deg)) saturate(1.52);
+  filter: saturate(1.48);
 }
 
 /* 极细锐利斜向掠光（仅在扫过瞬间闪过一缕细光丝，平时全透明，彻底消除白雾玻璃感） */
