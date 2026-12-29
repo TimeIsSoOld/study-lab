@@ -13,7 +13,11 @@
   'use strict';
 
   const TAU = Math.PI * 2;
-  const MAX_ENTITIES = 440;
+  const IS_MOBILE_TOUCH =
+    typeof window !== 'undefined' &&
+    ((window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+      /iPad|iPhone|iPod|Android/i.test((navigator && navigator.userAgent) || ''));
+  const MAX_ENTITIES = IS_MOBILE_TOUCH ? 120 : 440;
   const EXPLODE_CLASS_MS = 1400;
 
   /* ==================== 数学与颜色工具 ==================== */
@@ -1135,7 +1139,7 @@
 
     function resize() {
       if (!canvas) return;
-      dpr = Math.min(global.devicePixelRatio || 1, 2);
+      dpr = IS_MOBILE_TOUCH ? 1 : Math.min(global.devicePixelRatio || 1, 2);
       if (isOverlay) {
         vw = global.innerWidth || document.documentElement.clientWidth || 1024;
         vh = global.innerHeight || document.documentElement.clientHeight || 768;
@@ -1348,7 +1352,7 @@
       const full = Boolean(o.fullscreen);
       const baseScale = clamp(Math.min(vw, vh) / 760, 0.58, 1.32);
       const scale = baseScale * (full ? 1.34 : 1.0) * (o.scale || 1.0);
-      const intensity = clamp(o.intensity || 1.0, 0.4, 1.5);
+      const intensity = clamp((o.intensity || 1.0) * (IS_MOBILE_TOUCH ? 0.5 : 1.0), 0.3, 1.5);
       return {
         x,
         y,

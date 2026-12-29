@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>云书卡包 · 10大主题 × 10张专属动画实景 Live 镭射展台</title>
-  <link rel="stylesheet" href="assets/style.css?v=20261229e" />
+  <link rel="stylesheet" href="assets/style.css?v=20261229f" />
   <link rel="stylesheet" href="assets/holo_cards.css?v=20261229g" />
   <link rel="stylesheet" href="assets/ssr_fx.css?v=20261229h" />
   <link rel="stylesheet" href="assets/pack_opening.css?v=20261229g" />
@@ -193,7 +193,8 @@
       height: 392px;
       perspective: 1100px;
       cursor: grab;
-      touch-action: none;
+      touch-action: pan-y;
+      -webkit-tap-highlight-color: transparent;
       contain: layout style;
     }
     .live-stage:active { cursor: grabbing; }
@@ -391,9 +392,9 @@
 
   <script src="assets/ssr_fx_registry.js?v=20261229h"></script>
   <script src="assets/cards_data.js?v=20261229h"></script>
-  <script src="assets/holo_engine.js?v=20261229e"></script>
+  <script src="assets/holo_engine.js?v=20261229f"></script>
   <script src="assets/ssr_fx_canvas.js?v=20261229h"></script>
-  <script src="assets/sound.js?v=20261229e"></script>
+  <script src="assets/sound.js?v=20261229f"></script>
   <script>
     (function () {
       const params = new URLSearchParams(location.search);
@@ -411,8 +412,12 @@
         ? initThemeParam
         : 'ssr_all';
 
+      const IS_MOBILE_TOUCH = !!(
+        (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+        /iPad|iPhone|iPod|Android/i.test(navigator.userAgent || '')
+      );
       let liveCards = [];
-      let swayOn = !isStatic && !(window.LabHolo && window.LabHolo.prefersReducedMotion());
+      let swayOn = !isStatic && !IS_MOBILE_TOUCH && !(window.LabHolo && window.LabHolo.prefersReducedMotion());
 
       const initAngles = [
         [-0.42, -0.16], [0.40, -0.18], [-0.34, 0.16], [0.42, 0.15], [-0.36, -0.14],
@@ -563,7 +568,9 @@
           downY = e.clientY;
           card.classList.remove('swaying');
           card.classList.add('dragging');
-          try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+          if (e.pointerType === 'mouse') {
+            try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+          }
           const rect = stage.getBoundingClientRect();
           applyTilt(card, ((e.clientX - rect.left) / rect.width) * 2 - 1, ((e.clientY - rect.top) / rect.height) * 2 - 1, 1.025);
         });

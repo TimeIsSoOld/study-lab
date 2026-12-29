@@ -1337,3 +1337,20 @@
     opacity: 0.72;
   }
 }
+
+/* iPhone / iPad 专项性能守护：多卡浏览态暂停 21 张 SSR 无限旋转 conic-gradient 动画，仅在点击爆发/拆卡揭晓(.ssr-exploding/.playing-live)时全速绽放 */
+@media (pointer: coarse), (max-width: 1024px) {
+  .live-card:not(.ssr-exploding):not(.playing-live) .layer-ssr-fx *,
+  .live-card:not(.ssr-exploding):not(.playing-live) .layer-ssr-fx *::before,
+  .live-card:not(.ssr-exploding):not(.playing-live) .layer-ssr-fx *::after,
+  .live-card:not(.ssr-exploding):not(.playing-live)::before,
+  .cf-slot:not(.is-active) .layer-ssr-fx *,
+  .gr-fan-slot .layer-ssr-fx * {
+    animation-play-state: paused !important;
+  }
+  .live-card[data-ssr-fx]::before,
+  .cf-slot[data-ssr-fx]::before,
+  .gr-collector-front[data-ssr-fx]::before {
+    animation: none !important;
+  }
+}

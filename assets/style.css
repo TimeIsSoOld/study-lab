@@ -625,7 +625,8 @@ select.icon-pill {
   pointer-events: none;
   transition: opacity 0.28s var(--ease);
   overflow: hidden;
-  touch-action: none;
+  touch-action: manipulation;
+  overscroll-behavior: contain;
 }
 
 .gr-overlay.open {
@@ -691,10 +692,12 @@ select.icon-pill {
 #grBgFxCanvas { z-index: 10; }
 #grFgFxCanvas { z-index: 36; }
 
-/* 顶部三栏状态栏（窄屏自动隐藏中标，绝不遮挡按钮） */
+/* 顶部三栏状态栏（窄屏自动隐藏中标，绝不遮挡按钮；translateZ 防止 iOS WebKit 3D 卡面 Z-buffer 吞点击） */
 .gr-studio-head {
   position: relative;
-  z-index: 50;
+  z-index: 90;
+  transform: translateZ(320px);
+  pointer-events: auto;
   width: 100%;
   max-width: 1040px;
   display: grid;
@@ -811,6 +814,7 @@ select.icon-pill {
 .gr-stage-center {
   position: relative;
   z-index: 20;
+  isolation: isolate;
   width: var(--gr-card-w);
   height: var(--gr-card-h);
   perspective: 1400px;
@@ -819,10 +823,12 @@ select.icon-pill {
   justify-content: center;
 }
 
-/* 底部暗房胶囊 HUD 控制台 */
+/* 底部暗房胶囊 HUD 控制台（translateZ 防止 iOS WebKit 3D 卡面吞点击） */
 .gr-studio-footer {
   position: relative;
-  z-index: 50;
+  z-index: 90;
+  transform: translateZ(320px);
+  pointer-events: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -876,6 +882,8 @@ select.icon-pill {
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: transform 0.15s var(--spring), background 0.18s, opacity 0.18s;
 }
 .gr-hud-btn:hover { background: rgba(255, 255, 255, 0.16); }
@@ -904,7 +912,8 @@ select.icon-pill {
   will-change: transform, opacity;
   transition: opacity 0.65s ease;
 }
-.gr-pack-rig.inactive { pointer-events: none; }
+.gr-pack-rig.inactive,
+.gr-pack-rig.inactive * { pointer-events: none !important; }
 .gr-pack-rig.pack-enter { animation: grPackArrive 0.82s var(--ease) both; }
 @keyframes grPackArrive {
   0% { opacity: 0; transform: translateY(44px) scale(0.88) rotateX(12deg); }
@@ -1152,6 +1161,7 @@ select.icon-pill {
   z-index: 34;
   cursor: grab;
   pointer-events: auto;
+  touch-action: none;
 }
 .gr-tear-zone:active { cursor: grabbing; }
 .gr-tear-zone.locked { pointer-events: none; }
@@ -1296,6 +1306,8 @@ select.icon-pill {
   transform-style: preserve-3d;
   will-change: transform;
   cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .gr-card-edge-flash {
@@ -2335,4 +2347,43 @@ body.static-capture .layer-subject img,
 body.static-capture .fg-p,
 body.static-capture .live-pill-dot {
   animation: none !important;
+}
+
+/* 移动端 / iPad 专项性能与触控保障：彻底移除弹窗内 backdrop-filter 读回卡顿并放大热区 */
+@media (pointer: coarse), (max-width: 1024px) {
+  .gr-step-pill,
+  .gr-hud-dock {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(18, 18, 26, 0.94);
+  }
+  .gr-hud-btn,
+  .gr-studio-close {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .gr-hud-btn {
+    min-height: 40px;
+    padding: 0 13px;
+    font-size: 12.5px;
+  }
+  .gr-hud-dock {
+    border-radius: 24px;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  .gr-front-name {
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .gr-front-theme-tag {
+    font-size: 9.5px;
+    padding: 2px 7px;
+    flex-shrink: 0;
+  }
+  .gr-ring.r2 {
+    animation: none !important;
+  }
 }

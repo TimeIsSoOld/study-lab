@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="云书 3D 卡包台" />
   <title>暗房聚光 · 3D 实景 Live 镭射卡包展示台 · 虞云书思维实验室</title>
-  <link rel="stylesheet" href="assets/style.css?v=20261229e" />
+  <link rel="stylesheet" href="assets/style.css?v=20261229f" />
   <link rel="stylesheet" href="assets/holo_cards.css?v=20261229g" />
   <link rel="stylesheet" href="assets/ssr_fx.css?v=20261229h" />
   <link rel="stylesheet" href="assets/pack_opening.css?v=20261229g" />
@@ -68,10 +68,11 @@
       pointer-events: none;
     }
 
-    /* 顶部汇总 + 双视图切换 + 操作栏 */
+    /* 顶部汇总 + 双视图切换 + 操作栏（translateZ 防止 iOS WebKit 3D 卡面吞点击） */
     .stage-top {
       position: relative;
-      z-index: 3;
+      z-index: 30;
+      transform: translateZ(160px);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -131,7 +132,8 @@
     /* 主题选择条 */
     .theme-rail {
       position: relative;
-      z-index: 3;
+      z-index: 30;
+      transform: translateZ(160px);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -176,7 +178,8 @@
     /* 主题进度 + 快捷筛选栏（解决大卡池 35 张卡找不到已获得卡的痛点） */
     .filter-bar {
       position: relative;
-      z-index: 3;
+      z-index: 30;
+      transform: translateZ(160px);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -289,6 +292,22 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       overflow: hidden;
+    }
+    /* iOS WebKit 强制 90° 中点切显隐，彻底防止背面文字透穿正面 */
+    .cf-slot:not(.is-flipped) .cf-back {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.01s linear 0.2s;
+    }
+    .cf-slot.is-flipped .cf-front {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.01s linear 0.2s;
+    }
+    .cf-slot.is-flipped .cf-back,
+    .cf-slot:not(.is-flipped) .cf-front {
+      opacity: 1;
+      transition: opacity 0.01s linear 0.2s;
     }
 
     /* 统一精装卡胚材质（与拆包弹窗 100% 同步：正反面共用稀有度金属厚框） */
@@ -458,7 +477,8 @@
 
     .stage-controls {
       position: relative;
-      z-index: 3;
+      z-index: 30;
+      transform: translateZ(160px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -487,7 +507,8 @@
     /* ================= 分页卡槽导览器（彻底取代 35 个问号长蛇） ================= */
     .pager-dock {
       position: relative;
-      z-index: 3;
+      z-index: 30;
+      transform: translateZ(160px);
       margin-top: 14px;
       display: flex;
       flex-direction: column;
@@ -789,12 +810,12 @@
 
   <script src="assets/ssr_fx_registry.js?v=20261229h"></script>
   <script src="assets/cards_data.js?v=20261229h"></script>
-  <script src="assets/holo_engine.js?v=20261229e"></script>
+  <script src="assets/holo_engine.js?v=20261229f"></script>
   <script src="assets/ssr_fx_canvas.js?v=20261229h"></script>
-  <script src="assets/sound.js?v=20261229e"></script>
-  <script src="data/narration_manifest.js?v=20261229e"></script>
-  <script src="assets/tts_player.js?v=20261229e"></script>
-  <script src="assets/pinyin_helper.js?v=20261229e"></script>
+  <script src="assets/sound.js?v=20261229f"></script>
+  <script src="data/narration_manifest.js?v=20261229f"></script>
+  <script src="assets/tts_player.js?v=20261229f"></script>
+  <script src="assets/pinyin_helper.js?v=20261229f"></script>
   <script>
     (function () {
       const rateSelect = document.getElementById('rateSelect');
@@ -889,6 +910,8 @@
         stopStageSway();
         if (activeView !== 'stage' || !filteredCards.length) return;
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const isCoarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+        if (isCoarse) return;
         const curCard = filteredCards[activeIdx];
         if (!curCard || window.LabCards.getCount(curCard.id) <= 0) return;
 

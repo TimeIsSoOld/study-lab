@@ -514,12 +514,18 @@
     let frontNum = null;
     let frontRarLabel = null;
 
-    // 双层物理画布引擎状态（仅在弹窗打开时运行 rAF，零闲置功耗）
+    // 双层物理画布引擎状态（仅在弹窗打开时运行 rAF，零闲置功耗；移动端/iPad 自动降载 DPR=1 防卡顿）
+    const IS_MOBILE_GPU = !!(
+      (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+      /iPad|iPhone|iPod|Android/i.test(navigator.userAgent || '')
+    );
     let bgCanvas = null, fgCanvas = null, bgCtx = null, fgCtx = null;
     let W = 0, H = 0, DPR = 1;
     let ribbons = [], sparks = [], confetti = [], dustMotes = [], beams = [], shockwaves = [];
     let fxRaf = null;
     let fxLastTime = 0;
+    let canvasHadParticles = false;
+    let lastMobileHoloTs = 0;
 
     // 状态机：IDLE | PACK_IDLE | AUTO_TEAR | LIGHT_BURST | CASCADE_DEAL | FAN_REVEAL | CARD_BACK | FLIPPING | CARD_FRONT
     let phase = 'IDLE';
@@ -580,7 +586,7 @@
       const prefix = /\/games\//.test(location.pathname) ? '../' : '';
       const link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = `${prefix}assets/pack_opening.css?v=20261229e`;
+      link.href = `${prefix}assets/pack_opening.css?v=20261229f`;
       document.head.appendChild(link);
     }
 
@@ -637,6 +643,7 @@
       if (window.LabHolo && typeof window.LabHolo.applyVars === 'function') {
         try {
           window.LabHolo.applyVars(el, cnx, cny, { scale: scale || 1 });
+          return;
         } catch (_) {}
       }
 
@@ -689,7 +696,7 @@
 
     function resizeCanvases() {
       if (!bgCanvas || !fgCanvas) return;
-      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      DPR = IS_MOBILE_GPU ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       W = window.innerWidth;
       H = window.innerHeight;
       [bgCanvas, fgCanvas].forEach((c) => {
@@ -701,8 +708,8 @@
       bgCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
       fgCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
-      if (dustMotes.length === 0) {
-        for (let i = 0; i < 24; i++) {
+      if (dustMotes.length === 0 && !IS_MOBILE_GPU) {
+        for (let i = 0; i < 20; i++) {
           dustMotes.push({
             x: W * (0.24 + Math.random() * 0.52),
             y: Math.random() * H,
@@ -741,8 +748,9 @@
       shockwaves.push({ x: mouthX, y: mouthY, r: 18, maxR: 340, life: 0, maxLife: 0.65, color: '#FFFFFF', lineW: 5 });
       shockwaves.push({ x: mouthX, y: mouthY, r: 12, maxR: 420, life: -0.07, maxLife: 0.82, color: rarity === 'SSR' ? '#FDE047' : '#38BDF8', lineW: 3 });
 
-      for (let i = 0; i < 8; i++) {
-        const spread = ((i / 7) - 0.5) * 1.05;
+      const beamCount = IS_MOBILE_GPU ? 4 : 8;
+      for (let i = 0; i < beamCount; i++) {
+        const spread = ((i / Math.max(1, beamCount - 1)) - 0.5) * 1.05;
         beams.push({
           x: mouthX + spread * mouthW * 0.38,
           y: mouthY + 8,
@@ -750,18 +758,19 @@
           width: 36 + Math.random() * 48,
           len: Math.max(H * 0.74, 540),
           life: 0,
-          maxLife: 1.7 + Math.random() * 0.45,
-          color: (i === 3 || i === 4) ? '255, 255, 255' : rayColor,
-          alphaMax: (i === 3 || i === 4) ? 0.30 : 0.22,
+          maxLife: 1.5 + Math.random() * 0.4,
+          color: (i === 1 || i === 3 || i === 4) ? '255, 255, 255' : rayColor,
+          alphaMax: (i === 1 || i === 3 || i === 4) ? 0.28 : 0.20,
         });
       }
 
-      const total = 36;
+      const total = IS_MOBILE_GPU ? 14 : 36;
+      const stride = IS_MOBILE_GPU ? 7 : 12;
       for (let i = 0; i < total; i++) {
-        const norm = ((i % 12) / 11) * 2 - 1;
-        const waveIdx = Math.floor(i / 12);
-        const waveDelay = waveIdx * 0.20 + (i % 12) * 0.016;
-        const isForeground = i >= 30;
+        const norm = ((i % stride) / Math.max(1, stride - 1)) * 2 - 1;
+        const waveIdx = Math.floor(i / stride);
+        const waveDelay = waveIdx * 0.18 + (i % stride) * 0.016;
+        const isForeground = i >= Math.floor(total * 0.82);
         const palette = (rarity === 'SSR' && i % 4 === 0)
           ? { front: '#FFE066', back: '#B47B06', hi: '#FFFBEB' }
           : RIBBON_PALETTES[i % RIBBON_PALETTES.length];
@@ -774,7 +783,7 @@
         ribbons.push({
           layer: isForeground ? 'fg' : 'bg',
           age: -waveDelay,
-          maxLife: 2.6 + Math.random() * 0.65,
+          maxLife: IS_MOBILE_GPU ? (1.8 + Math.random() * 0.45) : (2.6 + Math.random() * 0.65),
           x: startX,
           y: startY,
           vx,
@@ -782,7 +791,7 @@
           drag: 0.980,
           lift: -(68 + Math.random() * 62),
           baseWidth: isForeground ? (9 + Math.random() * 5) : (15 + Math.random() * 9),
-          maxPts: isForeground ? 28 : 38,
+          maxPts: IS_MOBILE_GPU ? 16 : (isForeground ? 28 : 38),
           pts: [{ x: startX, y: startY }],
           waveFreq: 4.8 + Math.random() * 3.8,
           waveAmp: 16 + Math.random() * 22,
@@ -794,7 +803,8 @@
         });
       }
 
-      for (let i = 0; i < 42; i++) {
+      const sparkCount = IS_MOBILE_GPU ? 16 : 42;
+      for (let i = 0; i < sparkCount; i++) {
         const ang = -Math.PI * 0.88 + Math.random() * Math.PI * 0.76;
         const spd = 170 + Math.random() * 390;
         sparks.push({
@@ -826,9 +836,10 @@
         shockwaves.push({ x: cx, y: cy, r: 16, maxR: 460, life: -0.08, maxLife: 0.96, color: '#FFFFFF', lineW: 3 });
         shockwaves.push({ x: cx, y: cy, r: 22, maxR: 320, life: -0.16, maxLife: 0.84, color: '#F59E0B', lineW: 4 });
       }
-      const count = isMini
-        ? (rarity === 'SR' ? 18 : 12)
-        : (rarity === 'SSR' ? 68 : rarity === 'SR' ? 36 : 24);
+      const rawCount = isMini
+        ? (rarity === 'SR' ? 16 : 10)
+        : (rarity === 'SSR' ? 60 : rarity === 'SR' ? 32 : 22);
+      const count = IS_MOBILE_GPU ? Math.max(8, Math.round(rawCount * 0.45)) : rawCount;
       for (let i = 0; i < count; i++) {
         const ang = Math.random() * Math.PI * 2;
         const spd = (isMini ? 110 : 165) + Math.random() * (isMini ? 200 : (rarity === 'SSR' ? 420 : 300));
@@ -855,7 +866,8 @@
         });
       }
       if (!isMini && rarity === 'SSR') {
-        for (let i = 0; i < 36; i++) {
+        const ssrSparks = IS_MOBILE_GPU ? 14 : 36;
+        for (let i = 0; i < ssrSparks; i++) {
           const ang = Math.random() * Math.PI * 2;
           const spd = 140 + Math.random() * 380;
           sparks.push({
@@ -962,12 +974,20 @@
         const dt = Math.min(0.04, (now - fxLastTime) / 1000);
         fxLastTime = now;
 
-        // 1. 驱动双层物理特效画布
-        if (bgCtx && fgCtx) {
+        // 1. 驱动双层物理特效画布（无活跃粒子时零清屏重绘，彻底解放 iPhone/iPad GPU）
+        const hasActiveFx =
+          beams.length > 0 ||
+          ribbons.length > 0 ||
+          shockwaves.length > 0 ||
+          sparks.length > 0 ||
+          confetti.length > 0 ||
+          (!reducedMotion && dustMotes.length > 0);
+        if (bgCtx && fgCtx && (hasActiveFx || canvasHadParticles)) {
           bgCtx.clearRect(0, 0, W, H);
           fgCtx.clearRect(0, 0, W, H);
+          canvasHadParticles = hasActiveFx;
 
-          if (!reducedMotion) {
+          if (!reducedMotion && dustMotes.length > 0) {
             bgCtx.save();
             for (const d of dustMotes) {
               d.y += d.vy * dt;
@@ -1066,8 +1086,6 @@
             fgCtx.save();
             fgCtx.globalAlpha = 1 - p;
             fgCtx.fillStyle = s.col;
-            fgCtx.shadowColor = s.col;
-            fgCtx.shadowBlur = 9;
             fgCtx.translate(s.x, s.y);
             const rad = s.r * (1 - p * 0.45);
             fgCtx.beginPath();
@@ -1127,7 +1145,11 @@
           tiltCurr.ny += (tiltTarget.ny - tiltCurr.ny) * ease;
           tiltCurr.sc += (tiltTarget.sc - tiltCurr.sc) * ease;
 
-          applyHoloToElement(card3DBody, tiltCurr.nx, tiltCurr.ny, tiltCurr.sc);
+          const shouldWriteHolo = !IS_MOBILE_GPU || pointerActive || phase === 'FLIPPING' || (now - lastMobileHoloTs >= 48);
+          if (shouldWriteHolo) {
+            lastMobileHoloTs = now;
+            applyHoloToElement(card3DBody, tiltCurr.nx, tiltCurr.ny, tiltCurr.sc);
+          }
 
           const ry = Math.max(-14, Math.min(14, tiltCurr.nx * 14));
           const rx = Math.max(-14, Math.min(14, -tiltCurr.ny * 14));
@@ -1528,7 +1550,7 @@
         doShakePack();
       });
 
-      // C. 主舞台 Hero 卡片 3D 倾斜赏玩 + 轻点/横滑翻面
+      // C. 主舞台 Hero 卡片 3D 倾斜赏玩 + 轻点/横滑翻面（移动端不抢占 pointerCapture，保证点击 100% 灵敏）
       card3DBody.addEventListener('pointerdown', (e) => {
         if (phase !== 'CARD_BACK' && phase !== 'CARD_FRONT') return;
         ensureCtx();
@@ -1537,8 +1559,17 @@
         cardDownX = e.clientX;
         cardDownY = e.clientY;
         cardDownTime = performance.now();
-        try { card3DBody.setPointerCapture(e.pointerId); } catch (_) {}
+        if (e.pointerType === 'mouse') {
+          try { card3DBody.setPointerCapture(e.pointerId); } catch (_) {}
+        }
         updateCardTiltFromPointer(e.clientX, e.clientY, 1.035);
+      });
+
+      faceBack.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (phase === 'CARD_BACK') {
+          triggerHeroFlip(true, !hasRevealedOnce || isFinalClimaxPending);
+        }
       });
 
       card3DBody.addEventListener('pointermove', (e) => {
@@ -1752,6 +1783,8 @@
       if (fanStage) {
         fanStage.innerHTML = '';
         fanStage.classList.remove('active');
+        fanStage.style.display = 'none';
+        fanStage.style.pointerEvents = 'none';
       }
       if (showcaseBar) {
         showcaseBar.innerHTML = '';
@@ -1771,12 +1804,15 @@
       cardEdgeFlash.style.opacity = '0';
 
       packRig.classList.remove('inactive', 'shaking', 'pack-enter');
+      packRig.style.display = '';
       packRig.style.opacity = '1';
       packFrontShell.classList.remove('drop-away');
       flapPeelWrap.classList.remove('fly-off');
       flapPeelWrap.style.transform = '';
       flapPeelWrap.style.opacity = '';
       tearZone.classList.remove('locked');
+      tearZone.style.opacity = '';
+      tearZone.style.pointerEvents = '';
       tearKnob.classList.remove('hidden');
       packTilt.style.setProperty('--prx', '0deg');
       packTilt.style.setProperty('--pry', '0deg');
@@ -1838,6 +1874,7 @@
 
       packRig.classList.add('inactive');
       packRig.style.opacity = '0';
+      packRig.style.display = 'none';
       packFrontShell.classList.add('drop-away');
 
       cardRig.classList.add('elevated');
@@ -1918,6 +1955,8 @@
       tearZone.classList.add('locked');
       setTearProgress(1, false);
       tearKnob.classList.add('hidden');
+      tearZone.style.opacity = '0';
+      tearZone.style.pointerEvents = 'none';
       packTilt.style.setProperty('--pry', '0deg');
 
       const bestRarity = (currentPackSession.bestDraw && currentPackSession.bestDraw.card.rarity) || 'R';
@@ -1954,6 +1993,7 @@
           packCavity.classList.remove('visible');
           packRig.classList.add('inactive');
           packRig.style.opacity = '0';
+          packRig.style.display = 'none';
           isFinalClimaxPending = true;
           heroSlotIndex = 0;
           populateHeroCard(currentPackSession.draws[0]);
@@ -2050,6 +2090,8 @@
       fanFlipped = draws.map(() => false);
       fanSlotEls = [];
       fanStage.innerHTML = '';
+      fanStage.style.display = '';
+      fanStage.style.pointerEvents = '';
       fanStage.classList.add('active');
 
       const finalIdx = draws.length - 1;
@@ -2088,8 +2130,9 @@
       later(() => {
         if (phase !== 'CASCADE_DEAL') return;
         packRig.style.opacity = '0';
+        packRig.style.display = 'none';
         enterFanRevealPhase();
-      }, intervalMs * 2 + (isReducedMotion() ? 180 : 520));
+      }, intervalMs * 2 + (isReducedMotion() ? 180 : 480));
     }
 
     function enterFanRevealPhase() {
@@ -2156,22 +2199,39 @@
 
       fanFlipped[slotIdx] = true;
       slotEl.classList.remove('nudge-pick');
-      slotEl.classList.add('flipped');
       playFlipWhoosh();
 
+      const card3d = slotEl.querySelector('.gr-fan-card-3d');
       const rect = slotEl.getBoundingClientRect();
       const cx = rect.left + rect.width * 0.5;
       const cy = rect.top + rect.height * 0.5;
+
+      // WebKit 零透字两段翻面：先旋至 88° 隐藏背面，再瞬间切显示正面并回弹至 0°
+      if (card3d && !isReducedMotion()) {
+        card3d.classList.add('flip-half-out');
+        later(() => {
+          if (!overlay || !overlay.classList.contains('open')) return;
+          slotEl.classList.add('flipped');
+          card3d.classList.remove('flip-half-out');
+          card3d.style.transform = 'rotateY(-88deg) scale(1.04)';
+          void card3d.offsetWidth;
+          card3d.style.transform = '';
+          card3d.classList.add('flip-half-in');
+          later(() => card3d.classList.remove('flip-half-in'), 280);
+        }, 150);
+      } else {
+        slotEl.classList.add('flipped');
+      }
 
       later(() => {
         if (!overlay || !overlay.classList.contains('open')) return;
         playRevealFanfare(draw.card.rarity === 'SSR' ? 'SR' : draw.card.rarity);
         spawnRevealCelebration(cx, cy, draw.card.rarity, true);
-        if (window.LabSSRFx && typeof window.LabSSRFx.triggerRarityBurst === 'function') {
+        if (!IS_MOBILE_GPU && window.LabSSRFx && typeof window.LabSSRFx.triggerRarityBurst === 'function') {
           try { window.LabSSRFx.triggerRarityBurst(draw.card.rarity, cx, cy); } catch (_) {}
         }
         captionEl.textContent = `揭晓第 ${slotIdx + 1} 张：【${draw.card.name}】(${draw.card.rarity})${draw.isNew ? ' · 新收录！' : ''}`;
-      }, isReducedMotion() ? 40 : 210);
+      }, isReducedMotion() ? 40 : 180);
 
       // 检查前两张是否全部翻开 → 提升最后一张压轴稀有卡到 Hero 主舞台！
       const finalIdx = draws.length - 1;
@@ -2235,12 +2295,23 @@
         startScale = Math.max(0.5, Math.min(0.95, sRect.width / Math.max(1, stageRect.width)));
       }
 
-      // 前两张柔和退场，压轴卡由 Hero 承接飞升
+      // 压轴卡立即交棒给 Hero 主舞台，前两张柔和退场后彻底清空 fanStage，绝不残留阴影/拦截点击！
       fanSlotEls.forEach((el, idx) => {
-        if (idx === finalIdx) el.classList.add('elevating-hero');
-        else el.classList.add('docking-out');
+        if (idx === finalIdx) {
+          el.style.display = 'none';
+          el.classList.add('elevating-hero');
+        } else {
+          el.classList.add('docking-out');
+        }
       });
       fanStage.classList.remove('active');
+      fanStage.style.pointerEvents = 'none';
+      later(() => {
+        if (fanStage && phase !== 'CASCADE_DEAL' && phase !== 'FAN_REVEAL') {
+          fanStage.style.display = 'none';
+          fanStage.innerHTML = '';
+        }
+      }, 360);
 
       isFinalClimaxPending = true;
       heroSlotIndex = finalIdx;
@@ -2655,6 +2726,14 @@
       gyroBaseline = null;
       gyroActive = false;
       hideSSRBanner();
+      if (window.LabSSRFx && typeof window.LabSSRFx.clear === 'function') {
+        try { window.LabSSRFx.clear(); } catch (_) {}
+      }
+      if (bgCtx && fgCtx) {
+        bgCtx.clearRect(0, 0, W, H);
+        fgCtx.clearRect(0, 0, W, H);
+      }
+      canvasHadParticles = false;
       if (!overlay) return;
       overlay.classList.remove('open');
       const cb = currentOnClose;

@@ -772,3 +772,43 @@ body.static-capture .cf-front[data-rarity="SSR"],
 body.static-capture .gr-collector-front[data-rarity="SSR"] {
   animation: none !important;
 }
+
+/* iPhone / iPad 轻量化全息光栅降载：去掉极耗 GPU 的 conic-gradient + background-blend-mode + color-dodge + filter 复合重绘，保留顺滑彩虹流光 */
+@media (pointer: coarse), (max-width: 1024px) {
+  .layer-holo-foil,
+  [data-rarity="R"] .layer-holo-foil,
+  [data-rarity="SR"] .layer-holo-foil,
+  [data-rarity="SSR"] .layer-holo-foil {
+    background-image: linear-gradient(
+      122deg,
+      transparent 16%,
+      rgba(56, 189, 248, 0.36) 30%,
+      rgba(253, 224, 71, 0.42) 44%,
+      rgba(244, 114, 182, 0.40) 58%,
+      rgba(167, 139, 250, 0.38) 72%,
+      transparent 86%
+    ) !important;
+    background-size: 240% 240% !important;
+    background-position: var(--bgx, 50%) var(--bgy, 50%) !important;
+    background-blend-mode: normal !important;
+    mix-blend-mode: screen !important;
+    filter: none !important;
+  }
+
+  .layer-holo-etched,
+  [data-rarity="R"] .layer-holo-etched,
+  [data-rarity="SR"] .layer-holo-etched,
+  [data-rarity="SSR"] .layer-holo-etched {
+    background-size: 140px 140px !important;
+    mix-blend-mode: screen !important;
+    filter: none !important;
+  }
+  .layer-holo-etched::before,
+  .layer-holo-etched::after {
+    display: none !important;
+    animation: none !important;
+  }
+  .card-outer-foil::after {
+    animation: none !important;
+  }
+}
