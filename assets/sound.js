@@ -118,12 +118,18 @@
     let lastShowAt = 0;
     let dragging = false;
     let idleRaf = null;
+    let resumeTimer = null;
     let currentOnClose = null;
+    let lastShowOpts = null;
     let pendingTimers = [];
 
     function clearPendingTimers() {
       for (const id of pendingTimers) clearTimeout(id);
       pendingTimers = [];
+      if (resumeTimer) {
+        clearTimeout(resumeTimer);
+        resumeTimer = null;
+      }
     }
 
     function later(fn, ms) {
@@ -169,6 +175,10 @@
         cancelAnimationFrame(idleRaf);
         idleRaf = null;
       }
+      if (resumeTimer) {
+        clearTimeout(resumeTimer);
+        resumeTimer = null;
+      }
     }
 
     function setTilt(nx, ny, scale) {
@@ -198,31 +208,45 @@
       flipper.style.setProperty('--glare-op', glareOp.toFixed(2));
     }
 
-    function playIntroTilt() {
+    // 卡片拆开/近赏后持续自然 3D 微动展示（约 30fps 节流，老款 iPad 同样冰凉满帧）
+    function startGentleSway() {
       stopIdle();
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         setTilt(0, 0, 1);
         return;
       }
-      const start = performance.now();
-      const duration = 2600;
+      if (!flipper || !isRevealed) return;
+      // 微动期间关闭长 transition，直接由 rAF 丝滑驱动
+      flipper.style.transition = 'none';
+      const t0 = performance.now();
+      let lastPaint = 0;
       function tick(now) {
         if (dragging || !isRevealed || !overlay || !overlay.classList.contains('open')) {
           idleRaf = null;
           return;
         }
-        const t = Math.min(1, (now - start) / duration);
-        const damp = 1 - t * 0.88;
-        const nx = Math.sin(t * Math.PI * 2.0) * 0.6 * damp;
-        const ny = Math.sin(t * Math.PI * 1.4) * 0.22 * damp;
-        setTilt(nx, ny, 1);
-        if (t < 1) idleRaf = requestAnimationFrame(tick);
-        else {
-          setTilt(0, 0, 1);
-          idleRaf = null;
+        if (now - lastPaint >= 32) {
+          lastPaint = now;
+          const elapsed = now - t0;
+          // 柔和渐入（前 600ms 从 0 渐增到完整微动幅度）
+          const ramp = Math.min(1, elapsed / 600);
+          const nx = Math.sin(elapsed * 0.00125) * 0.52 * ramp;
+          const ny = Math.sin(elapsed * 0.00086 + 0.9) * 0.26 * ramp;
+          setTilt(nx, ny, 1);
         }
+        idleRaf = requestAnimationFrame(tick);
       }
       idleRaf = requestAnimationFrame(tick);
+    }
+
+    function scheduleResumeSway(delayMs) {
+      if (resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => {
+        resumeTimer = null;
+        if (!dragging && isRevealed && overlay && overlay.classList.contains('open')) {
+          startGentleSway();
+        }
+      }, delayMs || 1100);
     }
 
     function spawnConfetti() {
@@ -313,8 +337,12 @@
 
       function resetCard() {
         dragging = false;
-        if (flipper) flipper.classList.remove('dragging');
+        if (flipper) {
+          flipper.classList.remove('dragging');
+          flipper.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
+        }
         setTilt(0, 0, 1);
+        scheduleResumeSway(900);
       }
       scene.addEventListener('pointerup', resetCard);
       scene.addEventListener('pointercancel', resetCard);
@@ -332,8 +360,11 @@
     }
 
     function renderMysteryAndReveal(drawResult, startFlippedOpen) {
-      const { card: item, pack, count, isNew, inspectOnly } = drawResult;
+      const { card: item, pack, count, isNew, inspectOnly, isPreview } = drawResult;
       const rt = rarityTheme(item.rarity);
+      const bt = window.LabCards.getPackBackTheme
+        ? window.LabCards.getPackBackTheme(pack.id)
+        : { code: 'ARCHIVE · S01', badge: pack.name, bg: '', accent: pack.accent, svg: ORB_COMPASS_SVG };
       const imgUrl = window.LabCards.resolveImg(item.img);
       const stats = window.LabCards.getStats();
       const onAlbumPage = /cards\.html/.test(location.pathname);
@@ -344,13 +375,17 @@
 
       isRevealed = !!startFlippedOpen;
 
+      const cornerBadge = isPreview
+        ? `<span class="gr-preview-corner">试拆体验</span>`
+        : inspectOnly
+          ? `<span class="gr-dup-corner">已收藏 ×${count || 1}</span>`
+          : (isNew ? `<span class="gr-new-corner">NEW</span>` : `<span class="gr-dup-corner">×${count}</span>`);
+
       const frontFaceHTML = `
         <article class="gr-face gr-face-front" data-no-speak="1">
           <div class="gr-art-window">
             <img class="gr-full-art" src="${imgUrl}" alt="${item.name}" decoding="async" />
-            ${inspectOnly
-              ? `<span class="gr-dup-corner">已收藏 ×${count || 1}</span>`
-              : (isNew ? `<span class="gr-new-corner">NEW</span>` : `<span class="gr-dup-corner">×${count}</span>`)}
+            ${cornerBadge}
             <span class="gr-variant-corner">${rt.variant}</span>
             <div class="gr-foil-clip">
               <div class="gr-holo-rainbow"></div>
@@ -371,16 +406,17 @@
         </article>
       `;
 
+      // 主题专属特效卡背（7 大主题独立金属底纹 + 矢量徽章 + 扫光特效）
       const backFaceHTML = `
-        <article class="gr-face gr-face-back" id="grBackFace" role="button" tabindex="0" aria-label="轻点卡片翻开闪卡">
+        <article class="gr-face gr-face-back" id="grBackFace" role="button" tabindex="0" aria-label="轻点卡片翻开闪卡" style="background:${bt.bg};">
+          <div class="gr-back-sheen"></div>
           <div class="gr-back-frame"></div>
-          <div class="gr-back-top">ARCHIVE · S01</div>
+          <div class="gr-back-top">${bt.code}</div>
           <div class="gr-back-orb-wrap">
-            ${ORB_COMPASS_SVG}
-            <div class="gr-back-orb"></div>
+            ${bt.svg}
           </div>
           <div class="gr-back-tap-pill">✨ 轻点卡片翻开</div>
-          <div class="gr-back-bot">YUNSHU COLLECTION</div>
+          <div class="gr-back-bot">${pack.name} · ${bt.badge}</div>
         </article>
       `;
 
@@ -395,13 +431,29 @@
       let flipping = false;
 
       function updateRevealedHUD() {
-        stepPill.textContent = '转动卡片，看看镭射反光';
+        stepPill.textContent = isPreview
+          ? '试拆体验 · 不存入典藏册（拖动可自由转动）'
+          : '卡片自动微动展示中 · 拖动可自由转动';
         captionEl.innerHTML = `<span class="gr-quote-bar gr-tip-box">${item.name}：${item.line}</span>`;
-        dockEl.innerHTML = `
-          ${!onAlbumPage ? `<a class="gr-hud-btn" href="${albumHref()}">典藏册 ${stats.uniqueCount}/${stats.totalCards}</a>` : ''}
-          <button class="gr-hud-btn primary" id="grDoneBtn" type="button">${inspectOnly ? '返回展示台' : '收入典藏册 · 继续'}</button>
-        `;
-        dockEl.querySelector('#grDoneBtn').addEventListener('click', close);
+        if (isPreview) {
+          dockEl.innerHTML = `
+            <button class="gr-hud-btn" id="grRetryPreviewBtn" type="button">✨ 再试拆一包</button>
+            <button class="gr-hud-btn primary" id="grDoneBtn" type="button">关闭（不入册）</button>
+          `;
+          dockEl.querySelector('#grRetryPreviewBtn').addEventListener('click', () => {
+            stopIdle();
+            clearPendingTimers();
+            const nextRes = window.LabCards.drawOne(lastShowOpts?.packId, { save: false });
+            renderBoosterPack(nextRes);
+          });
+          dockEl.querySelector('#grDoneBtn').addEventListener('click', close);
+        } else {
+          dockEl.innerHTML = `
+            ${!onAlbumPage ? `<a class="gr-hud-btn" href="${albumHref()}">典藏册 ${stats.uniqueCount}/${stats.totalCards}</a>` : ''}
+            <button class="gr-hud-btn primary" id="grDoneBtn" type="button">${inspectOnly ? '返回展示台' : '收入典藏册 · 继续'}</button>
+          `;
+          dockEl.querySelector('#grDoneBtn').addEventListener('click', close);
+        }
       }
 
       // 两段式真 3D 翻面（0° → 90° 侧身隐形切换为正面 → -90° → 0° 优雅弹开）：0% 依赖 Safari backface-visibility
@@ -429,20 +481,22 @@
             window.LabSound.magic();
             spawnConfetti();
             updateRevealedHUD();
-            window.dispatchEvent(new CustomEvent('lab-card-collected', { detail: drawResult }));
-            later(playIntroTilt, 720);
+            if (!isPreview) {
+              window.dispatchEvent(new CustomEvent('lab-card-collected', { detail: drawResult }));
+            }
+            later(startGentleSway, 620);
           });
         }, 280);
       }
 
       if (startFlippedOpen) {
         updateRevealedHUD();
-        later(playIntroTilt, 260);
+        later(startGentleSway, 260);
       } else {
-        stepPill.textContent = '轻点卡片，翻开看看是谁';
-        captionEl.textContent = `— 稀有度光晕：${rt.label} · 点击卡背任意位置揭晓 —`;
+        stepPill.textContent = isPreview ? '试拆体验 · 轻点主题卡背翻开' : '轻点主题卡背，翻开看看是谁';
+        captionEl.textContent = `— ${pack.name}专属卡背 · ${rt.label} · 点击卡背任意位置揭晓 —`;
         dockEl.innerHTML = `
-          <span class="gr-hud-btn" style="cursor:default;">典藏册 ${stats.uniqueCount}/${stats.totalCards}</span>
+          <span class="gr-hud-btn" style="cursor:default;">${isPreview ? '试拆体验（不入册）' : `典藏册 ${stats.uniqueCount}/${stats.totalCards}`}</span>
           <button class="gr-hud-btn primary" id="grFlipNowBtn" type="button">✨ 翻开闪卡</button>
         `;
         let tapX = 0;
@@ -470,13 +524,15 @@
     function renderBoosterPack(drawResult) {
       flipper = null;
       isRevealed = false;
-      const { card: item, pack } = drawResult;
+      const { card: item, pack, isPreview } = drawResult;
       const rt = rarityTheme(item.rarity);
       const stats = window.LabCards.getStats();
       const onAlbumPage = /cards\.html/.test(location.pathname);
 
-      stepPill.textContent = '先摇一摇，或沿虚线慢慢撕开';
-      captionEl.textContent = `— 沿着顶部虚线向右滑开封口 · 内含 1 张随机${pack.name}闪卡 —`;
+      stepPill.textContent = isPreview ? '试拆体验 · 不入册（向右划开封口）' : '先摇一摇，或沿虚线慢慢撕开';
+      captionEl.textContent = isPreview
+        ? `— 试拆体验模式 · 内含 1 张${pack.name}闪卡（体验完不会保存到典藏册） —`
+        : `— 沿着顶部虚线向右滑开封口 · 内含 1 张随机${pack.name}闪卡 —`;
 
       // 全不透明哑光金属铝箔盲袋（绝不放置具体卡面底图，彻底杜绝封面透图）
       scene.innerHTML = `
@@ -638,11 +694,12 @@
       if (!custom?.force && (isOpen() || document.querySelector('.modal-backdrop.open'))) return false;
       clearPendingTimers();
       lastShowAt = now;
+      lastShowOpts = custom || {};
       currentOnClose = custom?.onClose || null;
 
       ensureDom();
       if (window.LabCards && typeof window.LabCards.drawOne === 'function') {
-        const result = window.LabCards.drawOne(custom?.packId);
+        const result = window.LabCards.drawOne(custom?.packId, { save: !custom?.preview });
         renderBoosterPack(result);
       }
       overlay.classList.add('open');

@@ -1208,6 +1208,52 @@ select.icon-pill {
   50% { transform: scale(1.09); }
 }
 
+.gr-back-emblem-svg {
+  width: 158px;
+  height: 158px;
+  display: block;
+  animation: emblemFloat 3.4s ease-in-out infinite;
+}
+
+@keyframes emblemFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.04); }
+}
+
+.gr-back-sheen {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.16) 48%,
+    rgba(255, 255, 255, 0.04) 54%,
+    transparent 62%
+  );
+  pointer-events: none;
+  animation: backSheenSweep 3.8s ease-in-out infinite;
+}
+
+@keyframes backSheenSweep {
+  0% { transform: translateX(-65%); }
+  50%, 100% { transform: translateX(65%); }
+}
+
+.gr-preview-corner {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  z-index: 4;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.42);
+}
+
 /* 纯白厚边框实体闪卡正面 */
 .gr-face-front {
   background: #FFFFFF;

@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="云书思维实验室" />
   <title>虞云书 · 全科互动复看与思维推演实验室</title>
-  <link rel="stylesheet" href="assets/style.css?v=20261229a" />
+  <link rel="stylesheet" href="assets/style.css?v=20261229b" />
   <style>
     /* 暖光磨砂玻璃顶部主视觉卡片 */
     .hero-banner {
@@ -440,7 +440,7 @@
             护眼约定 · 每次 3～5 分钟
           </span>
           <a id="cardAlbumEntry" class="badge badge-eng" href="cards.html" style="text-decoration:none;cursor:pointer;">
-            🎁 我的卡包 <span id="albumCountBadge">0/67</span> →
+            🎁 我的卡包 <span id="albumCountBadge">0/72</span> →
           </a>
           <button id="previewGlassBtn" class="badge badge-pinyin" type="button" style="cursor:pointer;">
             ✨ 试拆一包
@@ -606,11 +606,11 @@
     </section>
   </main>
 
-  <script src="assets/cards_data.js?v=20261229a"></script>
-  <script src="assets/sound.js?v=20261229a"></script>
-  <script src="data/narration_manifest.js?v=20261229a"></script>
-  <script src="assets/tts_player.js?v=20261229a"></script>
-  <script src="assets/pinyin_helper.js?v=20261229a"></script>
+  <script src="assets/cards_data.js?v=20261229b"></script>
+  <script src="assets/sound.js?v=20261229b"></script>
+  <script src="data/narration_manifest.js?v=20261229b"></script>
+  <script src="assets/tts_player.js?v=20261229b"></script>
+  <script src="assets/pinyin_helper.js?v=20261229b"></script>
   <script src="data/sheets/index.js"></script>
   <script>
     (function () {
@@ -777,6 +777,7 @@
         previewBtn.addEventListener('click', () => {
           window.LabSound.win({
             force: true,
+            preview: true,
             onClose: syncAlbumBadge,
           });
         });
