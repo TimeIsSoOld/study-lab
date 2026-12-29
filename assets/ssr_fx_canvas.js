@@ -1212,7 +1212,7 @@
         canvas.style.display = 'block';
       }
       if (!rafId) {
-        lastTs = performance.now();
+        lastTs = 0;
         rafId = global.requestAnimationFrame(tick);
       }
     }
@@ -1241,7 +1241,8 @@
 
     function tick(now) {
       rafId = 0;
-      const dt = Math.min(Math.max((now - lastTs) / 1000, 0.001), 0.05);
+      const rawDt = lastTs ? (now - lastTs) / 1000 : 0.016;
+      const dt = Number.isFinite(rawDt) && rawDt > 0 ? Math.min(Math.max(rawDt, 0.001), 0.05) : 0.016;
       lastTs = now;
 
       // 触发分拍延时编舞

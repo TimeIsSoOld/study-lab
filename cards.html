@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="云书 3D 卡包台" />
   <title>暗房聚光 · 3D 实景 Live 镭射卡包展示台 · 虞云书思维实验室</title>
-  <link rel="stylesheet" href="assets/style.css?v=20261230a" />
-  <link rel="stylesheet" href="assets/holo_cards.css?v=20261230a" />
-  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261230a" />
-  <link rel="stylesheet" href="assets/pack_opening.css?v=20261230a" />
+  <link rel="stylesheet" href="assets/style.css?v=20261230b" />
+  <link rel="stylesheet" href="assets/holo_cards.css?v=20261230b" />
+  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261230b" />
+  <link rel="stylesheet" href="assets/pack_opening.css?v=20261230b" />
   <style>
     html:has(body.dark-studio),
     body.dark-studio {
@@ -808,14 +808,14 @@
     </section>
   </main>
 
-  <script src="assets/ssr_fx_registry.js?v=20261230a"></script>
-  <script src="assets/cards_data.js?v=20261230a"></script>
-  <script src="assets/holo_engine.js?v=20261230a"></script>
-  <script src="assets/ssr_fx_canvas.js?v=20261230a"></script>
-  <script src="assets/sound.js?v=20261230a"></script>
-  <script src="data/narration_manifest.js?v=20261230a"></script>
-  <script src="assets/tts_player.js?v=20261230a"></script>
-  <script src="assets/pinyin_helper.js?v=20261230a"></script>
+  <script src="assets/ssr_fx_registry.js?v=20261230b"></script>
+  <script src="assets/cards_data.js?v=20261230b"></script>
+  <script src="assets/holo_engine.js?v=20261230b"></script>
+  <script src="assets/ssr_fx_canvas.js?v=20261230b"></script>
+  <script src="assets/sound.js?v=20261230b"></script>
+  <script src="data/narration_manifest.js?v=20261230b"></script>
+  <script src="assets/tts_player.js?v=20261230b"></script>
+  <script src="assets/pinyin_helper.js?v=20261230b"></script>
   <script>
     (function () {
       const rateSelect = document.getElementById('rateSelect');
@@ -917,10 +917,11 @@
         const curCard = filteredCards[activeIdx];
         if (!curCard || window.LabCards.getCount(curCard.id) <= 0) return;
 
-        const t0 = performance.now();
+        let t0 = 0;
         let lastPaint = 0;
         function tick(now) {
           if (activeView !== 'stage') { swayRaf = null; return; }
+          if (!t0) t0 = now;
           const gyroRunning = window.LabHolo && window.LabHolo.isGyroActive && window.LabHolo.isGyroActive();
           if (!dragActive && !hoverActive && !flipped && !gyroRunning && !document.querySelector('.gr-overlay.open')) {
             const slot = slotEls[activeIdx];

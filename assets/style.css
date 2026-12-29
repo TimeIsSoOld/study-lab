@@ -646,6 +646,15 @@ select.icon-pill {
   pointer-events: auto;
 }
 
+/* 当全不透明暗房拆包弹窗打开时，自动休眠底层页面渲染树与动画，瞬间释放 iPhone/iPad Safari 数百 MB GPU 显存，彻底杜绝 WebKit Jetsam 闪退与拆包卡住；close() 首行立即移除恢复 */
+body.gr-modal-active > :not(.gr-overlay):not(.lab-ssr-fx-canvas):not(script):not(style):not(link) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+body.gr-modal-active > :not(.gr-overlay):not(.lab-ssr-fx-canvas) * {
+  animation-play-state: paused !important;
+}
+
 .gr-overlay:not(.open),
 .gr-overlay:not(.open) * {
   pointer-events: none !important;
@@ -2228,7 +2237,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   height: auto;
   object-fit: contain;
   filter: var(--char-shadow, drop-shadow(0 12px 18px rgba(15, 10, 28, 0.42)));
-  will-change: transform;
 }
 
 .motion-float-bounce .layer-subject img { animation: liveFloatBounce 3.1s ease-in-out infinite; }
@@ -2283,7 +2291,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   left: var(--pl);
   top: var(--pt);
   opacity: 0.92;
-  filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.72));
+  text-shadow: 0 2px 6px rgba(255, 255, 255, 0.72);
   animation: fgFloat var(--pd, 3.2s) ease-in-out var(--pdelay, 0s) infinite;
 }
 @keyframes fgFloat {

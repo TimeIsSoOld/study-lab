@@ -39,7 +39,6 @@
   transform:
     translate3d(0, calc(var(--tear, 0) * -15px), 2px)
     rotateZ(calc(var(--tear, 0) * 3.5deg));
-  will-change: transform, clip-path, opacity;
 }
 
 .gr-overlay .gr-flap-peel-foil {
@@ -110,7 +109,6 @@
     translate3d(calc(var(--tear, 0) * var(--tear-w, var(--gr-card-w, 288px))), calc(var(--tear, 0) * -5px), 4px)
     rotateZ(-13deg);
   transition: opacity 0.14s ease;
-  will-change: transform, opacity;
   pointer-events: none;
 }
 
@@ -144,6 +142,7 @@
   inset: 0;
   z-index: 38;
   pointer-events: none;
+  display: none;
   opacity: 0;
   mix-blend-mode: screen;
   background: radial-gradient(
@@ -153,14 +152,15 @@
     rgba(250, 204, 21, 0.36) 44%,
     transparent 74%
   );
-  will-change: transform, opacity;
 }
 
 .gr-light-burst-flash.fire {
+  display: block;
   animation: grLightBurstAnim 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .gr-light-burst-flash.gold-burst {
+  display: block;
   background: radial-gradient(
     circle at 50% 48%,
     rgba(255, 255, 255, 1) 0%,
@@ -173,6 +173,7 @@
 }
 
 .gr-light-burst-flash.sr-burst {
+  display: block;
   background: radial-gradient(
     circle at 50% 48%,
     rgba(255, 255, 255, 0.95) 0%,
@@ -209,16 +210,25 @@
   position: fixed;
   left: 50%;
   top: 49%;
-  width: min(132vmax, 980px);
-  height: min(132vmax, 980px);
-  margin-left: calc(min(132vmax, 980px) * -0.5);
-  margin-top: calc(min(132vmax, 980px) * -0.5);
+  width: min(116vmax, 820px);
+  height: min(116vmax, 820px);
+  margin-left: calc(min(116vmax, 820px) * -0.5);
+  margin-top: calc(min(116vmax, 820px) * -0.5);
   z-index: 6;
   pointer-events: none;
+  display: none;
   opacity: 0;
   transform: scale(0.56) translateZ(0);
   transition: opacity 0.52s ease, transform 0.72s cubic-bezier(0.18, 0.92, 0.28, 1);
-  will-change: transform, opacity;
+}
+
+@media (max-width: 768px) {
+  .gr-sunburst-rays {
+    width: 480px;
+    height: 480px;
+    margin-left: -240px;
+    margin-top: -240px;
+  }
 }
 
 .gr-sunburst-rays::before,
@@ -229,7 +239,6 @@
   background-repeat: no-repeat;
   background-position: center;
   background-size: 100% 100%;
-  will-change: transform;
 }
 
 .gr-sunburst-rays::before {
@@ -243,11 +252,13 @@
 }
 
 .gr-sunburst-rays.active {
+  display: block;
   opacity: 1;
   transform: scale(1) translateZ(0);
 }
 
 .gr-sunburst-rays.charging-spin {
+  display: block;
   opacity: 1;
   transform: scale(1.12) translateZ(0);
 }

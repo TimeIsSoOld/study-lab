@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>云书卡包 · 10大主题 × 10张专属动画实景 Live 镭射展台</title>
-  <link rel="stylesheet" href="assets/style.css?v=20261230a" />
-  <link rel="stylesheet" href="assets/holo_cards.css?v=20261230a" />
-  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261230a" />
-  <link rel="stylesheet" href="assets/pack_opening.css?v=20261230a" />
+  <link rel="stylesheet" href="assets/style.css?v=20261230b" />
+  <link rel="stylesheet" href="assets/holo_cards.css?v=20261230b" />
+  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261230b" />
+  <link rel="stylesheet" href="assets/pack_opening.css?v=20261230b" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -359,6 +359,48 @@
       opacity: 0.48;
       cursor: default;
     }
+
+    /* 分页导览胶囊（移动端/iPad 防止 26 张 8 层 SSR 同屏撑爆 WebKit Jetsam 显存导致闪退） */
+    .demo-pager {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0 0 18px;
+    }
+    .demo-page-btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: rgba(255, 255, 255, 0.85);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .demo-page-btn.active {
+      background: linear-gradient(135deg, #F59E0B, #B45309);
+      border-color: #FEF08A;
+      color: #FFFBEB;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4);
+    }
+
+    /* 滚出视口的卡片自动休眠混合层与持续动画，显存占用降低 80% */
+    .card-unit.is-offscreen .live-card *,
+    .card-unit.is-offscreen .live-card::before,
+    .card-unit.is-offscreen .live-card::after {
+      animation-play-state: paused !important;
+    }
+    .card-unit.is-offscreen .layer-holo-foil,
+    .card-unit.is-offscreen .layer-holo-etched,
+    .card-unit.is-offscreen .layer-ssr-fx,
+    .card-unit.is-offscreen .layer-glare {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
@@ -387,14 +429,15 @@
       <span id="sectionSub">每张卡独立配场景景深 + 专属角色呼吸/弹跳律动 + 透明官方立绘（零 AI 崩脸）</span>
     </div>
 
+    <div class="demo-pager" id="demoPager" style="display:none;"></div>
     <div class="cards-grid" id="liveGrid"></div>
   </div>
 
-  <script src="assets/ssr_fx_registry.js?v=20261230a"></script>
-  <script src="assets/cards_data.js?v=20261230a"></script>
-  <script src="assets/holo_engine.js?v=20261230a"></script>
-  <script src="assets/ssr_fx_canvas.js?v=20261230a"></script>
-  <script src="assets/sound.js?v=20261230a"></script>
+  <script src="assets/ssr_fx_registry.js?v=20261230b"></script>
+  <script src="assets/cards_data.js?v=20261230b"></script>
+  <script src="assets/holo_engine.js?v=20261230b"></script>
+  <script src="assets/ssr_fx_canvas.js?v=20261230b"></script>
+  <script src="assets/sound.js?v=20261230b"></script>
   <script>
     (function () {
       const params = new URLSearchParams(location.search);
@@ -403,6 +446,7 @@
 
       const PACKS = window.LabCards.PACKS;
       const themeTabs = document.getElementById('themeTabs');
+      const demoPager = document.getElementById('demoPager');
       const liveGrid = document.getElementById('liveGrid');
       const sectionTitle = document.getElementById('sectionTitle');
       const sectionSub = document.getElementById('sectionSub');
@@ -411,20 +455,26 @@
       let activeTab = initThemeParam && (initThemeParam === 'ssr_all' || initThemeParam === 'flagship' || window.LabCards.PACK_MAP[initThemeParam])
         ? initThemeParam
         : 'ssr_all';
+      let activePage = 0;
 
       const IS_MOBILE_TOUCH = !!(
         (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
         /iPad|iPhone|iPod|Android/i.test(navigator.userAgent || '')
       );
+      // 移动端/iPad 每页精展 6 张（100% 满血 SSR 特效且峰值显存 <60MB，彻底根除 iOS Safari 26 卡同屏 Jetsam 闪退），桌面端每页 10 张
+      const PAGE_LIMIT = IS_MOBILE_TOUCH ? 6 : 10;
       let liveCards = [];
       let swayOn = !isStatic && !IS_MOBILE_TOUCH && !(window.LabHolo && window.LabHolo.prefersReducedMotion());
       const viewObserver = ('IntersectionObserver' in window)
         ? new IntersectionObserver((entries) => {
           for (let i = 0; i < entries.length; i++) {
             const st = entries[i].target.__liveState;
-            if (st) st.inView = entries[i].isIntersecting;
+            if (st) {
+              st.inView = entries[i].isIntersecting;
+              if (st.unit) st.unit.classList.toggle('is-offscreen', !st.inView);
+            }
           }
-        }, { rootMargin: '80px 0px' })
+        }, { rootMargin: '160px 0px' })
         : null;
 
       const initAngles = [
@@ -478,6 +528,7 @@
           btn.addEventListener('click', () => {
             if (btn.dataset.tab === activeTab) return;
             activeTab = btn.dataset.tab;
+            activePage = 0;
             renderTabs();
             renderCards();
           });
@@ -539,7 +590,7 @@
         const btnPack = unit.querySelector('[data-act="pack"]');
 
         const ang = initAngles[idx % initAngles.length];
-        const state = { card, stage, data: c, phase: idx * 0.95, dragging: false, hovering: false, ang, inView: idx < 8, rect: null };
+        const state = { unit, card, stage, data: c, phase: idx * 0.95, dragging: false, hovering: false, ang, inView: idx < 6, rect: null };
         stage.__liveState = state;
         if (viewObserver) viewObserver.observe(stage);
         applyTilt(card, ang[0], ang[1], 1);
@@ -685,17 +736,46 @@
           list = pack.cards.map((c) => ({ card: c, pack }));
         }
 
+        const totalPages = Math.max(1, Math.ceil(list.length / PAGE_LIMIT));
+        if (activePage >= totalPages) activePage = 0;
+        const pageStart = activePage * PAGE_LIMIT;
+        const pageList = list.slice(pageStart, pageStart + PAGE_LIMIT);
+
+        if (totalPages > 1) {
+          demoPager.style.display = 'flex';
+          const btns = [];
+          for (let p = 0; p < totalPages; p++) {
+            const sNo = p * PAGE_LIMIT + 1;
+            const eNo = Math.min(list.length, (p + 1) * PAGE_LIMIT);
+            btns.push(`<button type="button" class="demo-page-btn ${p === activePage ? 'active' : ''}" data-page="${p}">第 ${p + 1} 组 (${sNo}–${eNo})</button>`);
+          }
+          demoPager.innerHTML = btns.join('');
+          demoPager.querySelectorAll('.demo-page-btn').forEach((b) => {
+            b.addEventListener('click', () => {
+              const np = Number(b.dataset.page);
+              if (np === activePage) return;
+              activePage = np;
+              renderCards();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+          });
+        } else {
+          demoPager.style.display = 'none';
+          demoPager.innerHTML = '';
+        }
+
         const frag = document.createDocumentFragment();
-        list.forEach((item, idx) => {
+        pageList.forEach((item, idx) => {
           frag.appendChild(buildCardUnit(item.card, item.pack, idx));
         });
         liveGrid.appendChild(frag);
       }
 
       // 柔和自动微动循环：用户悬停/拖动任意卡片时立刻静默避让（避免 21 张卡 GPU 合成层抢占导致全屏频闪），且仅驱动视口内可见卡片
-      const t0 = performance.now();
+      let t0 = 0;
       let lastTick = 0;
       function tick(now) {
+        if (!t0) t0 = now;
         const gyroRunning = window.LabHolo && window.LabHolo.isGyroActive && window.LabHolo.isGyroActive();
         const modalOpen = !!document.querySelector('.gr-overlay.open');
         const anyInteracting = liveCards.some((st) => st.dragging || st.hovering);

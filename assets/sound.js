@@ -61,61 +61,73 @@
   function unlock() { ensureCtx(); }
 
   function tone(freq, startOffset, duration, type, gainPeak, endFreq) {
-    const c = ensureCtx();
-    if (!c) return;
-    const f0 = safeNum(freq, 440, 20, 16000);
-    const d0 = safeNum(startOffset, 0, 0, 10);
-    const du = safeNum(duration, 0.12, 0.015, 5);
-    const pk = safeNum(gainPeak, 0.14, 0.0005, 0.6);
-    const now = c.currentTime + d0;
-    const osc = c.createOscillator();
-    const gain = c.createGain();
-    osc.type = type || 'sine';
-    osc.frequency.setValueAtTime(f0, now);
-    if (endFreq !== undefined) {
-      osc.frequency.exponentialRampToValueAtTime(safeNum(endFreq, f0, 20, 16000), now + du);
-    }
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(pk, now + Math.min(0.018, du * 0.25));
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + du);
-    osc.connect(gain);
-    gain.connect(c.destination);
-    osc.start(now);
-    osc.stop(now + du + 0.03);
+    try {
+      const c = ensureCtx();
+      if (!c) return;
+      const nyquistCap = Math.max(2000, Math.min(14000, (c.sampleRate || 44100) * 0.44));
+      const f0 = safeNum(freq, 440, 20, nyquistCap);
+      const d0 = safeNum(startOffset, 0, 0, 10);
+      const du = safeNum(duration, 0.12, 0.015, 5);
+      const pk = safeNum(gainPeak, 0.14, 0.0005, 0.6);
+      const now = c.currentTime + d0;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(f0, now);
+      if (endFreq !== undefined) {
+        osc.frequency.exponentialRampToValueAtTime(safeNum(endFreq, f0, 20, nyquistCap), now + du);
+      }
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(pk, now + Math.min(0.018, du * 0.25));
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + du);
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.onended = () => {
+        try { osc.disconnect(); gain.disconnect(); } catch (_) {}
+      };
+      osc.start(now);
+      osc.stop(now + du + 0.03);
+    } catch (_) {}
   }
 
   function noiseBurst(delay, dur, freqStart, freqEnd, q, peak) {
-    const c = ensureCtx();
-    if (!c || !noiseBuffer) return;
-    const d0 = safeNum(delay, 0, 0, 10);
-    const du = safeNum(dur, 0.08, 0.015, 5);
-    const fs = safeNum(freqStart, 2800, 80, 14000);
-    const fe = safeNum(freqEnd, fs, 80, 14000);
-    const qv = safeNum(q, 2.2, 0.2, 20);
-    const pk = safeNum(peak, 0.14, 0.0005, 0.6);
-    const t0 = c.currentTime + d0;
-    const src = c.createBufferSource();
-    src.buffer = noiseBuffer;
-    src.loop = true;
+    try {
+      const c = ensureCtx();
+      if (!c || !noiseBuffer) return;
+      const nyquistCap = Math.max(2000, Math.min(12000, (c.sampleRate || 44100) * 0.43));
+      const d0 = safeNum(delay, 0, 0, 10);
+      const du = safeNum(dur, 0.08, 0.015, 5);
+      const fs = safeNum(freqStart, 2800, 80, nyquistCap);
+      const fe = safeNum(freqEnd, fs, 80, nyquistCap);
+      const qv = safeNum(q, 2.2, 0.2, 20);
+      const pk = safeNum(peak, 0.14, 0.0005, 0.6);
+      const t0 = c.currentTime + d0;
+      const src = c.createBufferSource();
+      src.buffer = noiseBuffer;
+      src.loop = true;
 
-    const filter = c.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.Q.setValueAtTime(qv, t0);
-    filter.frequency.setValueAtTime(fs, t0);
-    if (fe !== fs) {
-      filter.frequency.exponentialRampToValueAtTime(fe, t0 + du);
-    }
+      const filter = c.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.Q.setValueAtTime(qv, t0);
+      filter.frequency.setValueAtTime(fs, t0);
+      if (fe !== fs) {
+        filter.frequency.exponentialRampToValueAtTime(fe, t0 + du);
+      }
 
-    const gain = c.createGain();
-    gain.gain.setValueAtTime(0.0001, t0);
-    gain.gain.exponentialRampToValueAtTime(pk, t0 + Math.min(0.015, du * 0.2));
-    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + du);
+      const gain = c.createGain();
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(pk, t0 + Math.min(0.015, du * 0.2));
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + du);
 
-    src.connect(filter);
-    filter.connect(gain);
-    gain.connect(c.destination);
-    src.start(t0, Math.random() * 1.2);
-    src.stop(t0 + du + 0.02);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(c.destination);
+      src.onended = () => {
+        try { src.disconnect(); filter.disconnect(); gain.disconnect(); } catch (_) {}
+      };
+      src.start(t0, Math.random() * 1.2);
+      src.stop(t0 + du + 0.02);
+    } catch (_) {}
   }
 
   // 摇包：真实铝箔袋揉搓沙沙声 + 最高候选稀有度微光回响
@@ -604,7 +616,7 @@
       const prefix = /\/games\//.test(location.pathname) ? '../' : '';
       const link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = `${prefix}assets/pack_opening.css?v=20261230a`;
+      link.href = `${prefix}assets/pack_opening.css?v=20261230b`;
       document.head.appendChild(link);
     }
 
@@ -1106,55 +1118,66 @@
           fxRaf = null;
           return;
         }
-        const reducedMotion = isReducedMotion();
-        if (!fxLastTime) fxLastTime = now;
-        const dt = Math.min(0.04, (now - fxLastTime) / 1000);
-        fxLastTime = now;
+        try {
+          const reducedMotion = isReducedMotion();
+          if (!fxLastTime || !Number.isFinite(fxLastTime)) fxLastTime = now;
+          const rawDt = (now - fxLastTime) / 1000;
+          const dt = Number.isFinite(rawDt) && rawDt > 0 ? Math.min(0.05, Math.max(0.004, rawDt)) : 0.016;
+          fxLastTime = now;
 
-        // 0. 驱动第一幕「丝滑拉链撕口」阻尼引擎（60/120fps 自适应柔顺跟手 & 三段式自动破口曲线）
-        if (phase === 'PACK_IDLE' || phase === 'AUTO_TEAR') {
-          const prevTear = tearDisplay;
+          // 0. 驱动第一幕「丝滑拉链撕口」阻尼引擎（同源 rAF 时钟 + 零渐近卡死）
+          if (phase === 'PACK_IDLE' || phase === 'AUTO_TEAR') {
+            const prevTear = tearDisplay;
 
-          if (phase === 'AUTO_TEAR') {
-            const t = Math.max(0, Math.min(1, (now - autoTearStartAt) / autoTearDurationMs));
-            // 三段式物理曲线：先慢破口蓄力 → 中段顺滑拉链加速 → 尾段清脆崩断
-            let curve = 0;
-            if (t < 0.22) {
-              curve = 0.14 * Math.pow(t / 0.22, 1.82);
-            } else if (t < 0.82) {
-              const mid = (t - 0.22) / 0.60;
-              curve = 0.14 + 0.68 * (mid * (1.15 - 0.15 * mid));
-            } else {
-              const endP = (t - 0.82) / 0.18;
-              curve = 0.82 + 0.18 * (1 - Math.pow(1 - endP, 2.6));
-            }
-            tearTarget = autoTearFromVal + (1 - autoTearFromVal) * curve;
-            const autoEase = 1 - Math.pow(1 - 0.44, dt * 60);
-            tearDisplay += (tearTarget - tearDisplay) * autoEase;
-            if (t >= 1 && tearDisplay >= 0.985) {
-              tearDisplay = 1;
-              tearTarget = 1;
-              applyTearVisualState(1, 1 - prevTear);
-              completeTearAndErupt();
-            } else {
-              applyTearVisualState(tearDisplay, Math.max(0, tearDisplay - prevTear));
-              packTilt.style.setProperty('--pry', `${(tearDisplay * 6.5).toFixed(2)}deg`);
-            }
-          } else {
-            const followAlpha = 1 - Math.pow(1 - 0.32, dt * 60);
-            if (Math.abs(tearTarget - tearDisplay) > 0.0003) {
-              tearDisplay += (tearTarget - tearDisplay) * followAlpha;
-              if (Math.abs(tearTarget - tearDisplay) <= 0.0003) {
-                tearDisplay = tearTarget;
+            if (phase === 'AUTO_TEAR') {
+              if (!autoTearStartAt) autoTearStartAt = now;
+              const dur = Math.max(120, autoTearDurationMs || 600);
+              const t = Math.max(0, Math.min(1, (now - autoTearStartAt) / dur));
+              // 三段式物理曲线：先慢破口蓄力 → 中段顺滑拉链加速 → 尾段清脆直达 1.0
+              let curve = 0;
+              if (t < 0.18) {
+                curve = 0.12 * Math.pow(t / 0.18, 1.65);
+              } else if (t < 0.80) {
+                const mid = (t - 0.18) / 0.62;
+                curve = 0.12 + 0.70 * (mid * (1.15 - 0.15 * mid));
+              } else {
+                const endP = (t - 0.80) / 0.20;
+                curve = 0.82 + 0.18 * (1 - Math.pow(1 - endP, 2.2));
               }
-              const delta = tearDisplay - prevTear;
-              applyTearVisualState(tearDisplay, tearDragging ? Math.max(0, delta) : 0);
-              if (tearDragging) {
-                packTilt.style.setProperty('--pry', `${(tearDisplay * 7.2).toFixed(2)}deg`);
+              tearTarget = autoTearFromVal + (1 - autoTearFromVal) * curve;
+              tearDisplay = tearTarget;
+              if (t >= 1 || tearDisplay >= 0.992) {
+                tearDisplay = 1;
+                tearTarget = 1;
+                applyTearVisualState(1, Math.max(0, 1 - prevTear));
+                completeTearAndErupt();
+              } else {
+                applyTearVisualState(tearDisplay, Math.max(0, tearDisplay - prevTear));
+                packTilt.style.setProperty('--pry', `${(tearDisplay * 6.5).toFixed(2)}deg`);
+              }
+            } else {
+              const followAlpha = 1 - Math.pow(1 - 0.36, dt * 60);
+              if (Math.abs(tearTarget - tearDisplay) > 0.0003) {
+                tearDisplay += (tearTarget - tearDisplay) * followAlpha;
+                if (Math.abs(tearTarget - tearDisplay) <= 0.0003) {
+                  tearDisplay = tearTarget;
+                }
+                const delta = tearDisplay - prevTear;
+                applyTearVisualState(tearDisplay, tearDragging ? Math.max(0, delta) : 0);
+                if (tearDragging) {
+                  packTilt.style.setProperty('--pry', `${(tearDisplay * 7.2).toFixed(2)}deg`);
+                }
+                if (tearDragging && tearDisplay >= 0.88) {
+                  tearDragging = false;
+                  packTilt.classList.remove('tracking');
+                  tearDisplay = 1;
+                  tearTarget = 1;
+                  applyTearVisualState(1, Math.max(0.01, delta));
+                  completeTearAndErupt();
+                }
               }
             }
           }
-        }
 
         // 1. 驱动双层物理特效画布（无活跃粒子时零清屏重绘）
         const hasActiveFx =
@@ -1317,7 +1340,8 @@
               tiltTarget.ny = gyroNy;
               tiltTarget.sc = 1;
             } else if (idleSwayEnabled) {
-              const elapsed = (now - swayStartAt) * 0.001;
+              if (!swayStartAt) swayStartAt = now;
+              const elapsed = Math.max(0, (now - swayStartAt) * 0.001);
               const ramp = Math.min(1, elapsed / 0.7);
               const ampX = phase === 'CARD_FRONT' ? 0.54 : 0.34;
               const ampY = phase === 'CARD_FRONT' ? 0.26 : 0.18;
@@ -1344,8 +1368,15 @@
           const visualAngle = showingFront ? (totalY - 180) : totalY;
           card3DBody.style.transform = `scale(${tiltCurr.sc.toFixed(4)}) rotateX(${rx.toFixed(2)}deg) rotateY(${visualAngle.toFixed(2)}deg)`;
         }
+        } catch (err) {
+          console.error('[LabGlassReward tick]', err);
+        }
 
-        fxRaf = requestAnimationFrame(tick);
+        if (overlay && overlay.classList.contains('open')) {
+          fxRaf = requestAnimationFrame(tick);
+        } else {
+          fxRaf = null;
+        }
       }
       fxRaf = requestAnimationFrame(tick);
     }
@@ -1665,10 +1696,17 @@
         if (!tearDragging || phase !== 'PACK_IDLE') return;
         const dx = e.clientX - tearStartX;
         tearLastX = e.clientX;
-        const nextVal = Math.max(0, Math.min(1, tearOriginVal + dx / (tearUsableW * 0.88)));
+        const nextVal = Math.max(0, Math.min(1, tearOriginVal + dx / (tearUsableW * 0.86)));
         tearTarget = nextVal;
 
-        if (nextVal >= 0.80) {
+        if (nextVal >= 0.92) {
+          tearDragging = false;
+          packTilt.classList.remove('tracking');
+          tearDisplay = 1;
+          tearTarget = 1;
+          applyTearVisualState(1, 0.04);
+          completeTearAndErupt();
+        } else if (nextVal >= 0.80) {
           tearDragging = false;
           packTilt.classList.remove('tracking');
           runAutoTear();
@@ -1774,7 +1812,7 @@
         later(() => {
           if (!pointerActive && (phase === 'CARD_BACK' || phase === 'CARD_FRONT')) {
             idleSwayEnabled = true;
-            swayStartAt = performance.now();
+            swayStartAt = 0;
           }
         }, 780);
       }
@@ -1784,7 +1822,7 @@
         if (!pointerActive && (phase === 'CARD_BACK' || phase === 'CARD_FRONT')) {
           tiltTarget = { nx: 0, ny: 0, sc: 1 };
           idleSwayEnabled = true;
-          swayStartAt = performance.now();
+          swayStartAt = 0;
         }
       });
 
@@ -2110,10 +2148,22 @@
       dockEl.innerHTML = `<button class="gr-hud-btn" disabled type="button">✨ 正在拉开封口...</button>`;
 
       packTilt.style.setProperty('--psc', '1.03');
-      autoTearFromVal = tearDisplay;
-      autoTearStartAt = performance.now();
-      const remaining = Math.max(0.15, 1 - autoTearFromVal);
-      autoTearDurationMs = isReducedMotion() ? 200 : Math.round(420 + remaining * 620);
+      autoTearFromVal = Math.max(0, Math.min(0.96, Math.max(tearDisplay, tearTarget * 0.92)));
+      tearDisplay = autoTearFromVal;
+      // 置 0，由下一帧 tick(now) 统一使用同源 rAF 时间戳初始化，彻底消除 iOS Safari 时钟源漂移
+      autoTearStartAt = 0;
+      const remaining = Math.max(0.08, 1 - autoTearFromVal);
+      autoTearDurationMs = isReducedMotion() ? 160 : Math.round(180 + remaining * 640);
+
+      // 硬兜底保护：即便 iOS 低电量/后台节流暂停了 rAF，到时也 100% 强制完成撕口进入光爆出卡，绝不卡死在“正在拉开封口...”！
+      later(() => {
+        if (phase === 'AUTO_TEAR') {
+          tearDisplay = 1;
+          tearTarget = 1;
+          applyTearVisualState(1, 0);
+          completeTearAndErupt();
+        }
+      }, autoTearDurationMs + 180);
     }
 
     // 第二幕前半：白金光爆 + 3D 丝绸彩带喷泉 → 衔接 3 张神秘卡背飞出列阵
@@ -2394,7 +2444,7 @@
       showingFront = false;
       flipAngle = 0;
       idleSwayEnabled = true;
-      swayStartAt = performance.now();
+      swayStartAt = 0;
 
       cardRig.classList.add('elevated');
       faceBack.style.display = 'flex';
@@ -2568,13 +2618,48 @@
 
       playFlipWhoosh();
 
-      // SSR 采用 140ms 蓄势反拉 + 720ms 厚重翻转 = 860ms 史诗翻面（带侧边金光闪耀）
+      // SSR 采用 140ms 蓄势反拉 + 720ms 厚重翻转 = 860ms 史诗翻面（同源 rAF 时钟 + 硬兜底防睡眠时钟偏移卡死）
       const windupMs = withCelebration && item.rarity === 'SSR' ? 140 : 120;
       const spinMs = withCelebration ? (item.rarity === 'SSR' ? 720 : 620) : 520;
-      const t0 = performance.now();
+      let t0 = 0;
+      let flipFinished = false;
+
+      function finishFlipNow() {
+        if (flipFinished || phase !== 'FLIPPING') return;
+        flipFinished = true;
+        if (!swapped) {
+          swapped = true;
+          showingFront = toFront;
+          faceBack.style.display = toFront ? 'none' : 'flex';
+          faceFront.style.display = toFront ? 'flex' : 'none';
+          if (toFront && withCelebration) {
+            hasRevealedOnce = true;
+            isFinalClimaxPending = false;
+            triggerRarityRevealEffects(item);
+            dispatchPackCollectedOnce();
+          }
+        }
+        flipAngle = endAngle;
+        tiltCurr.sc = 1;
+        cardEdgeFlash.style.opacity = '0';
+        if (toFront) {
+          enterCardFrontPhase(withCelebration);
+        } else {
+          phase = 'CARD_BACK';
+          idleSwayEnabled = true;
+          swayStartAt = 0;
+          backTapCta.style.display = 'none';
+          hideSSRBanner();
+          setStepIndicator(3, '卡背细节对照 · 与正面同框同材质');
+          updateRevealedHUD(false);
+        }
+      }
+
+      later(finishFlipNow, windupMs + spinMs + 220);
 
       function animateFlip(now) {
-        if (phase !== 'FLIPPING') return;
+        if (phase !== 'FLIPPING' || flipFinished) return;
+        if (!t0) t0 = now;
         const elapsed = Math.max(0, now - t0);
         if (elapsed < windupMs) {
           const p = elapsed / windupMs;
@@ -2616,20 +2701,7 @@
         if (sp < 1) {
           animRafIds.push(requestAnimationFrame(animateFlip));
         } else {
-          flipAngle = endAngle;
-          tiltCurr.sc = 1;
-          cardEdgeFlash.style.opacity = '0';
-          if (toFront) {
-            enterCardFrontPhase(withCelebration);
-          } else {
-            phase = 'CARD_BACK';
-            idleSwayEnabled = true;
-            swayStartAt = performance.now();
-            backTapCta.style.display = 'none';
-            hideSSRBanner();
-            setStepIndicator(3, '卡背细节对照 · 与正面同框同材质');
-            updateRevealedHUD(false);
-          }
+          finishFlipNow();
         }
       }
       animRafIds.push(requestAnimationFrame(animateFlip));
@@ -2641,7 +2713,7 @@
       showingFront = true;
       flipAngle = 180;
       idleSwayEnabled = true;
-      swayStartAt = performance.now();
+      swayStartAt = 0;
       gyroBaseline = null;
 
       const { card: item, isPreview } = currentDraw;
@@ -2716,6 +2788,7 @@
         clearTimeout(closeHideTimer);
         closeHideTimer = null;
       }
+      if (document.body) document.body.classList.add('gr-modal-active');
       overlay.style.display = 'flex';
       overlay.setAttribute('aria-hidden', 'false');
       void overlay.offsetWidth;
@@ -2723,6 +2796,7 @@
     }
 
     function close() {
+      if (document.body) document.body.classList.remove('gr-modal-active');
       // 若真抽包已点选抽出单卡但用户提前点关闭，补发一次收藏刷新事件保持首页/典藏册徽标同步
       dispatchPackCollectedOnce();
       clearPending();

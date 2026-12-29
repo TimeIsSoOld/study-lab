@@ -64,10 +64,10 @@
   -webkit-backface-visibility: hidden;
 }
 
-/* ---------- 2. Shine 层 (.layer-holo-foil)：预烘焙高色散多层彩虹衍射（零动态圆锥圆心、零滤镜重算） ---------- */
+/* ---------- 2. Shine 层 (.layer-holo-foil)：预烘焙高色散多层彩虹衍射（零动态圆锥圆心、零滤镜重算、低显存占用） ---------- */
 .layer-holo-foil {
   position: absolute;
-  inset: -32%;
+  inset: -8%;
   z-index: 2;
   pointer-events: none;
   backface-visibility: hidden;
@@ -120,7 +120,7 @@
 /* ---------- 3. Etched / Sparkle / Cosmos 层 (.layer-holo-etched)：置于角色后方 (z:3)，绝不发白遮挡角色 ---------- */
 .layer-holo-etched {
   position: absolute;
-  inset: -14%;
+  inset: -6%;
   z-index: 3;
   pointer-events: none;
   transform: translate3d(calc(var(--px, 0px) * 0.38), calc(var(--py, 0px) * 0.32), 0);
@@ -160,10 +160,10 @@
   opacity: 0;
 }
 
-/* ---------- 4. Glare 聚光层 (.layer-glare)：220%×220% 固定径向高光 + 纯 translate3d GPU 平移追随指针 ---------- */
+/* ---------- 4. Glare 聚光层 (.layer-glare)：100% 紧凑显存尺寸 + 220% 静态径向高光位移（省 78% GPU 纹理显存，防 iOS Safari 闪退） ---------- */
 .layer-glare {
   position: absolute;
-  inset: -60%;
+  inset: 0;
   z-index: 6;
   pointer-events: none;
   backface-visibility: hidden;
@@ -172,17 +172,13 @@
     radial-gradient(
       circle at 50% 50%,
       rgba(255, 255, 255, 0.56) 0%,
-      rgba(255, 255, 255, 0.20) 11%,
-      rgba(255, 252, 240, 0.05) 24%,
-      transparent 44%
+      rgba(255, 255, 255, 0.20) 14%,
+      rgba(255, 252, 240, 0.05) 30%,
+      transparent 54%
     );
-  background-size: 100% 100%;
-  background-position: center;
-  transform: translate3d(
-    calc((var(--mx, 50%) - 50%) * 0.45),
-    calc((var(--my, 50%) - 50%) * 0.45),
-    0
-  );
+  background-size: 220% 220%;
+  background-position: calc(100% - var(--mx, 50%)) calc(100% - var(--my, 50%));
+  transform: none;
   mix-blend-mode: soft-light;
   opacity: clamp(
     0,
