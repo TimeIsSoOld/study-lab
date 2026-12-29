@@ -1,0 +1,51 @@
+{
+  "cardId": "san_01",
+  "num": "01",
+  "id": "cinnamoroll",
+  "series": "sanrio",
+  "seriesName": "三丽鸥角色",
+  "name": "玉桂狗",
+  "enName": "Cinnamoroll",
+  "title": "云端飞翔大耳汪",
+  "rarity": "SSR",
+  "rarityLabel": "SECRET RARE · 实景动态闪卡",
+  "cardNo": "NO. 001/010",
+  "sceneName": "云端茶杯城堡王国 · Cinnamoroll's Cloud Kingdom",
+  "quote": "乘着软绵绵的云朵，飘向甜甜的桂皮卷小店！",
+  "assets": {
+    "render": "assets/characters/sanrio/cinnamoroll/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/sanrio/cinnamoroll/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(135deg, #bae6fd 0%, #38bdf8 34%, #c4b5fd 68%, #f9a8d4 100%)",
+    "accentColor": "#38bdf8",
+    "accentGlow": "rgba(125, 211, 252, 0.55)",
+    "sceneFilter": "saturate(1.08) brightness(1.03) contrast(1.04)",
+    "scenePosition": "center 45%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(186, 230, 253, 0.14) 0%, rgba(56, 189, 248, 0.08) 46%, rgba(30, 58, 138, 0.42) 82%, rgba(15, 23, 42, 0.70) 100%)",
+    "holoHue": "pastel-sky",
+    "charScale": 0.92,
+    "charBottomPct": 22,
+    "charShadow": "drop-shadow(0 12px 20px rgba(30, 64, 175, 0.36)) drop-shadow(0 0 16px rgba(125, 211, 252, 0.65))",
+    "particles": [
+      "☁️",
+      "✨",
+      "🫧",
+      "⭐"
+    ],
+    "liveMotion": "float-bounce"
+  },
+  "sketchfab": {
+    "uid": "b688fe0758d7477eade4bcafc61d0eb7",
+    "title": "Cinnamoroll",
+    "author": "jiayingc",
+    "license": "CC Attribution",
+    "animationCount": 0,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/b688fe0758d7477eade4bcafc61d0eb7/thumbnails/9efd6ef058314ec286d1f92283bf753f/451edad7fb074c5bbce90d7bfdd2bd16.jpeg",
+    "embedUrl": "https://sketchfab.com/models/b688fe0758d7477eade4bcafc61d0eb7/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.32",
+    "modelUrl": "https://sketchfab.com/3d-models/cinnamoroll-b688fe0758d7477eade4bcafc61d0eb7"
+  }
+}

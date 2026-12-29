@@ -1,0 +1,40 @@
+{
+  "cardId": "swg_04",
+  "num": "04",
+  "id": "jerome",
+  "series": "superwings",
+  "seriesName": "超级飞侠",
+  "name": "酷飞",
+  "enName": "Jerome",
+  "title": "特技舞蹈战斗机",
+  "rarity": "SR",
+  "rarityLabel": "SUPER RARE · 实景动态闪卡",
+  "cardNo": "NO. 004/010",
+  "sceneName": "酷飞特技云端塔 · Jerome's Stunt Tower",
+  "quote": "酷飞时间到！跳一段空中特技舞庆祝你答对啦！",
+  "assets": {
+    "render": "assets/characters/superwings/jerome/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/superwings/jerome/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #0b193d 0%, #1d4ed8 32%, #38bdf8 52%, #facc15 68%, #2563eb 86%, #09132e 100%)",
+    "accentColor": "#2563eb",
+    "accentGlow": "rgba(37, 99, 235, 0.56)",
+    "sceneFilter": "saturate(1.14) contrast(1.06) brightness(0.96)",
+    "scenePosition": "center 40%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(11, 25, 61, 0.24) 0%, rgba(56, 189, 248, 0.08) 38%, rgba(11, 25, 61, 0.42) 72%, rgba(7, 16, 40, 0.88) 100%)",
+    "holoHue": "aerobatic-azure",
+    "charScale": 1.04,
+    "charBottomPct": 16,
+    "charShadow": "drop-shadow(0 16px 26px rgba(7, 19, 54, 0.65)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.50))",
+    "particles": [
+      "⚡",
+      "🎵",
+      "✈️",
+      "⭐"
+    ],
+    "liveMotion": "playful-hop"
+  },
+  "sketchfab": null
+}

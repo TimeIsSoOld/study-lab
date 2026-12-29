@@ -1,0 +1,40 @@
+{
+  "cardId": "lab_03",
+  "num": "03",
+  "id": "papillon",
+  "series": "labrador",
+  "seriesName": "安全警长啦咘啦哆",
+  "name": "小蝶警员",
+  "enName": "Papillon",
+  "title": "高科技蝴蝶犬",
+  "rarity": "SR",
+  "rarityLabel": "SUPER RARE · 实景动态闪卡",
+  "cardNo": "NO. 003/010",
+  "sceneName": "水城星光科技中心",
+  "quote": "小蝶警员出动无人机！这道题你解得又聪明又漂亮！",
+  "assets": {
+    "render": "assets/characters/labrador/papillon/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/labrador/papillon/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #4c1d95 0%, #be185d 44%, #f472b6 78%, #fbcfe8 100%)",
+    "accentColor": "#f472b6",
+    "accentGlow": "rgba(244, 114, 182, 0.55)",
+    "sceneFilter": "saturate(1.12) contrast(1.05) brightness(0.95)",
+    "scenePosition": "62% 38%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(45, 16, 68, 0.28) 0%, rgba(45, 16, 68, 0.08) 42%, rgba(45, 16, 68, 0.54) 78%, rgba(28, 10, 44, 0.86) 100%)",
+    "holoHue": "pink-prism",
+    "charScale": 0.9,
+    "charBottomPct": 16,
+    "charShadow": "drop-shadow(0 14px 22px rgba(48, 12, 54, 0.60)) drop-shadow(0 0 14px rgba(244, 114, 182, 0.40))",
+    "particles": [
+      "🦋",
+      "📡",
+      "✨",
+      "💖"
+    ],
+    "liveMotion": "magic-hover"
+  },
+  "sketchfab": null
+}

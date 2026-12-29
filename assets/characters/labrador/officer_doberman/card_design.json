@@ -1,0 +1,40 @@
+{
+  "cardId": "lab_02",
+  "num": "02",
+  "id": "officer_doberman",
+  "series": "labrador",
+  "seriesName": "安全警长啦咘啦哆",
+  "name": "杜兵警员",
+  "enName": "Officer Doberman",
+  "title": "热血功夫搭档",
+  "rarity": "SR",
+  "rarityLabel": "SUPER RARE · 实景动态闪卡",
+  "cardNo": "NO. 002/010",
+  "sceneName": "水城警局巡逻前院",
+  "quote": "没有人能从我的手里逃跑！杜兵警员为你点赞！",
+  "assets": {
+    "render": "assets/characters/labrador/officer_doberman/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/labrador/officer_doberman/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #172554 0%, #1e40af 42%, #38bdf8 78%, #bae6fd 100%)",
+    "accentColor": "#38bdf8",
+    "accentGlow": "rgba(56, 189, 248, 0.52)",
+    "sceneFilter": "saturate(1.10) contrast(1.06) brightness(0.92)",
+    "scenePosition": "76% 42%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(15, 23, 58, 0.30) 0%, rgba(15, 23, 58, 0.10) 40%, rgba(15, 23, 58, 0.56) 78%, rgba(10, 16, 40, 0.88) 100%)",
+    "holoHue": "royal-cobalt",
+    "charScale": 0.92,
+    "charBottomPct": 15,
+    "charShadow": "drop-shadow(0 14px 22px rgba(10, 20, 52, 0.65)) drop-shadow(0 0 14px rgba(56, 189, 248, 0.36))",
+    "particles": [
+      "⚡",
+      "🥋",
+      "🛡️",
+      "✨"
+    ],
+    "liveMotion": "hero-breath"
+  },
+  "sketchfab": null
+}

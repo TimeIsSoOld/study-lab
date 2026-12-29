@@ -1,0 +1,44 @@
+{
+  "series": "superwings",
+  "card_id": "swg_02",
+  "cn_name": "小爱",
+  "en_name": "Dizzy",
+  "copyright_owner": "FunnyFlux / Alpha Group (奥飞娱乐 / 超级飞侠 Super Wings)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © FunnyFlux / Alpha Group",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T18:56:00+08:00",
+  "updated_at": "2026-12-29T18:56:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://super-wings.fandom.com/wiki/File:Dizzy_Rescue_Riders.png",
+      "source_url": "https://static.wikia.nocookie.net/super-wings/images/d/db/Dizzy_Rescue_Riders.png/revision/latest?cb=20211124140915&format=original",
+      "original_resolution": "700x700",
+      "saved_resolution": "640x640",
+      "format": "png",
+      "has_alpha": true,
+      "transparent_ratio_pct": 55.8,
+      "size_bytes": 333392,
+      "license": "Official IP Artwork © FunnyFlux / Alpha Group (via Super Wings Wiki, CC-BY-SA)",
+      "verified": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "scene_name": "小爱粉色救援基地 · Dizzy's Rescue Base",
+      "wiki_page": "https://super-wings.fandom.com/wiki/Dizzy%27s_Base",
+      "source_url": "https://static.wikia.nocookie.net/super-wings/images/8/8a/DizzyBase.png/revision/latest?cb=20241230232456",
+      "original_resolution": "1248x702",
+      "saved_resolution": "760x427",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 121294,
+      "license": "Official IP Animation Frame © FunnyFlux / Alpha Group (via Super Wings Wiki, CC-BY-SA)",
+      "fetched_at": "2026-12-29T18:56:00+08:00",
+      "verified": true
+    }
+  ],
+  "model_sheets": [],
+  "3d": []
+}

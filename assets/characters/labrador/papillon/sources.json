@@ -1,0 +1,42 @@
+{
+  "series": "labrador",
+  "card_id": "lab_03",
+  "cn_name": "小蝶警员",
+  "en_name": "Papillon",
+  "copyright_owner": "BabyBus (宝宝巴士)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © Original Rights Holder",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T17:50:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://babybus.fandom.com/wiki/Papillon",
+      "source_url": "https://static.wikia.nocookie.net/babybus/images/0/04/Sheriff_Papillon-.png/revision/latest?cb=20261121034251&format=original",
+      "original_resolution": "3247x2996",
+      "saved_resolution": "640x590",
+      "format": "png",
+      "has_alpha": true,
+      "size_bytes": 126412,
+      "copyright_owner": "BabyBus (宝宝巴士)",
+      "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © BabyBus"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "wiki_page": "https://babybus.fandom.com/wiki/File:Hospital_in_Water_City.jpg",
+      "source_url": "https://static.wikia.nocookie.net/babybus/images/e/e1/Hospital_in_Water_City.jpg/revision/latest?cb=20251208215402&format=original",
+      "original_resolution": "1913x1080",
+      "saved_resolution": "760x429",
+      "format": "jpg",
+      "size_bytes": 72842,
+      "copyright_owner": "BabyBus (宝宝巴士)",
+      "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Animation Still © BabyBus",
+      "composition_note": "Official animated twilight architectural establishing shot in Water City; tiny top-left logo naturally cropped out in vertical framing."
+    }
+  ],
+  "model_sheets": [],
+  "3d": [],
+  "sketchfab": null,
+  "sketchfab_search_note": "Checked Sketchfab API v3 with q='Papillon BabyBus'; no genuine Papillon 3D model exists."
+}

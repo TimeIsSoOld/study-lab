@@ -1,0 +1,43 @@
+{
+  "series": "peppapig",
+  "card_id": "pep_06",
+  "id": "rebecca_rabbit",
+  "cn_name": "小兔瑞贝卡",
+  "en_name": "Rebecca Rabbit",
+  "copyright_owner": "Hasbro / Astley Baker Davies (Peppa Pig / 小猪佩奇)",
+  "license": "Fandom Wiki CC-BY-SA 3.0 (wiki pages) / Official IP Artwork © Hasbro & Astley Baker Davies",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T17:45:00+08:00",
+  "verified_at": "2026-12-29T17:45:00+08:00",
+  "renders": [
+    {
+      "file": "renders/render.png",
+      "wiki_page": "https://peppapig.fandom.com/wiki/Rebecca_Rabbit",
+      "source_url": "https://static.wikia.nocookie.net/peppapig/images/a/aa/Rebecca_Rabbit.png/revision/latest?cb=20240414063436",
+      "original_resolution": "1920x1920",
+      "saved_resolution": "640x640",
+      "format": "png",
+      "has_alpha": true,
+      "size_bytes": 101063,
+      "copyright": "Official IP Artwork © Hasbro / Astley Baker Davies",
+      "license": "Fandom Wiki CC-BY-SA / Official promotional render (non-commercial personal study use)"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/scene.jpg",
+      "wiki_page": "https://peppapig.fandom.com/wiki/Rebecca_Rabbit%27s_House",
+      "source_url": "https://static.wikia.nocookie.net/peppapig/images/4/43/Rabbit_house.PNG/revision/latest?cb=20250415180112",
+      "original_resolution": "1284x902",
+      "saved_resolution": "760x534",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 40657,
+      "fetched_at": "2026-12-29T17:45:00+08:00",
+      "copyright": "Official Animation Scene © Hasbro / Astley Baker Davies",
+      "license": "Fandom Wiki CC-BY-SA / Official episode background screenshot (non-commercial personal study use)"
+    }
+  ],
+  "model_sheets": [],
+  "3d": []
+}

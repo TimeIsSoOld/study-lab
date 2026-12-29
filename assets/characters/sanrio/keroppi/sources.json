@@ -1,0 +1,44 @@
+{
+  "series": "sanrio",
+  "card_id": "san_08",
+  "cn_name": "大眼蛙",
+  "en_name": "Keroppi",
+  "copyright_owner": "Sanrio Co., Ltd. (三丽鸥)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © Original Rights Holder",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T17:50:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://hellokitty.fandom.com/wiki/Kerokerokeroppi",
+      "file_page": "https://hellokitty.fandom.com/wiki/File:List-kerokerokeroppi.png",
+      "source_url": "https://static.wikia.nocookie.net/hellokitty/images/c/c4/List-kerokerokeroppi.png/revision/latest?cb=20251102192805",
+      "original_resolution": "490x531",
+      "saved_resolution": "590x640",
+      "format": "png",
+      "has_alpha": true,
+      "transparent_pct": 33.0,
+      "size_bytes": 209760,
+      "copyright": "Sanrio Co., Ltd. (三丽鸥)",
+      "license": "Official IP Artwork © Sanrio Co., Ltd. (非商用学习参考)"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "wiki_page": "https://hellokitty.fandom.com/wiki/Jewel_Land",
+      "file_page": "https://hellokitty.fandom.com/wiki/File:JPSF-art_edition_jewel_land.png",
+      "source_url": "https://static.wikia.nocookie.net/hellokitty/images/2/23/JPSF-art_edition_jewel_land.png/revision/latest?cb=20260915182240",
+      "original_resolution": "2802x1652",
+      "saved_resolution": "760x448",
+      "format": "jpeg",
+      "size_bytes": 87189,
+      "copyright": "Sanrio Co., Ltd. (三丽鸥)",
+      "license": "Official IP Illustration © Sanrio Co., Ltd. (via Hello Kitty Wiki CC-BY-SA, 非商用学习参考)",
+      "notes": "Clean single-frame official Sanrio vibrant green lakeside hills & woodland illustration.",
+      "fetched_at": "2026-12-29T17:50:00+08:00"
+    }
+  ],
+  "model_sheets": [],
+  "3d": []
+}

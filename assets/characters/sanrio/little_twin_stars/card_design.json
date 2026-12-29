@@ -1,0 +1,40 @@
+{
+  "cardId": "san_07",
+  "num": "07",
+  "id": "little_twin_stars",
+  "series": "sanrio",
+  "seriesName": "三丽鸥角色",
+  "name": "双子星",
+  "enName": "Little Twin Stars",
+  "title": "弯月云端星兄妹",
+  "rarity": "SSR",
+  "rarityLabel": "SECRET RARE · 实景动态闪卡",
+  "cardNo": "NO. 007/010",
+  "sceneName": "云端星光童话城堡 · Starry Cloud Castle",
+  "quote": "双子星挥动星光魔杖，把夜空最亮的智慧星送给你！",
+  "assets": {
+    "render": "assets/characters/sanrio/little_twin_stars/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/sanrio/little_twin_stars/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(135deg, #fbcfe8 0%, #93c5fd 35%, #c4b5fd 68%, #fef08a 100%)",
+    "accentColor": "#93c5fd",
+    "accentGlow": "rgba(196, 181, 253, 0.58)",
+    "sceneFilter": "saturate(1.12) brightness(1.04) contrast(1.04)",
+    "scenePosition": "center 35%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(196, 181, 253, 0.14) 0%, rgba(147, 197, 253, 0.08) 46%, rgba(67, 56, 202, 0.38) 82%, rgba(30, 27, 75, 0.70) 100%)",
+    "holoHue": "twinkle-pastel",
+    "charScale": 0.94,
+    "charBottomPct": 28,
+    "charShadow": "drop-shadow(0 12px 20px rgba(67, 56, 202, 0.36)) drop-shadow(0 0 18px rgba(254, 240, 138, 0.72))",
+    "particles": [
+      "🌙",
+      "⭐",
+      "✨",
+      "💫"
+    ],
+    "liveMotion": "magic-hover"
+  },
+  "sketchfab": null
+}

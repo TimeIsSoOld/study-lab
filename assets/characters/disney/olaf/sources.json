@@ -1,0 +1,59 @@
+{
+  "series": "disney",
+  "card_id": "dis_03",
+  "cn_name": "雪宝",
+  "en_name": "Olaf",
+  "copyright_owner": "The Walt Disney Company (迪士尼)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © The Walt Disney Company",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T17:46:00+08:00",
+  "renders": [
+    {
+      "file": "render_cutout.png",
+      "wiki_page": "https://disney.fandom.com/wiki/File:Olaf_transparent.png",
+      "source_url": "https://static.wikia.nocookie.net/disney/images/9/94/Olaf_transparent.png/revision/latest?cb=20140323153250&format=original",
+      "original_resolution": "700x1494",
+      "saved_resolution": "300x640",
+      "format": "png",
+      "has_alpha": true,
+      "corner_transparent": true,
+      "transparent_ratio": 0.649,
+      "size_bytes": 142738,
+      "license": "Official Frozen Animated Promotional Render © The Walt Disney Company (via Disney Wiki, CC-BY-SA)",
+      "fetched_at": "2026-12-29T17:46:00+08:00"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "wiki_page": "https://disney.fandom.com/wiki/North_Mountain",
+      "source_url": "https://static.wikia.nocookie.net/disney/images/7/7d/Frozen-disneyscreencaps.com-5186.jpg/revision/latest?cb=20140404063552&format=original",
+      "original_resolution": "1920x856",
+      "saved_resolution": "760x339",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 52427,
+      "license": "Official Frozen Animated Film Still © The Walt Disney Company (via Disney Wiki, CC-BY-SA)",
+      "fetched_at": "2026-12-29T17:46:00+08:00"
+    }
+  ],
+  "model_sheets": [],
+  "3d": [
+    {
+      "platform": "Sketchfab",
+      "uid": "1d59bf02df5044a88780e163fc90f7f8",
+      "title": "Olaf (Disney's Frozen)",
+      "author": "elvinguhl",
+      "license": "CC Attribution (CC BY 4.0) / Character IP © The Walt Disney Company",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "animation_count": 0,
+      "vertex_count": 7960,
+      "is_downloadable": true,
+      "no_ai": false,
+      "model_url": "https://sketchfab.com/3d-models/olaf-disneys-frozen-1d59bf02df5044a88780e163fc90f7f8",
+      "embed_url": "https://sketchfab.com/models/1d59bf02df5044a88780e163fc90f7f8/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "thumbnail_url": "https://media.sketchfab.com/models/1d59bf02df5044a88780e163fc90f7f8/thumbnails/c8994e9924254a328ead5c98b57d1d05/52b1e70b9f9a49a3a352039b2fb82d99.jpeg",
+      "verified_at": "2026-12-29T17:46:00+08:00"
+    }
+  ]
+}

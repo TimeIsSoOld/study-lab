@@ -1,0 +1,43 @@
+{
+  "series": "bluey",
+  "card_id": "blu_03",
+  "cn_name": "班底特",
+  "en_name": "Bandit Heeler",
+  "copyright_owner": "Ludo Studio / BBC Studios (Bluey / 布鲁伊)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © Ludo Studio / BBC Studios",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T18:55:00+08:00",
+  "updated_at": "2026-12-29T18:55:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://blueypedia.fandom.com/wiki/Bandit_Heeler",
+      "source_url": "https://static.wikia.nocookie.net/blueypedia/images/9/97/Bandit_Website.png/revision/latest?cb=20260407163337&format=original",
+      "original_resolution": "1402x2185",
+      "saved_resolution": "410x640",
+      "format": "png",
+      "has_alpha": true,
+      "size_bytes": 127282,
+      "license": "Official Bluey Artwork © Ludo Studio / BBC Studios (via Blueypedia Fandom Wiki CC-BY-SA)",
+      "verified": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "scene_name": "希勒家凤凰木后院 · Heeler Backyard",
+      "wiki_page": "https://blueypedia.fandom.com/wiki/Bluey%27s_House",
+      "source_url": "https://static.wikia.nocookie.net/blueypedia/images/d/d0/Backyard.png/revision/latest?cb=20260829173944&format=original",
+      "original_resolution": "2123x1194",
+      "saved_resolution": "760x427",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 87832,
+      "license": "Official Bluey Animation Frame © Ludo Studio / BBC Studios (via Blueypedia Fandom Wiki CC-BY-SA)",
+      "fetched_at": "2026-12-29T18:55:00+08:00",
+      "verified": true
+    }
+  ],
+  "model_sheets": [],
+  "3d": []
+}

@@ -1,0 +1,40 @@
+{
+  "cardId": "dis_10",
+  "num": "10",
+  "id": "rapunzel",
+  "series": "disney",
+  "seriesName": "迪士尼角色",
+  "name": "乐佩公主",
+  "enName": "Rapunzel",
+  "title": "长发天灯梦想家",
+  "rarity": "SR",
+  "rarityLabel": "SUPER RARE · 实景动态闪卡",
+  "cardNo": "NO. 010/010",
+  "sceneName": "科罗纳王国天灯夜空 · Corona Lanterns",
+  "quote": "满天金色天灯为你升起！乐佩公主夸你充满好奇心！",
+  "assets": {
+    "render": "assets/characters/disney/rapunzel/renders/render_cutout.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/disney/rapunzel/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(135deg, #f3e8ff 0%, #a855f7 28%, #facc15 60%, #f472b6 84%, #6d28d9 100%)",
+    "accentColor": "#a855f7",
+    "accentGlow": "rgba(168, 85, 247, 0.55)",
+    "sceneFilter": "saturate(1.26) contrast(1.08) brightness(1.20)",
+    "scenePosition": "36% 58%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(28, 14, 52, 0.08) 0%, rgba(109, 40, 217, 0.04) 48%, rgba(22, 10, 42, 0.66) 100%)",
+    "holoHue": "lantern-violet",
+    "charScale": 0.94,
+    "charBottomPct": 15,
+    "charShadow": "drop-shadow(0 16px 26px rgba(109, 40, 217, 0.46)) drop-shadow(0 0 18px rgba(254, 240, 138, 0.58))",
+    "particles": [
+      "🏮",
+      "✨",
+      "🌸",
+      "🌟"
+    ],
+    "liveMotion": "float-bounce"
+  },
+  "sketchfab": null
+}

@@ -1,0 +1,40 @@
+{
+  "cardId": "swg_07",
+  "num": "07",
+  "id": "bello",
+  "series": "superwings",
+  "seriesName": "超级飞侠",
+  "name": "卡文",
+  "enName": "Bello",
+  "title": "丛林动物沟通侠",
+  "rarity": "R",
+  "rarityLabel": "RARE · 实景动态闪卡",
+  "cardNo": "NO. 007/010",
+  "sceneName": "肯尼亚草原自然村 · Kenya Safari Village",
+  "quote": "卡文和森林小动物一起为你鼓掌，你真是个观察小天才！",
+  "assets": {
+    "render": "assets/characters/superwings/bello/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/superwings/bello/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #271506 0%, #92400e 30%, #f59e0b 50%, #84cc16 68%, #65a30d 86%, #1a2e05 100%)",
+    "accentColor": "#b45309",
+    "accentGlow": "rgba(180, 83, 9, 0.56)",
+    "sceneFilter": "saturate(1.14) contrast(1.06) brightness(0.95)",
+    "scenePosition": "center 45%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(39, 21, 6, 0.26) 0%, rgba(180, 83, 9, 0.08) 38%, rgba(26, 46, 5, 0.42) 72%, rgba(20, 14, 6, 0.88) 100%)",
+    "holoHue": "safari-savanna",
+    "charScale": 1.04,
+    "charBottomPct": 16,
+    "charShadow": "drop-shadow(0 16px 24px rgba(39, 21, 6, 0.65)) drop-shadow(0 0 18px rgba(245, 158, 11, 0.46))",
+    "particles": [
+      "🦒",
+      "🌿",
+      "🧭",
+      "✨"
+    ],
+    "liveMotion": "playful-hop"
+  },
+  "sketchfab": null
+}

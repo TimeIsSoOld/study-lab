@@ -1,0 +1,424 @@
+[
+  {
+    "cardId": "blu_01",
+    "num": "01",
+    "id": "bluey",
+    "series": "bluey",
+    "seriesName": "布鲁伊",
+    "name": "布鲁伊",
+    "enName": "Bluey Heeler",
+    "title": "活力小蓝犬主角",
+    "rarity": "SSR",
+    "rarityLabel": "ULTRA RARE · 实景动态闪卡",
+    "cardNo": "NO. 001/010",
+    "sceneName": "希勒家阳光小红屋 · Heeler House",
+    "quote": "太棒啦！布鲁伊要和你玩一局最开心的新游戏！",
+    "assets": {
+      "render": "assets/characters/bluey/bluey/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/bluey/bluey/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #0c234d 0%, #2563eb 30%, #60a5fa 50%, #fde047 68%, #1d4ed8 86%, #0a1936 100%)",
+      "accentColor": "#3b82f6",
+      "accentGlow": "rgba(59, 130, 246, 0.58)",
+      "sceneFilter": "saturate(1.16) contrast(1.05) brightness(0.97)",
+      "scenePosition": "center 42%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(14, 42, 94, 0.24) 0%, rgba(59, 130, 246, 0.08) 38%, rgba(12, 35, 77, 0.38) 72%, rgba(8, 22, 52, 0.86) 100%)",
+      "holoHue": "brisbane-azure",
+      "charScale": 0.9,
+      "charBottomPct": 18,
+      "charShadow": "drop-shadow(0 16px 26px rgba(10, 25, 54, 0.62)) drop-shadow(0 0 18px rgba(96, 165, 250, 0.52))",
+      "particles": [
+        "🎈",
+        "☀️",
+        "💙",
+        "✨"
+      ],
+      "liveMotion": "playful-hop"
+    },
+    "sketchfab": {
+      "uid": "04656d2587dc405281eadd1a410ed90b",
+      "title": "Bluey - Bluey",
+      "author": "Jacob Quintana",
+      "license": "CC Attribution",
+      "animationCount": 0,
+      "isDownloadable": true,
+      "noAI": false,
+      "thumbnail": "https://media.sketchfab.com/models/04656d2587dc405281eadd1a410ed90b/thumbnails/ef33cc893dbb4cdfbb3ec00a7f61bc60/5ba4317df0f344758e41cff4e52cde65.jpeg",
+      "embedUrl": "https://sketchfab.com/models/04656d2587dc405281eadd1a410ed90b/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "modelUrl": "https://sketchfab.com/3d-models/bluey-bluey-04656d2587dc405281eadd1a410ed90b"
+    }
+  },
+  {
+    "cardId": "blu_02",
+    "num": "02",
+    "id": "bingo",
+    "series": "bluey",
+    "seriesName": "布鲁伊",
+    "name": "宾果",
+    "enName": "Bingo Heeler",
+    "title": "温柔橙色小妹妹",
+    "rarity": "SSR",
+    "rarityLabel": "ULTRA RARE · 实景动态闪卡",
+    "cardNo": "NO. 002/010",
+    "sceneName": "希勒家彩色游戏室 · Heeler Playroom",
+    "quote": "哇哦！宾果为你轻轻鼓掌，你思考的样子真认真！",
+    "assets": {
+      "render": "assets/characters/bluey/bingo/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/bluey/bingo/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #431407 0%, #ea580c 30%, #fb923c 50%, #fef08a 68%, #c2410c 86%, #2e0d05 100%)",
+      "accentColor": "#f97316",
+      "accentGlow": "rgba(249, 115, 22, 0.58)",
+      "sceneFilter": "saturate(1.15) contrast(1.04) brightness(0.96)",
+      "scenePosition": "center 48%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(67, 20, 7, 0.22) 0%, rgba(249, 115, 22, 0.08) 38%, rgba(67, 20, 7, 0.38) 72%, rgba(38, 12, 5, 0.86) 100%)",
+      "holoHue": "honey-tangerine",
+      "charScale": 0.88,
+      "charBottomPct": 18,
+      "charShadow": "drop-shadow(0 16px 26px rgba(67, 20, 7, 0.60)) drop-shadow(0 0 18px rgba(251, 146, 60, 0.52))",
+      "particles": [
+        "🧡",
+        "🧸",
+        "🌟",
+        "✨"
+      ],
+      "liveMotion": "float-bounce"
+    },
+    "sketchfab": {
+      "uid": "28d6c79f6d0643b39d80de8f9c8f9f0b",
+      "title": "Bingo (bluey)",
+      "author": "you407857",
+      "license": "CC Attribution",
+      "animationCount": 0,
+      "isDownloadable": true,
+      "noAI": false,
+      "thumbnail": "https://media.sketchfab.com/models/28d6c79f6d0643b39d80de8f9c8f9f0b/thumbnails/35d25f517d1243c38f3009ab969f445d/1d8fdb73041e4f00af66bb54dac62ab5.jpeg",
+      "embedUrl": "https://sketchfab.com/models/28d6c79f6d0643b39d80de8f9c8f9f0b/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "modelUrl": "https://sketchfab.com/3d-models/bingo-bluey-28d6c79f6d0643b39d80de8f9c8f9f0b"
+    }
+  },
+  {
+    "cardId": "blu_03",
+    "num": "03",
+    "id": "bandit",
+    "series": "bluey",
+    "seriesName": "布鲁伊",
+    "name": "班底特",
+    "enName": "Bandit Heeler",
+    "title": "幽默创意好爸爸",
+    "rarity": "SR",
+    "rarityLabel": "SUPER RARE · 实景动态闪卡",
+    "cardNo": "NO. 003/010",
+    "sceneName": "希勒家凤凰木后院 · Heeler Backyard",
+    "quote": "干得漂亮小家伙！爸爸为你上演一段搞怪庆祝舞！",
+    "assets": {
+      "render": "assets/characters/bluey/bandit/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/bluey/bandit/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #0f172a 0%, #1e40af 32%, #38bdf8 52%, #fbbf24 68%, #1e3a8a 86%, #091124 100%)",
+      "accentColor": "#2563eb",
+      "accentGlow": "rgba(37, 99, 235, 0.54)",
+      "sceneFilter": "saturate(1.16) contrast(1.05) brightness(0.95)",
+      "scenePosition": "center 45%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(15, 23, 42, 0.24) 0%, rgba(30, 64, 175, 0.08) 38%, rgba(15, 23, 42, 0.40) 72%, rgba(9, 17, 36, 0.86) 100%)",
+      "holoHue": "cobalt-backyard",
+      "charScale": 0.9,
+      "charBottomPct": 17,
+      "charShadow": "drop-shadow(0 16px 26px rgba(15, 23, 42, 0.64)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.44))",
+      "particles": [
+        "🎸",
+        "🌳",
+        "⭐",
+        "✨"
+      ],
+      "liveMotion": "hero-breath"
+    },
+    "sketchfab": null
+  },
+  {
+    "cardId": "blu_04",
+    "num": "04",
+    "id": "chilli",
+    "series": "bluey",
+    "seriesName": "布鲁伊",
+    "name": "奇莉",
+    "enName": "Chilli Heeler",
+    "title": "温暖智慧好妈妈",
+    "rarity": "SR",
+    "rarityLabel": "SUPER RARE · 实景动态闪卡",
+    "cardNo": "NO. 004/010",
+    "sceneName": "布里斯班阳光露台 · Brisbane Veranda",
+    "quote": "妈妈为你骄傲！一步一步慢慢来，你做得太棒啦！",
+    "assets": {
+      "render": "assets/characters/bluey/chilli/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/bluey/chilli/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #451a03 0%, #d97706 32%, #fbbf24 52%, #fed7aa 68%, #b45309 86%, #2c1002 100%)",
+      "accentColor": "#d97706",
+      "accentGlow": "rgba(217, 119, 6, 0.55)",
+      "sceneFilter": "saturate(1.14) contrast(1.04) brightness(0.96)",
+      "scenePosition": "center 40%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(69, 26, 3, 0.22) 0%, rgba(217, 119, 6, 0.08) 38%, rgba(69, 26, 3, 0.38) 72%, rgba(36, 14, 3, 0.86) 100%)",
+      "holoHue": "amber-veranda",
+      "charScale": 0.9,
+      "charBottomPct": 17,
+      "charShadow": "drop-shadow(0 16px 26px rgba(69, 26, 3, 0.60)) drop-shadow(0 0 18px rgba(251, 191, 36, 0.48))",
+      "particles": [
+        "🌻",
+        "☀️",
+        "💛",
+        "✨"
+      ],
+      "liveMotion": "regal-glide"
+    },
+    "sketchfab": null
+  },
+  {
+    "cardId": "blu_05",
+    "num": "05",
+    "id": "muffin",
+    "series": "bluey",
+    "seriesName": "布鲁伊",
+    "name": "玛芬",
+    "enName": "Muffin Heeler",
+    "title": "元气可爱小表妹",
+    "rarity": "SR",
+    "rarityLabel": "SUPER RARE · 实景动态闪卡",
+    "cardNo": "NO. 005/010",
+    "sceneName": "玛芬家阳光小院 · Stripe's House",
+    "quote": "我是火烈鸟女王！玛芬宣布你今天答得超级厉害！",
+    "assets": {
+      "render": "assets/characters/bluey/muffin/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/bluey/muffin/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #3b0764 0%, #c026d3 32%, #f472b6 52%, #fde047 68%, #9333ea 86%, #240542 100%)",
+      "accentColor": "#d946ef",
+      "accentGlow": "rgba(217, 70, 239, 0.56)",
+      "sceneFilter": "saturate(1.16) contrast(1.05) brightness(0.96)",
+      "scenePosition": "center 45%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(59, 7, 100, 0.24) 0%, rgba(217, 70, 239, 0.08) 38%, rgba(59, 7, 100, 0.40) 72%, rgba(30, 5, 56, 0.86) 100%)",
+      "holoHue": "flamingo-pop",
+      "charScale": 0.9,
+      "charBottomPct": 18,
+      "charShadow": "drop-shadow(0 16px 24px rgba(59, 7, 100, 0.60)) drop-shadow(0 0 18px rgba(244, 114, 182, 0.50))",
+      "particles": [
+        "🦩",
+        "👑",
+        "💖",
+        "✨"
+      ],
+      "liveMotion": "playful-hop"
+    },
+    "sketchfab": null
+  },
+  {
+    "cardId": "blu_06",
+    "num": "06",
+    "id": "socks",
+    "series": "bluey",
+    "seriesName": "布鲁伊",
+    "name": "袜子",
+    "enName": "Socks Heeler",
+    "title": "软萌好奇小宝宝",
+    "rarity": "R",
+    "rarityLabel": "RARE · 实景动态闪卡",
+    "cardNo": "NO. 006/010",
+    "sceneName": "温暖奇趣儿童房 · Heeler Kids' Room",
+    "quote": "汪呜！小袜子摇着尾巴跑过来给你点个大大的赞！",
+    "assets": {
+      "render": "assets/characters/bluey/socks/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/bluey/socks/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #1e1b4b 0%, #6366f1 32%, #a5b4fc 52%, #f9a8d4 68%, #4f46e5 86%, #141236 100%)",
+      "accentColor": "#6366f1",
+      "accentGlow": "rgba(99, 102, 241, 0.54)",
+      "sceneFilter": "saturate(1.12) contrast(1.04) brightness(0.96)",
+      "scenePosition": "center 45%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(30, 27, 75, 0.24) 0%, rgba(99, 102, 241, 0.08) 38%, rgba(30, 27, 75, 0.40) 72%, rgba(16, 14, 48, 0.86) 100%)",
+      "holoHue": "periwinkle-cloud",
+      "charScale": 0.86,
+      "charBottomPct": 18,
+      "charShadow": "drop-shadow(0 16px 24px rgba(30, 27, 75, 0.60)) drop-shadow(0 0 18px rgba(165, 180, 252, 0.48))",
+      "particles": [
+        "🐾",
+        "🍼",
+        "⭐",
+        "✨"
+      ],
+      "liveMotion": "float-bounce"
+    },
+    "sketchfab": null
+  },
+  {
+    "cardId": "blu_07",
+    "num": "07",
+    "id": "chloe",
+    "series": "bluey",
+    "seriesName": "布鲁伊",
+    "name": "克洛伊",
+    "enName": "Chloe",
+    "title": "斑点狗好闺蜜",
+    "rarity": "R",
+    "rarityLabel": "RARE · 实景动态闪卡",
+    "cardNo": "NO. 007/010",
+    "sceneName": "玻璃屋森林小学 · Glasshouse Primary School",
+    "quote": "克洛伊最喜欢和你一起动脑筋了，这题解得真巧妙！",
+    "assets": {
+      "render": "assets/characters/bluey/chloe/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/bluey/chloe/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #064e3b 0%, #10b981 32%, #6ee7b7 52%, #fef08a 68%, #059669 86%, #042f24 100%)",
+      "accentColor": "#10b981",
+      "accentGlow": "rgba(16, 185, 129, 0.54)",
+      "sceneFilter": "saturate(1.14) contrast(1.05) brightness(0.95)",
+      "scenePosition": "center 45%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(6, 78, 59, 0.24) 0%, rgba(16, 185, 129, 0.08) 38%, rgba(6, 78, 59, 0.40) 72%, rgba(4, 42, 32, 0.86) 100%)",
+      "holoHue": "mint-meadow",
+      "charScale": 0.9,
+      "charBottomPct": 18,
+      "charShadow": "drop-shadow(0 16px 24px rgba(6, 78, 59, 0.62)) drop-shadow(0 0 18px rgba(110, 231, 183, 0.46))",
+      "particles": [
+        "🐙",
+        "📚",
+        "🌿",
+        "✨"
+      ],
+      "liveMotion": "magic-hover"
+    },
+    "sketchfab": null
+  },
+  {
+    "cardId": "blu_08",
+    "num": "08",
+    "id": "mackenzie",
+    "series": "bluey",
+    "seriesName": "布鲁伊",
+    "name": "麦肯齐",
+    "enName": "Mackenzie",
+    "title": "帅气边牧冒险家",
+    "rarity": "R",
+    "rarityLabel": "RARE · 实景动态闪卡",
+    "cardNo": "NO. 008/010",
+    "sceneName": "布里斯班星空山坡 · Brisbane Starry Night",
+    "quote": "边境牧羊犬冲呀！麦肯齐夸你思路清晰又勇敢！",
+    "assets": {
+      "render": "assets/characters/bluey/mackenzie/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/bluey/mackenzie/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #042f2e 0%, #0d9488 32%, #2dd4bf 52%, #e2e8f0 68%, #0f766e 86%, #021f1e 100%)",
+      "accentColor": "#14b8a6",
+      "accentGlow": "rgba(20, 184, 166, 0.56)",
+      "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.95)",
+      "scenePosition": "center 40%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(4, 47, 46, 0.26) 0%, rgba(20, 184, 166, 0.08) 38%, rgba(4, 47, 46, 0.42) 72%, rgba(2, 28, 28, 0.88) 100%)",
+      "holoHue": "creek-emerald",
+      "charScale": 0.9,
+      "charBottomPct": 18,
+      "charShadow": "drop-shadow(0 16px 26px rgba(4, 47, 46, 0.66)) drop-shadow(0 0 18px rgba(45, 212, 191, 0.46))",
+      "particles": [
+        "🧭",
+        "🌊",
+        "🍃",
+        "✨"
+      ],
+      "liveMotion": "hero-breath"
+    },
+    "sketchfab": null
+  },
+  {
+    "cardId": "blu_09",
+    "num": "09",
+    "id": "rusty",
+    "series": "bluey",
+    "seriesName": "布鲁伊",
+    "name": "罗斯蒂",
+    "enName": "Rusty",
+    "title": "勇敢红犬好伙伴",
+    "rarity": "R",
+    "rarityLabel": "RARE · 实景动态闪卡",
+    "cardNo": "NO. 009/010",
+    "sceneName": "布里斯班欢乐大卖场 · Hammerbarn",
+    "quote": "好球！罗斯蒂向你敬礼，小小勇敢家表现满分！",
+    "assets": {
+      "render": "assets/characters/bluey/rusty/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/bluey/rusty/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #450a0a 0%, #c2410c 32%, #f97316 52%, #fde047 68%, #9a3412 86%, #2c0707 100%)",
+      "accentColor": "#ea580c",
+      "accentGlow": "rgba(234, 88, 12, 0.56)",
+      "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.95)",
+      "scenePosition": "center 42%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(69, 10, 10, 0.24) 0%, rgba(234, 88, 12, 0.08) 38%, rgba(69, 10, 10, 0.40) 72%, rgba(36, 7, 7, 0.86) 100%)",
+      "holoHue": "outback-terracotta",
+      "charScale": 0.9,
+      "charBottomPct": 18,
+      "charShadow": "drop-shadow(0 16px 26px rgba(69, 10, 10, 0.64)) drop-shadow(0 0 18px rgba(249, 115, 22, 0.48))",
+      "particles": [
+        "🏏",
+        "🏅",
+        "⭐",
+        "✨"
+      ],
+      "liveMotion": "hero-breath"
+    },
+    "sketchfab": null
+  },
+  {
+    "cardId": "blu_10",
+    "num": "10",
+    "id": "coco",
+    "series": "bluey",
+    "seriesName": "布鲁伊",
+    "name": "可可",
+    "enName": "Coco",
+    "title": "粉色卷毛贵宾犬",
+    "rarity": "R",
+    "rarityLabel": "RARE · 实景动态闪卡",
+    "cardNo": "NO. 010/010",
+    "sceneName": "希勒家温馨大客厅 · Heeler Living Room",
+    "quote": "可可转个圈为你欢呼！你真是又细心又聪明！",
+    "assets": {
+      "render": "assets/characters/bluey/coco/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/bluey/coco/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #500724 0%, #ec4899 32%, #f9a8d4 52%, #38bdf8 68%, #db2777 86%, #36051a 100%)",
+      "accentColor": "#ec4899",
+      "accentGlow": "rgba(236, 72, 153, 0.56)",
+      "sceneFilter": "saturate(1.15) contrast(1.04) brightness(0.96)",
+      "scenePosition": "center 46%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(80, 7, 36, 0.22) 0%, rgba(236, 72, 153, 0.08) 38%, rgba(80, 7, 36, 0.38) 72%, rgba(42, 5, 22, 0.86) 100%)",
+      "holoHue": "coral-poodle",
+      "charScale": 0.9,
+      "charBottomPct": 18,
+      "charShadow": "drop-shadow(0 16px 24px rgba(80, 7, 36, 0.58)) drop-shadow(0 0 18px rgba(244, 114, 182, 0.50))",
+      "particles": [
+        "🎀",
+        "🐚",
+        "💖",
+        "✨"
+      ],
+      "liveMotion": "regal-glide"
+    },
+    "sketchfab": null
+  }
+]

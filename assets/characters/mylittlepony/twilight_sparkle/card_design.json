@@ -1,0 +1,51 @@
+{
+  "cardId": "mlp_01",
+  "num": "01",
+  "id": "twilight_sparkle",
+  "series": "mylittlepony",
+  "seriesName": "小马宝莉",
+  "name": "紫悦",
+  "enName": "Twilight Sparkle",
+  "title": "友谊魔法公主马",
+  "rarity": "SSR",
+  "rarityLabel": "SECRET RARE · 实景动态闪卡",
+  "cardNo": "NO. 001/010",
+  "sceneName": "小马谷 · 友谊城堡",
+  "quote": "友谊就是最强大的魔法，一起去探索知识吧！",
+  "assets": {
+    "render": "assets/characters/mylittlepony/twilight_sparkle/renders/render_cutout.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/mylittlepony/twilight_sparkle/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #2e1065 0%, #7c3aed 34%, #ec4899 68%, #c084fc 100%)",
+    "accentColor": "#a855f7",
+    "accentGlow": "rgba(168, 85, 247, 0.56)",
+    "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.95)",
+    "scenePosition": "center 40%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(46, 16, 101, 0.22) 0%, rgba(124, 58, 237, 0.08) 42%, rgba(30, 11, 66, 0.72) 100%)",
+    "holoHue": "amethyst-magic",
+    "charScale": 0.9,
+    "charBottomPct": 17,
+    "charShadow": "drop-shadow(0 14px 24px rgba(46, 16, 101, 0.52)) drop-shadow(0 0 18px rgba(168, 85, 247, 0.45))",
+    "particles": [
+      "✦",
+      "✨",
+      "💜",
+      "⭐"
+    ],
+    "liveMotion": "magic-hover"
+  },
+  "sketchfab": {
+    "uid": "5f56454bf21446939962cb5a3de55fc5",
+    "title": "Twilight Sparkle",
+    "author": "royalroyaltymodel112",
+    "license": "CC Attribution",
+    "animationCount": 0,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/5f56454bf21446939962cb5a3de55fc5/thumbnails/0a6fdb5d08f74c168bb571c29745c3fa/8cebc542792c4847a233fb02b0f4b762.jpeg",
+    "embedUrl": "https://sketchfab.com/models/5f56454bf21446939962cb5a3de55fc5/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.30",
+    "modelUrl": "https://sketchfab.com/3d-models/twilight-sparkle-5f56454bf21446939962cb5a3de55fc5"
+  }
+}

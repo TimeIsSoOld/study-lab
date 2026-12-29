@@ -1,0 +1,464 @@
+{
+  "series": "disney",
+  "seriesName": "迪士尼角色",
+  "themeTitle": "迪士尼公主与人气动画角色",
+  "total": 10,
+  "updatedAt": "2026-12-29T17:46:00+08:00",
+  "cards": [
+    {
+      "cardId": "dis_01",
+      "num": "01",
+      "id": "elsa",
+      "series": "disney",
+      "seriesName": "迪士尼角色",
+      "name": "艾莎女王",
+      "enName": "Elsa",
+      "title": "冰雪奇缘魔法女王",
+      "rarity": "SSR",
+      "rarityLabel": "SECRET RARE · 实景动态闪卡",
+      "cardNo": "NO. 001/010",
+      "sceneName": "北山冰雪宫殿 · Elsa's Ice Palace",
+      "quote": "冰雪魔法随心绽放，勇敢做闪耀的自己！",
+      "assets": {
+        "render": "assets/characters/disney/elsa/renders/render_cutout.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/disney/elsa/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #e0f2fe 0%, #38bdf8 28%, #818cf8 60%, #bae6fd 82%, #0284c7 100%)",
+        "accentColor": "#38bdf8",
+        "accentGlow": "rgba(56, 189, 248, 0.58)",
+        "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.95)",
+        "scenePosition": "center 30%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(15, 23, 56, 0.14) 0%, rgba(30, 58, 138, 0.08) 42%, rgba(8, 19, 44, 0.78) 100%)",
+        "holoHue": "aurora-ice",
+        "charScale": 0.94,
+        "charBottomPct": 16,
+        "charShadow": "drop-shadow(0 16px 26px rgba(14, 165, 233, 0.45)) drop-shadow(0 0 18px rgba(186, 230, 253, 0.55))",
+        "particles": [
+          "❄️",
+          "✨",
+          "💎",
+          "⭐"
+        ],
+        "liveMotion": "regal-glide"
+      },
+      "sketchfab": {
+        "uid": "9ea3f3fcbf7d404d8f2306af6973077d",
+        "title": "Elsa (Frozen Adventures)",
+        "author": "Guilherme Navarro",
+        "license": "CC Attribution",
+        "animationCount": 20,
+        "isDownloadable": true,
+        "noAI": false,
+        "thumbnail": "https://media.sketchfab.com/models/9ea3f3fcbf7d404d8f2306af6973077d/thumbnails/8aec67f1117642239a5ea4a064018331/5ecf2d168b6c47169a6126ceeea25fcb.jpeg",
+        "embedUrl": "https://sketchfab.com/models/9ea3f3fcbf7d404d8f2306af6973077d/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+        "modelUrl": "https://sketchfab.com/3d-models/elsa-frozen-adventures-9ea3f3fcbf7d404d8f2306af6973077d"
+      }
+    },
+    {
+      "cardId": "dis_02",
+      "num": "02",
+      "id": "anna",
+      "series": "disney",
+      "seriesName": "迪士尼角色",
+      "name": "安娜公主",
+      "enName": "Anna",
+      "title": "阿伦戴尔暖心公主",
+      "rarity": "SSR",
+      "rarityLabel": "SECRET RARE · 实景动态闪卡",
+      "cardNo": "NO. 002/010",
+      "sceneName": "阿伦戴尔城堡峡湾 · Arendelle Castle",
+      "quote": "安娜公主给你一个温暖大拥抱！勇敢又善良的你太棒啦！",
+      "assets": {
+        "render": "assets/characters/disney/anna/renders/render_cutout.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/disney/anna/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #fce7f3 0%, #ec4899 28%, #f59e0b 58%, #14b8a6 82%, #9d174d 100%)",
+        "accentColor": "#ec4899",
+        "accentGlow": "rgba(236, 72, 153, 0.52)",
+        "sceneFilter": "saturate(1.22) contrast(1.06) brightness(1.12)",
+        "scenePosition": "50% 42%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(45, 16, 48, 0.08) 0%, rgba(131, 24, 67, 0.04) 48%, rgba(28, 12, 34, 0.66) 100%)",
+        "holoHue": "rose-gold",
+        "charScale": 0.94,
+        "charBottomPct": 14,
+        "charShadow": "drop-shadow(0 16px 24px rgba(157, 23, 77, 0.45)) drop-shadow(0 0 16px rgba(251, 207, 232, 0.55))",
+        "particles": [
+          "🌸",
+          "✨",
+          "💛",
+          "❄️"
+        ],
+        "liveMotion": "float-bounce"
+      },
+      "sketchfab": {
+        "uid": "9590ef898b364f408da7182cb18a7cd8",
+        "title": "KH3 Anna (Frozen)",
+        "author": "Guilherme Navarro",
+        "license": "CC Attribution",
+        "animationCount": 0,
+        "isDownloadable": true,
+        "noAI": false,
+        "thumbnail": "https://media.sketchfab.com/models/9590ef898b364f408da7182cb18a7cd8/thumbnails/5b5d5cd800024bc9a8573770e28f3e18/b040b1f0af6c49ef8b740c7f0f41ef9d.jpeg",
+        "embedUrl": "https://sketchfab.com/models/9590ef898b364f408da7182cb18a7cd8/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+        "modelUrl": "https://sketchfab.com/3d-models/kh3-anna-frozen-9590ef898b364f408da7182cb18a7cd8"
+      }
+    },
+    {
+      "cardId": "dis_03",
+      "num": "03",
+      "id": "olaf",
+      "series": "disney",
+      "seriesName": "迪士尼角色",
+      "name": "雪宝",
+      "enName": "Olaf",
+      "title": "爱拥抱的小雪人",
+      "rarity": "SR",
+      "rarityLabel": "SUPER RARE · 实景动态闪卡",
+      "cardNo": "NO. 003/010",
+      "sceneName": "北山冬日雪林 · North Mountain",
+      "quote": "你好我是雪宝，我喜欢温暖的抱抱！这道题答得太赞啦！",
+      "assets": {
+        "render": "assets/characters/disney/olaf/renders/render_cutout.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/disney/olaf/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #f0f9ff 0%, #7dd3fc 30%, #fde047 62%, #fb923c 84%, #0284c7 100%)",
+        "accentColor": "#38bdf8",
+        "accentGlow": "rgba(56, 189, 248, 0.52)",
+        "sceneFilter": "saturate(1.15) contrast(1.06) brightness(0.95)",
+        "scenePosition": "center 42%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(12, 32, 64, 0.14) 0%, rgba(14, 116, 144, 0.08) 44%, rgba(10, 24, 52, 0.78) 100%)",
+        "holoHue": "frost-sun",
+        "charScale": 0.92,
+        "charBottomPct": 16,
+        "charShadow": "drop-shadow(0 16px 24px rgba(2, 132, 199, 0.44)) drop-shadow(0 0 18px rgba(224, 242, 254, 0.6))",
+        "particles": [
+          "❄️",
+          "☃️",
+          "☀️",
+          "✨"
+        ],
+        "liveMotion": "playful-hop"
+      },
+      "sketchfab": {
+        "uid": "1d59bf02df5044a88780e163fc90f7f8",
+        "title": "Olaf (Disney's Frozen)",
+        "author": "elvinguhl",
+        "license": "CC Attribution",
+        "animationCount": 0,
+        "isDownloadable": true,
+        "noAI": false,
+        "thumbnail": "https://media.sketchfab.com/models/1d59bf02df5044a88780e163fc90f7f8/thumbnails/c8994e9924254a328ead5c98b57d1d05/52b1e70b9f9a49a3a352039b2fb82d99.jpeg",
+        "embedUrl": "https://sketchfab.com/models/1d59bf02df5044a88780e163fc90f7f8/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+        "modelUrl": "https://sketchfab.com/3d-models/olaf-disneys-frozen-1d59bf02df5044a88780e163fc90f7f8"
+      }
+    },
+    {
+      "cardId": "dis_04",
+      "num": "04",
+      "id": "judy_hopps",
+      "series": "disney",
+      "seriesName": "迪士尼角色",
+      "name": "朱迪警官",
+      "enName": "Judy Hopps",
+      "title": "疯狂动物城兔警官",
+      "rarity": "SSR",
+      "rarityLabel": "SECRET RARE · 实景动态闪卡",
+      "cardNo": "NO. 004/010",
+      "sceneName": "动物城中心广场 · Savanna Central",
+      "quote": "在这里任何人都能成就任何梦想！朱迪警官向勇敢的你敬礼！",
+      "assets": {
+        "render": "assets/characters/disney/judy_hopps/renders/render_cutout.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/disney/judy_hopps/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #dbeafe 0%, #3b82f6 28%, #6366f1 56%, #facc15 82%, #1d4ed8 100%)",
+        "accentColor": "#3b82f6",
+        "accentGlow": "rgba(59, 130, 246, 0.56)",
+        "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.96)",
+        "scenePosition": "center 40%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(15, 23, 56, 0.14) 0%, rgba(29, 78, 216, 0.08) 44%, rgba(10, 20, 48, 0.78) 100%)",
+        "holoHue": "zpd-sapphire",
+        "charScale": 0.94,
+        "charBottomPct": 15,
+        "charShadow": "drop-shadow(0 16px 24px rgba(29, 78, 216, 0.45)) drop-shadow(0 0 16px rgba(191, 219, 254, 0.55))",
+        "particles": [
+          "⭐",
+          "🥕",
+          "✨",
+          "💙"
+        ],
+        "liveMotion": "hero-breath"
+      },
+      "sketchfab": {
+        "uid": "8655d22f526a44b59db9f48917ab3635",
+        "title": "Judy Hopps (Zootopia)",
+        "author": "Guilherme Navarro",
+        "license": "CC Attribution",
+        "animationCount": 0,
+        "isDownloadable": true,
+        "noAI": false,
+        "thumbnail": "https://media.sketchfab.com/models/8655d22f526a44b59db9f48917ab3635/thumbnails/f119661bd22a4a049b308cd1d86f1f51/2ecbe4a857784b9880cdd1393033f896.jpeg",
+        "embedUrl": "https://sketchfab.com/models/8655d22f526a44b59db9f48917ab3635/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+        "modelUrl": "https://sketchfab.com/3d-models/judy-hopps-zootopia-8655d22f526a44b59db9f48917ab3635"
+      }
+    },
+    {
+      "cardId": "dis_05",
+      "num": "05",
+      "id": "nick_wilde",
+      "series": "disney",
+      "seriesName": "迪士尼角色",
+      "name": "尼克狐狸",
+      "enName": "Nick Wilde",
+      "title": "疯狂动物城机智拍档",
+      "rarity": "SR",
+      "rarityLabel": "SUPER RARE · 实景动态闪卡",
+      "cardNo": "NO. 005/010",
+      "sceneName": "撒哈拉广场阳光街区 · Sahara Square",
+      "quote": "嘿，小天才！尼克冲你眨眨眼：这题解得比我还机智！",
+      "assets": {
+        "render": "assets/characters/disney/nick_wilde/renders/render_cutout.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/disney/nick_wilde/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #ffedd5 0%, #f97316 28%, #10b981 60%, #fbbf24 82%, #c2410c 100%)",
+        "accentColor": "#f97316",
+        "accentGlow": "rgba(249, 115, 22, 0.52)",
+        "sceneFilter": "saturate(1.18) contrast(1.06) brightness(0.95)",
+        "scenePosition": "center 45%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(56, 24, 12, 0.14) 0%, rgba(194, 65, 12, 0.08) 44%, rgba(36, 16, 10, 0.78) 100%)",
+        "holoHue": "sunset-emerald",
+        "charScale": 0.94,
+        "charBottomPct": 15,
+        "charShadow": "drop-shadow(0 16px 24px rgba(194, 65, 12, 0.45)) drop-shadow(0 0 16px rgba(254, 215, 170, 0.55))",
+        "particles": [
+          "🦊",
+          "🌴",
+          "✨",
+          "⭐"
+        ],
+        "liveMotion": "hero-breath"
+      },
+      "sketchfab": {
+        "uid": "7ba78d917c67474eb863e54e04aeffcc",
+        "title": "Nick Wilde (Zootopia)",
+        "author": "Guilherme Navarro",
+        "license": "CC Attribution",
+        "animationCount": 0,
+        "isDownloadable": true,
+        "noAI": false,
+        "thumbnail": "https://media.sketchfab.com/models/7ba78d917c67474eb863e54e04aeffcc/thumbnails/4ca85460881f4524afcd639fd82dcc3a/43fceb0c1b4e43dcaa85238686af951c.jpeg",
+        "embedUrl": "https://sketchfab.com/models/7ba78d917c67474eb863e54e04aeffcc/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+        "modelUrl": "https://sketchfab.com/3d-models/nick-wilde-zootopia-7ba78d917c67474eb863e54e04aeffcc"
+      }
+    },
+    {
+      "cardId": "dis_06",
+      "num": "06",
+      "id": "snow_white",
+      "series": "disney",
+      "seriesName": "迪士尼角色",
+      "name": "白雪公主",
+      "enName": "Snow White",
+      "title": "森林红苹果公主",
+      "rarity": "SR",
+      "rarityLabel": "SUPER RARE · 实景动态闪卡",
+      "cardNo": "NO. 006/010",
+      "sceneName": "七个小矮人森林木屋 · Dwarfs' Cottage",
+      "quote": "白雪公主和森林小鸟一起唱歌祝贺你答对啦！",
+      "assets": {
+        "render": "assets/characters/disney/snow_white/renders/render_cutout.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/disney/snow_white/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #fef08a 0%, #ef4444 30%, #2563eb 62%, #fde047 84%, #b91c1c 100%)",
+        "accentColor": "#ef4444",
+        "accentGlow": "rgba(239, 68, 68, 0.50)",
+        "sceneFilter": "saturate(1.20) contrast(1.06) brightness(1.16)",
+        "scenePosition": "50% 52%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(32, 24, 14, 0.06) 0%, rgba(127, 29, 29, 0.03) 48%, rgba(28, 16, 12, 0.64) 100%)",
+        "holoHue": "fairy-crimson",
+        "charScale": 0.92,
+        "charBottomPct": 15,
+        "charShadow": "drop-shadow(0 16px 24px rgba(185, 28, 28, 0.44)) drop-shadow(0 0 16px rgba(254, 240, 138, 0.55))",
+        "particles": [
+          "🍎",
+          "🐦",
+          "🌼",
+          "✨"
+        ],
+        "liveMotion": "regal-glide"
+      },
+      "sketchfab": null
+    },
+    {
+      "cardId": "dis_07",
+      "num": "07",
+      "id": "cinderella",
+      "series": "disney",
+      "seriesName": "迪士尼角色",
+      "name": "灰姑娘",
+      "enName": "Cinderella",
+      "title": "水晶鞋星梦公主",
+      "rarity": "SSR",
+      "rarityLabel": "SECRET RARE · 实景动态闪卡",
+      "cardNo": "NO. 007/010",
+      "sceneName": "童话皇家城堡 · The King's Castle",
+      "quote": "只要心怀梦想，魔法就会发生！灰姑娘为你点亮水晶星光！",
+      "assets": {
+        "render": "assets/characters/disney/cinderella/renders/render_cutout.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/disney/cinderella/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #f0f9ff 0%, #93c5fd 28%, #c4b5fd 58%, #e0f2fe 82%, #2563eb 100%)",
+        "accentColor": "#60a5fa",
+        "accentGlow": "rgba(96, 165, 250, 0.58)",
+        "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.95)",
+        "scenePosition": "center 38%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(15, 23, 56, 0.14) 0%, rgba(37, 99, 235, 0.08) 44%, rgba(12, 22, 54, 0.78) 100%)",
+        "holoHue": "crystal-starlight",
+        "charScale": 0.93,
+        "charBottomPct": 15,
+        "charShadow": "drop-shadow(0 16px 26px rgba(37, 99, 235, 0.45)) drop-shadow(0 0 18px rgba(224, 242, 254, 0.60))",
+        "particles": [
+          "💎",
+          "✨",
+          "🌟",
+          "👑"
+        ],
+        "liveMotion": "magic-hover"
+      },
+      "sketchfab": null
+    },
+    {
+      "cardId": "dis_08",
+      "num": "08",
+      "id": "ariel",
+      "series": "disney",
+      "seriesName": "迪士尼角色",
+      "name": "爱丽儿公主",
+      "enName": "Ariel",
+      "title": "小美人鱼歌唱家",
+      "rarity": "SR",
+      "rarityLabel": "SUPER RARE · 实景动态闪卡",
+      "cardNo": "NO. 008/010",
+      "sceneName": "亚特兰蒂卡海底王宫 · Atlantica Palace",
+      "quote": "爱丽儿公主唱起海洋之歌，夸你像珍珠一样闪亮！",
+      "assets": {
+        "render": "assets/characters/disney/ariel/renders/render_cutout.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/disney/ariel/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #ccfbf1 0%, #14b8a6 28%, #38bdf8 58%, #f43f5e 84%, #0f766e 100%)",
+        "accentColor": "#14b8a6",
+        "accentGlow": "rgba(20, 184, 166, 0.54)",
+        "sceneFilter": "saturate(1.24) contrast(1.08) brightness(1.16)",
+        "scenePosition": "52% 48%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(8, 47, 73, 0.08) 0%, rgba(15, 118, 110, 0.04) 48%, rgba(6, 36, 52, 0.66) 100%)",
+        "holoHue": "ocean-pearl",
+        "charScale": 0.92,
+        "charBottomPct": 16,
+        "charShadow": "drop-shadow(0 16px 24px rgba(15, 118, 110, 0.46)) drop-shadow(0 0 16px rgba(153, 246, 228, 0.58))",
+        "particles": [
+          "🫧",
+          "🐚",
+          "🌊",
+          "✨"
+        ],
+        "liveMotion": "magic-hover"
+      },
+      "sketchfab": null
+    },
+    {
+      "cardId": "dis_09",
+      "num": "09",
+      "id": "belle",
+      "series": "disney",
+      "seriesName": "迪士尼角色",
+      "name": "贝儿公主",
+      "enName": "Belle",
+      "title": "玫瑰书香公主",
+      "rarity": "SR",
+      "rarityLabel": "SUPER RARE · 实景动态闪卡",
+      "cardNo": "NO. 009/010",
+      "sceneName": "野兽城堡金色舞厅 · The Grand Ballroom",
+      "quote": "爱读书爱思考最美啦！贝儿公主把魔法玫瑰送给你！",
+      "assets": {
+        "render": "assets/characters/disney/belle/renders/render_cutout.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/disney/belle/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #fef9c3 0%, #f59e0b 28%, #f43f5e 60%, #fde047 84%, #b45309 100%)",
+        "accentColor": "#f59e0b",
+        "accentGlow": "rgba(245, 158, 11, 0.55)",
+        "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.95)",
+        "scenePosition": "center 42%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(48, 28, 10, 0.14) 0%, rgba(180, 83, 9, 0.08) 44%, rgba(36, 18, 8, 0.78) 100%)",
+        "holoHue": "golden-rose",
+        "charScale": 0.93,
+        "charBottomPct": 15,
+        "charShadow": "drop-shadow(0 16px 24px rgba(180, 83, 9, 0.46)) drop-shadow(0 0 16px rgba(254, 240, 138, 0.58))",
+        "particles": [
+          "🌹",
+          "✨",
+          "📖",
+          "💛"
+        ],
+        "liveMotion": "regal-glide"
+      },
+      "sketchfab": null
+    },
+    {
+      "cardId": "dis_10",
+      "num": "10",
+      "id": "rapunzel",
+      "series": "disney",
+      "seriesName": "迪士尼角色",
+      "name": "乐佩公主",
+      "enName": "Rapunzel",
+      "title": "长发天灯梦想家",
+      "rarity": "SR",
+      "rarityLabel": "SUPER RARE · 实景动态闪卡",
+      "cardNo": "NO. 010/010",
+      "sceneName": "科罗纳王国天灯夜空 · Corona Lanterns",
+      "quote": "满天金色天灯为你升起！乐佩公主夸你充满好奇心！",
+      "assets": {
+        "render": "assets/characters/disney/rapunzel/renders/render_cutout.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/disney/rapunzel/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #f3e8ff 0%, #a855f7 28%, #facc15 60%, #f472b6 84%, #6d28d9 100%)",
+        "accentColor": "#a855f7",
+        "accentGlow": "rgba(168, 85, 247, 0.55)",
+        "sceneFilter": "saturate(1.26) contrast(1.08) brightness(1.20)",
+        "scenePosition": "36% 58%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(28, 14, 52, 0.08) 0%, rgba(109, 40, 217, 0.04) 48%, rgba(22, 10, 42, 0.66) 100%)",
+        "holoHue": "lantern-violet",
+        "charScale": 0.94,
+        "charBottomPct": 15,
+        "charShadow": "drop-shadow(0 16px 26px rgba(109, 40, 217, 0.46)) drop-shadow(0 0 18px rgba(254, 240, 138, 0.58))",
+        "particles": [
+          "🏮",
+          "✨",
+          "🌸",
+          "🌟"
+        ],
+        "liveMotion": "float-bounce"
+      },
+      "sketchfab": null
+    }
+  ]
+}

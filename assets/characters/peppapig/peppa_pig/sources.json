@@ -1,0 +1,62 @@
+{
+  "series": "peppapig",
+  "card_id": "pep_01",
+  "id": "peppa_pig",
+  "cn_name": "小猪佩奇",
+  "en_name": "Peppa Pig",
+  "copyright_owner": "Hasbro / Astley Baker Davies (Peppa Pig / 小猪佩奇)",
+  "license": "Fandom Wiki CC-BY-SA 3.0 (wiki pages) / Official IP Artwork © Hasbro & Astley Baker Davies / 3D Model CC Attribution 4.0 (Sketchfab)",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T13:50:14+08:00",
+  "verified_at": "2026-12-29T16:41:00+08:00",
+  "renders": [
+    {
+      "file": "renders/render.png",
+      "wiki_page": "https://peppapig.fandom.com/wiki/Peppa_Pig_%28character%29",
+      "source_url": "https://static.wikia.nocookie.net/peppapig/images/6/61/Peppa_Pig.png/revision/latest?cb=20240627160159",
+      "original_resolution": "1920x1920",
+      "saved_resolution": "640x640",
+      "format": "png",
+      "has_alpha": true,
+      "size_bytes": 108525,
+      "copyright": "Official IP Artwork © Hasbro / Astley Baker Davies",
+      "license": "Fandom Wiki CC-BY-SA / Official promotional render (non-commercial personal study use)"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/scene.jpg",
+      "wiki_page": "https://peppapig.fandom.com/wiki/Peppa%27s_House",
+      "source_url": "https://static.wikia.nocookie.net/peppapig/images/5/59/NewPigHouse.png/revision/latest?cb=20260511013938",
+      "original_resolution": "2160x1212",
+      "saved_resolution": "760x426",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 43562,
+      "fetched_at": "2026-12-29T16:32:52+08:00",
+      "copyright": "Official Animation Scene © Hasbro / Astley Baker Davies",
+      "license": "Fandom Wiki CC-BY-SA / Official episode background screenshot (non-commercial personal study use)"
+    }
+  ],
+  "model_sheets": [],
+  "3d": [
+    {
+      "provider": "Sketchfab",
+      "uid": "f4a3f6c2763441d1ac874455f7a9f519",
+      "title": "Peppa Pig model rigged mixamo for unity",
+      "author": "Spongebobloversketchfab",
+      "author_url": "https://sketchfab.com/amyluvzrob",
+      "source_url": "https://sketchfab.com/3d-models/peppa-pig-model-rigged-mixamo-for-unity-f4a3f6c2763441d1ac874455f7a9f519",
+      "api_url": "https://api.sketchfab.com/v3/models/f4a3f6c2763441d1ac874455f7a9f519",
+      "embed_url": "https://sketchfab.com/models/f4a3f6c2763441d1ac874455f7a9f519/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.28",
+      "thumbnail_url": "https://media.sketchfab.com/models/f4a3f6c2763441d1ac874455f7a9f519/thumbnails/4e1766612dad4a44bd290726328816a4/ff876ae736564fa19382927be2a9b22c.jpeg",
+      "thumbnail_resolution": "1024x576",
+      "animation_count": 1,
+      "is_downloadable": true,
+      "no_ai": false,
+      "license": "CC Attribution (Creative Commons Attribution 4.0 International)",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "copyright": "3D Fan Model by Spongebobloversketchfab (CC-BY 4.0); Character IP © Hasbro / Astley Baker Davies"
+    }
+  ]
+}

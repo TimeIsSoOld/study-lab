@@ -1,0 +1,51 @@
+{
+  "cardId": "paw_08",
+  "num": "08",
+  "id": "tracker",
+  "series": "pawpatrol",
+  "seriesName": "汪汪队",
+  "name": "小克",
+  "enName": "Tracker",
+  "title": "丛林顺风耳",
+  "rarity": "SR",
+  "rarityLabel": "SUPER RARE · 实景动态闪卡",
+  "cardNo": "NO. 008/010",
+  "sceneName": "神秘热带丛林 · The Jungle Oasis",
+  "quote": "我的大耳朵听见啦，你这道题答得又准又响亮！",
+  "assets": {
+    "render": "assets/characters/pawpatrol/tracker/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/pawpatrol/tracker/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #1a2e05 0%, #65a30d 32%, #a3e635 52%, #fbbf24 68%, #4d7c0f 86%, #132104 100%)",
+    "accentColor": "#65a30d",
+    "accentGlow": "rgba(101, 163, 13, 0.55)",
+    "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.95)",
+    "scenePosition": "center 42%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(26, 46, 5, 0.28) 0%, rgba(101, 163, 13, 0.08) 38%, rgba(26, 46, 5, 0.42) 72%, rgba(14, 26, 4, 0.88) 100%)",
+    "holoHue": "jungle-olive",
+    "charScale": 0.84,
+    "charBottomPct": 16,
+    "charShadow": "drop-shadow(0 16px 24px rgba(26, 46, 5, 0.65)) drop-shadow(0 0 18px rgba(163, 230, 53, 0.45))",
+    "particles": [
+      "🌴",
+      "🧭",
+      "🍃",
+      "✨"
+    ],
+    "liveMotion": "playful-hop"
+  },
+  "sketchfab": {
+    "uid": "fc0021fcab7a42a6b626df33f5804aa0",
+    "title": "Tracker (Paw Patrol)",
+    "author": "Guilherme Navarro",
+    "license": "CC Attribution",
+    "animationCount": 0,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/fc0021fcab7a42a6b626df33f5804aa0/thumbnails/027429fa2ecf47f2be70107eac3caf80/1639621c57ec423285638e6d8a735637.jpeg",
+    "embedUrl": "https://sketchfab.com/models/fc0021fcab7a42a6b626df33f5804aa0/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+    "modelUrl": "https://sketchfab.com/3d-models/tracker-paw-patrol-fc0021fcab7a42a6b626df33f5804aa0"
+  }
+}

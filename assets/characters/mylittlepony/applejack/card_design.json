@@ -1,0 +1,51 @@
+{
+  "cardId": "mlp_06",
+  "num": "06",
+  "id": "applejack",
+  "series": "mylittlepony",
+  "seriesName": "小马宝莉",
+  "name": "苹果嘉儿",
+  "enName": "Applejack",
+  "title": "果园诚实牛仔马",
+  "rarity": "R",
+  "rarityLabel": "HOLO RARE · 实景动态闪卡",
+  "cardNo": "NO. 006/010",
+  "sceneName": "小马谷 · 甜苹果园",
+  "quote": "干得漂亮！苹果嘉儿摘了最甜的大红苹果奖励你！",
+  "assets": {
+    "render": "assets/characters/mylittlepony/applejack/renders/render_cutout.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/mylittlepony/applejack/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #9a3412 0%, #f97316 36%, #ef4444 68%, #facc15 100%)",
+    "accentColor": "#f97316",
+    "accentGlow": "rgba(249, 115, 22, 0.52)",
+    "sceneFilter": "saturate(1.14) contrast(1.04) brightness(0.98)",
+    "scenePosition": "center 45%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(154, 52, 18, 0.16) 0%, rgba(249, 115, 22, 0.08) 46%, rgba(67, 20, 7, 0.74) 100%)",
+    "holoHue": "badge-gold",
+    "charScale": 0.9,
+    "charBottomPct": 17,
+    "charShadow": "drop-shadow(0 14px 22px rgba(124, 45, 18, 0.50)) drop-shadow(0 0 16px rgba(251, 146, 60, 0.46))",
+    "particles": [
+      "🍎",
+      "🌾",
+      "☀️",
+      "⭐"
+    ],
+    "liveMotion": "hero-breath"
+  },
+  "sketchfab": {
+    "uid": "9ca45b45ddd440bf8a7afbd6077d60b0",
+    "title": "Applejack",
+    "author": "royalroyaltymodel112",
+    "license": "CC Attribution",
+    "animationCount": 0,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/9ca45b45ddd440bf8a7afbd6077d60b0/thumbnails/2c3a49b4880c45d0bdf775e80738c0ea/128a639a36c047998f9ab010d8fc3b66.jpeg",
+    "embedUrl": "https://sketchfab.com/models/9ca45b45ddd440bf8a7afbd6077d60b0/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.30",
+    "modelUrl": "https://sketchfab.com/3d-models/applejack-9ca45b45ddd440bf8a7afbd6077d60b0"
+  }
+}

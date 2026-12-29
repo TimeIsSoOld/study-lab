@@ -1,0 +1,61 @@
+{
+  "series": "mylittlepony",
+  "card_id": "mlp_06",
+  "cn_name": "苹果嘉儿",
+  "en_name": "Applejack",
+  "copyright_owner": "Hasbro (My Little Pony / 小马宝莉)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © Original Rights Holder",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T17:45:00+08:00",
+  "renders": [
+    {
+      "file": "render_cutout.png",
+      "role": "card_primary_cutout",
+      "wiki_file": "File:MLP The Movie Applejack official artwork 2.png",
+      "wiki_page": "https://mlp.fandom.com/wiki/File:MLP_The_Movie_Applejack_official_artwork_2.png",
+      "source_url": "https://static.wikia.nocookie.net/mlp/images/e/e6/MLP_The_Movie_Applejack_official_artwork_2.png/revision/latest?cb=20170803222226&format=original",
+      "original_resolution": "787x1009",
+      "saved_resolution": "499x640",
+      "format": "png",
+      "has_alpha": true,
+      "transparent_pixel_ratio": 0.434,
+      "size_bytes": 303199,
+      "license": "Official IP Artwork © Hasbro / Allspark Pictures (My Little Pony: The Movie), hosted on MLP Fandom Wiki (CC-BY-SA page)"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "role": "card_theme_scene",
+      "scene_name": "小马谷 · 甜苹果园 (Sweet Apple Acres, Ponyville)",
+      "wiki_file": "File:Sweet Apple Acres exterior shot S5E4.png",
+      "wiki_page": "https://mlp.fandom.com/wiki/Sweet_Apple_Acres",
+      "source_url": "https://static.wikia.nocookie.net/mlp/images/4/43/Sweet_Apple_Acres_exterior_shot_S5E4.png/revision/latest?cb=20150420184756&format=original",
+      "original_resolution": "1280x720",
+      "saved_resolution": "760x427",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 109694,
+      "license": "Official TV Frame © Hasbro / DHX Media (MLP:FiM S5E4), hosted on MLP Fandom Wiki (CC-BY-SA page)"
+    }
+  ],
+  "model_sheets": [],
+  "3d": [
+    {
+      "platform": "Sketchfab",
+      "uid": "9ca45b45ddd440bf8a7afbd6077d60b0",
+      "title": "Applejack",
+      "author": "royalroyaltymodel112",
+      "license": "CC Attribution (Creative Commons Attribution 4.0)",
+      "copyright_note": "Character IP © Hasbro; 3D upload licensed CC-BY by royalroyaltymodel112 on Sketchfab",
+      "animationCount": 0,
+      "isDownloadable": true,
+      "noAI": false,
+      "faceCount": 50870,
+      "vertexCount": 25816,
+      "model_url": "https://sketchfab.com/3d-models/applejack-9ca45b45ddd440bf8a7afbd6077d60b0",
+      "embed_url": "https://sketchfab.com/models/9ca45b45ddd440bf8a7afbd6077d60b0/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.30",
+      "thumbnail_url": "https://media.sketchfab.com/models/9ca45b45ddd440bf8a7afbd6077d60b0/thumbnails/2c3a49b4880c45d0bdf775e80738c0ea/128a639a36c047998f9ab010d8fc3b66.jpeg"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "cardId": "lab_08",
+  "num": "08",
+  "id": "hank",
+  "series": "labrador",
+  "seriesName": "安全警长啦咘啦哆",
+  "name": "汉克小河马",
+  "enName": "Hank",
+  "title": "活力运动小伙伴",
+  "rarity": "R",
+  "rarityLabel": "RARE · 实景动态闪卡",
+  "cardNo": "NO. 008/010",
+  "sceneName": "水城泡泡运动场",
+  "quote": "太酷啦！动脑和运动一样，越练越强壮！",
+  "assets": {
+    "render": "assets/characters/labrador/hank/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/labrador/hank/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #0f766e 0%, #0284c7 44%, #60a5fa 78%, #dbeafe 100%)",
+    "accentColor": "#60a5fa",
+    "accentGlow": "rgba(96, 165, 250, 0.52)",
+    "sceneFilter": "saturate(1.10) contrast(1.04) brightness(0.95)",
+    "scenePosition": "54% 48%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(12, 42, 68, 0.24) 0%, rgba(12, 42, 68, 0.08) 42%, rgba(12, 42, 68, 0.54) 78%, rgba(8, 28, 48, 0.86) 100%)",
+    "holoHue": "ocean-pearl",
+    "charScale": 0.9,
+    "charBottomPct": 15,
+    "charShadow": "drop-shadow(0 14px 22px rgba(10, 36, 62, 0.56)) drop-shadow(0 0 14px rgba(96, 165, 250, 0.40))",
+    "particles": [
+      "💧",
+      "⚽",
+      "✨",
+      "🏆"
+    ],
+    "liveMotion": "float-bounce"
+  },
+  "sketchfab": null
+}

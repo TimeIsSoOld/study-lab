@@ -1,0 +1,51 @@
+{
+  "cardId": "tnp_06",
+  "num": "06",
+  "id": "dadaping",
+  "series": "teenieping",
+  "seriesName": "爱心萌可",
+  "name": "正正萌可",
+  "enName": "Dadaping",
+  "title": "皇家严谨小老师",
+  "rarity": "SSR",
+  "rarityLabel": "SECRET RARE · 实景动态闪卡",
+  "cardNo": "NO. 006/010",
+  "sceneName": "和谐小镇学院 · Harmony Town School",
+  "quote": "正正萌可检查完毕：步骤清晰完全正确，满分！",
+  "assets": {
+    "render": "assets/characters/teenieping/dadaping/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/teenieping/dadaping/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(135deg, #60a5fa 0%, #2563eb 38%, #fde047 72%, #38bdf8 100%)",
+    "accentColor": "#2563eb",
+    "accentGlow": "rgba(37, 99, 235, 0.56)",
+    "sceneFilter": "saturate(1.12) contrast(1.05) brightness(1.02)",
+    "scenePosition": "center 40%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(219, 234, 254, 0.10) 0%, rgba(37, 99, 235, 0.10) 48%, rgba(15, 23, 66, 0.72) 100%)",
+    "holoHue": "royal-cobalt",
+    "charScale": 0.88,
+    "charBottomPct": 20,
+    "charShadow": "drop-shadow(0 10px 18px rgba(30, 58, 138, 0.46)) drop-shadow(0 0 14px rgba(96, 165, 250, 0.58))",
+    "particles": [
+      "📘",
+      "⭐",
+      "✨",
+      "💎"
+    ],
+    "liveMotion": "hero-breath"
+  },
+  "sketchfab": {
+    "uid": "0e42417c6e0144cb8d01f9dfdf3b3d9b",
+    "title": "Mobile - Catch Ping AR - Dadaping (1)",
+    "author": "Ironside73",
+    "license": "CC Attribution (CC BY 4.0)",
+    "animationCount": 0,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/0e42417c6e0144cb8d01f9dfdf3b3d9b/thumbnails/36298b1c7cc04819b5c632187b3576cd/9fc4a7cc94494d6fa7e0da61f274ee61.jpeg",
+    "embedUrl": "https://sketchfab.com/models/0e42417c6e0144cb8d01f9dfdf3b3d9b/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+    "modelUrl": "https://sketchfab.com/3d-models/mobile-catch-ping-ar-dadaping-1-0e42417c6e0144cb8d01f9dfdf3b3d9b"
+  }
+}

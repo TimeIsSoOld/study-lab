@@ -1,0 +1,42 @@
+{
+  "series": "labrador",
+  "card_id": "lab_06",
+  "cn_name": "妙妙小熊猫",
+  "en_name": "Miumiu",
+  "copyright_owner": "BabyBus (宝宝巴士)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © Original Rights Holder",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T17:50:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://babybus.fandom.com/wiki/Miumiu",
+      "source_url": "https://static.wikia.nocookie.net/babybus/images/7/7f/Miumiu2d_new.png/revision/latest?cb=20240929182834&format=original",
+      "original_resolution": "601x625",
+      "saved_resolution": "601x625",
+      "format": "png",
+      "has_alpha": true,
+      "size_bytes": 176521,
+      "copyright_owner": "BabyBus (宝宝巴士)",
+      "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © BabyBus"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "wiki_page": "https://babybus.fandom.com/wiki/File:Water_city_2.0.jpg",
+      "source_url": "https://static.wikia.nocookie.net/babybus/images/a/aa/Water_city_2.0.jpg/revision/latest?cb=20251208215021&format=original",
+      "original_resolution": "1904x1080",
+      "saved_resolution": "760x431",
+      "format": "jpg",
+      "size_bytes": 117683,
+      "copyright_owner": "BabyBus (宝宝巴士)",
+      "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Animation Still © BabyBus",
+      "composition_note": "Official animated scenic bay overview of Water City 2.0; tiny top-left logo naturally cropped out in vertical framing."
+    }
+  ],
+  "model_sheets": [],
+  "3d": [],
+  "sketchfab": null,
+  "sketchfab_search_note": "Checked Sketchfab API v3 with q='Miumiu BabyBus' and 'Miumiu'; only unrelated fashion models appeared."
+}

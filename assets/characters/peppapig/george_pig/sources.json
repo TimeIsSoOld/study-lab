@@ -1,0 +1,61 @@
+{
+  "series": "peppapig",
+  "card_id": "pep_02",
+  "id": "george_pig",
+  "cn_name": "乔治",
+  "en_name": "George Pig",
+  "copyright_owner": "Hasbro / Astley Baker Davies (Peppa Pig / 小猪佩奇)",
+  "license": "Fandom Wiki CC-BY-SA 3.0 (wiki pages) / Official IP Artwork © Hasbro & Astley Baker Davies / 3D Model CC Attribution 4.0 (Sketchfab)",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T17:45:00+08:00",
+  "verified_at": "2026-12-29T17:48:00+08:00",
+  "renders": [
+    {
+      "file": "renders/render.png",
+      "wiki_page": "https://peppapig.fandom.com/wiki/George_Pig",
+      "source_url": "https://static.wikia.nocookie.net/peppapig/images/9/94/George_Pig.png/revision/latest?cb=20240602173010",
+      "original_resolution": "1920x1920",
+      "saved_resolution": "640x640",
+      "format": "png",
+      "has_alpha": true,
+      "size_bytes": 133381,
+      "copyright": "Official IP Artwork © Hasbro / Astley Baker Davies",
+      "license": "Fandom Wiki CC-BY-SA / Official promotional render (non-commercial personal study use)"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/scene.jpg",
+      "wiki_page": "https://peppapig.fandom.com/wiki/The_Museum_(location)",
+      "source_url": "https://static.wikia.nocookie.net/peppapig/images/e/e8/20190908_083736_rmscr.jpg/revision/latest?cb=20190908013812",
+      "original_resolution": "1920x1080",
+      "saved_resolution": "760x427",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 43504,
+      "fetched_at": "2026-12-29T17:45:00+08:00",
+      "copyright": "Official Animation Scene © Hasbro / Astley Baker Davies",
+      "license": "Fandom Wiki CC-BY-SA / Official episode background screenshot (non-commercial personal study use)"
+    }
+  ],
+  "model_sheets": [],
+  "3d": [
+    {
+      "provider": "Sketchfab",
+      "uid": "70a70b38a2f74e08b926c4ef5c5f53ca",
+      "title": "rig do george pig versao CGI",
+      "author": "sapo estudio de animaçao",
+      "author_url": "https://sketchfab.com/raulorcioli",
+      "source_url": "https://sketchfab.com/3d-models/rig-do-george-pig-versao-cgi-70a70b38a2f74e08b926c4ef5c5f53ca",
+      "api_url": "https://api.sketchfab.com/v3/models/70a70b38a2f74e08b926c4ef5c5f53ca",
+      "embed_url": "https://sketchfab.com/models/70a70b38a2f74e08b926c4ef5c5f53ca/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.28",
+      "thumbnail_url": "https://media.sketchfab.com/models/70a70b38a2f74e08b926c4ef5c5f53ca/thumbnails/857e19343b2b41cd8daf6e0ec1216397/45cfb7a7496c4bc4b4a473391693eae0.jpeg",
+      "animation_count": 0,
+      "is_downloadable": true,
+      "no_ai": false,
+      "license": "CC Attribution (Creative Commons Attribution 4.0 International)",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "copyright": "3D Fan Model by sapo estudio de animaçao (CC-BY 4.0); Character IP © Hasbro / Astley Baker Davies"
+    }
+  ]
+}

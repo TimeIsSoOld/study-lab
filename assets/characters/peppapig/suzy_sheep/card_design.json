@@ -1,0 +1,40 @@
+{
+  "cardId": "pep_05",
+  "num": "05",
+  "id": "suzy_sheep",
+  "series": "peppapig",
+  "seriesName": "小猪佩奇",
+  "name": "小羊苏西",
+  "enName": "Suzy Sheep",
+  "title": "佩奇最好闺蜜",
+  "rarity": "SR",
+  "rarityLabel": "HOLO RARE · 实景动态闪卡",
+  "cardNo": "NO. 005/010",
+  "sceneName": "小羊苏西绿山坡 · Suzy's House",
+  "quote": "咩咩！小羊苏西为你贴上一枚闪亮小贴纸！",
+  "assets": {
+    "render": "assets/characters/peppapig/suzy_sheep/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/peppapig/suzy_sheep/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(135deg, #f9a8d4 0%, #ec4899 36%, #e9d5ff 70%, #93c5fd 100%)",
+    "accentColor": "#ec4899",
+    "accentGlow": "rgba(236, 72, 153, 0.50)",
+    "sceneFilter": "saturate(1.10) brightness(1.03) contrast(1.03)",
+    "scenePosition": "center 46%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(244, 114, 182, 0.12) 0%, rgba(233, 213, 255, 0.08) 48%, rgba(131, 24, 67, 0.36) 82%, rgba(15, 23, 42, 0.72) 100%)",
+    "holoHue": "cotton-candy",
+    "charScale": 0.85,
+    "charBottomPct": 17,
+    "charShadow": "drop-shadow(0 12px 18px rgba(131, 24, 67, 0.34)) drop-shadow(0 0 14px rgba(244, 114, 182, 0.42))",
+    "particles": [
+      "🐑",
+      "🎀",
+      "✨",
+      "☁️"
+    ],
+    "liveMotion": "playful-hop"
+  },
+  "sketchfab": null
+}

@@ -1,0 +1,44 @@
+{
+  "series": "teenieping",
+  "card_id": "tnp_09",
+  "cn_name": "乐乐萌可",
+  "en_name": "Lalaping",
+  "copyright_owner": "SAMG Entertainment (Catch! Teenieping / 奇妙萌可)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © SAMG Entertainment",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T17:45:00+08:00",
+  "verified_at": "2026-12-29T17:45:00+08:00",
+  "renders": [
+    {
+      "file": "renders/render.png",
+      "wiki_page": "https://catchteenieping.fandom.com/wiki/Lalaping",
+      "source_url": "https://static.wikia.nocookie.net/catchteeniepin/images/e/e9/Lalaping_Render_2.png/revision/latest?cb=20260215105234",
+      "original_resolution": "1203x1910",
+      "saved_resolution": "403x640",
+      "format": "png",
+      "has_alpha": true,
+      "size_bytes": 279223,
+      "copyright": "SAMG Entertainment (Official Catch! Teenieping S1 Lalaping Render 2)",
+      "license": "Official IP Artwork © SAMG Entertainment / Hosted on Fandom Wiki (CC-BY-SA page)",
+      "usage": "卡牌前景透明立绘（单一画面官方动画 3D 渲染图，RGBA 透明背景）"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/scene.jpg",
+      "wiki_page": "https://catchteenieping.fandom.com/wiki/Jewel_Star_Stage",
+      "source_url": "https://static.wikia.nocookie.net/catchteeniepin/images/9/92/S7E03_-_A_view_of_the_Jewel_Star_Stage.jpeg/revision/latest?cb=20261204205359",
+      "original_resolution": "1920x1080",
+      "saved_resolution": "760x427",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 88103,
+      "copyright": "SAMG Entertainment (Catch! Teenieping S7E03 Jewel Star Stage Frame)",
+      "license": "Official IP Artwork © SAMG Entertainment / Hosted on Fandom Wiki (CC-BY-SA page)",
+      "usage": "卡牌实景背景图（星光梦幻舞台 · Jewel Star Stage 官方动画单帧远景）",
+      "fetched_at": "2026-12-29T17:45:00+08:00"
+    }
+  ],
+  "model_sheets": [],
+  "3d": []
+}

@@ -1,0 +1,40 @@
+{
+  "cardId": "pep_10",
+  "num": "10",
+  "id": "grandpa_pig",
+  "series": "peppapig",
+  "seriesName": "小猪佩奇",
+  "name": "猪爷爷",
+  "enName": "Grandpa Pig",
+  "title": "花园温室大船长",
+  "rarity": "R",
+  "rarityLabel": "RARE · 实景动态闪卡",
+  "cardNo": "NO. 010/010",
+  "sceneName": "猪爷爷花园山坡屋 · Grandpa Pig's House",
+  "quote": "猪爷爷在花园里为你点赞，你就像向日葵一样天天向上！",
+  "assets": {
+    "render": "assets/characters/peppapig/grandpa_pig/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/peppapig/grandpa_pig/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(135deg, #a78bfa 0%, #7c3aed 38%, #22c55e 72%, #facc15 100%)",
+    "accentColor": "#7c3aed",
+    "accentGlow": "rgba(124, 58, 237, 0.50)",
+    "sceneFilter": "saturate(1.12) brightness(1.03) contrast(1.03)",
+    "scenePosition": "center 45%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(167, 139, 250, 0.14) 0%, rgba(134, 239, 172, 0.08) 48%, rgba(22, 101, 52, 0.42) 82%, rgba(15, 23, 42, 0.72) 100%)",
+    "holoHue": "garden-captain",
+    "charScale": 0.84,
+    "charBottomPct": 17,
+    "charShadow": "drop-shadow(0 12px 18px rgba(76, 29, 149, 0.34)) drop-shadow(0 0 14px rgba(124, 58, 237, 0.42))",
+    "particles": [
+      "🌻",
+      "⛵",
+      "✨",
+      "🌱"
+    ],
+    "liveMotion": "regal-glide"
+  },
+  "sketchfab": null
+}

@@ -1,0 +1,43 @@
+{
+  "series": "peppapig",
+  "card_id": "pep_07",
+  "id": "danny_dog",
+  "cn_name": "小狗丹尼",
+  "en_name": "Danny Dog",
+  "copyright_owner": "Hasbro / Astley Baker Davies (Peppa Pig / 小猪佩奇)",
+  "license": "Fandom Wiki CC-BY-SA 3.0 (wiki pages) / Official IP Artwork © Hasbro & Astley Baker Davies",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T17:45:00+08:00",
+  "verified_at": "2026-12-29T17:48:00+08:00",
+  "renders": [
+    {
+      "file": "renders/render.png",
+      "wiki_page": "https://peppapig.fandom.com/wiki/Danny_Dog",
+      "source_url": "https://static.wikia.nocookie.net/peppapig/images/b/be/Danny_Dog.png/revision/latest?cb=20250322004645",
+      "original_resolution": "1920x1920",
+      "saved_resolution": "640x640",
+      "format": "png",
+      "has_alpha": true,
+      "size_bytes": 117863,
+      "copyright": "Official IP Artwork © Hasbro / Astley Baker Davies",
+      "license": "Fandom Wiki CC-BY-SA / Official promotional render (non-commercial personal study use)"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/scene.jpg",
+      "wiki_page": "https://peppapig.fandom.com/wiki/Danny%27s_House",
+      "source_url": "https://static.wikia.nocookie.net/peppapig/images/2/22/20190908_095454_rmscr.jpg/revision/latest?cb=20190908025533",
+      "original_resolution": "1920x1080",
+      "saved_resolution": "760x427",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 25371,
+      "fetched_at": "2026-12-29T17:48:00+08:00",
+      "copyright": "Official Animation Scene © Hasbro / Astley Baker Davies",
+      "license": "Fandom Wiki CC-BY-SA / Official episode background screenshot (non-commercial personal study use)"
+    }
+  ],
+  "model_sheets": [],
+  "3d": []
+}

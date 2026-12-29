@@ -1,0 +1,40 @@
+{
+  "cardId": "blu_09",
+  "num": "09",
+  "id": "rusty",
+  "series": "bluey",
+  "seriesName": "布鲁伊",
+  "name": "罗斯蒂",
+  "enName": "Rusty",
+  "title": "勇敢红犬好伙伴",
+  "rarity": "R",
+  "rarityLabel": "RARE · 实景动态闪卡",
+  "cardNo": "NO. 009/010",
+  "sceneName": "布里斯班欢乐大卖场 · Hammerbarn",
+  "quote": "好球！罗斯蒂向你敬礼，小小勇敢家表现满分！",
+  "assets": {
+    "render": "assets/characters/bluey/rusty/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/bluey/rusty/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #450a0a 0%, #c2410c 32%, #f97316 52%, #fde047 68%, #9a3412 86%, #2c0707 100%)",
+    "accentColor": "#ea580c",
+    "accentGlow": "rgba(234, 88, 12, 0.56)",
+    "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.95)",
+    "scenePosition": "center 42%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(69, 10, 10, 0.24) 0%, rgba(234, 88, 12, 0.08) 38%, rgba(69, 10, 10, 0.40) 72%, rgba(36, 7, 7, 0.86) 100%)",
+    "holoHue": "outback-terracotta",
+    "charScale": 0.9,
+    "charBottomPct": 18,
+    "charShadow": "drop-shadow(0 16px 26px rgba(69, 10, 10, 0.64)) drop-shadow(0 0 18px rgba(249, 115, 22, 0.48))",
+    "particles": [
+      "🏏",
+      "🏅",
+      "⭐",
+      "✨"
+    ],
+    "liveMotion": "hero-breath"
+  },
+  "sketchfab": null
+}

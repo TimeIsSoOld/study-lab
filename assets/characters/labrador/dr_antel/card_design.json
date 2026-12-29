@@ -1,0 +1,51 @@
+{
+  "cardId": "lab_04",
+  "num": "04",
+  "id": "dr_antel",
+  "series": "labrador",
+  "seriesName": "安全警长啦咘啦哆",
+  "name": "羚羚羊博士",
+  "enName": "Dr. Antel",
+  "title": "警局智慧发明家",
+  "rarity": "R",
+  "rarityLabel": "RARE · 实景动态闪卡",
+  "cardNo": "NO. 004/010",
+  "sceneName": "水城智慧发明馆",
+  "quote": "羚羚羊为你鼓掌！安全小卫士，越学越厉害！",
+  "assets": {
+    "render": "assets/characters/labrador/dr_antel/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/labrador/dr_antel/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #1e1b4b 0%, #4338ca 40%, #a855f7 74%, #e9d5ff 100%)",
+    "accentColor": "#c084fc",
+    "accentGlow": "rgba(192, 132, 252, 0.52)",
+    "sceneFilter": "saturate(1.08) contrast(1.06) hue-rotate(-10deg) brightness(0.92)",
+    "scenePosition": "42% 48%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(24, 18, 66, 0.30) 0%, rgba(24, 18, 66, 0.10) 42%, rgba(24, 18, 66, 0.56) 78%, rgba(16, 12, 46, 0.88) 100%)",
+    "holoHue": "amethyst-magic",
+    "charScale": 0.91,
+    "charBottomPct": 16,
+    "charShadow": "drop-shadow(0 14px 22px rgba(24, 16, 68, 0.62)) drop-shadow(0 0 14px rgba(192, 132, 252, 0.40))",
+    "particles": [
+      "🔬",
+      "💡",
+      "🧪",
+      "✨"
+    ],
+    "liveMotion": "regal-glide"
+  },
+  "sketchfab": {
+    "uid": "565f1b83a9b74d1cb12b98973123497a",
+    "title": "Dr. Antel [Safety Sheriff Labrador]",
+    "author": "User 37564",
+    "license": "CC Attribution",
+    "animationCount": 1,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/565f1b83a9b74d1cb12b98973123497a/thumbnails/49f9b1acb4cb4024bdfe6b5d6706fc2a/44e52d0e15f44c3d899e76f94fbc8c7b.jpeg",
+    "embedUrl": "https://sketchfab.com/models/565f1b83a9b74d1cb12b98973123497a/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+    "modelUrl": "https://sketchfab.com/3d-models/dr-antel-safety-sheriff-labrador-565f1b83a9b74d1cb12b98973123497a"
+  }
+}

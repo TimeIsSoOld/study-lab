@@ -1,0 +1,51 @@
+{
+  "cardId": "mlp_04",
+  "num": "04",
+  "id": "fluttershy",
+  "series": "mylittlepony",
+  "seriesName": "小马宝莉",
+  "name": "柔柔",
+  "enName": "Fluttershy",
+  "title": "蝴蝶草地温柔马",
+  "rarity": "SR",
+  "rarityLabel": "ULTRA RARE · 实景动态闪卡",
+  "cardNo": "NO. 004/010",
+  "sceneName": "小马谷 · 柔柔林间小屋",
+  "quote": "柔柔和蝴蝶小伙伴们轻声说：你做得真的太好了！",
+  "assets": {
+    "render": "assets/characters/mylittlepony/fluttershy/renders/render_cutout.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/mylittlepony/fluttershy/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #eab308 0%, #fde047 34%, #f9a8d4 68%, #4ade80 100%)",
+    "accentColor": "#f472b6",
+    "accentGlow": "rgba(244, 114, 182, 0.48)",
+    "sceneFilter": "saturate(1.12) contrast(1.03) brightness(0.99)",
+    "scenePosition": "center 44%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(254, 240, 138, 0.14) 0%, rgba(134, 239, 172, 0.08) 46%, rgba(20, 62, 38, 0.72) 100%)",
+    "holoHue": "sunny-meadow",
+    "charScale": 0.88,
+    "charBottomPct": 17,
+    "charShadow": "drop-shadow(0 12px 20px rgba(20, 83, 45, 0.42)) drop-shadow(0 0 16px rgba(249, 168, 212, 0.50))",
+    "particles": [
+      "🦋",
+      "🌸",
+      "🌿",
+      "✨"
+    ],
+    "liveMotion": "float-bounce"
+  },
+  "sketchfab": {
+    "uid": "a8272dbdcfa44439a97e1885836545fd",
+    "title": "Fluttershy",
+    "author": "royalroyaltymodel112",
+    "license": "CC Attribution",
+    "animationCount": 0,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/a8272dbdcfa44439a97e1885836545fd/thumbnails/a353fee01458425caa128efd991e7f2f/a244e1d795ad48faa97685c4c57901f7.jpeg",
+    "embedUrl": "https://sketchfab.com/models/a8272dbdcfa44439a97e1885836545fd/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.30",
+    "modelUrl": "https://sketchfab.com/3d-models/fluttershy-a8272dbdcfa44439a97e1885836545fd"
+  }
+}

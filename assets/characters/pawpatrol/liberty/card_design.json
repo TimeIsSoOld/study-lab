@@ -1,0 +1,51 @@
+{
+  "cardId": "paw_10",
+  "num": "10",
+  "id": "liberty",
+  "series": "pawpatrol",
+  "seriesName": "汪汪队",
+  "name": "贝贝",
+  "enName": "Liberty",
+  "title": "大城市疾风向导",
+  "rarity": "SR",
+  "rarityLabel": "SUPER RARE · 实景动态闪卡",
+  "cardNo": "NO. 010/010",
+  "sceneName": "冒险城霓虹天际线 · Adventure City",
+  "quote": "贝贝开着酷炫小摩托赶来啦，这座城市的聪明冠军就是你！",
+  "assets": {
+    "render": "assets/characters/pawpatrol/liberty/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/pawpatrol/liberty/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #4a044e 0%, #db2777 32%, #f472b6 52%, #22d3ee 68%, #9333ea 86%, #2e0233 100%)",
+    "accentColor": "#db2777",
+    "accentGlow": "rgba(219, 39, 119, 0.56)",
+    "sceneFilter": "saturate(1.18) contrast(1.06) brightness(0.95)",
+    "scenePosition": "center 40%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(74, 4, 78, 0.28) 0%, rgba(219, 39, 119, 0.10) 38%, rgba(46, 2, 51, 0.44) 72%, rgba(28, 4, 38, 0.88) 100%)",
+    "holoHue": "neon-coral",
+    "charScale": 0.86,
+    "charBottomPct": 16,
+    "charShadow": "drop-shadow(0 16px 24px rgba(74, 4, 78, 0.65)) drop-shadow(0 0 18px rgba(244, 114, 182, 0.50))",
+    "particles": [
+      "🛵",
+      "🌆",
+      "💖",
+      "✨"
+    ],
+    "liveMotion": "playful-hop"
+  },
+  "sketchfab": {
+    "uid": "bd6294c62829424da3cbe403738d546f",
+    "title": "Liberty Paw Patrol Movie",
+    "author": "Guilherme Navarro",
+    "license": "CC Attribution",
+    "animationCount": 0,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/bd6294c62829424da3cbe403738d546f/thumbnails/60417610879b404fa887201a7b57d73d/190ef7f381444bb480d4b6210f0d8058.jpeg",
+    "embedUrl": "https://sketchfab.com/models/bd6294c62829424da3cbe403738d546f/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+    "modelUrl": "https://sketchfab.com/3d-models/liberty-paw-patrol-movie-bd6294c62829424da3cbe403738d546f"
+  }
+}

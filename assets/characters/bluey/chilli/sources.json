@@ -1,0 +1,43 @@
+{
+  "series": "bluey",
+  "card_id": "blu_04",
+  "cn_name": "奇莉",
+  "en_name": "Chilli Heeler",
+  "copyright_owner": "Ludo Studio / BBC Studios (Bluey / 布鲁伊)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © Ludo Studio / BBC Studios",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T18:55:00+08:00",
+  "updated_at": "2026-12-29T18:55:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://blueypedia.fandom.com/wiki/Chilli_Heeler",
+      "source_url": "https://static.wikia.nocookie.net/blueypedia/images/c/c4/Chilli_Website.png/revision/latest?cb=20260409045631&format=original",
+      "original_resolution": "1402x2185",
+      "saved_resolution": "410x640",
+      "format": "png",
+      "has_alpha": true,
+      "size_bytes": 96647,
+      "license": "Official Bluey Artwork © Ludo Studio / BBC Studios (via Blueypedia Fandom Wiki CC-BY-SA)",
+      "verified": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "scene_name": "布里斯班阳光露台 · Brisbane Veranda",
+      "wiki_page": "https://blueypedia.fandom.com/wiki/Bluey%27s_House",
+      "source_url": "https://static.wikia.nocookie.net/blueypedia/images/0/01/Balcony.png/revision/latest?cb=20260829173538&format=original",
+      "original_resolution": "2123x1194",
+      "saved_resolution": "760x427",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 118991,
+      "license": "Official Bluey Animation Frame © Ludo Studio / BBC Studios (via Blueypedia Fandom Wiki CC-BY-SA)",
+      "fetched_at": "2026-12-29T18:55:00+08:00",
+      "verified": true
+    }
+  ],
+  "model_sheets": [],
+  "3d": []
+}

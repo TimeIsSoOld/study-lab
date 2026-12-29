@@ -1,0 +1,83 @@
+{
+  "series": "teenieping",
+  "card_id": "tnp_01",
+  "cn_name": "爱心萌可",
+  "en_name": "Heartsping",
+  "copyright_owner": "SAMG Entertainment (Catch! Teenieping / 奇妙萌可)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © SAMG Entertainment",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T13:50:14+08:00",
+  "verified_at": "2026-12-29T16:41:00+08:00",
+  "renders": [
+    {
+      "file": "renders/render.png",
+      "wiki_page": "https://catchteenieping.fandom.com/wiki/Heartsping",
+      "source_url": "https://static.wikia.nocookie.net/catchteeniepin/images/3/3b/Heartsping_S1_Render_1.png/revision/latest?cb=20240602044610",
+      "original_resolution": "800x659",
+      "saved_resolution": "640x527",
+      "format": "png",
+      "has_alpha": true,
+      "size_bytes": 345231,
+      "copyright": "SAMG Entertainment (Official Catch! Teenieping S1 Render)",
+      "license": "Official IP Artwork © SAMG Entertainment / Hosted on Fandom Wiki (CC-BY-SA page)",
+      "usage": "卡牌前景透明立绘（单一画面官方动画 3D 渲染图，RGBA 透明背景）"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/scene.jpg",
+      "wiki_page": "https://catchteenieping.fandom.com/wiki/Heartrose_Bakery",
+      "source_url": "https://static.wikia.nocookie.net/catchteeniepin/images/c/ca/S1E36_-_A_view_of_Heartrose_Bakery_while_the_aliens_getting_beat_up.png/revision/latest?cb=20211006145037",
+      "original_resolution": "1920x1080",
+      "saved_resolution": "760x427",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 109177,
+      "copyright": "SAMG Entertainment (Catch! Teenieping S1E36 Frame)",
+      "license": "Official IP Artwork © SAMG Entertainment / Hosted on Fandom Wiki (CC-BY-SA page)",
+      "usage": "卡牌实景背景图（爱心玫瑰甜品屋 Heartrose Bakery 官方动画单帧远景）",
+      "fetched_at": "2026-12-29T16:32:52+08:00"
+    }
+  ],
+  "model_sheets": [],
+  "3d": [
+    {
+      "role": "primary_animated_embed",
+      "platform": "Sketchfab",
+      "uid": "c8412a5aced44d298959e2e7aede0cfb",
+      "title": "Heartsping Animtion Rig But Great",
+      "author": "mux",
+      "author_username": "ervinkoso",
+      "source_url": "https://sketchfab.com/3d-models/heartsping-animtion-rig-but-great-c8412a5aced44d298959e2e7aede0cfb",
+      "embed_url": "https://sketchfab.com/models/c8412a5aced44d298959e2e7aede0cfb/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "thumbnail_url": "https://media.sketchfab.com/models/c8412a5aced44d298959e2e7aede0cfb/thumbnails/ffcc6a1960374f2d98801a8ae8105eaa/997c2dd6c8e84ecfa243be62ff0c8865.jpeg",
+      "thumbnail_resolution": "1920x1080",
+      "animation_count": 2,
+      "is_downloadable": false,
+      "no_ai": false,
+      "copyright": "Fan 3D model by mux (ervinkoso); Original Character © SAMG Entertainment",
+      "license": "Sketchfab Standard (Embed / View Only, Non-downloadable)",
+      "usage": "卡牌 3D 交互检视 iframe 嵌入参考（含 2 段骨骼动画，未下载本地模型文件）",
+      "verified_at": "2026-12-29T16:41:00+08:00"
+    },
+    {
+      "role": "fallback_static_reference",
+      "platform": "Sketchfab",
+      "uid": "0ad9a2c5403e4cd983011b1b66488b9a",
+      "title": "Heartsping",
+      "author": "Ironside73",
+      "author_username": "Ironside73",
+      "source_url": "https://sketchfab.com/3d-models/heartsping-0ad9a2c5403e4cd983011b1b66488b9a",
+      "embed_url": "https://sketchfab.com/models/0ad9a2c5403e4cd983011b1b66488b9a/embed",
+      "thumbnail_url": "https://media.sketchfab.com/models/0ad9a2c5403e4cd983011b1b66488b9a/thumbnails/5703c35bb35a4fa0a6d7c0dccf609be7/d0a9dad7b7b14e4584f3a627b886a9a6.jpeg",
+      "thumbnail_resolution": "1920x1080",
+      "animation_count": 0,
+      "is_downloadable": true,
+      "no_ai": false,
+      "copyright": "Fan 3D model by Ironside73; Original Character © SAMG Entertainment",
+      "license": "CC Attribution (CC BY 4.0)",
+      "usage": "备用静态 3D 参考（无内置动画，仅作备选来源记录）",
+      "verified_at": "2026-12-29T16:41:00+08:00"
+    }
+  ]
+}

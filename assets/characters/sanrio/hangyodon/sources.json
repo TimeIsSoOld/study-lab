@@ -1,0 +1,44 @@
+{
+  "series": "sanrio",
+  "card_id": "san_10",
+  "cn_name": "汉顿",
+  "en_name": "Hangyodon",
+  "copyright_owner": "Sanrio Co., Ltd. (三丽鸥)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © Original Rights Holder",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T17:50:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://hellokitty.fandom.com/wiki/Hangyodon",
+      "file_page": "https://hellokitty.fandom.com/wiki/File:Mv-hangyodon-1.png",
+      "source_url": "https://static.wikia.nocookie.net/hellokitty/images/c/cf/Mv-hangyodon-1.png/revision/latest?cb=20251104210243",
+      "original_resolution": "1004x560",
+      "saved_resolution": "640x357",
+      "format": "png",
+      "has_alpha": true,
+      "transparent_pct": 65.9,
+      "size_bytes": 82709,
+      "copyright": "Sanrio Co., Ltd. (三丽鸥)",
+      "license": "Official IP Artwork © Sanrio Co., Ltd. (非商用学习参考)"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "wiki_page": "https://hellokitty.fandom.com/wiki/Cherry_Town",
+      "file_page": "https://hellokitty.fandom.com/wiki/File:DB_House.png",
+      "source_url": "https://static.wikia.nocookie.net/hellokitty/images/2/2b/DB_House.png/revision/latest?cb=20231027001124",
+      "original_resolution": "1537x864",
+      "saved_resolution": "760x427",
+      "format": "jpeg",
+      "size_bytes": 91992,
+      "copyright": "Sanrio Co., Ltd. (三丽鸥)",
+      "license": "Official IP Illustration © Sanrio Co., Ltd. (via Hello Kitty Wiki CC-BY-SA, 非商用学习参考)",
+      "notes": "Clean single-frame official Sanrio turquoise-teal & coral tropical seaside house illustration.",
+      "fetched_at": "2026-12-29T17:50:00+08:00"
+    }
+  ],
+  "model_sheets": [],
+  "3d": []
+}

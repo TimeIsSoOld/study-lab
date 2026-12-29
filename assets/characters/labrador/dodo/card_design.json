@@ -1,0 +1,40 @@
+{
+  "cardId": "lab_07",
+  "num": "07",
+  "id": "dodo",
+  "series": "labrador",
+  "seriesName": "安全警长啦咘啦哆",
+  "name": "杜杜",
+  "enName": "Dodo",
+  "title": "警长勇敢小侄子",
+  "rarity": "R",
+  "rarityLabel": "RARE · 实景动态闪卡",
+  "cardNo": "NO. 007/010",
+  "sceneName": "水城阳光海湾镇",
+  "quote": "舅舅说勇敢细心就能破案！我也向你学习！",
+  "assets": {
+    "render": "assets/characters/labrador/dodo/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/labrador/dodo/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #9a3412 0%, #ea580c 40%, #fbbf24 76%, #fef08a 100%)",
+    "accentColor": "#fbbf24",
+    "accentGlow": "rgba(251, 191, 36, 0.54)",
+    "sceneFilter": "saturate(1.14) contrast(1.04) brightness(0.96)",
+    "scenePosition": "76% 52%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(68, 28, 10, 0.24) 0%, rgba(68, 28, 10, 0.06) 42%, rgba(68, 28, 10, 0.52) 78%, rgba(44, 18, 6, 0.86) 100%)",
+    "holoHue": "warm-apricot",
+    "charScale": 0.89,
+    "charBottomPct": 16,
+    "charShadow": "drop-shadow(0 14px 22px rgba(62, 24, 8, 0.58)) drop-shadow(0 0 14px rgba(251, 191, 36, 0.40))",
+    "particles": [
+      "🐾",
+      "🌟",
+      "🧭",
+      "✨"
+    ],
+    "liveMotion": "playful-hop"
+  },
+  "sketchfab": null
+}

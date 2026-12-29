@@ -1,0 +1,40 @@
+{
+  "cardId": "swg_06",
+  "num": "06",
+  "id": "mira",
+  "series": "superwings",
+  "seriesName": "超级飞侠",
+  "name": "小青",
+  "enName": "Mira",
+  "title": "深海探险潜水艇",
+  "rarity": "R",
+  "rarityLabel": "RARE · 实景动态闪卡",
+  "cardNo": "NO. 006/010",
+  "sceneName": "小青深海珊瑚基地 · Mira's Underwater Base",
+  "quote": "我是小青，水下世界任我游！你的思考像海浪一样灵动！",
+  "assets": {
+    "render": "assets/characters/superwings/mira/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/superwings/mira/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #042f2e 0%, #16a34a 30%, #4ade80 50%, #22d3ee 68%, #0d9488 86%, #022c22 100%)",
+    "accentColor": "#10b981",
+    "accentGlow": "rgba(16, 185, 129, 0.56)",
+    "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.96)",
+    "scenePosition": "center 44%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(4, 47, 46, 0.24) 0%, rgba(16, 185, 129, 0.08) 38%, rgba(4, 47, 46, 0.42) 72%, rgba(2, 34, 34, 0.88) 100%)",
+    "holoHue": "ocean-emerald",
+    "charScale": 0.94,
+    "charBottomPct": 15,
+    "charShadow": "drop-shadow(0 16px 24px rgba(4, 47, 46, 0.65)) drop-shadow(0 0 18px rgba(74, 222, 128, 0.48))",
+    "particles": [
+      "🌊",
+      "🫧",
+      "🐠",
+      "✨"
+    ],
+    "liveMotion": "regal-glide"
+  },
+  "sketchfab": null
+}

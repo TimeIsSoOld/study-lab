@@ -1,0 +1,68 @@
+{
+  "series": "pawpatrol",
+  "card_id": "paw_04",
+  "cn_name": "小砾",
+  "en_name": "Rubble",
+  "copyright_owner": "Spin Master / Nickelodeon (PAW Patrol / 汪汪队立大功)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © Original Rights Holder",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T17:45:00+08:00",
+  "updated_at": "2026-12-29T17:45:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://pawpatrol.fandom.com/wiki/Rubble",
+      "source_url": "https://static.wikia.nocookie.net/paw-patrol/images/a/ad/Rubble_PNG.png/revision/latest?cb=20250108213920",
+      "original_resolution": "480x445",
+      "saved_resolution": "640x593",
+      "format": "png",
+      "has_alpha": true,
+      "size_bytes": 257714,
+      "license": "Official IP Artwork © Spin Master / Nickelodeon (via Fandom Wiki CC-BY-SA)",
+      "verified": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "scene_name": "冒险湾跨海大桥 · Adventure Bay Bridge",
+      "wiki_page": "https://pawpatrol.fandom.com/wiki/Adventure_Bay_Bridge",
+      "source_url": "https://static.wikia.nocookie.net/paw-patrol/images/f/f9/Adventure_Bay_%28S3%29.png/revision/latest?cb=20190426110334",
+      "original_resolution": "1917x1080",
+      "saved_resolution": "760x428",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 72169,
+      "license": "Official IP Animation Frame © Spin Master / Nickelodeon (via Fandom Wiki CC-BY-SA)",
+      "fetched_at": "2026-12-29T17:45:00+08:00",
+      "verified": true
+    }
+  ],
+  "model_sheets": [],
+  "3d": [
+    {
+      "provider": "sketchfab",
+      "uid": "73e3994b46c64fa18422168013ed3d3e",
+      "title": "Rubble Paw Patrol Movie",
+      "author": "Guilherme Navarro",
+      "author_username": "guinavarro.al",
+      "author_url": "https://sketchfab.com/guinavarro.al",
+      "license": "CC Attribution",
+      "license_full_name": "Creative Commons Attribution",
+      "license_slug": "by",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "animation_count": 0,
+      "is_downloadable": true,
+      "no_ai": false,
+      "vertex_count": 23603,
+      "face_count": 46641,
+      "published_at": "2023-07-03T21:49:21.912119",
+      "api_url": "https://api.sketchfab.com/v3/models/73e3994b46c64fa18422168013ed3d3e",
+      "model_url": "https://sketchfab.com/3d-models/rubble-paw-patrol-movie-73e3994b46c64fa18422168013ed3d3e",
+      "embed_url": "https://sketchfab.com/models/73e3994b46c64fa18422168013ed3d3e/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "thumbnail_url": "https://media.sketchfab.com/models/73e3994b46c64fa18422168013ed3d3e/thumbnails/8d297479b65e4dcf8ee1c7d06adcd2d4/05883bd4219744858b62991a82ca3002.jpeg",
+      "thumbnail_resolution": "1920x1080",
+      "verified_at": "2026-12-29T17:45:00+08:00"
+    }
+  ]
+}

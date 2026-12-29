@@ -1,0 +1,59 @@
+{
+  "series": "sanrio",
+  "card_id": "san_03",
+  "cn_name": "美乐蒂",
+  "en_name": "My Melody",
+  "copyright_owner": "Sanrio Co., Ltd. (三丽鸥)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © Original Rights Holder",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T17:50:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://hellokitty.fandom.com/wiki/My_Melody",
+      "file_page": "https://hellokitty.fandom.com/wiki/File:My_Melody_2024_Character_Ranking_icon.png",
+      "source_url": "https://static.wikia.nocookie.net/hellokitty/images/a/aa/My_Melody_2024_Character_Ranking_icon.png/revision/latest?cb=20250120195954",
+      "original_resolution": "720x682",
+      "saved_resolution": "640x606",
+      "format": "png",
+      "has_alpha": true,
+      "transparent_pct": 63.2,
+      "size_bytes": 153349,
+      "copyright": "Sanrio Co., Ltd. (三丽鸥)",
+      "license": "Official IP Artwork © Sanrio Co., Ltd. (非商用学习参考)"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "wiki_page": "https://hellokitty.fandom.com/wiki/Jewel_Land",
+      "file_page": "https://hellokitty.fandom.com/wiki/File:JPSF-art_edition_strawberry_cafe.png",
+      "source_url": "https://static.wikia.nocookie.net/hellokitty/images/7/75/JPSF-art_edition_strawberry_cafe.png/revision/latest?cb=20260915182515",
+      "original_resolution": "2905x1712",
+      "saved_resolution": "760x448",
+      "format": "jpeg",
+      "size_bytes": 140320,
+      "copyright": "Sanrio Co., Ltd. (三丽鸥)",
+      "license": "Official IP Illustration © Sanrio Co., Ltd. (via Hello Kitty Wiki CC-BY-SA, 非商用学习参考)",
+      "notes": "Clean single-frame official Sanrio pastel pink strawberry cafe & blossom forest illustration.",
+      "fetched_at": "2026-12-29T17:50:00+08:00"
+    }
+  ],
+  "model_sheets": [],
+  "3d": [
+    {
+      "platform": "Sketchfab",
+      "uid": "5da54a9f55e4460990585b37050a5624",
+      "title": "Sanrio My Melody 3D Model 🌼",
+      "author": "YukiTori",
+      "license": "Sketchfab Standard (Embed / View Only)",
+      "animation_count": 0,
+      "is_downloadable": false,
+      "noAI": false,
+      "model_url": "https://sketchfab.com/3d-models/sanrio-my-melody-3d-model-5da54a9f55e4460990585b37050a5624",
+      "embed_url": "https://sketchfab.com/models/5da54a9f55e4460990585b37050a5624/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.3",
+      "thumbnail": "https://media.sketchfab.com/models/5da54a9f55e4460990585b37050a5624/thumbnails/9c9e27c8f6b14419b76cee6ac2da8f9f/f5cc04270e994ca89e441f53c7661bcd.jpeg",
+      "verified_at": "2026-12-29T17:50:00+08:00"
+    }
+  ]
+}

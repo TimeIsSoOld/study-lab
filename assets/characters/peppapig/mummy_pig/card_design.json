@@ -1,0 +1,40 @@
+{
+  "cardId": "pep_03",
+  "num": "03",
+  "id": "mummy_pig",
+  "series": "peppapig",
+  "seriesName": "小猪佩奇",
+  "name": "猪妈妈",
+  "enName": "Mummy Pig",
+  "title": "温柔智慧好妈妈",
+  "rarity": "SR",
+  "rarityLabel": "HOLO RARE · 实景动态闪卡",
+  "cardNo": "NO. 003/010",
+  "sceneName": "佩奇小镇玻璃商城 · Peppatown Mall",
+  "quote": "猪妈妈笑眯眯地夸你：真是个爱动脑筋的好孩子！",
+  "assets": {
+    "render": "assets/characters/peppapig/mummy_pig/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/peppapig/mummy_pig/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(135deg, #fdba74 0%, #fb923c 38%, #f472b6 74%, #fef08a 100%)",
+    "accentColor": "#fb923c",
+    "accentGlow": "rgba(251, 146, 60, 0.52)",
+    "sceneFilter": "saturate(1.12) brightness(1.03) contrast(1.03)",
+    "scenePosition": "center 42%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(125, 211, 252, 0.12) 0%, rgba(254, 215, 170, 0.10) 48%, rgba(154, 52, 18, 0.36) 82%, rgba(15, 23, 42, 0.72) 100%)",
+    "holoHue": "warm-apricot",
+    "charScale": 0.84,
+    "charBottomPct": 17,
+    "charShadow": "drop-shadow(0 12px 18px rgba(124, 45, 18, 0.34)) drop-shadow(0 0 14px rgba(251, 146, 60, 0.42))",
+    "particles": [
+      "🌸",
+      "☀️",
+      "✨",
+      "🦆"
+    ],
+    "liveMotion": "float-bounce"
+  },
+  "sketchfab": null
+}

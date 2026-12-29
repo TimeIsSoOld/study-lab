@@ -1,0 +1,68 @@
+{
+  "series": "bluey",
+  "card_id": "blu_02",
+  "cn_name": "宾果",
+  "en_name": "Bingo Heeler",
+  "copyright_owner": "Ludo Studio / BBC Studios (Bluey / 布鲁伊)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © Ludo Studio / BBC Studios",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T18:55:00+08:00",
+  "updated_at": "2026-12-29T18:55:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://blueypedia.fandom.com/wiki/Bingo_Heeler",
+      "source_url": "https://static.wikia.nocookie.net/blueypedia/images/2/27/Bingo_Website.png/revision/latest?cb=20260407030649&format=original",
+      "original_resolution": "1037x1619",
+      "saved_resolution": "410x640",
+      "format": "png",
+      "has_alpha": true,
+      "size_bytes": 112637,
+      "license": "Official Bluey Artwork © Ludo Studio / BBC Studios (via Blueypedia Fandom Wiki CC-BY-SA)",
+      "verified": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "scene_name": "希勒家彩色游戏室 · Heeler Playroom",
+      "wiki_page": "https://blueypedia.fandom.com/wiki/Bluey%27s_House",
+      "source_url": "https://static.wikia.nocookie.net/blueypedia/images/1/1f/Playroom.png/revision/latest?cb=20260829174101&format=original",
+      "original_resolution": "2123x1194",
+      "saved_resolution": "760x427",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 92764,
+      "license": "Official Bluey Animation Frame © Ludo Studio / BBC Studios (via Blueypedia Fandom Wiki CC-BY-SA)",
+      "fetched_at": "2026-12-29T18:55:00+08:00",
+      "verified": true
+    }
+  ],
+  "model_sheets": [],
+  "3d": [
+    {
+      "provider": "sketchfab",
+      "uid": "28d6c79f6d0643b39d80de8f9c8f9f0b",
+      "title": "Bingo (bluey)",
+      "author": "you407857",
+      "author_username": "you407857",
+      "author_url": "https://sketchfab.com/you407857",
+      "license": "CC Attribution",
+      "license_full_name": "Creative Commons Attribution",
+      "license_slug": "by",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "animation_count": 0,
+      "is_downloadable": true,
+      "no_ai": false,
+      "vertex_count": 38615,
+      "face_count": 76904,
+      "published_at": "2025-05-03T18:16:14.805764",
+      "api_url": "https://api.sketchfab.com/v3/models/28d6c79f6d0643b39d80de8f9c8f9f0b",
+      "model_url": "https://sketchfab.com/3d-models/bingo-bluey-28d6c79f6d0643b39d80de8f9c8f9f0b",
+      "embed_url": "https://sketchfab.com/models/28d6c79f6d0643b39d80de8f9c8f9f0b/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "thumbnail_url": "https://media.sketchfab.com/models/28d6c79f6d0643b39d80de8f9c8f9f0b/thumbnails/35d25f517d1243c38f3009ab969f445d/1d8fdb73041e4f00af66bb54dac62ab5.jpeg",
+      "thumbnail_resolution": "1920x1080",
+      "verified_at": "2026-12-29T18:55:00+08:00"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "cardId": "swg_02",
+  "num": "02",
+  "id": "dizzy",
+  "series": "superwings",
+  "seriesName": "超级飞侠",
+  "name": "小爱",
+  "enName": "Dizzy",
+  "title": "粉色救援直升机",
+  "rarity": "SSR",
+  "rarityLabel": "ULTRA RARE · 实景动态闪卡",
+  "cardNo": "NO. 002/010",
+  "sceneName": "小爱粉色救援基地 · Dizzy's Rescue Base",
+  "quote": "我是小爱，我就是救援飞侠！给你送上温暖的胜利欢呼！",
+  "assets": {
+    "render": "assets/characters/superwings/dizzy/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/superwings/dizzy/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #500724 0%, #ec4899 32%, #f9a8d4 52%, #fef08a 68%, #db2777 86%, #3b071e 100%)",
+    "accentColor": "#ec4899",
+    "accentGlow": "rgba(236, 72, 153, 0.58)",
+    "sceneFilter": "saturate(1.14) contrast(1.05) brightness(0.96)",
+    "scenePosition": "center 42%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(80, 7, 36, 0.22) 0%, rgba(236, 72, 153, 0.08) 38%, rgba(80, 7, 36, 0.40) 72%, rgba(45, 6, 28, 0.86) 100%)",
+    "holoHue": "sakura-rescue",
+    "charScale": 0.94,
+    "charBottomPct": 15,
+    "charShadow": "drop-shadow(0 16px 26px rgba(80, 7, 36, 0.62)) drop-shadow(0 0 18px rgba(244, 114, 182, 0.52))",
+    "particles": [
+      "🚁",
+      "🩷",
+      "⛑️",
+      "✨"
+    ],
+    "liveMotion": "magic-hover"
+  },
+  "sketchfab": null
+}

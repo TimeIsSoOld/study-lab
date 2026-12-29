@@ -1,0 +1,40 @@
+{
+  "cardId": "swg_01",
+  "num": "01",
+  "id": "jett",
+  "series": "superwings",
+  "seriesName": "超级飞侠",
+  "name": "乐迪",
+  "enName": "Jett",
+  "title": "极速红色小飞机",
+  "rarity": "SSR",
+  "rarityLabel": "ULTRA RARE · 实景动态闪卡",
+  "cardNo": "NO. 001/010",
+  "sceneName": "世界机场总部 · World Airport",
+  "quote": "我是乐迪，每时每刻准时送达！你的聪明答案满分到达！",
+  "assets": {
+    "render": "assets/characters/superwings/jett/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/superwings/jett/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #450a0a 0%, #dc2626 30%, #f87171 48%, #f8fafc 64%, #38bdf8 80%, #7f1d1d 100%)",
+    "accentColor": "#ef4444",
+    "accentGlow": "rgba(239, 68, 68, 0.58)",
+    "sceneFilter": "saturate(1.14) contrast(1.06) brightness(0.95)",
+    "scenePosition": "center 45%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(69, 10, 10, 0.22) 0%, rgba(239, 68, 68, 0.08) 38%, rgba(30, 41, 59, 0.42) 72%, rgba(24, 12, 16, 0.88) 100%)",
+    "holoHue": "supersonic-red",
+    "charScale": 0.92,
+    "charBottomPct": 16,
+    "charShadow": "drop-shadow(0 16px 26px rgba(69, 10, 10, 0.65)) drop-shadow(0 0 18px rgba(248, 113, 113, 0.48))",
+    "particles": [
+      "✈️",
+      "📦",
+      "⚡",
+      "✨"
+    ],
+    "liveMotion": "hero-breath"
+  },
+  "sketchfab": null
+}

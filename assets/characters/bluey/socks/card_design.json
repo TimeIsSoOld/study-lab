@@ -1,0 +1,40 @@
+{
+  "cardId": "blu_06",
+  "num": "06",
+  "id": "socks",
+  "series": "bluey",
+  "seriesName": "布鲁伊",
+  "name": "袜子",
+  "enName": "Socks Heeler",
+  "title": "软萌好奇小宝宝",
+  "rarity": "R",
+  "rarityLabel": "RARE · 实景动态闪卡",
+  "cardNo": "NO. 006/010",
+  "sceneName": "温暖奇趣儿童房 · Heeler Kids' Room",
+  "quote": "汪呜！小袜子摇着尾巴跑过来给你点个大大的赞！",
+  "assets": {
+    "render": "assets/characters/bluey/socks/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/bluey/socks/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #1e1b4b 0%, #6366f1 32%, #a5b4fc 52%, #f9a8d4 68%, #4f46e5 86%, #141236 100%)",
+    "accentColor": "#6366f1",
+    "accentGlow": "rgba(99, 102, 241, 0.54)",
+    "sceneFilter": "saturate(1.12) contrast(1.04) brightness(0.96)",
+    "scenePosition": "center 45%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(30, 27, 75, 0.24) 0%, rgba(99, 102, 241, 0.08) 38%, rgba(30, 27, 75, 0.40) 72%, rgba(16, 14, 48, 0.86) 100%)",
+    "holoHue": "periwinkle-cloud",
+    "charScale": 0.86,
+    "charBottomPct": 18,
+    "charShadow": "drop-shadow(0 16px 24px rgba(30, 27, 75, 0.60)) drop-shadow(0 0 18px rgba(165, 180, 252, 0.48))",
+    "particles": [
+      "🐾",
+      "🍼",
+      "⭐",
+      "✨"
+    ],
+    "liveMotion": "float-bounce"
+  },
+  "sketchfab": null
+}

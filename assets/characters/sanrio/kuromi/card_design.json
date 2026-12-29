@@ -1,0 +1,51 @@
+{
+  "cardId": "san_02",
+  "num": "02",
+  "id": "kuromi",
+  "series": "sanrio",
+  "seriesName": "三丽鸥角色",
+  "name": "库洛米",
+  "enName": "Kuromi",
+  "title": "酷甜小恶魔帽",
+  "rarity": "SR",
+  "rarityLabel": "HOLO RARE · 实景动态闪卡",
+  "cardNo": "NO. 002/010",
+  "sceneName": "月夜星光城堡 · Moonlit Starry Castle",
+  "quote": "哼哼，库洛米宣布这道题你答得超酷，给你一张闪卡！",
+  "assets": {
+    "render": "assets/characters/sanrio/kuromi/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/sanrio/kuromi/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(135deg, #2e1065 0%, #9333ea 35%, #f472b6 68%, #1e1b4b 100%)",
+    "accentColor": "#a855f7",
+    "accentGlow": "rgba(168, 85, 247, 0.56)",
+    "sceneFilter": "saturate(1.15) brightness(1.04) contrast(1.05)",
+    "scenePosition": "center 40%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(88, 28, 135, 0.14) 0%, rgba(168, 85, 247, 0.08) 46%, rgba(46, 16, 101, 0.45) 82%, rgba(15, 23, 42, 0.78) 100%)",
+    "holoHue": "amethyst-punk",
+    "charScale": 0.9,
+    "charBottomPct": 19,
+    "charShadow": "drop-shadow(0 12px 20px rgba(46, 16, 101, 0.55)) drop-shadow(0 0 16px rgba(244, 114, 182, 0.55))",
+    "particles": [
+      "🖤",
+      "✨",
+      "🎀",
+      "⭐"
+    ],
+    "liveMotion": "playful-hop"
+  },
+  "sketchfab": {
+    "uid": "a9a4883cbc2a40e89722001aa6288ba8",
+    "title": "Kuromi",
+    "author": "jiayingc",
+    "license": "CC Attribution",
+    "animationCount": 0,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/a9a4883cbc2a40e89722001aa6288ba8/thumbnails/f1ea40645d08456898e850411cc68724/31ff89e3911643bfa0dc6222adcd8399.jpeg",
+    "embedUrl": "https://sketchfab.com/models/a9a4883cbc2a40e89722001aa6288ba8/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.3",
+    "modelUrl": "https://sketchfab.com/3d-models/kuromi-a9a4883cbc2a40e89722001aa6288ba8"
+  }
+}

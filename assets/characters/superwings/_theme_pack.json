@@ -1,0 +1,402 @@
+[
+  {
+    "cardId": "swg_01",
+    "num": "01",
+    "id": "jett",
+    "series": "superwings",
+    "seriesName": "超级飞侠",
+    "name": "乐迪",
+    "enName": "Jett",
+    "title": "极速红色小飞机",
+    "rarity": "SSR",
+    "rarityLabel": "ULTRA RARE · 实景动态闪卡",
+    "cardNo": "NO. 001/010",
+    "sceneName": "世界机场总部 · World Airport",
+    "quote": "我是乐迪，每时每刻准时送达！你的聪明答案满分到达！",
+    "assets": {
+      "render": "assets/characters/superwings/jett/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/superwings/jett/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #450a0a 0%, #dc2626 30%, #f87171 48%, #f8fafc 64%, #38bdf8 80%, #7f1d1d 100%)",
+      "accentColor": "#ef4444",
+      "accentGlow": "rgba(239, 68, 68, 0.58)",
+      "sceneFilter": "saturate(1.14) contrast(1.06) brightness(0.95)",
+      "scenePosition": "center 45%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(69, 10, 10, 0.22) 0%, rgba(239, 68, 68, 0.08) 38%, rgba(30, 41, 59, 0.42) 72%, rgba(24, 12, 16, 0.88) 100%)",
+      "holoHue": "supersonic-red",
+      "charScale": 0.92,
+      "charBottomPct": 16,
+      "charShadow": "drop-shadow(0 16px 26px rgba(69, 10, 10, 0.65)) drop-shadow(0 0 18px rgba(248, 113, 113, 0.48))",
+      "particles": [
+        "✈️",
+        "📦",
+        "⚡",
+        "✨"
+      ],
+      "liveMotion": "hero-breath"
+    },
+    "sketchfab": null
+  },
+  {
+    "cardId": "swg_02",
+    "num": "02",
+    "id": "dizzy",
+    "series": "superwings",
+    "seriesName": "超级飞侠",
+    "name": "小爱",
+    "enName": "Dizzy",
+    "title": "粉色救援直升机",
+    "rarity": "SSR",
+    "rarityLabel": "ULTRA RARE · 实景动态闪卡",
+    "cardNo": "NO. 002/010",
+    "sceneName": "小爱粉色救援基地 · Dizzy's Rescue Base",
+    "quote": "我是小爱，我就是救援飞侠！给你送上温暖的胜利欢呼！",
+    "assets": {
+      "render": "assets/characters/superwings/dizzy/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/superwings/dizzy/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #500724 0%, #ec4899 32%, #f9a8d4 52%, #fef08a 68%, #db2777 86%, #3b071e 100%)",
+      "accentColor": "#ec4899",
+      "accentGlow": "rgba(236, 72, 153, 0.58)",
+      "sceneFilter": "saturate(1.14) contrast(1.05) brightness(0.96)",
+      "scenePosition": "center 42%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(80, 7, 36, 0.22) 0%, rgba(236, 72, 153, 0.08) 38%, rgba(80, 7, 36, 0.40) 72%, rgba(45, 6, 28, 0.86) 100%)",
+      "holoHue": "sakura-rescue",
+      "charScale": 0.94,
+      "charBottomPct": 15,
+      "charShadow": "drop-shadow(0 16px 26px rgba(80, 7, 36, 0.62)) drop-shadow(0 0 18px rgba(244, 114, 182, 0.52))",
+      "particles": [
+        "🚁",
+        "🩷",
+        "⛑️",
+        "✨"
+      ],
+      "liveMotion": "magic-hover"
+    },
+    "sketchfab": null
+  },
+  {
+    "cardId": "swg_03",
+    "num": "03",
+    "id": "donnie",
+    "series": "superwings",
+    "seriesName": "超级飞侠",
+    "name": "多多",
+    "enName": "Donnie",
+    "title": "黄金工具发明家",
+    "rarity": "SR",
+    "rarityLabel": "SUPER RARE · 实景动态闪卡",
+    "cardNo": "NO. 003/010",
+    "sceneName": "多多黄金工程基地 · Donnie's Engineering Base",
+    "quote": "我是多多，没有什么修不好！你的解题工具箱太厉害啦！",
+    "assets": {
+      "render": "assets/characters/superwings/donnie/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/superwings/donnie/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #422006 0%, #eab308 32%, #fde047 52%, #3b82f6 70%, #ca8a04 86%, #2e1504 100%)",
+      "accentColor": "#eab308",
+      "accentGlow": "rgba(234, 179, 8, 0.56)",
+      "sceneFilter": "saturate(1.12) contrast(1.06) brightness(0.95)",
+      "scenePosition": "center 45%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(66, 32, 6, 0.24) 0%, rgba(234, 179, 8, 0.08) 38%, rgba(30, 41, 59, 0.42) 72%, rgba(36, 17, 4, 0.88) 100%)",
+      "holoHue": "golden-inventor",
+      "charScale": 0.94,
+      "charBottomPct": 14,
+      "charShadow": "drop-shadow(0 16px 24px rgba(66, 32, 6, 0.64)) drop-shadow(0 0 18px rgba(250, 204, 21, 0.48))",
+      "particles": [
+        "🔧",
+        "⚙️",
+        "💡",
+        "✨"
+      ],
+      "liveMotion": "float-bounce"
+    },
+    "sketchfab": null
+  },
+  {
+    "cardId": "swg_04",
+    "num": "04",
+    "id": "jerome",
+    "series": "superwings",
+    "seriesName": "超级飞侠",
+    "name": "酷飞",
+    "enName": "Jerome",
+    "title": "特技舞蹈战斗机",
+    "rarity": "SR",
+    "rarityLabel": "SUPER RARE · 实景动态闪卡",
+    "cardNo": "NO. 004/010",
+    "sceneName": "酷飞特技云端塔 · Jerome's Stunt Tower",
+    "quote": "酷飞时间到！跳一段空中特技舞庆祝你答对啦！",
+    "assets": {
+      "render": "assets/characters/superwings/jerome/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/superwings/jerome/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #0b193d 0%, #1d4ed8 32%, #38bdf8 52%, #facc15 68%, #2563eb 86%, #09132e 100%)",
+      "accentColor": "#2563eb",
+      "accentGlow": "rgba(37, 99, 235, 0.56)",
+      "sceneFilter": "saturate(1.14) contrast(1.06) brightness(0.96)",
+      "scenePosition": "center 40%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(11, 25, 61, 0.24) 0%, rgba(56, 189, 248, 0.08) 38%, rgba(11, 25, 61, 0.42) 72%, rgba(7, 16, 40, 0.88) 100%)",
+      "holoHue": "aerobatic-azure",
+      "charScale": 1.04,
+      "charBottomPct": 16,
+      "charShadow": "drop-shadow(0 16px 26px rgba(7, 19, 54, 0.65)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.50))",
+      "particles": [
+        "⚡",
+        "🎵",
+        "✈️",
+        "⭐"
+      ],
+      "liveMotion": "playful-hop"
+    },
+    "sketchfab": null
+  },
+  {
+    "cardId": "swg_05",
+    "num": "05",
+    "id": "paul",
+    "series": "superwings",
+    "seriesName": "超级飞侠",
+    "name": "包警长",
+    "enName": "Paul",
+    "title": "蓝白守护警车侠",
+    "rarity": "SR",
+    "rarityLabel": "SUPER RARE · 实景动态闪卡",
+    "cardNo": "NO. 005/010",
+    "sceneName": "包警长守护警局 · Paul's Police Station",
+    "quote": "包警长来执勤啦！细致认真又守规则，给你颁发金星勋章！",
+    "assets": {
+      "render": "assets/characters/superwings/paul/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/superwings/paul/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #0f172a 0%, #1e3a8a 30%, #e2e8f0 50%, #3b82f6 68%, #f59e0b 84%, #0c1427 100%)",
+      "accentColor": "#1d4ed8",
+      "accentGlow": "rgba(29, 78, 216, 0.56)",
+      "sceneFilter": "saturate(1.12) contrast(1.06) brightness(0.95)",
+      "scenePosition": "center 45%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(15, 23, 42, 0.26) 0%, rgba(30, 58, 138, 0.08) 38%, rgba(15, 23, 42, 0.44) 72%, rgba(9, 14, 28, 0.88) 100%)",
+      "holoHue": "patrol-cobalt",
+      "charScale": 0.94,
+      "charBottomPct": 15,
+      "charShadow": "drop-shadow(0 16px 26px rgba(15, 23, 42, 0.68)) drop-shadow(0 0 18px rgba(96, 165, 250, 0.48))",
+      "particles": [
+        "🛡️",
+        "🚓",
+        "🏅",
+        "✨"
+      ],
+      "liveMotion": "hero-breath"
+    },
+    "sketchfab": null
+  },
+  {
+    "cardId": "swg_06",
+    "num": "06",
+    "id": "mira",
+    "series": "superwings",
+    "seriesName": "超级飞侠",
+    "name": "小青",
+    "enName": "Mira",
+    "title": "深海探险潜水艇",
+    "rarity": "R",
+    "rarityLabel": "RARE · 实景动态闪卡",
+    "cardNo": "NO. 006/010",
+    "sceneName": "小青深海珊瑚基地 · Mira's Underwater Base",
+    "quote": "我是小青，水下世界任我游！你的思考像海浪一样灵动！",
+    "assets": {
+      "render": "assets/characters/superwings/mira/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/superwings/mira/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #042f2e 0%, #16a34a 30%, #4ade80 50%, #22d3ee 68%, #0d9488 86%, #022c22 100%)",
+      "accentColor": "#10b981",
+      "accentGlow": "rgba(16, 185, 129, 0.56)",
+      "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.96)",
+      "scenePosition": "center 44%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(4, 47, 46, 0.24) 0%, rgba(16, 185, 129, 0.08) 38%, rgba(4, 47, 46, 0.42) 72%, rgba(2, 34, 34, 0.88) 100%)",
+      "holoHue": "ocean-emerald",
+      "charScale": 0.94,
+      "charBottomPct": 15,
+      "charShadow": "drop-shadow(0 16px 24px rgba(4, 47, 46, 0.65)) drop-shadow(0 0 18px rgba(74, 222, 128, 0.48))",
+      "particles": [
+        "🌊",
+        "🫧",
+        "🐠",
+        "✨"
+      ],
+      "liveMotion": "regal-glide"
+    },
+    "sketchfab": null
+  },
+  {
+    "cardId": "swg_07",
+    "num": "07",
+    "id": "bello",
+    "series": "superwings",
+    "seriesName": "超级飞侠",
+    "name": "卡文",
+    "enName": "Bello",
+    "title": "丛林动物沟通侠",
+    "rarity": "R",
+    "rarityLabel": "RARE · 实景动态闪卡",
+    "cardNo": "NO. 007/010",
+    "sceneName": "肯尼亚草原自然村 · Kenya Safari Village",
+    "quote": "卡文和森林小动物一起为你鼓掌，你真是个观察小天才！",
+    "assets": {
+      "render": "assets/characters/superwings/bello/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/superwings/bello/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #271506 0%, #92400e 30%, #f59e0b 50%, #84cc16 68%, #65a30d 86%, #1a2e05 100%)",
+      "accentColor": "#b45309",
+      "accentGlow": "rgba(180, 83, 9, 0.56)",
+      "sceneFilter": "saturate(1.14) contrast(1.06) brightness(0.95)",
+      "scenePosition": "center 45%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(39, 21, 6, 0.26) 0%, rgba(180, 83, 9, 0.08) 38%, rgba(26, 46, 5, 0.42) 72%, rgba(20, 14, 6, 0.88) 100%)",
+      "holoHue": "safari-savanna",
+      "charScale": 1.04,
+      "charBottomPct": 16,
+      "charShadow": "drop-shadow(0 16px 24px rgba(39, 21, 6, 0.65)) drop-shadow(0 0 18px rgba(245, 158, 11, 0.46))",
+      "particles": [
+        "🦒",
+        "🌿",
+        "🧭",
+        "✨"
+      ],
+      "liveMotion": "playful-hop"
+    },
+    "sketchfab": null
+  },
+  {
+    "cardId": "swg_08",
+    "num": "08",
+    "id": "grand_albert",
+    "series": "superwings",
+    "seriesName": "超级飞侠",
+    "name": "胡须爷爷",
+    "enName": "Grand Albert",
+    "title": "博学双翼老飞机",
+    "rarity": "R",
+    "rarityLabel": "RARE · 实景动态闪卡",
+    "cardNo": "NO. 008/010",
+    "sceneName": "云端世界超级飞艇 · World Aircraft",
+    "quote": "哈哈，胡须爷爷走遍全世界，最佩服爱动脑筋的你！",
+    "assets": {
+      "render": "assets/characters/superwings/grand_albert/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/superwings/grand_albert/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #431407 0%, #ea580c 32%, #fb923c 52%, #fde047 68%, #c2410c 86%, #270c04 100%)",
+      "accentColor": "#ea580c",
+      "accentGlow": "rgba(234, 88, 12, 0.56)",
+      "sceneFilter": "saturate(1.14) contrast(1.05) brightness(0.96)",
+      "scenePosition": "center 40%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(12, 74, 110, 0.22) 0%, rgba(234, 88, 12, 0.08) 38%, rgba(67, 20, 7, 0.40) 72%, rgba(28, 12, 6, 0.88) 100%)",
+      "holoHue": "vintage-amber",
+      "charScale": 0.96,
+      "charBottomPct": 16,
+      "charShadow": "drop-shadow(0 16px 24px rgba(67, 20, 7, 0.64)) drop-shadow(0 0 18px rgba(251, 146, 60, 0.48))",
+      "particles": [
+        "🛩️",
+        "🗺️",
+        "☁️",
+        "⭐"
+      ],
+      "liveMotion": "regal-glide"
+    },
+    "sketchfab": null
+  },
+  {
+    "cardId": "swg_09",
+    "num": "09",
+    "id": "astra",
+    "series": "superwings",
+    "seriesName": "超级飞侠",
+    "name": "米莉",
+    "enName": "Astra",
+    "title": "银河星际太空侠",
+    "rarity": "R",
+    "rarityLabel": "RARE · 实景动态闪卡",
+    "cardNo": "NO. 009/010",
+    "sceneName": "银河世界太空站 · World Spaceport",
+    "quote": "我是米莉，银河系都在为你闪烁，这一题回答太耀眼了！",
+    "assets": {
+      "render": "assets/characters/superwings/astra/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/superwings/astra/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #0f172a 0%, #4f46e5 30%, #38bdf8 50%, #e0f2fe 68%, #7c3aed 86%, #090d1f 100%)",
+      "accentColor": "#6366f1",
+      "accentGlow": "rgba(99, 102, 241, 0.58)",
+      "sceneFilter": "saturate(1.18) contrast(1.08) brightness(0.96)",
+      "scenePosition": "center 45%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(15, 23, 42, 0.24) 0%, rgba(99, 102, 241, 0.10) 38%, rgba(15, 23, 42, 0.42) 72%, rgba(9, 13, 31, 0.88) 100%)",
+      "holoHue": "cosmic-starlight",
+      "charScale": 0.94,
+      "charBottomPct": 15,
+      "charShadow": "drop-shadow(0 16px 26px rgba(15, 23, 42, 0.72)) drop-shadow(0 0 20px rgba(56, 189, 248, 0.52))",
+      "particles": [
+        "🚀",
+        "🪐",
+        "🌟",
+        "✨"
+      ],
+      "liveMotion": "magic-hover"
+    },
+    "sketchfab": null
+  },
+  {
+    "cardId": "swg_10",
+    "num": "10",
+    "id": "todd",
+    "series": "superwings",
+    "seriesName": "超级飞侠",
+    "name": "淘淘",
+    "enName": "Todd",
+    "title": "钻地冒险工程侠",
+    "rarity": "R",
+    "rarityLabel": "RARE · 实景动态闪卡",
+    "cardNo": "NO. 010/010",
+    "sceneName": "红岩峡谷冒险基地 · Canyon Adventure Base",
+    "quote": "钻进难题深处挖出宝藏！淘淘为你送上超级大拇指！",
+    "assets": {
+      "render": "assets/characters/superwings/todd/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/superwings/todd/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #291408 0%, #b45309 32%, #f59e0b 52%, #fde047 68%, #9a3412 86%, #1c0d05 100%)",
+      "accentColor": "#d97706",
+      "accentGlow": "rgba(217, 119, 6, 0.56)",
+      "sceneFilter": "saturate(1.14) contrast(1.06) brightness(0.95)",
+      "scenePosition": "center 45%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(41, 20, 8, 0.24) 0%, rgba(217, 119, 6, 0.08) 38%, rgba(41, 20, 8, 0.42) 72%, rgba(24, 12, 5, 0.88) 100%)",
+      "holoHue": "canyon-amber",
+      "charScale": 1.04,
+      "charBottomPct": 16,
+      "charShadow": "drop-shadow(0 16px 24px rgba(41, 20, 8, 0.65)) drop-shadow(0 0 18px rgba(245, 158, 11, 0.48))",
+      "particles": [
+        "⛏️",
+        "💎",
+        "🪨",
+        "✨"
+      ],
+      "liveMotion": "float-bounce"
+    },
+    "sketchfab": null
+  }
+]

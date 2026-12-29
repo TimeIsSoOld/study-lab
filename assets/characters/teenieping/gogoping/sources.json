@@ -1,0 +1,64 @@
+{
+  "series": "teenieping",
+  "card_id": "tnp_07",
+  "cn_name": "勇勇萌可",
+  "en_name": "Gogoping",
+  "copyright_owner": "SAMG Entertainment (Catch! Teenieping / 奇妙萌可)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © SAMG Entertainment",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T17:45:00+08:00",
+  "verified_at": "2026-12-29T17:45:00+08:00",
+  "renders": [
+    {
+      "file": "renders/render.png",
+      "wiki_page": "https://catchteenieping.fandom.com/wiki/Gogoping",
+      "source_url": "https://static.wikia.nocookie.net/catchteeniepin/images/d/d5/Gogoping_Render_2.png/revision/latest?cb=20260216213558",
+      "original_resolution": "1202x1666",
+      "saved_resolution": "461x640",
+      "format": "png",
+      "has_alpha": true,
+      "size_bytes": 320342,
+      "copyright": "SAMG Entertainment (Official Catch! Teenieping S1 Gogoping Render 2)",
+      "license": "Official IP Artwork © SAMG Entertainment / Hosted on Fandom Wiki (CC-BY-SA page)",
+      "usage": "卡牌前景透明立绘（单一画面官方动画 3D 渲染图，RGBA 透明背景）"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/scene.jpg",
+      "wiki_page": "https://catchteenieping.fandom.com/wiki/Harmony_Town",
+      "source_url": "https://static.wikia.nocookie.net/catchteeniepin/images/a/a0/S1E43_-_A_view_of_Harmony_Town.png/revision/latest?cb=20211007164953",
+      "original_resolution": "1920x1080",
+      "saved_resolution": "760x427",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 196193,
+      "copyright": "SAMG Entertainment (Catch! Teenieping S1E43 Harmony Town Frame)",
+      "license": "Official IP Artwork © SAMG Entertainment / Hosted on Fandom Wiki (CC-BY-SA page)",
+      "usage": "卡牌实景背景图（和谐小镇广场 · Harmony Town 官方动画单帧远景）",
+      "fetched_at": "2026-12-29T17:45:00+08:00"
+    }
+  ],
+  "model_sheets": [],
+  "3d": [
+    {
+      "role": "primary_animated_embed",
+      "platform": "Sketchfab",
+      "uid": "f49ac6af8e944565aabb5d8345572eeb",
+      "title": "Gogoping Animate Rig",
+      "author": "mux",
+      "author_username": "ervinkoso",
+      "source_url": "https://sketchfab.com/3d-models/gogoping-animate-rig-f49ac6af8e944565aabb5d8345572eeb",
+      "embed_url": "https://sketchfab.com/models/f49ac6af8e944565aabb5d8345572eeb/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "thumbnail_url": "https://media.sketchfab.com/models/f49ac6af8e944565aabb5d8345572eeb/thumbnails/65de679e9ccb4508a6defb1058c64e68/78e9fa61fe644de38a35db9ce11939eb.jpeg",
+      "thumbnail_resolution": "1920x1080",
+      "animation_count": 3,
+      "is_downloadable": false,
+      "no_ai": false,
+      "copyright": "Fan 3D model by mux (ervinkoso); Original Character © SAMG Entertainment",
+      "license": "Sketchfab Standard (Embed / View Only)",
+      "usage": "卡牌 3D 交互检视 iframe 嵌入参考（未下载本地模型文件）",
+      "verified_at": "2026-12-29T17:45:00+08:00"
+    }
+  ]
+}

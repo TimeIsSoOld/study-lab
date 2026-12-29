@@ -1,0 +1,51 @@
+{
+  "cardId": "pep_02",
+  "num": "02",
+  "id": "george_pig",
+  "series": "peppapig",
+  "seriesName": "小猪佩奇",
+  "name": "乔治",
+  "enName": "George Pig",
+  "title": "恐龙迷小弟弟",
+  "rarity": "SSR",
+  "rarityLabel": "SECRET RARE · 实景动态闪卡",
+  "cardNo": "NO. 002/010",
+  "sceneName": "自然历史博物馆 · The Museum",
+  "quote": "恐龙！吼呜！乔治抱着小恐龙为你开心鼓掌！",
+  "assets": {
+    "render": "assets/characters/peppapig/george_pig/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/peppapig/george_pig/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(135deg, #38bdf8 0%, #2563eb 36%, #4ade80 72%, #fde047 100%)",
+    "accentColor": "#38bdf8",
+    "accentGlow": "rgba(56, 189, 248, 0.55)",
+    "sceneFilter": "saturate(1.12) brightness(1.03) contrast(1.04)",
+    "scenePosition": "center 45%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(56, 189, 248, 0.14) 0%, rgba(74, 222, 128, 0.08) 48%, rgba(21, 128, 61, 0.42) 82%, rgba(15, 23, 42, 0.74) 100%)",
+    "holoHue": "dino-sky",
+    "charScale": 0.82,
+    "charBottomPct": 18,
+    "charShadow": "drop-shadow(0 12px 18px rgba(30, 58, 138, 0.36)) drop-shadow(0 0 14px rgba(56, 189, 248, 0.44))",
+    "particles": [
+      "🦕",
+      "⭐",
+      "✨",
+      "🫧"
+    ],
+    "liveMotion": "playful-hop"
+  },
+  "sketchfab": {
+    "uid": "70a70b38a2f74e08b926c4ef5c5f53ca",
+    "title": "rig do george pig versao CGI",
+    "author": "sapo estudio de animaçao",
+    "license": "CC Attribution",
+    "animationCount": 0,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/70a70b38a2f74e08b926c4ef5c5f53ca/thumbnails/857e19343b2b41cd8daf6e0ec1216397/45cfb7a7496c4bc4b4a473391693eae0.jpeg",
+    "embedUrl": "https://sketchfab.com/models/70a70b38a2f74e08b926c4ef5c5f53ca/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.28",
+    "modelUrl": "https://sketchfab.com/3d-models/rig-do-george-pig-versao-cgi-70a70b38a2f74e08b926c4ef5c5f53ca"
+  }
+}

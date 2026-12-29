@@ -1,0 +1,51 @@
+{
+  "cardId": "paw_04",
+  "num": "04",
+  "id": "rubble",
+  "series": "pawpatrol",
+  "seriesName": "汪汪队",
+  "name": "小砾",
+  "enName": "Rubble",
+  "title": "工程大力士",
+  "rarity": "R",
+  "rarityLabel": "RARE · 实景动态闪卡",
+  "cardNo": "NO. 004/010",
+  "sceneName": "冒险湾跨海大桥 · Adventure Bay Bridge",
+  "quote": "小砾已经准备好了！难题通通推平，你真棒！",
+  "assets": {
+    "render": "assets/characters/pawpatrol/rubble/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/pawpatrol/rubble/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #422006 0%, #eab308 32%, #fde047 52%, #fb923c 68%, #ca8a04 86%, #2e1504 100%)",
+    "accentColor": "#eab308",
+    "accentGlow": "rgba(234, 179, 8, 0.55)",
+    "sceneFilter": "saturate(1.12) contrast(1.05) brightness(0.96)",
+    "scenePosition": "center 40%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(66, 32, 6, 0.24) 0%, rgba(234, 179, 8, 0.08) 38%, rgba(66, 32, 6, 0.40) 72%, rgba(36, 17, 4, 0.86) 100%)",
+    "holoHue": "golden-builder",
+    "charScale": 0.9,
+    "charBottomPct": 18,
+    "charShadow": "drop-shadow(0 16px 24px rgba(66, 32, 6, 0.62)) drop-shadow(0 0 18px rgba(250, 204, 21, 0.48))",
+    "particles": [
+      "🚧",
+      "⚙️",
+      "⭐",
+      "✨"
+    ],
+    "liveMotion": "float-bounce"
+  },
+  "sketchfab": {
+    "uid": "73e3994b46c64fa18422168013ed3d3e",
+    "title": "Rubble Paw Patrol Movie",
+    "author": "Guilherme Navarro",
+    "license": "CC Attribution",
+    "animationCount": 0,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/73e3994b46c64fa18422168013ed3d3e/thumbnails/8d297479b65e4dcf8ee1c7d06adcd2d4/05883bd4219744858b62991a82ca3002.jpeg",
+    "embedUrl": "https://sketchfab.com/models/73e3994b46c64fa18422168013ed3d3e/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+    "modelUrl": "https://sketchfab.com/3d-models/rubble-paw-patrol-movie-73e3994b46c64fa18422168013ed3d3e"
+  }
+}

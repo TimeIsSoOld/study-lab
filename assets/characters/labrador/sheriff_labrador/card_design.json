@@ -1,0 +1,40 @@
+{
+  "cardId": "lab_01",
+  "num": "01",
+  "id": "sheriff_labrador",
+  "series": "labrador",
+  "seriesName": "安全警长啦咘啦哆",
+  "name": "啦咘啦哆警长",
+  "enName": "Sheriff Labrador",
+  "title": "森林小镇警长",
+  "rarity": "SSR",
+  "rarityLabel": "SECRET RARE · 实景动态闪卡",
+  "cardNo": "NO. 001/010",
+  "sceneName": "安全警长巡逻警局",
+  "quote": "安全第一条，动脑又勇敢，森林小镇由我守护！",
+  "assets": {
+    "render": "assets/characters/labrador/sheriff_labrador/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/labrador/sheriff_labrador/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #0f1e42 0%, #1d3a78 38%, #f59e0b 74%, #fde68a 100%)",
+    "accentColor": "#f59e0b",
+    "accentGlow": "rgba(245, 158, 11, 0.55)",
+    "sceneFilter": "saturate(1.08) contrast(1.04) brightness(0.95)",
+    "scenePosition": "56% 42%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(15, 28, 63, 0.28) 0%, rgba(15, 28, 63, 0.08) 42%, rgba(15, 28, 63, 0.52) 78%, rgba(10, 19, 44, 0.86) 100%)",
+    "holoHue": "badge-gold",
+    "charScale": 0.9,
+    "charBottomPct": 16,
+    "charShadow": "drop-shadow(0 14px 22px rgba(10, 22, 54, 0.62)) drop-shadow(0 0 14px rgba(245, 158, 11, 0.38))",
+    "particles": [
+      "⭐",
+      "🛡️",
+      "✨",
+      "🔍"
+    ],
+    "liveMotion": "hero-breath"
+  },
+  "sketchfab": null
+}

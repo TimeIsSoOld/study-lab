@@ -1,0 +1,44 @@
+{
+  "series": "superwings",
+  "card_id": "swg_06",
+  "cn_name": "小青",
+  "en_name": "Mira",
+  "copyright_owner": "FunnyFlux / Alpha Group (奥飞娱乐 / 超级飞侠 Super Wings)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © FunnyFlux / Alpha Group",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T18:56:00+08:00",
+  "updated_at": "2026-12-29T18:56:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://super-wings.fandom.com/wiki/File:Mira_Wild_Team.png",
+      "source_url": "https://static.wikia.nocookie.net/super-wings/images/2/27/Mira_Wild_Team.png/revision/latest?cb=20211126052324&format=original",
+      "original_resolution": "700x700",
+      "saved_resolution": "640x640",
+      "format": "png",
+      "has_alpha": true,
+      "transparent_ratio_pct": 60.9,
+      "size_bytes": 294590,
+      "license": "Official IP Artwork © FunnyFlux / Alpha Group (via Super Wings Wiki, CC-BY-SA)",
+      "verified": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "scene_name": "小青深海珊瑚基地 · Mira's Underwater Base",
+      "wiki_page": "https://super-wings.fandom.com/wiki/Mira%27s_Base",
+      "source_url": "https://static.wikia.nocookie.net/super-wings/images/7/7a/MiraBase.png/revision/latest?cb=20241230232529",
+      "original_resolution": "1248x702",
+      "saved_resolution": "760x427",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 119520,
+      "license": "Official IP Animation Frame © FunnyFlux / Alpha Group (via Super Wings Wiki, CC-BY-SA)",
+      "fetched_at": "2026-12-29T18:56:00+08:00",
+      "verified": true
+    }
+  ],
+  "model_sheets": [],
+  "3d": []
+}

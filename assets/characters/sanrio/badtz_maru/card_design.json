@@ -1,0 +1,40 @@
+{
+  "cardId": "san_09",
+  "num": "09",
+  "id": "badtz_maru",
+  "series": "sanrio",
+  "seriesName": "三丽鸥角色",
+  "name": "酷企鹅",
+  "enName": "Badtz-Maru",
+  "title": "星糖耍酷小企鹅",
+  "rarity": "SR",
+  "rarityLabel": "HOLO RARE · 实景动态闪卡",
+  "cardNo": "NO. 009/010",
+  "sceneName": "星夜恐龙广场 · Starry Night Dino Plaza",
+  "quote": "酷企鹅抱起胳膊点点头：不错嘛，这题答得相当帅气！",
+  "assets": {
+    "render": "assets/characters/sanrio/badtz_maru/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/sanrio/badtz_maru/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(135deg, #1e293b 0%, #3b82f6 34%, #facc15 68%, #0f172a 100%)",
+    "accentColor": "#facc15",
+    "accentGlow": "rgba(250, 204, 21, 0.52)",
+    "sceneFilter": "saturate(1.12) brightness(1.04) contrast(1.05)",
+    "scenePosition": "center 45%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(15, 23, 42, 0.16) 0%, rgba(30, 58, 138, 0.08) 46%, rgba(15, 23, 42, 0.48) 82%, rgba(2, 6, 23, 0.80) 100%)",
+    "holoHue": "midnight-volt",
+    "charScale": 0.9,
+    "charBottomPct": 19,
+    "charShadow": "drop-shadow(0 14px 22px rgba(2, 6, 23, 0.65)) drop-shadow(0 0 16px rgba(250, 204, 21, 0.52))",
+    "particles": [
+      "⚡",
+      "⭐",
+      "✨",
+      "😎"
+    ],
+    "liveMotion": "hero-breath"
+  },
+  "sketchfab": null
+}

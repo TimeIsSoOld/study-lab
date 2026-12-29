@@ -1,0 +1,40 @@
+{
+  "cardId": "lab_06",
+  "num": "06",
+  "id": "miumiu",
+  "series": "labrador",
+  "seriesName": "安全警长啦咘啦哆",
+  "name": "妙妙小熊猫",
+  "enName": "Miumiu",
+  "title": "甜心探索伙伴",
+  "rarity": "SR",
+  "rarityLabel": "SUPER RARE · 实景动态闪卡",
+  "cardNo": "NO. 006/010",
+  "sceneName": "阳光港湾甜心岛",
+  "quote": "妙妙送你一颗小红星！认真思考的样子闪闪发光！",
+  "assets": {
+    "render": "assets/characters/labrador/miumiu/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/labrador/miumiu/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #9d174d 0%, #ec4899 42%, #fda4af 76%, #fef3c7 100%)",
+    "accentColor": "#f472b6",
+    "accentGlow": "rgba(244, 114, 182, 0.54)",
+    "sceneFilter": "saturate(1.12) contrast(1.04) brightness(0.96)",
+    "scenePosition": "58% 46%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(76, 16, 46, 0.24) 0%, rgba(76, 16, 46, 0.06) 42%, rgba(76, 16, 46, 0.52) 78%, rgba(50, 10, 32, 0.86) 100%)",
+    "holoHue": "rose-gold",
+    "charScale": 0.88,
+    "charBottomPct": 16,
+    "charShadow": "drop-shadow(0 14px 22px rgba(72, 14, 42, 0.56)) drop-shadow(0 0 14px rgba(244, 114, 182, 0.40))",
+    "particles": [
+      "🎀",
+      "🍓",
+      "✨",
+      "💗"
+    ],
+    "liveMotion": "float-bounce"
+  },
+  "sketchfab": null
+}

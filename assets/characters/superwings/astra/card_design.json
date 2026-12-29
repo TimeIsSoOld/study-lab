@@ -1,0 +1,40 @@
+{
+  "cardId": "swg_09",
+  "num": "09",
+  "id": "astra",
+  "series": "superwings",
+  "seriesName": "超级飞侠",
+  "name": "米莉",
+  "enName": "Astra",
+  "title": "银河星际太空侠",
+  "rarity": "R",
+  "rarityLabel": "RARE · 实景动态闪卡",
+  "cardNo": "NO. 009/010",
+  "sceneName": "银河世界太空站 · World Spaceport",
+  "quote": "我是米莉，银河系都在为你闪烁，这一题回答太耀眼了！",
+  "assets": {
+    "render": "assets/characters/superwings/astra/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/superwings/astra/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #0f172a 0%, #4f46e5 30%, #38bdf8 50%, #e0f2fe 68%, #7c3aed 86%, #090d1f 100%)",
+    "accentColor": "#6366f1",
+    "accentGlow": "rgba(99, 102, 241, 0.58)",
+    "sceneFilter": "saturate(1.18) contrast(1.08) brightness(0.96)",
+    "scenePosition": "center 45%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(15, 23, 42, 0.24) 0%, rgba(99, 102, 241, 0.10) 38%, rgba(15, 23, 42, 0.42) 72%, rgba(9, 13, 31, 0.88) 100%)",
+    "holoHue": "cosmic-starlight",
+    "charScale": 0.94,
+    "charBottomPct": 15,
+    "charShadow": "drop-shadow(0 16px 26px rgba(15, 23, 42, 0.72)) drop-shadow(0 0 20px rgba(56, 189, 248, 0.52))",
+    "particles": [
+      "🚀",
+      "🪐",
+      "🌟",
+      "✨"
+    ],
+    "liveMotion": "magic-hover"
+  },
+  "sketchfab": null
+}

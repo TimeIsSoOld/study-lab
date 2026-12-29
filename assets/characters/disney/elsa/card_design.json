@@ -1,0 +1,51 @@
+{
+  "cardId": "dis_01",
+  "num": "01",
+  "id": "elsa",
+  "series": "disney",
+  "seriesName": "迪士尼角色",
+  "name": "艾莎女王",
+  "enName": "Elsa",
+  "title": "冰雪奇缘魔法女王",
+  "rarity": "SSR",
+  "rarityLabel": "SECRET RARE · 实景动态闪卡",
+  "cardNo": "NO. 001/010",
+  "sceneName": "北山冰雪宫殿 · Elsa's Ice Palace",
+  "quote": "冰雪魔法随心绽放，勇敢做闪耀的自己！",
+  "assets": {
+    "render": "assets/characters/disney/elsa/renders/render_cutout.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/disney/elsa/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(135deg, #e0f2fe 0%, #38bdf8 28%, #818cf8 60%, #bae6fd 82%, #0284c7 100%)",
+    "accentColor": "#38bdf8",
+    "accentGlow": "rgba(56, 189, 248, 0.58)",
+    "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.95)",
+    "scenePosition": "center 30%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(15, 23, 56, 0.14) 0%, rgba(30, 58, 138, 0.08) 42%, rgba(8, 19, 44, 0.78) 100%)",
+    "holoHue": "aurora-ice",
+    "charScale": 0.94,
+    "charBottomPct": 16,
+    "charShadow": "drop-shadow(0 16px 26px rgba(14, 165, 233, 0.45)) drop-shadow(0 0 18px rgba(186, 230, 253, 0.55))",
+    "particles": [
+      "❄️",
+      "✨",
+      "💎",
+      "⭐"
+    ],
+    "liveMotion": "regal-glide"
+  },
+  "sketchfab": {
+    "uid": "9ea3f3fcbf7d404d8f2306af6973077d",
+    "title": "Elsa (Frozen Adventures)",
+    "author": "Guilherme Navarro",
+    "license": "CC Attribution",
+    "animationCount": 20,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/9ea3f3fcbf7d404d8f2306af6973077d/thumbnails/8aec67f1117642239a5ea4a064018331/5ecf2d168b6c47169a6126ceeea25fcb.jpeg",
+    "embedUrl": "https://sketchfab.com/models/9ea3f3fcbf7d404d8f2306af6973077d/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+    "modelUrl": "https://sketchfab.com/3d-models/elsa-frozen-adventures-9ea3f3fcbf7d404d8f2306af6973077d"
+  }
+}

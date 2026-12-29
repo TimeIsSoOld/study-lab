@@ -1,0 +1,40 @@
+{
+  "cardId": "lab_09",
+  "num": "09",
+  "id": "momo",
+  "series": "labrador",
+  "seriesName": "安全警长啦咘啦哆",
+  "name": "莫莫小兔子",
+  "enName": "Momo",
+  "title": "机灵元气小兔",
+  "rarity": "R",
+  "rarityLabel": "RARE · 实景动态闪卡",
+  "cardNo": "NO. 009/010",
+  "sceneName": "蔚蓝海湾向阳坡",
+  "quote": "哇，答对啦！奖励你一根脆脆大胡萝卜！",
+  "assets": {
+    "render": "assets/characters/labrador/momo/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/labrador/momo/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #15803d 0%, #22c55e 42%, #fb923c 76%, #fed7aa 100%)",
+    "accentColor": "#fb923c",
+    "accentGlow": "rgba(251, 146, 60, 0.52)",
+    "sceneFilter": "saturate(1.14) contrast(1.04) brightness(0.96)",
+    "scenePosition": "38% 58%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(16, 56, 32, 0.24) 0%, rgba(16, 56, 32, 0.06) 42%, rgba(16, 56, 32, 0.52) 78%, rgba(10, 36, 22, 0.86) 100%)",
+    "holoHue": "carrot-meadow",
+    "charScale": 0.9,
+    "charBottomPct": 16,
+    "charShadow": "drop-shadow(0 14px 22px rgba(14, 48, 28, 0.56)) drop-shadow(0 0 14px rgba(251, 146, 60, 0.40))",
+    "particles": [
+      "🥕",
+      "🐰",
+      "🍀",
+      "✨"
+    ],
+    "liveMotion": "playful-hop"
+  },
+  "sketchfab": null
+}

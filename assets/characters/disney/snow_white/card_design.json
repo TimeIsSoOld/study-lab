@@ -1,0 +1,40 @@
+{
+  "cardId": "dis_06",
+  "num": "06",
+  "id": "snow_white",
+  "series": "disney",
+  "seriesName": "迪士尼角色",
+  "name": "白雪公主",
+  "enName": "Snow White",
+  "title": "森林红苹果公主",
+  "rarity": "SR",
+  "rarityLabel": "SUPER RARE · 实景动态闪卡",
+  "cardNo": "NO. 006/010",
+  "sceneName": "七个小矮人森林木屋 · Dwarfs' Cottage",
+  "quote": "白雪公主和森林小鸟一起唱歌祝贺你答对啦！",
+  "assets": {
+    "render": "assets/characters/disney/snow_white/renders/render_cutout.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/disney/snow_white/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(135deg, #fef08a 0%, #ef4444 30%, #2563eb 62%, #fde047 84%, #b91c1c 100%)",
+    "accentColor": "#ef4444",
+    "accentGlow": "rgba(239, 68, 68, 0.50)",
+    "sceneFilter": "saturate(1.20) contrast(1.06) brightness(1.16)",
+    "scenePosition": "50% 52%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(32, 24, 14, 0.06) 0%, rgba(127, 29, 29, 0.03) 48%, rgba(28, 16, 12, 0.64) 100%)",
+    "holoHue": "fairy-crimson",
+    "charScale": 0.92,
+    "charBottomPct": 15,
+    "charShadow": "drop-shadow(0 16px 24px rgba(185, 28, 28, 0.44)) drop-shadow(0 0 16px rgba(254, 240, 138, 0.55))",
+    "particles": [
+      "🍎",
+      "🐦",
+      "🌼",
+      "✨"
+    ],
+    "liveMotion": "regal-glide"
+  },
+  "sketchfab": null
+}

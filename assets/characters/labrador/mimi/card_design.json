@@ -1,0 +1,40 @@
+{
+  "cardId": "lab_10",
+  "num": "10",
+  "id": "mimi",
+  "series": "labrador",
+  "seriesName": "安全警长啦咘啦哆",
+  "name": "咪咪小猫",
+  "enName": "Mimi",
+  "title": "灵动好奇小猫",
+  "rarity": "R",
+  "rarityLabel": "RARE · 实景动态闪卡",
+  "cardNo": "NO. 010/010",
+  "sceneName": "梦幻泡泡嘉年华",
+  "quote": "喵呜～你观察得好仔细，真是个细心小侦探！",
+  "assets": {
+    "render": "assets/characters/labrador/mimi/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/labrador/mimi/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #854d0e 0%, #eab308 42%, #f472b6 76%, #fef08a 100%)",
+    "accentColor": "#facc15",
+    "accentGlow": "rgba(250, 204, 21, 0.54)",
+    "sceneFilter": "saturate(1.12) contrast(1.04) brightness(0.95)",
+    "scenePosition": "72% 50%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(64, 34, 12, 0.24) 0%, rgba(64, 34, 12, 0.08) 42%, rgba(64, 34, 12, 0.54) 78%, rgba(40, 20, 8, 0.86) 100%)",
+    "holoHue": "sunny-meadow",
+    "charScale": 0.88,
+    "charBottomPct": 16,
+    "charShadow": "drop-shadow(0 14px 22px rgba(58, 30, 10, 0.58)) drop-shadow(0 0 14px rgba(250, 204, 21, 0.40))",
+    "particles": [
+      "🐱",
+      "🫧",
+      "⭐",
+      "✨"
+    ],
+    "liveMotion": "float-bounce"
+  },
+  "sketchfab": null
+}

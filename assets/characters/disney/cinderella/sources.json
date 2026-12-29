@@ -1,0 +1,42 @@
+{
+  "series": "disney",
+  "card_id": "dis_07",
+  "cn_name": "灰姑娘",
+  "en_name": "Cinderella",
+  "copyright_owner": "The Walt Disney Company (迪士尼)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © The Walt Disney Company",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T17:46:00+08:00",
+  "renders": [
+    {
+      "file": "render_cutout.png",
+      "wiki_page": "https://disney.fandom.com/wiki/File:Cinderella_transparent.png",
+      "source_url": "https://static.wikia.nocookie.net/disney/images/1/1a/Cinderella_transparent.png/revision/latest?cb=20211016163235&format=original",
+      "original_resolution": "1161x1600",
+      "saved_resolution": "464x640",
+      "format": "png",
+      "has_alpha": true,
+      "corner_transparent": true,
+      "transparent_ratio": 0.534,
+      "size_bytes": 270594,
+      "license": "Official Cinderella Animated Promotional Render © The Walt Disney Company (via Disney Wiki, CC-BY-SA)",
+      "fetched_at": "2026-12-29T17:46:00+08:00"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "wiki_page": "https://disney.fandom.com/wiki/King%27s_Castle",
+      "source_url": "https://static.wikia.nocookie.net/disney/images/0/06/The_King%27s_Castle.jpg/revision/latest?cb=20250910162611&format=original",
+      "original_resolution": "2960x2160",
+      "saved_resolution": "760x554",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 90975,
+      "license": "Official Cinderella Animated Film Still © The Walt Disney Company (via Disney Wiki, CC-BY-SA)",
+      "fetched_at": "2026-12-29T17:46:00+08:00"
+    }
+  ],
+  "model_sheets": [],
+  "3d": []
+}

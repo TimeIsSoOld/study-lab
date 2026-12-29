@@ -1,0 +1,42 @@
+{
+  "series": "labrador",
+  "card_id": "lab_09",
+  "cn_name": "莫莫小兔子",
+  "en_name": "Momo",
+  "copyright_owner": "BabyBus (宝宝巴士)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © Original Rights Holder",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T17:50:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://babybus.fandom.com/wiki/Momo",
+      "source_url": "https://static.wikia.nocookie.net/babybus/images/2/21/Momo2d_new.png/revision/latest?cb=20231103043424&format=original",
+      "original_resolution": "601x625",
+      "saved_resolution": "601x625",
+      "format": "png",
+      "has_alpha": true,
+      "size_bytes": 206178,
+      "copyright_owner": "BabyBus (宝宝巴士)",
+      "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © BabyBus"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "wiki_page": "https://babybus.fandom.com/wiki/File:Water_city.jpg",
+      "source_url": "https://static.wikia.nocookie.net/babybus/images/8/8e/Water_city.jpg/revision/latest?cb=20251208214558&format=original",
+      "original_resolution": "1920x1080",
+      "saved_resolution": "760x427",
+      "format": "jpg",
+      "size_bytes": 127410,
+      "copyright_owner": "BabyBus (宝宝巴士)",
+      "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Animation Still © BabyBus",
+      "composition_note": "Official animated aerial establishing shot of sunny Water City islands; tiny top-left logo naturally cropped out in vertical framing."
+    }
+  ],
+  "model_sheets": [],
+  "3d": [],
+  "sketchfab": null,
+  "sketchfab_search_note": "Checked Sketchfab API v3 with q='Momo BabyBus'; no genuine model exists."
+}

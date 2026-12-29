@@ -1,0 +1,475 @@
+{
+  "series": "sanrio",
+  "seriesName": "三丽鸥角色",
+  "enSeriesName": "Sanrio",
+  "totalCards": 10,
+  "updatedAt": "2026-12-29T17:50:00+08:00",
+  "cards": [
+    {
+      "cardId": "san_01",
+      "num": "01",
+      "id": "cinnamoroll",
+      "series": "sanrio",
+      "seriesName": "三丽鸥角色",
+      "name": "玉桂狗",
+      "enName": "Cinnamoroll",
+      "title": "云端飞翔大耳汪",
+      "rarity": "SSR",
+      "rarityLabel": "SECRET RARE · 实景动态闪卡",
+      "cardNo": "NO. 001/010",
+      "sceneName": "云端茶杯城堡王国 · Cinnamoroll's Cloud Kingdom",
+      "quote": "乘着软绵绵的云朵，飘向甜甜的桂皮卷小店！",
+      "assets": {
+        "render": "assets/characters/sanrio/cinnamoroll/renders/render.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/sanrio/cinnamoroll/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #bae6fd 0%, #38bdf8 34%, #c4b5fd 68%, #f9a8d4 100%)",
+        "accentColor": "#38bdf8",
+        "accentGlow": "rgba(125, 211, 252, 0.55)",
+        "sceneFilter": "saturate(1.08) brightness(1.03) contrast(1.04)",
+        "scenePosition": "center 45%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(186, 230, 253, 0.14) 0%, rgba(56, 189, 248, 0.08) 46%, rgba(30, 58, 138, 0.42) 82%, rgba(15, 23, 42, 0.70) 100%)",
+        "holoHue": "pastel-sky",
+        "charScale": 0.92,
+        "charBottomPct": 22,
+        "charShadow": "drop-shadow(0 12px 20px rgba(30, 64, 175, 0.36)) drop-shadow(0 0 16px rgba(125, 211, 252, 0.65))",
+        "particles": [
+          "☁️",
+          "✨",
+          "🫧",
+          "⭐"
+        ],
+        "liveMotion": "float-bounce"
+      },
+      "sketchfab": {
+        "uid": "b688fe0758d7477eade4bcafc61d0eb7",
+        "title": "Cinnamoroll",
+        "author": "jiayingc",
+        "license": "CC Attribution",
+        "animationCount": 0,
+        "isDownloadable": true,
+        "noAI": false,
+        "thumbnail": "https://media.sketchfab.com/models/b688fe0758d7477eade4bcafc61d0eb7/thumbnails/9efd6ef058314ec286d1f92283bf753f/451edad7fb074c5bbce90d7bfdd2bd16.jpeg",
+        "embedUrl": "https://sketchfab.com/models/b688fe0758d7477eade4bcafc61d0eb7/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.32",
+        "modelUrl": "https://sketchfab.com/3d-models/cinnamoroll-b688fe0758d7477eade4bcafc61d0eb7"
+      }
+    },
+    {
+      "cardId": "san_02",
+      "num": "02",
+      "id": "kuromi",
+      "series": "sanrio",
+      "seriesName": "三丽鸥角色",
+      "name": "库洛米",
+      "enName": "Kuromi",
+      "title": "酷甜小恶魔帽",
+      "rarity": "SR",
+      "rarityLabel": "HOLO RARE · 实景动态闪卡",
+      "cardNo": "NO. 002/010",
+      "sceneName": "月夜星光城堡 · Moonlit Starry Castle",
+      "quote": "哼哼，库洛米宣布这道题你答得超酷，给你一张闪卡！",
+      "assets": {
+        "render": "assets/characters/sanrio/kuromi/renders/render.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/sanrio/kuromi/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #2e1065 0%, #9333ea 35%, #f472b6 68%, #1e1b4b 100%)",
+        "accentColor": "#a855f7",
+        "accentGlow": "rgba(168, 85, 247, 0.56)",
+        "sceneFilter": "saturate(1.15) brightness(1.04) contrast(1.05)",
+        "scenePosition": "center 40%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(88, 28, 135, 0.14) 0%, rgba(168, 85, 247, 0.08) 46%, rgba(46, 16, 101, 0.45) 82%, rgba(15, 23, 42, 0.78) 100%)",
+        "holoHue": "amethyst-punk",
+        "charScale": 0.9,
+        "charBottomPct": 19,
+        "charShadow": "drop-shadow(0 12px 20px rgba(46, 16, 101, 0.55)) drop-shadow(0 0 16px rgba(244, 114, 182, 0.55))",
+        "particles": [
+          "🖤",
+          "✨",
+          "🎀",
+          "⭐"
+        ],
+        "liveMotion": "playful-hop"
+      },
+      "sketchfab": {
+        "uid": "a9a4883cbc2a40e89722001aa6288ba8",
+        "title": "Kuromi",
+        "author": "jiayingc",
+        "license": "CC Attribution",
+        "animationCount": 0,
+        "isDownloadable": true,
+        "noAI": false,
+        "thumbnail": "https://media.sketchfab.com/models/a9a4883cbc2a40e89722001aa6288ba8/thumbnails/f1ea40645d08456898e850411cc68724/31ff89e3911643bfa0dc6222adcd8399.jpeg",
+        "embedUrl": "https://sketchfab.com/models/a9a4883cbc2a40e89722001aa6288ba8/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.3",
+        "modelUrl": "https://sketchfab.com/3d-models/kuromi-a9a4883cbc2a40e89722001aa6288ba8"
+      }
+    },
+    {
+      "cardId": "san_03",
+      "num": "03",
+      "id": "my_melody",
+      "series": "sanrio",
+      "seriesName": "三丽鸥角色",
+      "name": "美乐蒂",
+      "enName": "My Melody",
+      "title": "粉帽温柔小兔",
+      "rarity": "SR",
+      "rarityLabel": "HOLO RARE · 实景动态闪卡",
+      "cardNo": "NO. 003/010",
+      "sceneName": "草莓花林甜品屋 · Strawberry Blossom Cottage",
+      "quote": "美乐蒂为你折了一朵粉色小花，慢慢想就能答对哦！",
+      "assets": {
+        "render": "assets/characters/sanrio/my_melody/renders/render.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/sanrio/my_melody/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #fbcfe8 0%, #f472b6 34%, #fda4af 68%, #fef08a 100%)",
+        "accentColor": "#f472b6",
+        "accentGlow": "rgba(244, 114, 182, 0.54)",
+        "sceneFilter": "saturate(1.12) brightness(1.04) contrast(1.03)",
+        "scenePosition": "center 45%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(251, 207, 232, 0.14) 0%, rgba(244, 114, 182, 0.08) 46%, rgba(131, 24, 67, 0.38) 82%, rgba(56, 12, 34, 0.68) 100%)",
+        "holoHue": "sakura-rose",
+        "charScale": 0.9,
+        "charBottomPct": 20,
+        "charShadow": "drop-shadow(0 12px 18px rgba(157, 23, 77, 0.38)) drop-shadow(0 0 16px rgba(251, 207, 232, 0.70))",
+        "particles": [
+          "🌸",
+          "💗",
+          "✨",
+          "🎀"
+        ],
+        "liveMotion": "float-bounce"
+      },
+      "sketchfab": {
+        "uid": "5da54a9f55e4460990585b37050a5624",
+        "title": "Sanrio My Melody 3D Model 🌼",
+        "author": "YukiTori",
+        "license": "Sketchfab Standard (Embed / View Only)",
+        "animationCount": 0,
+        "isDownloadable": false,
+        "noAI": false,
+        "thumbnail": "https://media.sketchfab.com/models/5da54a9f55e4460990585b37050a5624/thumbnails/9c9e27c8f6b14419b76cee6ac2da8f9f/f5cc04270e994ca89e441f53c7661bcd.jpeg",
+        "embedUrl": "https://sketchfab.com/models/5da54a9f55e4460990585b37050a5624/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.3",
+        "modelUrl": "https://sketchfab.com/3d-models/sanrio-my-melody-3d-model-5da54a9f55e4460990585b37050a5624"
+      }
+    },
+    {
+      "cardId": "san_04",
+      "num": "04",
+      "id": "hello_kitty",
+      "series": "sanrio",
+      "seriesName": "三丽鸥角色",
+      "name": "凯蒂猫",
+      "enName": "Hello Kitty",
+      "title": "红蝴蝶结萌友",
+      "rarity": "R",
+      "rarityLabel": "SPARKLE RARE · 实景动态闪卡",
+      "cardNo": "NO. 004/010",
+      "sceneName": "凯蒂红蝴蝶结小屋 · Hello Kitty's Bow Cottage",
+      "quote": "凯蒂猫摇摇蝴蝶结，祝贺你又收获一颗智慧星星！",
+      "assets": {
+        "render": "assets/characters/sanrio/hello_kitty/renders/render.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/sanrio/hello_kitty/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #fecaca 0%, #ef4444 35%, #f472b6 70%, #fde047 100%)",
+        "accentColor": "#ef4444",
+        "accentGlow": "rgba(239, 68, 68, 0.50)",
+        "sceneFilter": "saturate(1.10) brightness(1.03) contrast(1.04)",
+        "scenePosition": "center 42%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(254, 226, 226, 0.12) 0%, rgba(239, 68, 68, 0.06) 46%, rgba(127, 29, 29, 0.36) 82%, rgba(24, 24, 38, 0.68) 100%)",
+        "holoHue": "ribbon-ruby",
+        "charScale": 0.88,
+        "charBottomPct": 19,
+        "charShadow": "drop-shadow(0 12px 18px rgba(153, 27, 27, 0.38)) drop-shadow(0 0 14px rgba(252, 165, 165, 0.58))",
+        "particles": [
+          "🎀",
+          "🍎",
+          "✨",
+          "⭐"
+        ],
+        "liveMotion": "playful-hop"
+      },
+      "sketchfab": {
+        "uid": "206076bf9fc14bdc914a6560953ae3ec",
+        "title": "Hello Kitty sanrio new version (3D Rigged)",
+        "author": "RIK Cyprus 12",
+        "license": "CC Attribution",
+        "animationCount": 0,
+        "isDownloadable": true,
+        "noAI": false,
+        "thumbnail": "https://media.sketchfab.com/models/206076bf9fc14bdc914a6560953ae3ec/thumbnails/6f63cc21842f45eda1afa2eedc3d73ca/958230403caf4d13a7f4021828699faa.jpeg",
+        "embedUrl": "https://sketchfab.com/models/206076bf9fc14bdc914a6560953ae3ec/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.3",
+        "modelUrl": "https://sketchfab.com/3d-models/hello-kitty-sanrio-new-version-3d-rigged-206076bf9fc14bdc914a6560953ae3ec"
+      }
+    },
+    {
+      "cardId": "san_05",
+      "num": "05",
+      "id": "pompompurin",
+      "series": "sanrio",
+      "seriesName": "三丽鸥角色",
+      "name": "布丁狗",
+      "enName": "Pompompurin",
+      "title": "焦糖贝雷帽萌犬",
+      "rarity": "R",
+      "rarityLabel": "SPARKLE RARE · 实景动态闪卡",
+      "cardNo": "NO. 005/010",
+      "sceneName": "甜点云朵王国 · Sweet Cupcake Kingdom",
+      "quote": "布丁狗摇着小尾巴为你开心，软萌又聪明的你最棒！",
+      "assets": {
+        "render": "assets/characters/sanrio/pompompurin/renders/render.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/sanrio/pompompurin/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #fef08a 0%, #facc15 36%, #d97706 72%, #fde68a 100%)",
+        "accentColor": "#eab308",
+        "accentGlow": "rgba(250, 204, 21, 0.54)",
+        "sceneFilter": "saturate(1.10) brightness(1.02) contrast(1.04)",
+        "scenePosition": "center 45%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(254, 249, 195, 0.14) 0%, rgba(250, 204, 21, 0.08) 46%, rgba(120, 53, 15, 0.40) 82%, rgba(45, 24, 10, 0.72) 100%)",
+        "holoHue": "caramel-gold",
+        "charScale": 0.9,
+        "charBottomPct": 19,
+        "charShadow": "drop-shadow(0 12px 18px rgba(146, 64, 14, 0.40)) drop-shadow(0 0 16px rgba(253, 224, 71, 0.62))",
+        "particles": [
+          "🍮",
+          "✨",
+          "💛",
+          "⭐"
+        ],
+        "liveMotion": "float-bounce"
+      },
+      "sketchfab": {
+        "uid": "7bcb3db40d2b47ffb135509fa5b395de",
+        "title": "Pom Pom Purin 3",
+        "author": "MarisolPerez",
+        "license": "CC Attribution",
+        "animationCount": 0,
+        "isDownloadable": true,
+        "noAI": false,
+        "thumbnail": "https://media.sketchfab.com/models/7bcb3db40d2b47ffb135509fa5b395de/thumbnails/814af24364e8426ea1763fd49e4ba12c/32840a0f79004597a39ff8bec2776ea0.jpeg",
+        "embedUrl": "https://sketchfab.com/models/7bcb3db40d2b47ffb135509fa5b395de/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.3",
+        "modelUrl": "https://sketchfab.com/3d-models/pom-pom-purin-3-7bcb3db40d2b47ffb135509fa5b395de"
+      }
+    },
+    {
+      "cardId": "san_06",
+      "num": "06",
+      "id": "pochacco",
+      "series": "sanrio",
+      "seriesName": "三丽鸥角色",
+      "name": "帕恰狗",
+      "enName": "Pochacco",
+      "title": "元气运动白萌犬",
+      "rarity": "SSR",
+      "rarityLabel": "SECRET RARE · 实景动态闪卡",
+      "cardNo": "NO. 006/010",
+      "sceneName": "樱桃镇阳光绿坡 · Cherry Town Sunny Hill",
+      "quote": "帕恰狗颠起小足球为你欢呼！你今天解题又快又稳！",
+      "assets": {
+        "render": "assets/characters/sanrio/pochacco/renders/render.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/sanrio/pochacco/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #bbf7d0 0%, #22c55e 34%, #38bdf8 68%, #f87171 100%)",
+        "accentColor": "#22c55e",
+        "accentGlow": "rgba(34, 197, 94, 0.54)",
+        "sceneFilter": "saturate(1.12) brightness(1.03) contrast(1.04)",
+        "scenePosition": "center 44%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(186, 230, 253, 0.14) 0%, rgba(34, 197, 94, 0.06) 46%, rgba(20, 83, 45, 0.40) 82%, rgba(15, 23, 42, 0.72) 100%)",
+        "holoHue": "sunny-sprint",
+        "charScale": 0.9,
+        "charBottomPct": 19,
+        "charShadow": "drop-shadow(0 12px 20px rgba(21, 128, 61, 0.40)) drop-shadow(0 0 16px rgba(134, 239, 172, 0.62))",
+        "particles": [
+          "⚽",
+          "✨",
+          "🍀",
+          "⭐"
+        ],
+        "liveMotion": "playful-hop"
+      },
+      "sketchfab": {
+        "uid": "4739a4130ed742bfa9884f35db553d2f",
+        "title": "Pochacco (Sanrio) 3D",
+        "author": "kyriacougiorgos21",
+        "license": "CC Attribution",
+        "animationCount": 0,
+        "isDownloadable": true,
+        "noAI": false,
+        "thumbnail": "https://media.sketchfab.com/models/4739a4130ed742bfa9884f35db553d2f/thumbnails/c9c1f459cc3946999034537548db9293/873137ab2d274a6d838153367ff2e76a.jpeg",
+        "embedUrl": "https://sketchfab.com/models/4739a4130ed742bfa9884f35db553d2f/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.3",
+        "modelUrl": "https://sketchfab.com/3d-models/pochacco-sanrio-3d-4739a4130ed742bfa9884f35db553d2f"
+      }
+    },
+    {
+      "cardId": "san_07",
+      "num": "07",
+      "id": "little_twin_stars",
+      "series": "sanrio",
+      "seriesName": "三丽鸥角色",
+      "name": "双子星",
+      "enName": "Little Twin Stars",
+      "title": "弯月云端星兄妹",
+      "rarity": "SSR",
+      "rarityLabel": "SECRET RARE · 实景动态闪卡",
+      "cardNo": "NO. 007/010",
+      "sceneName": "云端星光童话城堡 · Starry Cloud Castle",
+      "quote": "双子星挥动星光魔杖，把夜空最亮的智慧星送给你！",
+      "assets": {
+        "render": "assets/characters/sanrio/little_twin_stars/renders/render.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/sanrio/little_twin_stars/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #fbcfe8 0%, #93c5fd 35%, #c4b5fd 68%, #fef08a 100%)",
+        "accentColor": "#93c5fd",
+        "accentGlow": "rgba(196, 181, 253, 0.58)",
+        "sceneFilter": "saturate(1.12) brightness(1.04) contrast(1.04)",
+        "scenePosition": "center 35%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(196, 181, 253, 0.14) 0%, rgba(147, 197, 253, 0.08) 46%, rgba(67, 56, 202, 0.38) 82%, rgba(30, 27, 75, 0.70) 100%)",
+        "holoHue": "twinkle-pastel",
+        "charScale": 0.94,
+        "charBottomPct": 28,
+        "charShadow": "drop-shadow(0 12px 20px rgba(67, 56, 202, 0.36)) drop-shadow(0 0 18px rgba(254, 240, 138, 0.72))",
+        "particles": [
+          "🌙",
+          "⭐",
+          "✨",
+          "💫"
+        ],
+        "liveMotion": "magic-hover"
+      },
+      "sketchfab": null
+    },
+    {
+      "cardId": "san_08",
+      "num": "08",
+      "id": "keroppi",
+      "series": "sanrio",
+      "seriesName": "三丽鸥角色",
+      "name": "大眼蛙",
+      "enName": "Keroppi",
+      "title": "荷叶欢唱小青蛙",
+      "rarity": "SR",
+      "rarityLabel": "HOLO RARE · 实景动态闪卡",
+      "cardNo": "NO. 008/010",
+      "sceneName": "翠绿湖畔花林 · Emerald Lakeside Meadow",
+      "quote": "呱呱！大眼蛙在荷叶上跳起胜利舞，夸你真机灵！",
+      "assets": {
+        "render": "assets/characters/sanrio/keroppi/renders/render.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/sanrio/keroppi/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #bef264 0%, #22c55e 36%, #14b8a6 70%, #fef08a 100%)",
+        "accentColor": "#22c55e",
+        "accentGlow": "rgba(74, 222, 128, 0.54)",
+        "sceneFilter": "saturate(1.16) brightness(1.04) contrast(1.04)",
+        "scenePosition": "center 48%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(187, 247, 208, 0.12) 0%, rgba(34, 197, 94, 0.08) 46%, rgba(20, 83, 45, 0.42) 82%, rgba(15, 36, 26, 0.72) 100%)",
+        "holoHue": "lily-emerald",
+        "charScale": 0.88,
+        "charBottomPct": 19,
+        "charShadow": "drop-shadow(0 12px 18px rgba(20, 83, 45, 0.42)) drop-shadow(0 0 16px rgba(134, 239, 172, 0.60))",
+        "particles": [
+          "🐸",
+          "🌿",
+          "✨",
+          "🎵"
+        ],
+        "liveMotion": "playful-hop"
+      },
+      "sketchfab": null
+    },
+    {
+      "cardId": "san_09",
+      "num": "09",
+      "id": "badtz_maru",
+      "series": "sanrio",
+      "seriesName": "三丽鸥角色",
+      "name": "酷企鹅",
+      "enName": "Badtz-Maru",
+      "title": "星糖耍酷小企鹅",
+      "rarity": "SR",
+      "rarityLabel": "HOLO RARE · 实景动态闪卡",
+      "cardNo": "NO. 009/010",
+      "sceneName": "星夜恐龙广场 · Starry Night Dino Plaza",
+      "quote": "酷企鹅抱起胳膊点点头：不错嘛，这题答得相当帅气！",
+      "assets": {
+        "render": "assets/characters/sanrio/badtz_maru/renders/render.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/sanrio/badtz_maru/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #1e293b 0%, #3b82f6 34%, #facc15 68%, #0f172a 100%)",
+        "accentColor": "#facc15",
+        "accentGlow": "rgba(250, 204, 21, 0.52)",
+        "sceneFilter": "saturate(1.12) brightness(1.04) contrast(1.05)",
+        "scenePosition": "center 45%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(15, 23, 42, 0.16) 0%, rgba(30, 58, 138, 0.08) 46%, rgba(15, 23, 42, 0.48) 82%, rgba(2, 6, 23, 0.80) 100%)",
+        "holoHue": "midnight-volt",
+        "charScale": 0.9,
+        "charBottomPct": 19,
+        "charShadow": "drop-shadow(0 14px 22px rgba(2, 6, 23, 0.65)) drop-shadow(0 0 16px rgba(250, 204, 21, 0.52))",
+        "particles": [
+          "⚡",
+          "⭐",
+          "✨",
+          "😎"
+        ],
+        "liveMotion": "hero-breath"
+      },
+      "sketchfab": null
+    },
+    {
+      "cardId": "san_10",
+      "num": "10",
+      "id": "hangyodon",
+      "series": "sanrio",
+      "seriesName": "三丽鸥角色",
+      "name": "汉顿",
+      "enName": "Hangyodon",
+      "title": "珊瑚泡泡好伙伴",
+      "rarity": "SR",
+      "rarityLabel": "HOLO RARE · 实景动态闪卡",
+      "cardNo": "NO. 010/010",
+      "sceneName": "珊瑚海滨棕榈屋 · Coral Seaside Villa",
+      "quote": "汉顿和头顶小章鱼一起冒泡祝贺你，越学越厉害啦！",
+      "assets": {
+        "render": "assets/characters/sanrio/hangyodon/renders/render.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/sanrio/hangyodon/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #67e8f9 0%, #06b6d4 36%, #fb7185 70%, #0ea5e9 100%)",
+        "accentColor": "#06b6d4",
+        "accentGlow": "rgba(6, 182, 212, 0.56)",
+        "sceneFilter": "saturate(1.14) brightness(1.03) contrast(1.04)",
+        "scenePosition": "center 45%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(103, 232, 249, 0.14) 0%, rgba(6, 182, 212, 0.08) 46%, rgba(14, 116, 144, 0.42) 82%, rgba(8, 47, 73, 0.74) 100%)",
+        "holoHue": "coral-aqua",
+        "charScale": 0.94,
+        "charBottomPct": 28,
+        "charShadow": "drop-shadow(0 12px 20px rgba(8, 51, 68, 0.46)) drop-shadow(0 0 16px rgba(103, 232, 249, 0.65))",
+        "particles": [
+          "🫧",
+          "🐙",
+          "✨",
+          "🌊"
+        ],
+        "liveMotion": "float-bounce"
+      },
+      "sketchfab": null
+    }
+  ]
+}

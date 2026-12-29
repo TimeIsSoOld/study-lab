@@ -1,0 +1,51 @@
+{
+  "cardId": "paw_06",
+  "num": "06",
+  "id": "zuma",
+  "series": "pawpatrol",
+  "seriesName": "汪汪队",
+  "name": "路马",
+  "enName": "Zuma",
+  "title": "水上冲浪专家",
+  "rarity": "SR",
+  "rarityLabel": "SUPER RARE · 实景动态闪卡",
+  "cardNo": "NO. 006/010",
+  "sceneName": "冒险湾阳光海滩 · Adventure Beach",
+  "quote": "让我们潜入水中吧！路马踏着浪花来为你欢呼！",
+  "assets": {
+    "render": "assets/characters/pawpatrol/zuma/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/pawpatrol/zuma/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #431407 0%, #ea580c 32%, #fb923c 52%, #38bdf8 68%, #c2410c 86%, #270c04 100%)",
+    "accentColor": "#f97316",
+    "accentGlow": "rgba(249, 115, 22, 0.55)",
+    "sceneFilter": "saturate(1.16) contrast(1.05) brightness(0.96)",
+    "scenePosition": "center 48%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(12, 74, 110, 0.24) 0%, rgba(249, 115, 22, 0.08) 38%, rgba(67, 20, 7, 0.40) 72%, rgba(28, 12, 6, 0.86) 100%)",
+    "holoHue": "sunset-wave",
+    "charScale": 0.9,
+    "charBottomPct": 18,
+    "charShadow": "drop-shadow(0 16px 24px rgba(67, 20, 7, 0.62)) drop-shadow(0 0 18px rgba(251, 146, 60, 0.48))",
+    "particles": [
+      "🌊",
+      "🏄",
+      "💧",
+      "✨"
+    ],
+    "liveMotion": "float-bounce"
+  },
+  "sketchfab": {
+    "uid": "30d9eedbf45d41358b67222b83096ce7",
+    "title": "Zuma Paw Patrol Movie",
+    "author": "Guilherme Navarro",
+    "license": "CC Attribution",
+    "animationCount": 0,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/30d9eedbf45d41358b67222b83096ce7/thumbnails/07156bc71f4c41fa83e9dc3e60d55209/70136a1464cb41eaad72067ce6aee2de.jpeg",
+    "embedUrl": "https://sketchfab.com/models/30d9eedbf45d41358b67222b83096ce7/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+    "modelUrl": "https://sketchfab.com/3d-models/zuma-paw-patrol-movie-30d9eedbf45d41358b67222b83096ce7"
+  }
+}

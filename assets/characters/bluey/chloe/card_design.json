@@ -1,0 +1,40 @@
+{
+  "cardId": "blu_07",
+  "num": "07",
+  "id": "chloe",
+  "series": "bluey",
+  "seriesName": "布鲁伊",
+  "name": "克洛伊",
+  "enName": "Chloe",
+  "title": "斑点狗好闺蜜",
+  "rarity": "R",
+  "rarityLabel": "RARE · 实景动态闪卡",
+  "cardNo": "NO. 007/010",
+  "sceneName": "玻璃屋森林小学 · Glasshouse Primary School",
+  "quote": "克洛伊最喜欢和你一起动脑筋了，这题解得真巧妙！",
+  "assets": {
+    "render": "assets/characters/bluey/chloe/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/bluey/chloe/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #064e3b 0%, #10b981 32%, #6ee7b7 52%, #fef08a 68%, #059669 86%, #042f24 100%)",
+    "accentColor": "#10b981",
+    "accentGlow": "rgba(16, 185, 129, 0.54)",
+    "sceneFilter": "saturate(1.14) contrast(1.05) brightness(0.95)",
+    "scenePosition": "center 45%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(6, 78, 59, 0.24) 0%, rgba(16, 185, 129, 0.08) 38%, rgba(6, 78, 59, 0.40) 72%, rgba(4, 42, 32, 0.86) 100%)",
+    "holoHue": "mint-meadow",
+    "charScale": 0.9,
+    "charBottomPct": 18,
+    "charShadow": "drop-shadow(0 16px 24px rgba(6, 78, 59, 0.62)) drop-shadow(0 0 18px rgba(110, 231, 183, 0.46))",
+    "particles": [
+      "🐙",
+      "📚",
+      "🌿",
+      "✨"
+    ],
+    "liveMotion": "magic-hover"
+  },
+  "sketchfab": null
+}

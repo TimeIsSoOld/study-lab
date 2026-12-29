@@ -1,0 +1,512 @@
+[
+  {
+    "cardId": "paw_01",
+    "num": "01",
+    "id": "chase",
+    "series": "pawpatrol",
+    "seriesName": "汪汪队",
+    "name": "阿奇",
+    "enName": "Chase",
+    "title": "超级特工警犬",
+    "rarity": "SSR",
+    "rarityLabel": "ULTRA RARE · 实景动态闪卡",
+    "cardNo": "NO. 001/010",
+    "sceneName": "冒险湾总部瞭望塔 · The Lookout",
+    "quote": "包在我身上！阿奇随时准备出发救援！",
+    "assets": {
+      "render": "assets/characters/pawpatrol/chase/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/pawpatrol/chase/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #0b193d 0%, #1d4ed8 32%, #3b82f6 52%, #facc15 68%, #1e40af 86%, #09132e 100%)",
+      "accentColor": "#2563eb",
+      "accentGlow": "rgba(37, 99, 235, 0.55)",
+      "sceneFilter": "saturate(1.14) contrast(1.06) brightness(0.96)",
+      "scenePosition": "center 35%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(15, 34, 82, 0.28) 0%, rgba(29, 78, 216, 0.08) 38%, rgba(11, 25, 61, 0.42) 72%, rgba(7, 16, 40, 0.88) 100%)",
+      "holoHue": "royal-cobalt",
+      "charScale": 0.9,
+      "charBottomPct": 18,
+      "charShadow": "drop-shadow(0 16px 26px rgba(7, 19, 54, 0.65)) drop-shadow(0 0 18px rgba(59, 130, 246, 0.45))",
+      "particles": [
+        "🛡️",
+        "⚡",
+        "✨",
+        "⭐"
+      ],
+      "liveMotion": "hero-breath"
+    },
+    "sketchfab": {
+      "uid": "6c29272daa83410db803fc22ce07f715",
+      "title": "Chase Paw Patrol Movie (Animation)",
+      "author": "Guilherme Navarro",
+      "license": "CC Attribution",
+      "animationCount": 16,
+      "isDownloadable": true,
+      "noAI": false,
+      "thumbnail": "https://media.sketchfab.com/models/6c29272daa83410db803fc22ce07f715/thumbnails/b6f6b8b80aca4eebb8909b35769898c4/d9b743b894b2448aa13c5ed8226a7758.jpeg",
+      "embedUrl": "https://sketchfab.com/models/6c29272daa83410db803fc22ce07f715/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "modelUrl": "https://sketchfab.com/3d-models/chase-paw-patrol-movie-animation-6c29272daa83410db803fc22ce07f715"
+    }
+  },
+  {
+    "cardId": "paw_02",
+    "num": "02",
+    "id": "marshall",
+    "series": "pawpatrol",
+    "seriesName": "汪汪队",
+    "name": "毛毛",
+    "enName": "Marshall",
+    "title": "消防急救达人",
+    "rarity": "SR",
+    "rarityLabel": "SUPER RARE · 实景动态闪卡",
+    "cardNo": "NO. 002/010",
+    "sceneName": "冒险湾消防救援站 · Fire Rescue Station",
+    "quote": "我火力全开啦！毛毛为你送上最热情的消防掌声！",
+    "assets": {
+      "render": "assets/characters/pawpatrol/marshall/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/pawpatrol/marshall/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #450a0a 0%, #dc2626 32%, #f87171 52%, #fde047 68%, #b91c1c 86%, #2b0606 100%)",
+      "accentColor": "#dc2626",
+      "accentGlow": "rgba(220, 38, 38, 0.55)",
+      "sceneFilter": "saturate(1.12) contrast(1.05) brightness(0.95)",
+      "scenePosition": "center 45%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(69, 10, 10, 0.28) 0%, rgba(220, 38, 38, 0.08) 38%, rgba(69, 10, 10, 0.40) 72%, rgba(36, 5, 5, 0.86) 100%)",
+      "holoHue": "crimson-blaze",
+      "charScale": 0.9,
+      "charBottomPct": 18,
+      "charShadow": "drop-shadow(0 16px 24px rgba(69, 10, 10, 0.65)) drop-shadow(0 0 18px rgba(248, 113, 113, 0.45))",
+      "particles": [
+        "🔥",
+        "🚒",
+        "✨",
+        "⭐"
+      ],
+      "liveMotion": "playful-hop"
+    },
+    "sketchfab": {
+      "uid": "b35263db7fff491a955a2072868495df",
+      "title": "Marshall Paw Patrol Movie",
+      "author": "Guilherme Navarro",
+      "license": "CC Attribution",
+      "animationCount": 0,
+      "isDownloadable": true,
+      "noAI": false,
+      "thumbnail": "https://media.sketchfab.com/models/b35263db7fff491a955a2072868495df/thumbnails/c1955d39f9f54051a7229f153632e090/bb592b745c1d4cd7bd8f6d3212040355.jpeg",
+      "embedUrl": "https://sketchfab.com/models/b35263db7fff491a955a2072868495df/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "modelUrl": "https://sketchfab.com/3d-models/marshall-paw-patrol-movie-b35263db7fff491a955a2072868495df"
+    }
+  },
+  {
+    "cardId": "paw_03",
+    "num": "03",
+    "id": "skye",
+    "series": "pawpatrol",
+    "seriesName": "汪汪队",
+    "name": "天天",
+    "enName": "Skye",
+    "title": "粉色云端飞行员",
+    "rarity": "SR",
+    "rarityLabel": "SUPER RARE · 实景动态闪卡",
+    "cardNo": "NO. 003/010",
+    "sceneName": "冒险湾云端机场 · Adventure Bay Airport",
+    "quote": "让我们飞上天空吧！天天觉得你答得又轻巧又漂亮！",
+    "assets": {
+      "render": "assets/characters/pawpatrol/skye/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/pawpatrol/skye/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #500724 0%, #ec4899 32%, #f9a8d4 52%, #fef08a 68%, #db2777 86%, #3b071e 100%)",
+      "accentColor": "#ec4899",
+      "accentGlow": "rgba(236, 72, 153, 0.55)",
+      "sceneFilter": "saturate(1.14) contrast(1.04) brightness(0.98)",
+      "scenePosition": "center 35%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(80, 7, 36, 0.22) 0%, rgba(236, 72, 153, 0.08) 38%, rgba(80, 7, 36, 0.38) 72%, rgba(45, 6, 28, 0.85) 100%)",
+      "holoHue": "sakura-sky",
+      "charScale": 0.9,
+      "charBottomPct": 20,
+      "charShadow": "drop-shadow(0 16px 24px rgba(80, 7, 36, 0.58)) drop-shadow(0 0 18px rgba(244, 114, 182, 0.50))",
+      "particles": [
+        "🩷",
+        "🚁",
+        "☁️",
+        "✨"
+      ],
+      "liveMotion": "magic-hover"
+    },
+    "sketchfab": {
+      "uid": "599187130fab4f579481dafba2b05c3a",
+      "title": "Skye Paw Patrol Movie",
+      "author": "Guilherme Navarro",
+      "license": "CC Attribution",
+      "animationCount": 0,
+      "isDownloadable": true,
+      "noAI": false,
+      "thumbnail": "https://media.sketchfab.com/models/599187130fab4f579481dafba2b05c3a/thumbnails/e3786f41871b47bf905d3eae8e7dd3df/1b4c38b850924acc8147b09b8fdb98b4.jpeg",
+      "embedUrl": "https://sketchfab.com/models/599187130fab4f579481dafba2b05c3a/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "modelUrl": "https://sketchfab.com/3d-models/skye-paw-patrol-movie-599187130fab4f579481dafba2b05c3a"
+    }
+  },
+  {
+    "cardId": "paw_04",
+    "num": "04",
+    "id": "rubble",
+    "series": "pawpatrol",
+    "seriesName": "汪汪队",
+    "name": "小砾",
+    "enName": "Rubble",
+    "title": "工程大力士",
+    "rarity": "R",
+    "rarityLabel": "RARE · 实景动态闪卡",
+    "cardNo": "NO. 004/010",
+    "sceneName": "冒险湾跨海大桥 · Adventure Bay Bridge",
+    "quote": "小砾已经准备好了！难题通通推平，你真棒！",
+    "assets": {
+      "render": "assets/characters/pawpatrol/rubble/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/pawpatrol/rubble/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #422006 0%, #eab308 32%, #fde047 52%, #fb923c 68%, #ca8a04 86%, #2e1504 100%)",
+      "accentColor": "#eab308",
+      "accentGlow": "rgba(234, 179, 8, 0.55)",
+      "sceneFilter": "saturate(1.12) contrast(1.05) brightness(0.96)",
+      "scenePosition": "center 40%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(66, 32, 6, 0.24) 0%, rgba(234, 179, 8, 0.08) 38%, rgba(66, 32, 6, 0.40) 72%, rgba(36, 17, 4, 0.86) 100%)",
+      "holoHue": "golden-builder",
+      "charScale": 0.9,
+      "charBottomPct": 18,
+      "charShadow": "drop-shadow(0 16px 24px rgba(66, 32, 6, 0.62)) drop-shadow(0 0 18px rgba(250, 204, 21, 0.48))",
+      "particles": [
+        "🚧",
+        "⚙️",
+        "⭐",
+        "✨"
+      ],
+      "liveMotion": "float-bounce"
+    },
+    "sketchfab": {
+      "uid": "73e3994b46c64fa18422168013ed3d3e",
+      "title": "Rubble Paw Patrol Movie",
+      "author": "Guilherme Navarro",
+      "license": "CC Attribution",
+      "animationCount": 0,
+      "isDownloadable": true,
+      "noAI": false,
+      "thumbnail": "https://media.sketchfab.com/models/73e3994b46c64fa18422168013ed3d3e/thumbnails/8d297479b65e4dcf8ee1c7d06adcd2d4/05883bd4219744858b62991a82ca3002.jpeg",
+      "embedUrl": "https://sketchfab.com/models/73e3994b46c64fa18422168013ed3d3e/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "modelUrl": "https://sketchfab.com/3d-models/rubble-paw-patrol-movie-73e3994b46c64fa18422168013ed3d3e"
+    }
+  },
+  {
+    "cardId": "paw_05",
+    "num": "05",
+    "id": "rocky",
+    "series": "pawpatrol",
+    "seriesName": "汪汪队",
+    "name": "灰灰",
+    "enName": "Rocky",
+    "title": "环保智多星",
+    "rarity": "R",
+    "rarityLabel": "RARE · 实景动态闪卡",
+    "cardNo": "NO. 005/010",
+    "sceneName": "冒险湾市政公园 · Adventure Bay Park",
+    "quote": "绿色代表出发！灰灰最喜欢你爱动脑筋的样子！",
+    "assets": {
+      "render": "assets/characters/pawpatrol/rocky/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/pawpatrol/rocky/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #052e16 0%, #16a34a 32%, #4ade80 52%, #a3e635 68%, #15803d 86%, #031d0e 100%)",
+      "accentColor": "#16a34a",
+      "accentGlow": "rgba(22, 163, 74, 0.55)",
+      "sceneFilter": "saturate(1.12) contrast(1.05) brightness(0.96)",
+      "scenePosition": "center 45%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(5, 46, 22, 0.25) 0%, rgba(22, 163, 74, 0.08) 38%, rgba(5, 46, 22, 0.40) 72%, rgba(3, 29, 14, 0.86) 100%)",
+      "holoHue": "emerald-eco",
+      "charScale": 0.9,
+      "charBottomPct": 18,
+      "charShadow": "drop-shadow(0 16px 24px rgba(5, 46, 22, 0.62)) drop-shadow(0 0 18px rgba(74, 222, 128, 0.45))",
+      "particles": [
+        "♻️",
+        "🌿",
+        "🔧",
+        "✨"
+      ],
+      "liveMotion": "hero-breath"
+    },
+    "sketchfab": {
+      "uid": "5166be58bc6748a493020cf5df2e6b7d",
+      "title": "Rocky Paw Patrol Movie",
+      "author": "Guilherme Navarro",
+      "license": "CC Attribution",
+      "animationCount": 0,
+      "isDownloadable": true,
+      "noAI": false,
+      "thumbnail": "https://media.sketchfab.com/models/5166be58bc6748a493020cf5df2e6b7d/thumbnails/454950f9511b42dca43ea3f4e2c4c69f/7b68c5a536514018bdd1b83cd8cfb5f3.jpeg",
+      "embedUrl": "https://sketchfab.com/models/5166be58bc6748a493020cf5df2e6b7d/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "modelUrl": "https://sketchfab.com/3d-models/rocky-paw-patrol-movie-5166be58bc6748a493020cf5df2e6b7d"
+    }
+  },
+  {
+    "cardId": "paw_06",
+    "num": "06",
+    "id": "zuma",
+    "series": "pawpatrol",
+    "seriesName": "汪汪队",
+    "name": "路马",
+    "enName": "Zuma",
+    "title": "水上冲浪专家",
+    "rarity": "SR",
+    "rarityLabel": "SUPER RARE · 实景动态闪卡",
+    "cardNo": "NO. 006/010",
+    "sceneName": "冒险湾阳光海滩 · Adventure Beach",
+    "quote": "让我们潜入水中吧！路马踏着浪花来为你欢呼！",
+    "assets": {
+      "render": "assets/characters/pawpatrol/zuma/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/pawpatrol/zuma/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #431407 0%, #ea580c 32%, #fb923c 52%, #38bdf8 68%, #c2410c 86%, #270c04 100%)",
+      "accentColor": "#f97316",
+      "accentGlow": "rgba(249, 115, 22, 0.55)",
+      "sceneFilter": "saturate(1.16) contrast(1.05) brightness(0.96)",
+      "scenePosition": "center 48%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(12, 74, 110, 0.24) 0%, rgba(249, 115, 22, 0.08) 38%, rgba(67, 20, 7, 0.40) 72%, rgba(28, 12, 6, 0.86) 100%)",
+      "holoHue": "sunset-wave",
+      "charScale": 0.9,
+      "charBottomPct": 18,
+      "charShadow": "drop-shadow(0 16px 24px rgba(67, 20, 7, 0.62)) drop-shadow(0 0 18px rgba(251, 146, 60, 0.48))",
+      "particles": [
+        "🌊",
+        "🏄",
+        "💧",
+        "✨"
+      ],
+      "liveMotion": "float-bounce"
+    },
+    "sketchfab": {
+      "uid": "30d9eedbf45d41358b67222b83096ce7",
+      "title": "Zuma Paw Patrol Movie",
+      "author": "Guilherme Navarro",
+      "license": "CC Attribution",
+      "animationCount": 0,
+      "isDownloadable": true,
+      "noAI": false,
+      "thumbnail": "https://media.sketchfab.com/models/30d9eedbf45d41358b67222b83096ce7/thumbnails/07156bc71f4c41fa83e9dc3e60d55209/70136a1464cb41eaad72067ce6aee2de.jpeg",
+      "embedUrl": "https://sketchfab.com/models/30d9eedbf45d41358b67222b83096ce7/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "modelUrl": "https://sketchfab.com/3d-models/zuma-paw-patrol-movie-30d9eedbf45d41358b67222b83096ce7"
+    }
+  },
+  {
+    "cardId": "paw_07",
+    "num": "07",
+    "id": "everest",
+    "series": "pawpatrol",
+    "seriesName": "汪汪队",
+    "name": "珠珠",
+    "enName": "Everest",
+    "title": "雪山救援英雄",
+    "rarity": "SSR",
+    "rarityLabel": "ULTRA RARE · 实景动态闪卡",
+    "cardNo": "NO. 007/010",
+    "sceneName": "杰克雪山滑雪场 · Jake's Mountain",
+    "quote": "冰雪或雪地，我随时准备就绪！珠珠为你点大大的赞！",
+    "assets": {
+      "render": "assets/characters/pawpatrol/everest/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/pawpatrol/everest/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #042f2e 0%, #0d9488 30%, #2dd4bf 50%, #e0f2fe 68%, #0f766e 86%, #022c22 100%)",
+      "accentColor": "#14b8a6",
+      "accentGlow": "rgba(20, 184, 166, 0.58)",
+      "sceneFilter": "saturate(1.12) contrast(1.06) brightness(0.95)",
+      "scenePosition": "center 40%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(4, 47, 46, 0.26) 0%, rgba(20, 184, 166, 0.08) 38%, rgba(4, 47, 46, 0.42) 72%, rgba(2, 34, 34, 0.88) 100%)",
+      "holoHue": "glacier-teal",
+      "charScale": 0.9,
+      "charBottomPct": 18,
+      "charShadow": "drop-shadow(0 16px 26px rgba(4, 47, 46, 0.65)) drop-shadow(0 0 18px rgba(45, 212, 191, 0.50))",
+      "particles": [
+        "❄️",
+        "⛷️",
+        "💎",
+        "✨"
+      ],
+      "liveMotion": "regal-glide"
+    },
+    "sketchfab": {
+      "uid": "4698129fdbd04eb7b5e5a75fdf0becf7",
+      "title": "Everest (Paw Patrol) Rig",
+      "author": "Guilherme Navarro",
+      "license": "CC Attribution",
+      "animationCount": 0,
+      "isDownloadable": true,
+      "noAI": false,
+      "thumbnail": "https://media.sketchfab.com/models/4698129fdbd04eb7b5e5a75fdf0becf7/thumbnails/a9a64ce8ae9a4a86ba80fb6a7a001e28/e75607fd3d3149118f842574a0d2bff8.jpeg",
+      "embedUrl": "https://sketchfab.com/models/4698129fdbd04eb7b5e5a75fdf0becf7/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "modelUrl": "https://sketchfab.com/3d-models/everest-paw-patrol-rig-4698129fdbd04eb7b5e5a75fdf0becf7"
+    }
+  },
+  {
+    "cardId": "paw_08",
+    "num": "08",
+    "id": "tracker",
+    "series": "pawpatrol",
+    "seriesName": "汪汪队",
+    "name": "小克",
+    "enName": "Tracker",
+    "title": "丛林顺风耳",
+    "rarity": "SR",
+    "rarityLabel": "SUPER RARE · 实景动态闪卡",
+    "cardNo": "NO. 008/010",
+    "sceneName": "神秘热带丛林 · The Jungle Oasis",
+    "quote": "我的大耳朵听见啦，你这道题答得又准又响亮！",
+    "assets": {
+      "render": "assets/characters/pawpatrol/tracker/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/pawpatrol/tracker/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #1a2e05 0%, #65a30d 32%, #a3e635 52%, #fbbf24 68%, #4d7c0f 86%, #132104 100%)",
+      "accentColor": "#65a30d",
+      "accentGlow": "rgba(101, 163, 13, 0.55)",
+      "sceneFilter": "saturate(1.16) contrast(1.06) brightness(0.95)",
+      "scenePosition": "center 42%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(26, 46, 5, 0.28) 0%, rgba(101, 163, 13, 0.08) 38%, rgba(26, 46, 5, 0.42) 72%, rgba(14, 26, 4, 0.88) 100%)",
+      "holoHue": "jungle-olive",
+      "charScale": 0.84,
+      "charBottomPct": 16,
+      "charShadow": "drop-shadow(0 16px 24px rgba(26, 46, 5, 0.65)) drop-shadow(0 0 18px rgba(163, 230, 53, 0.45))",
+      "particles": [
+        "🌴",
+        "🧭",
+        "🍃",
+        "✨"
+      ],
+      "liveMotion": "playful-hop"
+    },
+    "sketchfab": {
+      "uid": "fc0021fcab7a42a6b626df33f5804aa0",
+      "title": "Tracker (Paw Patrol)",
+      "author": "Guilherme Navarro",
+      "license": "CC Attribution",
+      "animationCount": 0,
+      "isDownloadable": true,
+      "noAI": false,
+      "thumbnail": "https://media.sketchfab.com/models/fc0021fcab7a42a6b626df33f5804aa0/thumbnails/027429fa2ecf47f2be70107eac3caf80/1639621c57ec423285638e6d8a735637.jpeg",
+      "embedUrl": "https://sketchfab.com/models/fc0021fcab7a42a6b626df33f5804aa0/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "modelUrl": "https://sketchfab.com/3d-models/tracker-paw-patrol-fc0021fcab7a42a6b626df33f5804aa0"
+    }
+  },
+  {
+    "cardId": "paw_09",
+    "num": "09",
+    "id": "ryder",
+    "series": "pawpatrol",
+    "seriesName": "汪汪队",
+    "name": "莱德队长",
+    "enName": "Ryder",
+    "title": "汪汪队总指挥",
+    "rarity": "SSR",
+    "rarityLabel": "ULTRA RARE · 实景动态闪卡",
+    "cardNo": "NO. 009/010",
+    "sceneName": "汪汪队总部瞭望塔 · Lookout HQ",
+    "quote": "没有困难的工作，只有勇敢的狗狗和聪明的你！任务完成！",
+    "assets": {
+      "render": "assets/characters/pawpatrol/ryder/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/pawpatrol/ryder/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #1e1b4b 0%, #dc2626 28%, #f8fafc 48%, #2563eb 68%, #facc15 84%, #0f172a 100%)",
+      "accentColor": "#ef4444",
+      "accentGlow": "rgba(239, 68, 68, 0.56)",
+      "sceneFilter": "saturate(1.14) contrast(1.06) brightness(0.95)",
+      "scenePosition": "center 35%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(15, 23, 42, 0.28) 0%, rgba(37, 99, 235, 0.08) 38%, rgba(15, 23, 42, 0.44) 72%, rgba(10, 15, 32, 0.88) 100%)",
+      "holoHue": "commander-tri",
+      "charScale": 0.94,
+      "charBottomPct": 14,
+      "charShadow": "drop-shadow(0 16px 26px rgba(15, 23, 42, 0.68)) drop-shadow(0 0 18px rgba(250, 204, 21, 0.45))",
+      "particles": [
+        "🐾",
+        "🏆",
+        "⭐",
+        "✨"
+      ],
+      "liveMotion": "hero-breath"
+    },
+    "sketchfab": {
+      "uid": "58bf3334d150461183e972c79c5d5abe",
+      "title": "Ryder (Paw Patrol Movie)",
+      "author": "Guilherme Navarro",
+      "license": "CC Attribution",
+      "animationCount": 0,
+      "isDownloadable": true,
+      "noAI": false,
+      "thumbnail": "https://media.sketchfab.com/models/58bf3334d150461183e972c79c5d5abe/thumbnails/984dad2e3cd34314b99eb03f0650f381/11c83110a2b4406e9b4339d59c6b25ed.jpeg",
+      "embedUrl": "https://sketchfab.com/models/58bf3334d150461183e972c79c5d5abe/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "modelUrl": "https://sketchfab.com/3d-models/ryder-paw-patrol-movie-58bf3334d150461183e972c79c5d5abe"
+    }
+  },
+  {
+    "cardId": "paw_10",
+    "num": "10",
+    "id": "liberty",
+    "series": "pawpatrol",
+    "seriesName": "汪汪队",
+    "name": "贝贝",
+    "enName": "Liberty",
+    "title": "大城市疾风向导",
+    "rarity": "SR",
+    "rarityLabel": "SUPER RARE · 实景动态闪卡",
+    "cardNo": "NO. 010/010",
+    "sceneName": "冒险城霓虹天际线 · Adventure City",
+    "quote": "贝贝开着酷炫小摩托赶来啦，这座城市的聪明冠军就是你！",
+    "assets": {
+      "render": "assets/characters/pawpatrol/liberty/renders/render.png",
+      "renderHasAlpha": true,
+      "scene": "assets/characters/pawpatrol/liberty/screenshots/scene.jpg"
+    },
+    "visual": {
+      "frameGradient": "linear-gradient(145deg, #4a044e 0%, #db2777 32%, #f472b6 52%, #22d3ee 68%, #9333ea 86%, #2e0233 100%)",
+      "accentColor": "#db2777",
+      "accentGlow": "rgba(219, 39, 119, 0.56)",
+      "sceneFilter": "saturate(1.18) contrast(1.06) brightness(0.95)",
+      "scenePosition": "center 40%",
+      "sceneOverlay": "linear-gradient(180deg, rgba(74, 4, 78, 0.28) 0%, rgba(219, 39, 119, 0.10) 38%, rgba(46, 2, 51, 0.44) 72%, rgba(28, 4, 38, 0.88) 100%)",
+      "holoHue": "neon-coral",
+      "charScale": 0.86,
+      "charBottomPct": 16,
+      "charShadow": "drop-shadow(0 16px 24px rgba(74, 4, 78, 0.65)) drop-shadow(0 0 18px rgba(244, 114, 182, 0.50))",
+      "particles": [
+        "🛵",
+        "🌆",
+        "💖",
+        "✨"
+      ],
+      "liveMotion": "playful-hop"
+    },
+    "sketchfab": {
+      "uid": "bd6294c62829424da3cbe403738d546f",
+      "title": "Liberty Paw Patrol Movie",
+      "author": "Guilherme Navarro",
+      "license": "CC Attribution",
+      "animationCount": 0,
+      "isDownloadable": true,
+      "noAI": false,
+      "thumbnail": "https://media.sketchfab.com/models/bd6294c62829424da3cbe403738d546f/thumbnails/60417610879b404fa887201a7b57d73d/190ef7f381444bb480d4b6210f0d8058.jpeg",
+      "embedUrl": "https://sketchfab.com/models/bd6294c62829424da3cbe403738d546f/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "modelUrl": "https://sketchfab.com/3d-models/liberty-paw-patrol-movie-bd6294c62829424da3cbe403738d546f"
+    }
+  }
+]

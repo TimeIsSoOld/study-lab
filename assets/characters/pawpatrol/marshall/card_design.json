@@ -1,0 +1,51 @@
+{
+  "cardId": "paw_02",
+  "num": "02",
+  "id": "marshall",
+  "series": "pawpatrol",
+  "seriesName": "汪汪队",
+  "name": "毛毛",
+  "enName": "Marshall",
+  "title": "消防急救达人",
+  "rarity": "SR",
+  "rarityLabel": "SUPER RARE · 实景动态闪卡",
+  "cardNo": "NO. 002/010",
+  "sceneName": "冒险湾消防救援站 · Fire Rescue Station",
+  "quote": "我火力全开啦！毛毛为你送上最热情的消防掌声！",
+  "assets": {
+    "render": "assets/characters/pawpatrol/marshall/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/pawpatrol/marshall/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #450a0a 0%, #dc2626 32%, #f87171 52%, #fde047 68%, #b91c1c 86%, #2b0606 100%)",
+    "accentColor": "#dc2626",
+    "accentGlow": "rgba(220, 38, 38, 0.55)",
+    "sceneFilter": "saturate(1.12) contrast(1.05) brightness(0.95)",
+    "scenePosition": "center 45%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(69, 10, 10, 0.28) 0%, rgba(220, 38, 38, 0.08) 38%, rgba(69, 10, 10, 0.40) 72%, rgba(36, 5, 5, 0.86) 100%)",
+    "holoHue": "crimson-blaze",
+    "charScale": 0.9,
+    "charBottomPct": 18,
+    "charShadow": "drop-shadow(0 16px 24px rgba(69, 10, 10, 0.65)) drop-shadow(0 0 18px rgba(248, 113, 113, 0.45))",
+    "particles": [
+      "🔥",
+      "🚒",
+      "✨",
+      "⭐"
+    ],
+    "liveMotion": "playful-hop"
+  },
+  "sketchfab": {
+    "uid": "b35263db7fff491a955a2072868495df",
+    "title": "Marshall Paw Patrol Movie",
+    "author": "Guilherme Navarro",
+    "license": "CC Attribution",
+    "animationCount": 0,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/b35263db7fff491a955a2072868495df/thumbnails/c1955d39f9f54051a7229f153632e090/bb592b745c1d4cd7bd8f6d3212040355.jpeg",
+    "embedUrl": "https://sketchfab.com/models/b35263db7fff491a955a2072868495df/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+    "modelUrl": "https://sketchfab.com/3d-models/marshall-paw-patrol-movie-b35263db7fff491a955a2072868495df"
+  }
+}

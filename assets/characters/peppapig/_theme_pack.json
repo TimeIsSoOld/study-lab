@@ -1,0 +1,431 @@
+{
+  "series": "peppapig",
+  "seriesName": "小猪佩奇",
+  "enSeriesName": "Peppa Pig",
+  "totalCards": 10,
+  "updatedAt": "2026-12-29T17:48:00+08:00",
+  "cards": [
+    {
+      "cardId": "pep_01",
+      "num": "01",
+      "id": "peppa_pig",
+      "series": "peppapig",
+      "seriesName": "小猪佩奇",
+      "name": "小猪佩奇",
+      "enName": "Peppa Pig",
+      "title": "爱跳泥坑小粉猪",
+      "rarity": "SSR",
+      "rarityLabel": "SECRET RARE · 实景动态闪卡",
+      "cardNo": "NO. 001/010",
+      "sceneName": "山坡上的佩奇黄房子 · Peppa's House",
+      "quote": "穿上小雨靴，一起去快乐跳泥坑吧！",
+      "assets": {
+        "render": "assets/characters/peppapig/peppa_pig/renders/render.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/peppapig/peppa_pig/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #fda4af 0%, #fb7185 32%, #fde047 68%, #4ade80 100%)",
+        "accentColor": "#fb7185",
+        "accentGlow": "rgba(251, 113, 133, 0.52)",
+        "sceneFilter": "saturate(1.12) brightness(1.03) contrast(1.03)",
+        "scenePosition": "center 45%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(125, 211, 252, 0.14) 0%, rgba(254, 240, 138, 0.08) 48%, rgba(22, 101, 52, 0.42) 82%, rgba(15, 23, 42, 0.72) 100%)",
+        "holoHue": "sunny-meadow",
+        "charScale": 0.86,
+        "charBottomPct": 17,
+        "charShadow": "drop-shadow(0 12px 18px rgba(22, 101, 52, 0.34)) drop-shadow(0 0 14px rgba(251, 113, 133, 0.4))",
+        "particles": [
+          "☀️",
+          "🌼",
+          "✨",
+          "🫧"
+        ],
+        "liveMotion": "playful-hop"
+      },
+      "sketchfab": {
+        "uid": "f4a3f6c2763441d1ac874455f7a9f519",
+        "title": "Peppa Pig model rigged mixamo for unity",
+        "author": "Spongebobloversketchfab",
+        "license": "CC Attribution",
+        "animationCount": 1,
+        "isDownloadable": true,
+        "noAI": false,
+        "thumbnail": "https://media.sketchfab.com/models/f4a3f6c2763441d1ac874455f7a9f519/thumbnails/4e1766612dad4a44bd290726328816a4/ff876ae736564fa19382927be2a9b22c.jpeg",
+        "embedUrl": "https://sketchfab.com/models/f4a3f6c2763441d1ac874455f7a9f519/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.28",
+        "modelUrl": "https://sketchfab.com/3d-models/peppa-pig-model-rigged-mixamo-for-unity-f4a3f6c2763441d1ac874455f7a9f519"
+      }
+    },
+    {
+      "cardId": "pep_02",
+      "num": "02",
+      "id": "george_pig",
+      "series": "peppapig",
+      "seriesName": "小猪佩奇",
+      "name": "乔治",
+      "enName": "George Pig",
+      "title": "恐龙迷小弟弟",
+      "rarity": "SSR",
+      "rarityLabel": "SECRET RARE · 实景动态闪卡",
+      "cardNo": "NO. 002/010",
+      "sceneName": "自然历史博物馆 · The Museum",
+      "quote": "恐龙！吼呜！乔治抱着小恐龙为你开心鼓掌！",
+      "assets": {
+        "render": "assets/characters/peppapig/george_pig/renders/render.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/peppapig/george_pig/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #38bdf8 0%, #2563eb 36%, #4ade80 72%, #fde047 100%)",
+        "accentColor": "#38bdf8",
+        "accentGlow": "rgba(56, 189, 248, 0.55)",
+        "sceneFilter": "saturate(1.12) brightness(1.03) contrast(1.04)",
+        "scenePosition": "center 45%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(56, 189, 248, 0.14) 0%, rgba(74, 222, 128, 0.08) 48%, rgba(21, 128, 61, 0.42) 82%, rgba(15, 23, 42, 0.74) 100%)",
+        "holoHue": "dino-sky",
+        "charScale": 0.82,
+        "charBottomPct": 18,
+        "charShadow": "drop-shadow(0 12px 18px rgba(30, 58, 138, 0.36)) drop-shadow(0 0 14px rgba(56, 189, 248, 0.44))",
+        "particles": [
+          "🦕",
+          "⭐",
+          "✨",
+          "🫧"
+        ],
+        "liveMotion": "playful-hop"
+      },
+      "sketchfab": {
+        "uid": "70a70b38a2f74e08b926c4ef5c5f53ca",
+        "title": "rig do george pig versao CGI",
+        "author": "sapo estudio de animaçao",
+        "license": "CC Attribution",
+        "animationCount": 0,
+        "isDownloadable": true,
+        "noAI": false,
+        "thumbnail": "https://media.sketchfab.com/models/70a70b38a2f74e08b926c4ef5c5f53ca/thumbnails/857e19343b2b41cd8daf6e0ec1216397/45cfb7a7496c4bc4b4a473391693eae0.jpeg",
+        "embedUrl": "https://sketchfab.com/models/70a70b38a2f74e08b926c4ef5c5f53ca/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.28",
+        "modelUrl": "https://sketchfab.com/3d-models/rig-do-george-pig-versao-cgi-70a70b38a2f74e08b926c4ef5c5f53ca"
+      }
+    },
+    {
+      "cardId": "pep_03",
+      "num": "03",
+      "id": "mummy_pig",
+      "series": "peppapig",
+      "seriesName": "小猪佩奇",
+      "name": "猪妈妈",
+      "enName": "Mummy Pig",
+      "title": "温柔智慧好妈妈",
+      "rarity": "SR",
+      "rarityLabel": "HOLO RARE · 实景动态闪卡",
+      "cardNo": "NO. 003/010",
+      "sceneName": "佩奇小镇玻璃商城 · Peppatown Mall",
+      "quote": "猪妈妈笑眯眯地夸你：真是个爱动脑筋的好孩子！",
+      "assets": {
+        "render": "assets/characters/peppapig/mummy_pig/renders/render.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/peppapig/mummy_pig/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #fdba74 0%, #fb923c 38%, #f472b6 74%, #fef08a 100%)",
+        "accentColor": "#fb923c",
+        "accentGlow": "rgba(251, 146, 60, 0.52)",
+        "sceneFilter": "saturate(1.12) brightness(1.03) contrast(1.03)",
+        "scenePosition": "center 42%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(125, 211, 252, 0.12) 0%, rgba(254, 215, 170, 0.10) 48%, rgba(154, 52, 18, 0.36) 82%, rgba(15, 23, 42, 0.72) 100%)",
+        "holoHue": "warm-apricot",
+        "charScale": 0.84,
+        "charBottomPct": 17,
+        "charShadow": "drop-shadow(0 12px 18px rgba(124, 45, 18, 0.34)) drop-shadow(0 0 14px rgba(251, 146, 60, 0.42))",
+        "particles": [
+          "🌸",
+          "☀️",
+          "✨",
+          "🦆"
+        ],
+        "liveMotion": "float-bounce"
+      },
+      "sketchfab": null
+    },
+    {
+      "cardId": "pep_04",
+      "num": "04",
+      "id": "daddy_pig",
+      "series": "peppapig",
+      "seriesName": "小猪佩奇",
+      "name": "猪爸爸",
+      "enName": "Daddy Pig",
+      "title": "幽默眼镜好爸爸",
+      "rarity": "SR",
+      "rarityLabel": "HOLO RARE · 实景动态闪卡",
+      "cardNo": "NO. 004/010",
+      "sceneName": "风吹城堡山顶 · Windy Castle",
+      "quote": "哈哈！猪爸爸说这方面你可真是小专家，完全答对啦！",
+      "assets": {
+        "render": "assets/characters/peppapig/daddy_pig/renders/render.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/peppapig/daddy_pig/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #5eead4 0%, #0d9488 38%, #38bdf8 74%, #fde047 100%)",
+        "accentColor": "#14b8a6",
+        "accentGlow": "rgba(20, 184, 166, 0.52)",
+        "sceneFilter": "saturate(1.12) brightness(1.03) contrast(1.04)",
+        "scenePosition": "center 42%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(56, 189, 248, 0.14) 0%, rgba(94, 234, 212, 0.08) 48%, rgba(17, 94, 89, 0.40) 82%, rgba(15, 23, 42, 0.72) 100%)",
+        "holoHue": "mint-breeze",
+        "charScale": 0.82,
+        "charBottomPct": 18,
+        "charShadow": "drop-shadow(0 12px 18px rgba(17, 94, 89, 0.36)) drop-shadow(0 0 14px rgba(45, 212, 191, 0.42))",
+        "particles": [
+          "👓",
+          "🏰",
+          "✨",
+          "🌤️"
+        ],
+        "liveMotion": "hero-breath"
+      },
+      "sketchfab": null
+    },
+    {
+      "cardId": "pep_05",
+      "num": "05",
+      "id": "suzy_sheep",
+      "series": "peppapig",
+      "seriesName": "小猪佩奇",
+      "name": "小羊苏西",
+      "enName": "Suzy Sheep",
+      "title": "佩奇最好闺蜜",
+      "rarity": "SR",
+      "rarityLabel": "HOLO RARE · 实景动态闪卡",
+      "cardNo": "NO. 005/010",
+      "sceneName": "小羊苏西绿山坡 · Suzy's House",
+      "quote": "咩咩！小羊苏西为你贴上一枚闪亮小贴纸！",
+      "assets": {
+        "render": "assets/characters/peppapig/suzy_sheep/renders/render.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/peppapig/suzy_sheep/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #f9a8d4 0%, #ec4899 36%, #e9d5ff 70%, #93c5fd 100%)",
+        "accentColor": "#ec4899",
+        "accentGlow": "rgba(236, 72, 153, 0.50)",
+        "sceneFilter": "saturate(1.10) brightness(1.03) contrast(1.03)",
+        "scenePosition": "center 46%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(244, 114, 182, 0.12) 0%, rgba(233, 213, 255, 0.08) 48%, rgba(131, 24, 67, 0.36) 82%, rgba(15, 23, 42, 0.72) 100%)",
+        "holoHue": "cotton-candy",
+        "charScale": 0.85,
+        "charBottomPct": 17,
+        "charShadow": "drop-shadow(0 12px 18px rgba(131, 24, 67, 0.34)) drop-shadow(0 0 14px rgba(244, 114, 182, 0.42))",
+        "particles": [
+          "🐑",
+          "🎀",
+          "✨",
+          "☁️"
+        ],
+        "liveMotion": "playful-hop"
+      },
+      "sketchfab": null
+    },
+    {
+      "cardId": "pep_06",
+      "num": "06",
+      "id": "rebecca_rabbit",
+      "series": "peppapig",
+      "seriesName": "小猪佩奇",
+      "name": "小兔瑞贝卡",
+      "enName": "Rebecca Rabbit",
+      "title": "爱吃胡萝卜萌兔",
+      "rarity": "R",
+      "rarityLabel": "RARE · 实景动态闪卡",
+      "cardNo": "NO. 006/010",
+      "sceneName": "山坡上的兔兔洞屋 · Rebecca Rabbit's House",
+      "quote": "瑞贝卡竖起长耳朵为你欢呼，你答得又快又准！",
+      "assets": {
+        "render": "assets/characters/peppapig/rebecca_rabbit/renders/render.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/peppapig/rebecca_rabbit/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #67e8f9 0%, #06b6d4 38%, #fb923c 72%, #86efac 100%)",
+        "accentColor": "#06b6d4",
+        "accentGlow": "rgba(6, 182, 212, 0.48)",
+        "sceneFilter": "saturate(1.12) brightness(1.03) contrast(1.03)",
+        "scenePosition": "center 46%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(103, 232, 249, 0.12) 0%, rgba(134, 239, 172, 0.08) 48%, rgba(22, 101, 52, 0.40) 82%, rgba(15, 23, 42, 0.72) 100%)",
+        "holoHue": "carrot-meadow",
+        "charScale": 0.85,
+        "charBottomPct": 17,
+        "charShadow": "drop-shadow(0 12px 18px rgba(22, 101, 52, 0.34)) drop-shadow(0 0 14px rgba(6, 182, 212, 0.40))",
+        "particles": [
+          "🥕",
+          "🌼",
+          "✨",
+          "🌿"
+        ],
+        "liveMotion": "playful-hop"
+      },
+      "sketchfab": null
+    },
+    {
+      "cardId": "pep_07",
+      "num": "07",
+      "id": "danny_dog",
+      "series": "peppapig",
+      "seriesName": "小猪佩奇",
+      "name": "小狗丹尼",
+      "enName": "Danny Dog",
+      "title": "海盗船长小猎犬",
+      "rarity": "R",
+      "rarityLabel": "RARE · 实景动态闪卡",
+      "cardNo": "NO. 007/010",
+      "sceneName": "小狗丹尼海盗旗小屋 · Danny's House",
+      "quote": "汪汪！丹尼举起望远镜发现了一位答题小冠军！",
+      "assets": {
+        "render": "assets/characters/peppapig/danny_dog/renders/render.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/peppapig/danny_dog/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #c4b5fd 0%, #8b5cf6 36%, #38bdf8 70%, #fcd34d 100%)",
+        "accentColor": "#8b5cf6",
+        "accentGlow": "rgba(139, 92, 246, 0.50)",
+        "sceneFilter": "saturate(1.12) brightness(1.03) contrast(1.03)",
+        "scenePosition": "center 40%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(56, 189, 248, 0.14) 0%, rgba(252, 211, 77, 0.08) 48%, rgba(76, 29, 149, 0.36) 82%, rgba(15, 23, 42, 0.72) 100%)",
+        "holoHue": "pirate-cove",
+        "charScale": 0.83,
+        "charBottomPct": 17,
+        "charShadow": "drop-shadow(0 12px 18px rgba(76, 29, 149, 0.34)) drop-shadow(0 0 14px rgba(139, 92, 246, 0.42))",
+        "particles": [
+          "⚓",
+          "🐚",
+          "✨",
+          "🌊"
+        ],
+        "liveMotion": "hero-breath"
+      },
+      "sketchfab": null
+    },
+    {
+      "cardId": "pep_08",
+      "num": "08",
+      "id": "emily_elephant",
+      "series": "peppapig",
+      "seriesName": "小猪佩奇",
+      "name": "小象艾米丽",
+      "enName": "Emily Elephant",
+      "title": "长鼻喇叭好伙伴",
+      "rarity": "SR",
+      "rarityLabel": "HOLO RARE · 实景动态闪卡",
+      "cardNo": "NO. 008/010",
+      "sceneName": "佩奇小镇绿山坡 · Peppatown",
+      "quote": "嘟嘟！艾米丽吹响长鼻子小喇叭为你喝彩！",
+      "assets": {
+        "render": "assets/characters/peppapig/emily_elephant/renders/render.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/peppapig/emily_elephant/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #fef08a 0%, #facc15 36%, #93c5fd 72%, #a5b4fc 100%)",
+        "accentColor": "#eab308",
+        "accentGlow": "rgba(234, 179, 8, 0.50)",
+        "sceneFilter": "saturate(1.12) brightness(1.03) contrast(1.03)",
+        "scenePosition": "center 45%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(147, 197, 253, 0.14) 0%, rgba(254, 240, 138, 0.08) 48%, rgba(113, 63, 18, 0.36) 82%, rgba(15, 23, 42, 0.72) 100%)",
+        "holoHue": "lemon-chime",
+        "charScale": 0.85,
+        "charBottomPct": 17,
+        "charShadow": "drop-shadow(0 12px 18px rgba(113, 63, 18, 0.34)) drop-shadow(0 0 14px rgba(250, 204, 21, 0.42))",
+        "particles": [
+          "🎵",
+          "🌟",
+          "✨",
+          "🌼"
+        ],
+        "liveMotion": "float-bounce"
+      },
+      "sketchfab": null
+    },
+    {
+      "cardId": "pep_09",
+      "num": "09",
+      "id": "pedro_pony",
+      "series": "peppapig",
+      "seriesName": "小猪佩奇",
+      "name": "小马佩德罗",
+      "enName": "Pedro Pony",
+      "title": "眼镜超人小伙伴",
+      "rarity": "R",
+      "rarityLabel": "RARE · 实景动态闪卡",
+      "cardNo": "NO. 009/010",
+      "sceneName": "小马佩德罗的家 · Pedro's House",
+      "quote": "小马佩德罗推推眼镜说：这题可难不倒聪明的你！",
+      "assets": {
+        "render": "assets/characters/peppapig/pedro_pony/renders/render.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/peppapig/pedro_pony/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #fde047 0%, #f59e0b 38%, #f97316 70%, #4ade80 100%)",
+        "accentColor": "#f59e0b",
+        "accentGlow": "rgba(245, 158, 11, 0.50)",
+        "sceneFilter": "saturate(1.12) brightness(1.03) contrast(1.03)",
+        "scenePosition": "center 46%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(253, 224, 71, 0.12) 0%, rgba(251, 146, 60, 0.08) 48%, rgba(124, 45, 18, 0.38) 82%, rgba(15, 23, 42, 0.72) 100%)",
+        "holoHue": "super-pony",
+        "charScale": 0.85,
+        "charBottomPct": 17,
+        "charShadow": "drop-shadow(0 12px 18px rgba(124, 45, 18, 0.34)) drop-shadow(0 0 14px rgba(245, 158, 11, 0.42))",
+        "particles": [
+          "👓",
+          "⚡",
+          "✨",
+          "🌈"
+        ],
+        "liveMotion": "float-bounce"
+      },
+      "sketchfab": null
+    },
+    {
+      "cardId": "pep_10",
+      "num": "10",
+      "id": "grandpa_pig",
+      "series": "peppapig",
+      "seriesName": "小猪佩奇",
+      "name": "猪爷爷",
+      "enName": "Grandpa Pig",
+      "title": "花园温室大船长",
+      "rarity": "R",
+      "rarityLabel": "RARE · 实景动态闪卡",
+      "cardNo": "NO. 010/010",
+      "sceneName": "猪爷爷花园山坡屋 · Grandpa Pig's House",
+      "quote": "猪爷爷在花园里为你点赞，你就像向日葵一样天天向上！",
+      "assets": {
+        "render": "assets/characters/peppapig/grandpa_pig/renders/render.png",
+        "renderHasAlpha": true,
+        "scene": "assets/characters/peppapig/grandpa_pig/screenshots/scene.jpg"
+      },
+      "visual": {
+        "frameGradient": "linear-gradient(135deg, #a78bfa 0%, #7c3aed 38%, #22c55e 72%, #facc15 100%)",
+        "accentColor": "#7c3aed",
+        "accentGlow": "rgba(124, 58, 237, 0.50)",
+        "sceneFilter": "saturate(1.12) brightness(1.03) contrast(1.03)",
+        "scenePosition": "center 45%",
+        "sceneOverlay": "linear-gradient(180deg, rgba(167, 139, 250, 0.14) 0%, rgba(134, 239, 172, 0.08) 48%, rgba(22, 101, 52, 0.42) 82%, rgba(15, 23, 42, 0.72) 100%)",
+        "holoHue": "garden-captain",
+        "charScale": 0.84,
+        "charBottomPct": 17,
+        "charShadow": "drop-shadow(0 12px 18px rgba(76, 29, 149, 0.34)) drop-shadow(0 0 14px rgba(124, 58, 237, 0.42))",
+        "particles": [
+          "🌻",
+          "⛵",
+          "✨",
+          "🌱"
+        ],
+        "liveMotion": "regal-glide"
+      },
+      "sketchfab": null
+    }
+  ]
+}

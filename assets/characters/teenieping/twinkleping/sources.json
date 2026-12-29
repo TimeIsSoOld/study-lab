@@ -1,0 +1,44 @@
+{
+  "series": "teenieping",
+  "card_id": "tnp_05",
+  "cn_name": "闪亮萌可",
+  "en_name": "Twinkleping",
+  "copyright_owner": "SAMG Entertainment (Catch! Teenieping / 奇妙萌可)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © SAMG Entertainment",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T17:45:00+08:00",
+  "verified_at": "2026-12-29T17:45:00+08:00",
+  "renders": [
+    {
+      "file": "renders/render.png",
+      "wiki_page": "https://catchteenieping.fandom.com/wiki/Twinkleping",
+      "source_url": "https://static.wikia.nocookie.net/catchteeniepin/images/0/0d/Twinkleping_Render_1.png/revision/latest?cb=20260304192733",
+      "original_resolution": "966x1007",
+      "saved_resolution": "614x640",
+      "format": "png",
+      "has_alpha": true,
+      "size_bytes": 395262,
+      "copyright": "SAMG Entertainment (Official Catch! Teenieping S5 Twinkleping Render 1)",
+      "license": "Official IP Artwork © SAMG Entertainment / Hosted on Fandom Wiki (CC-BY-SA page)",
+      "usage": "卡牌前景透明立绘（单一画面官方动画 3D 渲染图，RGBA 透明背景）"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/scene.jpg",
+      "wiki_page": "https://catchteenieping.fandom.com/wiki/Space_Star_Village",
+      "source_url": "https://static.wikia.nocookie.net/catchteeniepin/images/0/00/S5E01_-_A_view_of_the_Space_Star_Village.png/revision/latest?cb=20250905174917",
+      "original_resolution": "1920x1080",
+      "saved_resolution": "760x427",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 79642,
+      "copyright": "SAMG Entertainment (Catch! Teenieping S5E01 Space Star Village Frame)",
+      "license": "Official IP Artwork © SAMG Entertainment / Hosted on Fandom Wiki (CC-BY-SA page)",
+      "usage": "卡牌实景背景图（星辰闪耀村 · Space Star Village 官方动画单帧远景）",
+      "fetched_at": "2026-12-29T17:45:00+08:00"
+    }
+  ],
+  "model_sheets": [],
+  "3d": []
+}

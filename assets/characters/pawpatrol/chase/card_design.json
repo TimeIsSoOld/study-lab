@@ -1,0 +1,51 @@
+{
+  "cardId": "paw_01",
+  "num": "01",
+  "id": "chase",
+  "series": "pawpatrol",
+  "seriesName": "汪汪队",
+  "name": "阿奇",
+  "enName": "Chase",
+  "title": "超级特工警犬",
+  "rarity": "SSR",
+  "rarityLabel": "ULTRA RARE · 实景动态闪卡",
+  "cardNo": "NO. 001/010",
+  "sceneName": "冒险湾总部瞭望塔 · The Lookout",
+  "quote": "包在我身上！阿奇随时准备出发救援！",
+  "assets": {
+    "render": "assets/characters/pawpatrol/chase/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/pawpatrol/chase/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #0b193d 0%, #1d4ed8 32%, #3b82f6 52%, #facc15 68%, #1e40af 86%, #09132e 100%)",
+    "accentColor": "#2563eb",
+    "accentGlow": "rgba(37, 99, 235, 0.55)",
+    "sceneFilter": "saturate(1.14) contrast(1.06) brightness(0.96)",
+    "scenePosition": "center 35%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(15, 34, 82, 0.28) 0%, rgba(29, 78, 216, 0.08) 38%, rgba(11, 25, 61, 0.42) 72%, rgba(7, 16, 40, 0.88) 100%)",
+    "holoHue": "royal-cobalt",
+    "charScale": 0.9,
+    "charBottomPct": 18,
+    "charShadow": "drop-shadow(0 16px 26px rgba(7, 19, 54, 0.65)) drop-shadow(0 0 18px rgba(59, 130, 246, 0.45))",
+    "particles": [
+      "🛡️",
+      "⚡",
+      "✨",
+      "⭐"
+    ],
+    "liveMotion": "hero-breath"
+  },
+  "sketchfab": {
+    "uid": "6c29272daa83410db803fc22ce07f715",
+    "title": "Chase Paw Patrol Movie (Animation)",
+    "author": "Guilherme Navarro",
+    "license": "CC Attribution",
+    "animationCount": 16,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/6c29272daa83410db803fc22ce07f715/thumbnails/b6f6b8b80aca4eebb8909b35769898c4/d9b743b894b2448aa13c5ed8226a7758.jpeg",
+    "embedUrl": "https://sketchfab.com/models/6c29272daa83410db803fc22ce07f715/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+    "modelUrl": "https://sketchfab.com/3d-models/chase-paw-patrol-movie-animation-6c29272daa83410db803fc22ce07f715"
+  }
+}

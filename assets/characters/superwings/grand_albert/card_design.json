@@ -1,0 +1,40 @@
+{
+  "cardId": "swg_08",
+  "num": "08",
+  "id": "grand_albert",
+  "series": "superwings",
+  "seriesName": "超级飞侠",
+  "name": "胡须爷爷",
+  "enName": "Grand Albert",
+  "title": "博学双翼老飞机",
+  "rarity": "R",
+  "rarityLabel": "RARE · 实景动态闪卡",
+  "cardNo": "NO. 008/010",
+  "sceneName": "云端世界超级飞艇 · World Aircraft",
+  "quote": "哈哈，胡须爷爷走遍全世界，最佩服爱动脑筋的你！",
+  "assets": {
+    "render": "assets/characters/superwings/grand_albert/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/superwings/grand_albert/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(145deg, #431407 0%, #ea580c 32%, #fb923c 52%, #fde047 68%, #c2410c 86%, #270c04 100%)",
+    "accentColor": "#ea580c",
+    "accentGlow": "rgba(234, 88, 12, 0.56)",
+    "sceneFilter": "saturate(1.14) contrast(1.05) brightness(0.96)",
+    "scenePosition": "center 40%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(12, 74, 110, 0.22) 0%, rgba(234, 88, 12, 0.08) 38%, rgba(67, 20, 7, 0.40) 72%, rgba(28, 12, 6, 0.88) 100%)",
+    "holoHue": "vintage-amber",
+    "charScale": 0.96,
+    "charBottomPct": 16,
+    "charShadow": "drop-shadow(0 16px 24px rgba(67, 20, 7, 0.64)) drop-shadow(0 0 18px rgba(251, 146, 60, 0.48))",
+    "particles": [
+      "🛩️",
+      "🗺️",
+      "☁️",
+      "⭐"
+    ],
+    "liveMotion": "regal-glide"
+  },
+  "sketchfab": null
+}

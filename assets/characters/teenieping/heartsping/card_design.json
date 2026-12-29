@@ -1,0 +1,51 @@
+{
+  "cardId": "tnp_01",
+  "num": "01",
+  "id": "heartsping",
+  "series": "teenieping",
+  "seriesName": "爱心萌可",
+  "name": "爱心萌可",
+  "enName": "Heartsping",
+  "title": "皇家甜心主将",
+  "rarity": "SSR",
+  "rarityLabel": "SECRET RARE · 实景动态闪卡",
+  "cardNo": "NO. 001/010",
+  "sceneName": "爱心玫瑰甜品屋 · Heartrose Bakery",
+  "quote": "甜心魔法闪耀时刻，今天也要元气满满哟！",
+  "assets": {
+    "render": "assets/characters/teenieping/heartsping/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/teenieping/heartsping/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(135deg, #ff7eb9 0%, #ff4d94 35%, #ffd166 68%, #ff85c0 100%)",
+    "accentColor": "#ff4d94",
+    "accentGlow": "rgba(255, 77, 148, 0.55)",
+    "sceneFilter": "saturate(1.12) contrast(1.04) brightness(1.02)",
+    "scenePosition": "center 40%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(255, 224, 240, 0.10) 0%, rgba(255, 115, 175, 0.08) 48%, rgba(74, 14, 52, 0.68) 100%)",
+    "holoHue": "pink-prism",
+    "charScale": 0.9,
+    "charBottomPct": 18,
+    "charShadow": "drop-shadow(0 10px 18px rgba(176, 28, 98, 0.42)) drop-shadow(0 0 14px rgba(255, 140, 195, 0.55))",
+    "particles": [
+      "💗",
+      "✨",
+      "🌸",
+      "⭐"
+    ],
+    "liveMotion": "float-bounce"
+  },
+  "sketchfab": {
+    "uid": "c8412a5aced44d298959e2e7aede0cfb",
+    "title": "Heartsping Animtion Rig But Great",
+    "author": "mux",
+    "license": "Sketchfab Standard (Embed / View Only)",
+    "animationCount": 2,
+    "isDownloadable": false,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/c8412a5aced44d298959e2e7aede0cfb/thumbnails/ffcc6a1960374f2d98801a8ae8105eaa/997c2dd6c8e84ecfa243be62ff0c8865.jpeg",
+    "embedUrl": "https://sketchfab.com/models/c8412a5aced44d298959e2e7aede0cfb/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+    "modelUrl": "https://sketchfab.com/3d-models/heartsping-animtion-rig-but-great-c8412a5aced44d298959e2e7aede0cfb"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "cardId": "tnp_03",
+  "num": "03",
+  "id": "balletping",
+  "series": "teenieping",
+  "seriesName": "爱心萌可",
+  "name": "芭蕾萌可",
+  "enName": "Balletping",
+  "title": "优雅旋转精灵",
+  "rarity": "SR",
+  "rarityLabel": "ULTRA RARE · 实景动态闪卡",
+  "cardNo": "NO. 003/010",
+  "sceneName": "璀璨粉金宫殿 · Cake Palace",
+  "quote": "芭蕾萌可为你跳一支旋转舞，你的思路真优雅！",
+  "assets": {
+    "render": "assets/characters/teenieping/balletping/renders/render.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/teenieping/balletping/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(135deg, #fbcfe8 0%, #f472b6 38%, #e879f9 72%, #fde68a 100%)",
+    "accentColor": "#ec4899",
+    "accentGlow": "rgba(236, 72, 153, 0.52)",
+    "sceneFilter": "saturate(1.10) contrast(1.03) brightness(1.04)",
+    "scenePosition": "center 35%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(252, 231, 243, 0.12) 0%, rgba(232, 121, 249, 0.08) 50%, rgba(86, 18, 72, 0.68) 100%)",
+    "holoHue": "pastel-sky",
+    "charScale": 0.9,
+    "charBottomPct": 20,
+    "charShadow": "drop-shadow(0 10px 18px rgba(157, 23, 77, 0.40)) drop-shadow(0 0 14px rgba(244, 114, 182, 0.52))",
+    "particles": [
+      "🩰",
+      "🌸",
+      "✨",
+      "🎀"
+    ],
+    "liveMotion": "regal-glide"
+  },
+  "sketchfab": null
+}

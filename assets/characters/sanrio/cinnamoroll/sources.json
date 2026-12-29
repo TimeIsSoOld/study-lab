@@ -1,0 +1,57 @@
+{
+  "series": "sanrio",
+  "card_id": "san_01",
+  "cn_name": "玉桂狗",
+  "en_name": "Cinnamoroll",
+  "copyright_owner": "Sanrio Co., Ltd. (三丽鸥)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © Original Rights Holder",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T16:49:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://hellokitty.fandom.com/wiki/Cinnamoroll",
+      "source_url": "https://static.wikia.nocookie.net/hellokitty/images/a/a5/Mv-cinnamon.png/revision/latest?cb=20250930161135",
+      "original_resolution": "1004x560",
+      "saved_resolution": "640x357",
+      "format": "png",
+      "has_alpha": true,
+      "size_bytes": 50651,
+      "copyright": "Sanrio Co., Ltd. (三丽鸥)",
+      "license": "Official IP Artwork © Sanrio Co., Ltd. (非商用学习参考)"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "wiki_page": "https://hellokitty.fandom.com/wiki/Cinnamoroll%27s_Kingdom",
+      "file_page": "https://hellokitty.fandom.com/wiki/File:Cinnamoroll_kingdom.png",
+      "source_url": "https://static.wikia.nocookie.net/hellokitty/images/0/0c/Cinnamoroll_kingdom.png/revision/latest?cb=20260803203940",
+      "original_resolution": "1875x3075",
+      "saved_resolution": "760x1067",
+      "format": "jpeg",
+      "size_bytes": 311923,
+      "copyright": "Sanrio Co., Ltd. (三丽鸥)",
+      "license": "Official IP Illustration © Sanrio Co., Ltd. (via Hello Kitty Wiki CC-BY-SA, 非商用学习参考)",
+      "notes": "Replaced 4-panel episode collage with clean full-bleed official Cinnamoroll's Cloud Kingdom illustration (cropped 1595x2240 inside painterly outer frame, resized to 760x1067).",
+      "fetched_at": "2026-12-29T16:49:00+08:00"
+    }
+  ],
+  "model_sheets": [],
+  "3d": [
+    {
+      "platform": "Sketchfab",
+      "uid": "b688fe0758d7477eade4bcafc61d0eb7",
+      "title": "Cinnamoroll",
+      "author": "jiayingc",
+      "license": "CC Attribution",
+      "animation_count": 0,
+      "is_downloadable": true,
+      "noAI": false,
+      "model_url": "https://sketchfab.com/3d-models/cinnamoroll-b688fe0758d7477eade4bcafc61d0eb7",
+      "embed_url": "https://sketchfab.com/models/b688fe0758d7477eade4bcafc61d0eb7/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.32",
+      "thumbnail": "https://media.sketchfab.com/models/b688fe0758d7477eade4bcafc61d0eb7/thumbnails/9efd6ef058314ec286d1f92283bf753f/451edad7fb074c5bbce90d7bfdd2bd16.jpeg",
+      "verified_at": "2026-12-29T16:49:00+08:00"
+    }
+  ]
+}

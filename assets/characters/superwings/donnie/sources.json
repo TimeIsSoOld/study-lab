@@ -1,0 +1,44 @@
+{
+  "series": "superwings",
+  "card_id": "swg_03",
+  "cn_name": "多多",
+  "en_name": "Donnie",
+  "copyright_owner": "FunnyFlux / Alpha Group (奥飞娱乐 / 超级飞侠 Super Wings)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © FunnyFlux / Alpha Group",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T18:56:00+08:00",
+  "updated_at": "2026-12-29T18:56:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://super-wings.fandom.com/wiki/File:Super-wings-donnie-01.png",
+      "source_url": "https://static.wikia.nocookie.net/super-wings/images/4/45/Super-wings-donnie-01.png/revision/latest?cb=20180205121945&format=original",
+      "original_resolution": "741x779",
+      "saved_resolution": "608x640",
+      "format": "png",
+      "has_alpha": true,
+      "transparent_ratio_pct": 57.7,
+      "size_bytes": 350831,
+      "license": "Official IP Artwork © FunnyFlux / Alpha Group (via Super Wings Wiki, CC-BY-SA)",
+      "verified": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "scene_name": "多多黄金工程基地 · Donnie's Engineering Base",
+      "wiki_page": "https://super-wings.fandom.com/wiki/Donnie%27s_Base",
+      "source_url": "https://static.wikia.nocookie.net/super-wings/images/d/dc/DonnieBase.png/revision/latest?cb=20241230232512",
+      "original_resolution": "1248x702",
+      "saved_resolution": "760x427",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 113706,
+      "license": "Official IP Animation Frame © FunnyFlux / Alpha Group (via Super Wings Wiki, CC-BY-SA)",
+      "fetched_at": "2026-12-29T18:56:00+08:00",
+      "verified": true
+    }
+  ],
+  "model_sheets": [],
+  "3d": []
+}

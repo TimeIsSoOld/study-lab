@@ -1,0 +1,59 @@
+{
+  "series": "disney",
+  "card_id": "dis_05",
+  "cn_name": "尼克狐狸",
+  "en_name": "Nick Wilde",
+  "copyright_owner": "The Walt Disney Company (迪士尼)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © The Walt Disney Company",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T17:46:00+08:00",
+  "renders": [
+    {
+      "file": "render_cutout.png",
+      "wiki_page": "https://disney.fandom.com/wiki/File:Nick_Wilde_Pose.png",
+      "source_url": "https://static.wikia.nocookie.net/disney/images/5/5b/Nick_Wilde_Pose.png/revision/latest?cb=20160315133229&format=original",
+      "original_resolution": "1233x1536",
+      "saved_resolution": "513x640",
+      "format": "png",
+      "has_alpha": true,
+      "corner_transparent": true,
+      "transparent_ratio": 0.702,
+      "size_bytes": 260694,
+      "license": "Official Zootopia Animated Promotional Render © The Walt Disney Company (via Disney Wiki, CC-BY-SA)",
+      "fetched_at": "2026-12-29T17:46:00+08:00"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "wiki_page": "https://disney.fandom.com/wiki/Sahara_Square",
+      "source_url": "https://static.wikia.nocookie.net/disney/images/c/cf/Sahara_Square_Zootopia.jpg/revision/latest?cb=20160715130827&format=original",
+      "original_resolution": "1920x804",
+      "saved_resolution": "760x318",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 73056,
+      "license": "Official Zootopia Animated Film Still © The Walt Disney Company (via Disney Wiki, CC-BY-SA)",
+      "fetched_at": "2026-12-29T17:46:00+08:00"
+    }
+  ],
+  "model_sheets": [],
+  "3d": [
+    {
+      "platform": "Sketchfab",
+      "uid": "7ba78d917c67474eb863e54e04aeffcc",
+      "title": "Nick Wilde (Zootopia)",
+      "author": "Guilherme Navarro",
+      "license": "CC Attribution (CC BY 4.0) / Character IP © The Walt Disney Company",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "animation_count": 0,
+      "vertex_count": 6974,
+      "is_downloadable": true,
+      "no_ai": false,
+      "model_url": "https://sketchfab.com/3d-models/nick-wilde-zootopia-7ba78d917c67474eb863e54e04aeffcc",
+      "embed_url": "https://sketchfab.com/models/7ba78d917c67474eb863e54e04aeffcc/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "thumbnail_url": "https://media.sketchfab.com/models/7ba78d917c67474eb863e54e04aeffcc/thumbnails/4ca85460881f4524afcd639fd82dcc3a/43fceb0c1b4e43dcaa85238686af951c.jpeg",
+      "verified_at": "2026-12-29T17:46:00+08:00"
+    }
+  ]
+}

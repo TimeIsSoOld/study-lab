@@ -1,0 +1,68 @@
+{
+  "series": "pawpatrol",
+  "card_id": "paw_09",
+  "cn_name": "莱德队长",
+  "en_name": "Ryder",
+  "copyright_owner": "Spin Master / Nickelodeon (PAW Patrol / 汪汪队立大功)",
+  "license": "Fandom Wiki CC-BY-SA (wiki page) / Official IP Artwork © Original Rights Holder",
+  "usage_boundary": "仅供家庭内部学习与非商用自用参考，禁止商用分发。",
+  "fetched_at": "2026-12-29T17:45:00+08:00",
+  "updated_at": "2026-12-29T17:45:00+08:00",
+  "renders": [
+    {
+      "file": "render.png",
+      "wiki_page": "https://pawpatrol.fandom.com/wiki/Ryder",
+      "source_url": "https://static.wikia.nocookie.net/paw-patrol/images/d/d7/Pic-ryder_x1500.webp/revision/latest?cb=20250108214529",
+      "original_resolution": "536x604",
+      "saved_resolution": "568x640",
+      "format": "png",
+      "has_alpha": true,
+      "size_bytes": 189431,
+      "license": "Official IP Artwork © Spin Master / Nickelodeon (via Fandom Wiki CC-BY-SA)",
+      "verified": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "scene.jpg",
+      "scene_name": "汪汪队总部瞭望塔 · Lookout HQ",
+      "wiki_page": "https://pawpatrol.fandom.com/wiki/The_Lookout/Gallery",
+      "source_url": "https://static.wikia.nocookie.net/paw-patrol/images/6/66/Lookout_Season_2.png/revision/latest?cb=20180811042020",
+      "original_resolution": "1280x720",
+      "saved_resolution": "760x427",
+      "format": "jpeg",
+      "has_alpha": false,
+      "size_bytes": 71212,
+      "license": "Official IP Animation Frame © Spin Master / Nickelodeon (via Fandom Wiki CC-BY-SA)",
+      "fetched_at": "2026-12-29T17:45:00+08:00",
+      "verified": true
+    }
+  ],
+  "model_sheets": [],
+  "3d": [
+    {
+      "provider": "sketchfab",
+      "uid": "58bf3334d150461183e972c79c5d5abe",
+      "title": "Ryder (Paw Patrol Movie)",
+      "author": "Guilherme Navarro",
+      "author_username": "guinavarro.al",
+      "author_url": "https://sketchfab.com/guinavarro.al",
+      "license": "CC Attribution",
+      "license_full_name": "Creative Commons Attribution",
+      "license_slug": "by",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "animation_count": 0,
+      "is_downloadable": true,
+      "no_ai": false,
+      "vertex_count": 23055,
+      "face_count": 45748,
+      "published_at": "2023-04-30T01:08:03.912157",
+      "api_url": "https://api.sketchfab.com/v3/models/58bf3334d150461183e972c79c5d5abe",
+      "model_url": "https://sketchfab.com/3d-models/ryder-paw-patrol-movie-58bf3334d150461183e972c79c5d5abe",
+      "embed_url": "https://sketchfab.com/models/58bf3334d150461183e972c79c5d5abe/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+      "thumbnail_url": "https://media.sketchfab.com/models/58bf3334d150461183e972c79c5d5abe/thumbnails/984dad2e3cd34314b99eb03f0650f381/11c83110a2b4406e9b4339d59c6b25ed.jpeg",
+      "thumbnail_resolution": "1920x1080",
+      "verified_at": "2026-12-29T17:45:00+08:00"
+    }
+  ]
+}

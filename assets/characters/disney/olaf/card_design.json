@@ -1,0 +1,51 @@
+{
+  "cardId": "dis_03",
+  "num": "03",
+  "id": "olaf",
+  "series": "disney",
+  "seriesName": "迪士尼角色",
+  "name": "雪宝",
+  "enName": "Olaf",
+  "title": "爱拥抱的小雪人",
+  "rarity": "SR",
+  "rarityLabel": "SUPER RARE · 实景动态闪卡",
+  "cardNo": "NO. 003/010",
+  "sceneName": "北山冬日雪林 · North Mountain",
+  "quote": "你好我是雪宝，我喜欢温暖的抱抱！这道题答得太赞啦！",
+  "assets": {
+    "render": "assets/characters/disney/olaf/renders/render_cutout.png",
+    "renderHasAlpha": true,
+    "scene": "assets/characters/disney/olaf/screenshots/scene.jpg"
+  },
+  "visual": {
+    "frameGradient": "linear-gradient(135deg, #f0f9ff 0%, #7dd3fc 30%, #fde047 62%, #fb923c 84%, #0284c7 100%)",
+    "accentColor": "#38bdf8",
+    "accentGlow": "rgba(56, 189, 248, 0.52)",
+    "sceneFilter": "saturate(1.15) contrast(1.06) brightness(0.95)",
+    "scenePosition": "center 42%",
+    "sceneOverlay": "linear-gradient(180deg, rgba(12, 32, 64, 0.14) 0%, rgba(14, 116, 144, 0.08) 44%, rgba(10, 24, 52, 0.78) 100%)",
+    "holoHue": "frost-sun",
+    "charScale": 0.92,
+    "charBottomPct": 16,
+    "charShadow": "drop-shadow(0 16px 24px rgba(2, 132, 199, 0.44)) drop-shadow(0 0 18px rgba(224, 242, 254, 0.6))",
+    "particles": [
+      "❄️",
+      "☃️",
+      "☀️",
+      "✨"
+    ],
+    "liveMotion": "playful-hop"
+  },
+  "sketchfab": {
+    "uid": "1d59bf02df5044a88780e163fc90f7f8",
+    "title": "Olaf (Disney's Frozen)",
+    "author": "elvinguhl",
+    "license": "CC Attribution",
+    "animationCount": 0,
+    "isDownloadable": true,
+    "noAI": false,
+    "thumbnail": "https://media.sketchfab.com/models/1d59bf02df5044a88780e163fc90f7f8/thumbnails/c8994e9924254a328ead5c98b57d1d05/52b1e70b9f9a49a3a352039b2fb82d99.jpeg",
+    "embedUrl": "https://sketchfab.com/models/1d59bf02df5044a88780e163fc90f7f8/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
+    "modelUrl": "https://sketchfab.com/3d-models/olaf-disneys-frozen-1d59bf02df5044a88780e163fc90f7f8"
+  }
+}
