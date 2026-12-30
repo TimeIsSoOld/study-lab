@@ -1,9 +1,86 @@
 /**
- * 虞云书 · 10 大主题互动收藏卡包数据与本地收集引擎（10 × 10 = 100 张专属动画实景 + 5 层立体 Live 镭射卡）
+ * 虞云书 · 10 大主题互动收藏卡包数据、5 阶成长（N → R → SR → SSR → MAX）与集星升阶引擎
+ * 10 × 10 = 100 张专属动画实景 + 5 层立体 Live 镭射卡 + 10 主题独立配音元数据
  * 主题：1.安全警长啦咘啦哆(10)  2.爱心萌可(10)  3.汪汪队(10)  4.迪士尼角色(10)  5.三丽鸥角色(10)  6.小马宝莉(10)  7.小猪佩奇(10)  8.布鲁伊(10)  9.超级飞侠(10)  10.奥特曼(10)
  */
 (function () {
   const STORAGE_KEY = 'lab_card_collection_v1';
+  const PROGRESSION_KEY = 'lab_card_progression_v1';
+
+  const TIER_ORDER = ['N', 'R', 'SR', 'SSR', 'MAX'];
+
+  const TIER_META = {
+    N: { code: 'N', cn: '普通卡', label: 'NORMAL', short: '普通', pips: '◇', foilType: 'normal', starReward: 1 },
+    R: { code: 'R', cn: 'R 级闪卡', label: 'HOLO RARE', short: 'R', pips: '✦', foilType: 'holo', starReward: 1 },
+    SR: { code: 'SR', cn: 'SR 闪耀', label: 'ULTRA RARE', short: 'SR', pips: '✦✦', foilType: 'reverse-holo', starReward: 1 },
+    SSR: { code: 'SSR', cn: 'SSR 传说', label: 'SECRET RARE', short: 'SSR', pips: '✦✦✦', foilType: 'etched', starReward: 2 },
+    MAX: { code: 'MAX', cn: 'MAX 至臻', label: 'MAX SUPREME', short: 'MAX', pips: '👑 MAX', foilType: 'max-prism', starReward: 3 },
+  };
+
+  const DUP_UPGRADE_REQUIRED = 3;
+  const DUP_UPGRADE_CONSUME = 2;
+  const STAR_UPGRADE_COSTS = { N: 3, R: 5, SR: 8, SSR: 12 };
+
+  const DRAW_WEIGHTS = {
+    MAX: 0,
+    SSR: 14,
+    SR: 22,
+    R: 30,
+    N: 34,
+  };
+
+  const PACK_VOICE_ACTORS = {
+  "labrador": {
+    "name": "警长沉稳守护声",
+    "badge": "🎙️ 警长原声",
+    "style": "沉稳正义 · 森林警长"
+  },
+  "teenieping": {
+    "name": "甜心魔法萌音声",
+    "badge": "🎙️ 萌可甜声",
+    "style": "清脆软甜 · 甜心魔法"
+  },
+  "pawpatrol": {
+    "name": "冒险湾热血少年声",
+    "badge": "🎙️ 汪汪队长声",
+    "style": "阳光热血 · 救援队长"
+  },
+  "disney": {
+    "name": "星梦童话温润声",
+    "badge": "🎙️ 童话星梦声",
+    "style": "优雅温润 · 童话公主"
+  },
+  "sanrio": {
+    "name": "云朵软萌治愈声",
+    "badge": "🎙️ 云朵治愈声",
+    "style": "软糯甜萌 · 治愈家族"
+  },
+  "mylittlepony": {
+    "name": "友谊彩虹灵动声",
+    "badge": "🎙️ 彩虹魔法声",
+    "style": "清亮灵动 · 友谊魔法"
+  },
+  "peppapig": {
+    "name": "晴日泥坑奶萌童声",
+    "badge": "🎙️ 佩奇童声",
+    "style": "天真奶萌 · 快乐泥坑"
+  },
+  "bluey": {
+    "name": "布里斯班活力伙伴声",
+    "badge": "🎙️ 布鲁伊声",
+    "style": "爽朗顽皮 · 欢乐伙伴"
+  },
+  "superwings": {
+    "name": "环球超音速飞侠声",
+    "badge": "🎙️ 飞侠冲刺声",
+    "style": "脆亮元气 · 环球速递"
+  },
+  "ultraman": {
+    "name": "光之国巨人英雄声",
+    "badge": "🎙️ 光之巨人声",
+    "style": "浑厚燃情 · 光之战士"
+  }
+};
 
   const PACKS = [
   {
@@ -14,6 +91,11 @@
     "soft": "rgba(219, 234, 254, 0.88)",
     "glow": "rgba(37, 99, 235, 0.48)",
     "foilGrad": "linear-gradient(145deg, #3B82F6 0%, #1D4ED8 52%, #1E3A8A 100%)",
+    "voiceActor": {
+      "name": "警长沉稳守护声",
+      "badge": "🎙️ 警长原声",
+      "style": "沉稳正义 · 森林警长"
+    },
     "cards": [
       {
         "id": "lab_01",
@@ -24,12 +106,15 @@
         "enName": "Sheriff Labrador",
         "title": "森林小镇警长",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
         "img": "assets/characters/labrador/sheriff_labrador/renders/render.png",
         "render": "assets/characters/labrador/sheriff_labrador/renders/render.png",
         "scene": "assets/characters/labrador/sheriff_labrador/screenshots/scene.jpg",
         "sceneName": "安全警长巡逻警局",
         "line": "安全第一条，动脑又勇敢，森林小镇由我守护！",
+        "voiceAudio": "audio/cards/labrador/lab_01.mp3",
+        "maxVoiceAudio": "audio/cards/labrador/lab_01_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #0f1e42 0%, #1d3a78 38%, #f59e0b 74%, #fde68a 100%)",
           "accentColor": "#f59e0b",
@@ -60,12 +145,15 @@
         "enName": "Officer Doberman",
         "title": "热血功夫搭档",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
         "img": "assets/characters/labrador/officer_doberman/renders/render.png",
         "render": "assets/characters/labrador/officer_doberman/renders/render.png",
         "scene": "assets/characters/labrador/officer_doberman/screenshots/scene.jpg",
         "sceneName": "水城警局巡逻前院",
         "line": "没有人能从我的手里逃跑！杜兵警员为你点赞！",
+        "voiceAudio": "audio/cards/labrador/lab_02.mp3",
+        "maxVoiceAudio": "audio/cards/labrador/lab_02_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #172554 0%, #1e40af 42%, #38bdf8 78%, #bae6fd 100%)",
           "accentColor": "#38bdf8",
@@ -96,12 +184,15 @@
         "enName": "Papillon",
         "title": "高科技蝴蝶犬",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
         "img": "assets/characters/labrador/papillon/renders/render.png",
         "render": "assets/characters/labrador/papillon/renders/render.png",
         "scene": "assets/characters/labrador/papillon/screenshots/scene.jpg",
         "sceneName": "水城星光科技中心",
         "line": "小蝶警员出动无人机！这道题你解得又聪明又漂亮！",
+        "voiceAudio": "audio/cards/labrador/lab_03.mp3",
+        "maxVoiceAudio": "audio/cards/labrador/lab_03_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #4c1d95 0%, #be185d 44%, #f472b6 78%, #fbcfe8 100%)",
           "accentColor": "#f472b6",
@@ -132,12 +223,15 @@
         "enName": "Dr. Antel",
         "title": "警局智慧发明家",
         "rarity": "R",
+        "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
         "img": "assets/characters/labrador/dr_antel/renders/render.png",
         "render": "assets/characters/labrador/dr_antel/renders/render.png",
         "scene": "assets/characters/labrador/dr_antel/screenshots/scene.jpg",
         "sceneName": "水城智慧发明馆",
         "line": "羚羚羊为你鼓掌！安全小卫士，越学越厉害！",
+        "voiceAudio": "audio/cards/labrador/lab_04.mp3",
+        "maxVoiceAudio": "audio/cards/labrador/lab_04_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #1e1b4b 0%, #4338ca 40%, #a855f7 74%, #e9d5ff 100%)",
           "accentColor": "#c084fc",
@@ -175,12 +269,15 @@
         "enName": "Kiki",
         "title": "宝宝巴士小队长",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
         "img": "assets/characters/labrador/kiki/renders/render.png",
         "render": "assets/characters/labrador/kiki/renders/render.png",
         "scene": "assets/characters/labrador/kiki/screenshots/scene.jpg",
         "sceneName": "宝宝巴士蔚蓝水城",
         "line": "奇奇来为你欢呼啦！爱动脑筋的小朋友最棒！",
+        "voiceAudio": "audio/cards/labrador/lab_05.mp3",
+        "maxVoiceAudio": "audio/cards/labrador/lab_05_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #0369a1 0%, #0284c7 38%, #38bdf8 72%, #fef08a 100%)",
           "accentColor": "#38bdf8",
@@ -218,12 +315,15 @@
         "enName": "Miumiu",
         "title": "甜心探索伙伴",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
         "img": "assets/characters/labrador/miumiu/renders/render.png",
         "render": "assets/characters/labrador/miumiu/renders/render.png",
         "scene": "assets/characters/labrador/miumiu/screenshots/scene.jpg",
         "sceneName": "阳光港湾甜心岛",
         "line": "妙妙送你一颗小红星！认真思考的样子闪闪发光！",
+        "voiceAudio": "audio/cards/labrador/lab_06.mp3",
+        "maxVoiceAudio": "audio/cards/labrador/lab_06_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #9d174d 0%, #ec4899 42%, #fda4af 76%, #fef3c7 100%)",
           "accentColor": "#f472b6",
@@ -254,12 +354,15 @@
         "enName": "Dodo",
         "title": "警长勇敢小侄子",
         "rarity": "R",
+        "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
         "img": "assets/characters/labrador/dodo/renders/render.png",
         "render": "assets/characters/labrador/dodo/renders/render.png",
         "scene": "assets/characters/labrador/dodo/screenshots/scene.jpg",
         "sceneName": "水城阳光海湾镇",
         "line": "舅舅说勇敢细心就能破案！我也向你学习！",
+        "voiceAudio": "audio/cards/labrador/lab_07.mp3",
+        "maxVoiceAudio": "audio/cards/labrador/lab_07_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #9a3412 0%, #ea580c 40%, #fbbf24 76%, #fef08a 100%)",
           "accentColor": "#fbbf24",
@@ -290,12 +393,15 @@
         "enName": "Hank",
         "title": "活力运动小伙伴",
         "rarity": "R",
+        "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
         "img": "assets/characters/labrador/hank/renders/render.png",
         "render": "assets/characters/labrador/hank/renders/render.png",
         "scene": "assets/characters/labrador/hank/screenshots/scene.jpg",
         "sceneName": "水城泡泡运动场",
         "line": "太酷啦！动脑和运动一样，越练越强壮！",
+        "voiceAudio": "audio/cards/labrador/lab_08.mp3",
+        "maxVoiceAudio": "audio/cards/labrador/lab_08_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #0f766e 0%, #0284c7 44%, #60a5fa 78%, #dbeafe 100%)",
           "accentColor": "#60a5fa",
@@ -325,13 +431,16 @@
         "name": "莫莫小兔子",
         "enName": "Momo",
         "title": "机灵元气小兔",
-        "rarity": "R",
-        "rarityLabel": "RARE · 实景动态闪卡",
+        "rarity": "N",
+        "baseRarity": "N",
+        "rarityLabel": "NORMAL · 实景典藏普通卡",
         "img": "assets/characters/labrador/momo/renders/render.png",
         "render": "assets/characters/labrador/momo/renders/render.png",
         "scene": "assets/characters/labrador/momo/screenshots/scene.jpg",
         "sceneName": "蔚蓝海湾向阳坡",
         "line": "哇，答对啦！奖励你一根脆脆大胡萝卜！",
+        "voiceAudio": "audio/cards/labrador/lab_09.mp3",
+        "maxVoiceAudio": "audio/cards/labrador/lab_09_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #15803d 0%, #22c55e 42%, #fb923c 76%, #fed7aa 100%)",
           "accentColor": "#fb923c",
@@ -361,13 +470,16 @@
         "name": "咪咪小猫",
         "enName": "Mimi",
         "title": "灵动好奇小猫",
-        "rarity": "R",
-        "rarityLabel": "RARE · 实景动态闪卡",
+        "rarity": "N",
+        "baseRarity": "N",
+        "rarityLabel": "NORMAL · 实景典藏普通卡",
         "img": "assets/characters/labrador/mimi/renders/render.png",
         "render": "assets/characters/labrador/mimi/renders/render.png",
         "scene": "assets/characters/labrador/mimi/screenshots/scene.jpg",
         "sceneName": "梦幻泡泡嘉年华",
         "line": "喵呜～你观察得好仔细，真是个细心小侦探！",
+        "voiceAudio": "audio/cards/labrador/lab_10.mp3",
+        "maxVoiceAudio": "audio/cards/labrador/lab_10_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #854d0e 0%, #eab308 42%, #f472b6 76%, #fef08a 100%)",
           "accentColor": "#facc15",
@@ -399,6 +511,11 @@
     "soft": "rgba(252, 231, 243, 0.9)",
     "glow": "rgba(236, 72, 153, 0.48)",
     "foilGrad": "linear-gradient(145deg, #F472B6 0%, #EC4899 52%, #BE185D 100%)",
+    "voiceActor": {
+      "name": "甜心魔法萌音声",
+      "badge": "🎙️ 萌可甜声",
+      "style": "清脆软甜 · 甜心魔法"
+    },
     "cards": [
       {
         "id": "tnp_01",
@@ -409,12 +526,15 @@
         "enName": "Heartsping",
         "title": "皇家甜心主将",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
         "img": "assets/characters/teenieping/heartsping/renders/render.png",
         "render": "assets/characters/teenieping/heartsping/renders/render.png",
         "scene": "assets/characters/teenieping/heartsping/screenshots/scene.jpg",
         "sceneName": "爱心玫瑰甜品屋 · Heartrose Bakery",
         "line": "甜心魔法闪耀时刻，今天也要元气满满哟！",
+        "voiceAudio": "audio/cards/teenieping/tnp_01.mp3",
+        "maxVoiceAudio": "audio/cards/teenieping/tnp_01_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #ff7eb9 0%, #ff4d94 35%, #ffd166 68%, #ff85c0 100%)",
           "accentColor": "#ff4d94",
@@ -452,12 +572,15 @@
         "enName": "Romi",
         "title": "情感王国公主",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
         "img": "assets/characters/teenieping/romi/renders/render.png",
         "render": "assets/characters/teenieping/romi/renders/render.png",
         "scene": "assets/characters/teenieping/romi/screenshots/scene.jpg",
         "sceneName": "情感王国城堡 · Emotions Kingdom Castle",
         "line": "乐美公主为你鼓掌！勇敢思考的样子闪闪发光！",
+        "voiceAudio": "audio/cards/teenieping/tnp_02.mp3",
+        "maxVoiceAudio": "audio/cards/teenieping/tnp_02_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #ff7eb9 0%, #f43f8e 36%, #fde047 68%, #fb7185 100%)",
           "accentColor": "#f43f8e",
@@ -495,12 +618,15 @@
         "enName": "Balletping",
         "title": "优雅旋转精灵",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
         "img": "assets/characters/teenieping/balletping/renders/render.png",
         "render": "assets/characters/teenieping/balletping/renders/render.png",
         "scene": "assets/characters/teenieping/balletping/screenshots/scene.jpg",
         "sceneName": "璀璨粉金宫殿 · Cake Palace",
         "line": "芭蕾萌可为你跳一支旋转舞，你的思路真优雅！",
+        "voiceAudio": "audio/cards/teenieping/tnp_03.mp3",
+        "maxVoiceAudio": "audio/cards/teenieping/tnp_03_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #fbcfe8 0%, #f472b6 38%, #e879f9 72%, #fde68a 100%)",
           "accentColor": "#ec4899",
@@ -531,12 +657,15 @@
         "enName": "Candyping",
         "title": "甜蜜彩虹糖果",
         "rarity": "R",
+        "baseRarity": "R",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
         "img": "assets/characters/teenieping/candyping/renders/render.png",
         "render": "assets/characters/teenieping/candyping/renders/render.png",
         "scene": "assets/characters/teenieping/candyping/screenshots/scene.jpg",
         "sceneName": "甜蜜甜品镇 · Dessert Town",
         "line": "送你一颗甜甜的彩虹糖果，答对题目心情美美哒！",
+        "voiceAudio": "audio/cards/teenieping/tnp_04.mp3",
+        "maxVoiceAudio": "audio/cards/teenieping/tnp_04_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #ff7eb9 0%, #fb923c 34%, #fde047 66%, #5eead4 100%)",
           "accentColor": "#f97316",
@@ -574,12 +703,15 @@
         "enName": "Twinkleping",
         "title": "星辰闪耀精灵",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
         "img": "assets/characters/teenieping/twinkleping/renders/render.png",
         "render": "assets/characters/teenieping/twinkleping/renders/render.png",
         "scene": "assets/characters/teenieping/twinkleping/screenshots/scene.jpg",
         "sceneName": "星辰闪耀村 · Space Star Village",
         "line": "一闪一闪亮晶晶，闪亮萌可把最亮的星章送给你！",
+        "voiceAudio": "audio/cards/teenieping/tnp_05.mp3",
+        "maxVoiceAudio": "audio/cards/teenieping/tnp_05_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #fde047 0%, #f59e0b 35%, #818cf8 70%, #fef08a 100%)",
           "accentColor": "#f59e0b",
@@ -610,12 +742,15 @@
         "enName": "Dadaping",
         "title": "皇家严谨小老师",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
         "img": "assets/characters/teenieping/dadaping/renders/render.png",
         "render": "assets/characters/teenieping/dadaping/renders/render.png",
         "scene": "assets/characters/teenieping/dadaping/screenshots/scene.jpg",
         "sceneName": "和谐小镇学院 · Harmony Town School",
         "line": "正正萌可检查完毕：步骤清晰完全正确，满分！",
+        "voiceAudio": "audio/cards/teenieping/tnp_06.mp3",
+        "maxVoiceAudio": "audio/cards/teenieping/tnp_06_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #60a5fa 0%, #2563eb 38%, #fde047 72%, #38bdf8 100%)",
           "accentColor": "#2563eb",
@@ -652,13 +787,16 @@
         "name": "勇勇萌可",
         "enName": "Gogoping",
         "title": "皇家勇气骑士",
-        "rarity": "SR",
-        "rarityLabel": "ULTRA RARE · 实景动态闪卡",
+        "rarity": "R",
+        "baseRarity": "R",
+        "rarityLabel": "HOLO RARE · 实景动态闪卡",
         "img": "assets/characters/teenieping/gogoping/renders/render.png",
         "render": "assets/characters/teenieping/gogoping/renders/render.png",
         "scene": "assets/characters/teenieping/gogoping/screenshots/scene.jpg",
         "sceneName": "和谐小镇广场 · Harmony Town",
         "line": "冲呀！勇勇萌可最佩服你遇到难题不退缩的样子！",
+        "voiceAudio": "audio/cards/teenieping/tnp_07.mp3",
+        "maxVoiceAudio": "audio/cards/teenieping/tnp_07_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #fde047 0%, #f59e0b 36%, #ef4444 72%, #fb923c 100%)",
           "accentColor": "#f59e0b",
@@ -695,13 +833,16 @@
         "name": "希望萌可",
         "enName": "Chachaping",
         "title": "皇家花田浇水灵",
-        "rarity": "SR",
-        "rarityLabel": "ULTRA RARE · 实景动态闪卡",
+        "rarity": "N",
+        "baseRarity": "N",
+        "rarityLabel": "NORMAL · 实景典藏普通卡",
         "img": "assets/characters/teenieping/chachaping/renders/render.png",
         "render": "assets/characters/teenieping/chachaping/renders/render.png",
         "scene": "assets/characters/teenieping/chachaping/screenshots/scene.jpg",
         "sceneName": "和谐小镇花房 · Harmony Town Flower Shop",
         "line": "希望萌可为你浇灌快乐小花，笑眯眯答对真棒！",
+        "voiceAudio": "audio/cards/teenieping/tnp_08.mp3",
+        "maxVoiceAudio": "audio/cards/teenieping/tnp_08_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #fef08a 0%, #facc15 36%, #4ade80 70%, #86efac 100%)",
           "accentColor": "#22c55e",
@@ -738,13 +879,16 @@
         "name": "乐乐萌可",
         "enName": "Lalaping",
         "title": "皇家元气歌唱家",
-        "rarity": "SR",
-        "rarityLabel": "ULTRA RARE · 实景动态闪卡",
+        "rarity": "N",
+        "baseRarity": "N",
+        "rarityLabel": "NORMAL · 实景典藏普通卡",
         "img": "assets/characters/teenieping/lalaping/renders/render.png",
         "render": "assets/characters/teenieping/lalaping/renders/render.png",
         "scene": "assets/characters/teenieping/lalaping/screenshots/scene.jpg",
         "sceneName": "星光梦幻舞台 · Jewel Star Stage",
         "line": "拉拉拉！乐乐萌可拿起麦克风，为你唱一首胜利之歌！",
+        "voiceAudio": "audio/cards/teenieping/tnp_09.mp3",
+        "maxVoiceAudio": "audio/cards/teenieping/tnp_09_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #d8b4fe 0%, #a855f7 38%, #ec4899 72%, #f0abfc 100%)",
           "accentColor": "#a855f7",
@@ -775,12 +919,15 @@
         "enName": "Happying",
         "title": "皇家彩虹幸福星",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
         "img": "assets/characters/teenieping/happying/renders/render.png",
         "render": "assets/characters/teenieping/happying/renders/render.png",
         "scene": "assets/characters/teenieping/happying/screenshots/scene.jpg",
         "sceneName": "光之梦幻湖 · Lake of Light",
         "line": "幸福魔法降临！幸福萌可说爱思考的孩子最开心！",
+        "voiceAudio": "audio/cards/teenieping/tnp_10.mp3",
+        "maxVoiceAudio": "audio/cards/teenieping/tnp_10_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #38bdf8 0%, #f472b6 36%, #fde047 70%, #a78bfa 100%)",
           "accentColor": "#38bdf8",
@@ -819,6 +966,11 @@
     "soft": "rgba(255, 237, 213, 0.9)",
     "glow": "rgba(234, 88, 12, 0.48)",
     "foilGrad": "linear-gradient(145deg, #FB923C 0%, #EA580C 52%, #9A3412 100%)",
+    "voiceActor": {
+      "name": "冒险湾热血少年声",
+      "badge": "🎙️ 汪汪队长声",
+      "style": "阳光热血 · 救援队长"
+    },
     "cards": [
       {
         "id": "paw_01",
@@ -829,12 +981,15 @@
         "enName": "Chase",
         "title": "超级特工警犬",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
         "img": "assets/characters/pawpatrol/chase/renders/render.png",
         "render": "assets/characters/pawpatrol/chase/renders/render.png",
         "scene": "assets/characters/pawpatrol/chase/screenshots/scene.jpg",
         "sceneName": "冒险湾总部瞭望塔 · The Lookout",
         "line": "包在我身上！阿奇随时准备出发救援！",
+        "voiceAudio": "audio/cards/pawpatrol/paw_01.mp3",
+        "maxVoiceAudio": "audio/cards/pawpatrol/paw_01_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #0b193d 0%, #1d4ed8 32%, #3b82f6 52%, #facc15 68%, #1e40af 86%, #09132e 100%)",
           "accentColor": "#2563eb",
@@ -872,12 +1027,15 @@
         "enName": "Marshall",
         "title": "消防急救达人",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
         "img": "assets/characters/pawpatrol/marshall/renders/render.png",
         "render": "assets/characters/pawpatrol/marshall/renders/render.png",
         "scene": "assets/characters/pawpatrol/marshall/screenshots/scene.jpg",
         "sceneName": "冒险湾消防救援站 · Fire Rescue Station",
         "line": "我火力全开啦！毛毛为你送上最热情的消防掌声！",
+        "voiceAudio": "audio/cards/pawpatrol/paw_02.mp3",
+        "maxVoiceAudio": "audio/cards/pawpatrol/paw_02_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #450a0a 0%, #dc2626 32%, #f87171 52%, #fde047 68%, #b91c1c 86%, #2b0606 100%)",
           "accentColor": "#dc2626",
@@ -915,12 +1073,15 @@
         "enName": "Skye",
         "title": "粉色云端飞行员",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
         "img": "assets/characters/pawpatrol/skye/renders/render.png",
         "render": "assets/characters/pawpatrol/skye/renders/render.png",
         "scene": "assets/characters/pawpatrol/skye/screenshots/scene.jpg",
         "sceneName": "冒险湾云端机场 · Adventure Bay Airport",
         "line": "让我们飞上天空吧！天天觉得你答得又轻巧又漂亮！",
+        "voiceAudio": "audio/cards/pawpatrol/paw_03.mp3",
+        "maxVoiceAudio": "audio/cards/pawpatrol/paw_03_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #500724 0%, #ec4899 32%, #f9a8d4 52%, #fef08a 68%, #db2777 86%, #3b071e 100%)",
           "accentColor": "#ec4899",
@@ -958,12 +1119,15 @@
         "enName": "Rubble",
         "title": "工程大力士",
         "rarity": "R",
+        "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
         "img": "assets/characters/pawpatrol/rubble/renders/render.png",
         "render": "assets/characters/pawpatrol/rubble/renders/render.png",
         "scene": "assets/characters/pawpatrol/rubble/screenshots/scene.jpg",
         "sceneName": "冒险湾跨海大桥 · Adventure Bay Bridge",
         "line": "小砾已经准备好了！难题通通推平，你真棒！",
+        "voiceAudio": "audio/cards/pawpatrol/paw_04.mp3",
+        "maxVoiceAudio": "audio/cards/pawpatrol/paw_04_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #422006 0%, #eab308 32%, #fde047 52%, #fb923c 68%, #ca8a04 86%, #2e1504 100%)",
           "accentColor": "#eab308",
@@ -1001,12 +1165,15 @@
         "enName": "Rocky",
         "title": "环保智多星",
         "rarity": "R",
+        "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
         "img": "assets/characters/pawpatrol/rocky/renders/render.png",
         "render": "assets/characters/pawpatrol/rocky/renders/render.png",
         "scene": "assets/characters/pawpatrol/rocky/screenshots/scene.jpg",
         "sceneName": "冒险湾市政公园 · Adventure Bay Park",
         "line": "绿色代表出发！灰灰最喜欢你爱动脑筋的样子！",
+        "voiceAudio": "audio/cards/pawpatrol/paw_05.mp3",
+        "maxVoiceAudio": "audio/cards/pawpatrol/paw_05_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #052e16 0%, #16a34a 32%, #4ade80 52%, #a3e635 68%, #15803d 86%, #031d0e 100%)",
           "accentColor": "#16a34a",
@@ -1044,12 +1211,15 @@
         "enName": "Zuma",
         "title": "水上冲浪专家",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
         "img": "assets/characters/pawpatrol/zuma/renders/render.png",
         "render": "assets/characters/pawpatrol/zuma/renders/render.png",
         "scene": "assets/characters/pawpatrol/zuma/screenshots/scene.jpg",
         "sceneName": "冒险湾阳光海滩 · Adventure Beach",
         "line": "让我们潜入水中吧！路马踏着浪花来为你欢呼！",
+        "voiceAudio": "audio/cards/pawpatrol/paw_06.mp3",
+        "maxVoiceAudio": "audio/cards/pawpatrol/paw_06_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #431407 0%, #ea580c 32%, #fb923c 52%, #38bdf8 68%, #c2410c 86%, #270c04 100%)",
           "accentColor": "#f97316",
@@ -1087,12 +1257,15 @@
         "enName": "Everest",
         "title": "雪山救援英雄",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
         "img": "assets/characters/pawpatrol/everest/renders/render.png",
         "render": "assets/characters/pawpatrol/everest/renders/render.png",
         "scene": "assets/characters/pawpatrol/everest/screenshots/scene.jpg",
         "sceneName": "杰克雪山滑雪场 · Jake's Mountain",
         "line": "冰雪或雪地，我随时准备就绪！珠珠为你点大大的赞！",
+        "voiceAudio": "audio/cards/pawpatrol/paw_07.mp3",
+        "maxVoiceAudio": "audio/cards/pawpatrol/paw_07_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #042f2e 0%, #0d9488 30%, #2dd4bf 50%, #e0f2fe 68%, #0f766e 86%, #022c22 100%)",
           "accentColor": "#14b8a6",
@@ -1129,13 +1302,16 @@
         "name": "小克",
         "enName": "Tracker",
         "title": "丛林顺风耳",
-        "rarity": "SR",
-        "rarityLabel": "SUPER RARE · 实景动态闪卡",
+        "rarity": "N",
+        "baseRarity": "N",
+        "rarityLabel": "NORMAL · 实景典藏普通卡",
         "img": "assets/characters/pawpatrol/tracker/renders/render.png",
         "render": "assets/characters/pawpatrol/tracker/renders/render.png",
         "scene": "assets/characters/pawpatrol/tracker/screenshots/scene.jpg",
         "sceneName": "神秘热带丛林 · The Jungle Oasis",
         "line": "我的大耳朵听见啦，你这道题答得又准又响亮！",
+        "voiceAudio": "audio/cards/pawpatrol/paw_08.mp3",
+        "maxVoiceAudio": "audio/cards/pawpatrol/paw_08_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #1a2e05 0%, #65a30d 32%, #a3e635 52%, #fbbf24 68%, #4d7c0f 86%, #132104 100%)",
           "accentColor": "#65a30d",
@@ -1173,12 +1349,15 @@
         "enName": "Ryder",
         "title": "汪汪队总指挥",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
         "img": "assets/characters/pawpatrol/ryder/renders/render.png",
         "render": "assets/characters/pawpatrol/ryder/renders/render.png",
         "scene": "assets/characters/pawpatrol/ryder/screenshots/scene.jpg",
         "sceneName": "汪汪队总部瞭望塔 · Lookout HQ",
         "line": "没有困难的工作，只有勇敢的狗狗和聪明的你！任务完成！",
+        "voiceAudio": "audio/cards/pawpatrol/paw_09.mp3",
+        "maxVoiceAudio": "audio/cards/pawpatrol/paw_09_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #1e1b4b 0%, #dc2626 28%, #f8fafc 48%, #2563eb 68%, #facc15 84%, #0f172a 100%)",
           "accentColor": "#ef4444",
@@ -1215,13 +1394,16 @@
         "name": "贝贝",
         "enName": "Liberty",
         "title": "大城市疾风向导",
-        "rarity": "SR",
-        "rarityLabel": "SUPER RARE · 实景动态闪卡",
+        "rarity": "N",
+        "baseRarity": "N",
+        "rarityLabel": "NORMAL · 实景典藏普通卡",
         "img": "assets/characters/pawpatrol/liberty/renders/render.png",
         "render": "assets/characters/pawpatrol/liberty/renders/render.png",
         "scene": "assets/characters/pawpatrol/liberty/screenshots/scene.jpg",
         "sceneName": "冒险城霓虹天际线 · Adventure City",
         "line": "贝贝开着酷炫小摩托赶来啦，这座城市的聪明冠军就是你！",
+        "voiceAudio": "audio/cards/pawpatrol/paw_10.mp3",
+        "maxVoiceAudio": "audio/cards/pawpatrol/paw_10_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #4a044e 0%, #db2777 32%, #f472b6 52%, #22d3ee 68%, #9333ea 86%, #2e0233 100%)",
           "accentColor": "#db2777",
@@ -1260,6 +1442,11 @@
     "soft": "rgba(224, 231, 255, 0.9)",
     "glow": "rgba(99, 102, 241, 0.48)",
     "foilGrad": "linear-gradient(145deg, #818CF8 0%, #6366F1 52%, #4338CA 100%)",
+    "voiceActor": {
+      "name": "星梦童话温润声",
+      "badge": "🎙️ 童话星梦声",
+      "style": "优雅温润 · 童话公主"
+    },
     "cards": [
       {
         "id": "dis_01",
@@ -1270,12 +1457,15 @@
         "enName": "Elsa",
         "title": "冰雪奇缘魔法女王",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
         "img": "assets/characters/disney/elsa/renders/render_cutout.png",
         "render": "assets/characters/disney/elsa/renders/render_cutout.png",
         "scene": "assets/characters/disney/elsa/screenshots/scene.jpg",
         "sceneName": "北山冰雪宫殿 · Elsa's Ice Palace",
         "line": "冰雪魔法随心绽放，勇敢做闪耀的自己！",
+        "voiceAudio": "audio/cards/disney/dis_01.mp3",
+        "maxVoiceAudio": "audio/cards/disney/dis_01_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #e0f2fe 0%, #38bdf8 28%, #818cf8 60%, #bae6fd 82%, #0284c7 100%)",
           "accentColor": "#38bdf8",
@@ -1313,12 +1503,15 @@
         "enName": "Anna",
         "title": "阿伦戴尔暖心公主",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
         "img": "assets/characters/disney/anna/renders/render_cutout.png",
         "render": "assets/characters/disney/anna/renders/render_cutout.png",
         "scene": "assets/characters/disney/anna/screenshots/scene.jpg",
         "sceneName": "阿伦戴尔城堡峡湾 · Arendelle Castle",
         "line": "安娜公主给你一个温暖大拥抱！勇敢又善良的你太棒啦！",
+        "voiceAudio": "audio/cards/disney/dis_02.mp3",
+        "maxVoiceAudio": "audio/cards/disney/dis_02_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #fce7f3 0%, #ec4899 28%, #f59e0b 58%, #14b8a6 82%, #9d174d 100%)",
           "accentColor": "#ec4899",
@@ -1356,12 +1549,15 @@
         "enName": "Olaf",
         "title": "爱拥抱的小雪人",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
         "img": "assets/characters/disney/olaf/renders/render_cutout.png",
         "render": "assets/characters/disney/olaf/renders/render_cutout.png",
         "scene": "assets/characters/disney/olaf/screenshots/scene.jpg",
         "sceneName": "北山冬日雪林 · North Mountain",
         "line": "你好我是雪宝，我喜欢温暖的抱抱！这道题答得太赞啦！",
+        "voiceAudio": "audio/cards/disney/dis_03.mp3",
+        "maxVoiceAudio": "audio/cards/disney/dis_03_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #f0f9ff 0%, #7dd3fc 30%, #fde047 62%, #fb923c 84%, #0284c7 100%)",
           "accentColor": "#38bdf8",
@@ -1399,12 +1595,15 @@
         "enName": "Judy Hopps",
         "title": "疯狂动物城兔警官",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
         "img": "assets/characters/disney/judy_hopps/renders/render_cutout.png",
         "render": "assets/characters/disney/judy_hopps/renders/render_cutout.png",
         "scene": "assets/characters/disney/judy_hopps/screenshots/scene.jpg",
         "sceneName": "动物城中心广场 · Savanna Central",
         "line": "在这里任何人都能成就任何梦想！朱迪警官向勇敢的你敬礼！",
+        "voiceAudio": "audio/cards/disney/dis_04.mp3",
+        "maxVoiceAudio": "audio/cards/disney/dis_04_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #dbeafe 0%, #3b82f6 28%, #6366f1 56%, #facc15 82%, #1d4ed8 100%)",
           "accentColor": "#3b82f6",
@@ -1442,12 +1641,15 @@
         "enName": "Nick Wilde",
         "title": "疯狂动物城机智拍档",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
         "img": "assets/characters/disney/nick_wilde/renders/render_cutout.png",
         "render": "assets/characters/disney/nick_wilde/renders/render_cutout.png",
         "scene": "assets/characters/disney/nick_wilde/screenshots/scene.jpg",
         "sceneName": "撒哈拉广场阳光街区 · Sahara Square",
         "line": "嘿，小天才！尼克冲你眨眨眼：这题解得比我还机智！",
+        "voiceAudio": "audio/cards/disney/dis_05.mp3",
+        "maxVoiceAudio": "audio/cards/disney/dis_05_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #ffedd5 0%, #f97316 28%, #10b981 60%, #fbbf24 82%, #c2410c 100%)",
           "accentColor": "#f97316",
@@ -1484,13 +1686,16 @@
         "name": "白雪公主",
         "enName": "Snow White",
         "title": "森林红苹果公主",
-        "rarity": "SR",
-        "rarityLabel": "SUPER RARE · 实景动态闪卡",
+        "rarity": "R",
+        "baseRarity": "R",
+        "rarityLabel": "HOLO RARE · 实景动态闪卡",
         "img": "assets/characters/disney/snow_white/renders/render_cutout.png",
         "render": "assets/characters/disney/snow_white/renders/render_cutout.png",
         "scene": "assets/characters/disney/snow_white/screenshots/scene.jpg",
         "sceneName": "七个小矮人森林木屋 · Dwarfs' Cottage",
         "line": "白雪公主和森林小鸟一起唱歌祝贺你答对啦！",
+        "voiceAudio": "audio/cards/disney/dis_06.mp3",
+        "maxVoiceAudio": "audio/cards/disney/dis_06_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #fef08a 0%, #ef4444 30%, #2563eb 62%, #fde047 84%, #b91c1c 100%)",
           "accentColor": "#ef4444",
@@ -1521,12 +1726,15 @@
         "enName": "Cinderella",
         "title": "水晶鞋星梦公主",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
         "img": "assets/characters/disney/cinderella/renders/render_cutout.png",
         "render": "assets/characters/disney/cinderella/renders/render_cutout.png",
         "scene": "assets/characters/disney/cinderella/screenshots/scene.jpg",
         "sceneName": "童话皇家城堡 · The King's Castle",
         "line": "只要心怀梦想，魔法就会发生！灰姑娘为你点亮水晶星光！",
+        "voiceAudio": "audio/cards/disney/dis_07.mp3",
+        "maxVoiceAudio": "audio/cards/disney/dis_07_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #f0f9ff 0%, #93c5fd 28%, #c4b5fd 58%, #e0f2fe 82%, #2563eb 100%)",
           "accentColor": "#60a5fa",
@@ -1556,13 +1764,16 @@
         "name": "爱丽儿公主",
         "enName": "Ariel",
         "title": "小美人鱼歌唱家",
-        "rarity": "SR",
-        "rarityLabel": "SUPER RARE · 实景动态闪卡",
+        "rarity": "R",
+        "baseRarity": "R",
+        "rarityLabel": "HOLO RARE · 实景动态闪卡",
         "img": "assets/characters/disney/ariel/renders/render_cutout.png",
         "render": "assets/characters/disney/ariel/renders/render_cutout.png",
         "scene": "assets/characters/disney/ariel/screenshots/scene.jpg",
         "sceneName": "亚特兰蒂卡海底王宫 · Atlantica Palace",
         "line": "爱丽儿公主唱起海洋之歌，夸你像珍珠一样闪亮！",
+        "voiceAudio": "audio/cards/disney/dis_08.mp3",
+        "maxVoiceAudio": "audio/cards/disney/dis_08_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #ccfbf1 0%, #14b8a6 28%, #38bdf8 58%, #f43f5e 84%, #0f766e 100%)",
           "accentColor": "#14b8a6",
@@ -1592,13 +1803,16 @@
         "name": "贝儿公主",
         "enName": "Belle",
         "title": "玫瑰书香公主",
-        "rarity": "SR",
-        "rarityLabel": "SUPER RARE · 实景动态闪卡",
+        "rarity": "N",
+        "baseRarity": "N",
+        "rarityLabel": "NORMAL · 实景典藏普通卡",
         "img": "assets/characters/disney/belle/renders/render_cutout.png",
         "render": "assets/characters/disney/belle/renders/render_cutout.png",
         "scene": "assets/characters/disney/belle/screenshots/scene.jpg",
         "sceneName": "野兽城堡金色舞厅 · The Grand Ballroom",
         "line": "爱读书爱思考最美啦！贝儿公主把魔法玫瑰送给你！",
+        "voiceAudio": "audio/cards/disney/dis_09.mp3",
+        "maxVoiceAudio": "audio/cards/disney/dis_09_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #fef9c3 0%, #f59e0b 28%, #f43f5e 60%, #fde047 84%, #b45309 100%)",
           "accentColor": "#f59e0b",
@@ -1628,13 +1842,16 @@
         "name": "乐佩公主",
         "enName": "Rapunzel",
         "title": "长发天灯梦想家",
-        "rarity": "SR",
-        "rarityLabel": "SUPER RARE · 实景动态闪卡",
+        "rarity": "N",
+        "baseRarity": "N",
+        "rarityLabel": "NORMAL · 实景典藏普通卡",
         "img": "assets/characters/disney/rapunzel/renders/render_cutout.png",
         "render": "assets/characters/disney/rapunzel/renders/render_cutout.png",
         "scene": "assets/characters/disney/rapunzel/screenshots/scene.jpg",
         "sceneName": "科罗纳王国天灯夜空 · Corona Lanterns",
         "line": "满天金色天灯为你升起！乐佩公主夸你充满好奇心！",
+        "voiceAudio": "audio/cards/disney/dis_10.mp3",
+        "maxVoiceAudio": "audio/cards/disney/dis_10_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #f3e8ff 0%, #a855f7 28%, #facc15 60%, #f472b6 84%, #6d28d9 100%)",
           "accentColor": "#a855f7",
@@ -1666,6 +1883,11 @@
     "soft": "rgba(224, 242, 254, 0.9)",
     "glow": "rgba(14, 165, 233, 0.48)",
     "foilGrad": "linear-gradient(145deg, #38BDF8 0%, #0EA5E9 52%, #0369A1 100%)",
+    "voiceActor": {
+      "name": "云朵软萌治愈声",
+      "badge": "🎙️ 云朵治愈声",
+      "style": "软糯甜萌 · 治愈家族"
+    },
     "cards": [
       {
         "id": "san_01",
@@ -1676,12 +1898,15 @@
         "enName": "Cinnamoroll",
         "title": "云端飞翔大耳汪",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
         "img": "assets/characters/sanrio/cinnamoroll/renders/render.png",
         "render": "assets/characters/sanrio/cinnamoroll/renders/render.png",
         "scene": "assets/characters/sanrio/cinnamoroll/screenshots/scene.jpg",
         "sceneName": "云端茶杯城堡王国 · Cinnamoroll's Cloud Kingdom",
         "line": "乘着软绵绵的云朵，飘向甜甜的桂皮卷小店！",
+        "voiceAudio": "audio/cards/sanrio/san_01.mp3",
+        "maxVoiceAudio": "audio/cards/sanrio/san_01_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #bae6fd 0%, #38bdf8 34%, #c4b5fd 68%, #f9a8d4 100%)",
           "accentColor": "#38bdf8",
@@ -1719,12 +1944,15 @@
         "enName": "Kuromi",
         "title": "酷甜小恶魔帽",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
         "img": "assets/characters/sanrio/kuromi/renders/render.png",
         "render": "assets/characters/sanrio/kuromi/renders/render.png",
         "scene": "assets/characters/sanrio/kuromi/screenshots/scene.jpg",
         "sceneName": "月夜星光城堡 · Moonlit Starry Castle",
         "line": "哼哼，库洛米宣布这道题你答得超酷，给你一张闪卡！",
+        "voiceAudio": "audio/cards/sanrio/san_02.mp3",
+        "maxVoiceAudio": "audio/cards/sanrio/san_02_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #2e1065 0%, #9333ea 35%, #f472b6 68%, #1e1b4b 100%)",
           "accentColor": "#a855f7",
@@ -1762,12 +1990,15 @@
         "enName": "My Melody",
         "title": "粉帽温柔小兔",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
         "img": "assets/characters/sanrio/my_melody/renders/render.png",
         "render": "assets/characters/sanrio/my_melody/renders/render.png",
         "scene": "assets/characters/sanrio/my_melody/screenshots/scene.jpg",
         "sceneName": "草莓花林甜品屋 · Strawberry Blossom Cottage",
         "line": "美乐蒂为你折了一朵粉色小花，慢慢想就能答对哦！",
+        "voiceAudio": "audio/cards/sanrio/san_03.mp3",
+        "maxVoiceAudio": "audio/cards/sanrio/san_03_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #fbcfe8 0%, #f472b6 34%, #fda4af 68%, #fef08a 100%)",
           "accentColor": "#f472b6",
@@ -1805,12 +2036,15 @@
         "enName": "Hello Kitty",
         "title": "红蝴蝶结萌友",
         "rarity": "R",
+        "baseRarity": "R",
         "rarityLabel": "SPARKLE RARE · 实景动态闪卡",
         "img": "assets/characters/sanrio/hello_kitty/renders/render.png",
         "render": "assets/characters/sanrio/hello_kitty/renders/render.png",
         "scene": "assets/characters/sanrio/hello_kitty/screenshots/scene.jpg",
         "sceneName": "凯蒂红蝴蝶结小屋 · Hello Kitty's Bow Cottage",
         "line": "凯蒂猫摇摇蝴蝶结，祝贺你又收获一颗智慧星星！",
+        "voiceAudio": "audio/cards/sanrio/san_04.mp3",
+        "maxVoiceAudio": "audio/cards/sanrio/san_04_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #fecaca 0%, #ef4444 35%, #f472b6 70%, #fde047 100%)",
           "accentColor": "#ef4444",
@@ -1848,12 +2082,15 @@
         "enName": "Pompompurin",
         "title": "焦糖贝雷帽萌犬",
         "rarity": "R",
+        "baseRarity": "R",
         "rarityLabel": "SPARKLE RARE · 实景动态闪卡",
         "img": "assets/characters/sanrio/pompompurin/renders/render.png",
         "render": "assets/characters/sanrio/pompompurin/renders/render.png",
         "scene": "assets/characters/sanrio/pompompurin/screenshots/scene.jpg",
         "sceneName": "甜点云朵王国 · Sweet Cupcake Kingdom",
         "line": "布丁狗摇着小尾巴为你开心，软萌又聪明的你最棒！",
+        "voiceAudio": "audio/cards/sanrio/san_05.mp3",
+        "maxVoiceAudio": "audio/cards/sanrio/san_05_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #fef08a 0%, #facc15 36%, #d97706 72%, #fde68a 100%)",
           "accentColor": "#eab308",
@@ -1891,12 +2128,15 @@
         "enName": "Pochacco",
         "title": "元气运动白萌犬",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
         "img": "assets/characters/sanrio/pochacco/renders/render.png",
         "render": "assets/characters/sanrio/pochacco/renders/render.png",
         "scene": "assets/characters/sanrio/pochacco/screenshots/scene.jpg",
         "sceneName": "樱桃镇阳光绿坡 · Cherry Town Sunny Hill",
         "line": "帕恰狗颠起小足球为你欢呼！你今天解题又快又稳！",
+        "voiceAudio": "audio/cards/sanrio/san_06.mp3",
+        "maxVoiceAudio": "audio/cards/sanrio/san_06_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #bbf7d0 0%, #22c55e 34%, #38bdf8 68%, #f87171 100%)",
           "accentColor": "#22c55e",
@@ -1934,12 +2174,15 @@
         "enName": "Little Twin Stars",
         "title": "弯月云端星兄妹",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
         "img": "assets/characters/sanrio/little_twin_stars/renders/render.png",
         "render": "assets/characters/sanrio/little_twin_stars/renders/render.png",
         "scene": "assets/characters/sanrio/little_twin_stars/screenshots/scene.jpg",
         "sceneName": "云端星光童话城堡 · Starry Cloud Castle",
         "line": "双子星挥动星光魔杖，把夜空最亮的智慧星送给你！",
+        "voiceAudio": "audio/cards/sanrio/san_07.mp3",
+        "maxVoiceAudio": "audio/cards/sanrio/san_07_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #fbcfe8 0%, #93c5fd 35%, #c4b5fd 68%, #fef08a 100%)",
           "accentColor": "#93c5fd",
@@ -1970,12 +2213,15 @@
         "enName": "Keroppi",
         "title": "荷叶欢唱小青蛙",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
         "img": "assets/characters/sanrio/keroppi/renders/render.png",
         "render": "assets/characters/sanrio/keroppi/renders/render.png",
         "scene": "assets/characters/sanrio/keroppi/screenshots/scene.jpg",
         "sceneName": "翠绿湖畔花林 · Emerald Lakeside Meadow",
         "line": "呱呱！大眼蛙在荷叶上跳起胜利舞，夸你真机灵！",
+        "voiceAudio": "audio/cards/sanrio/san_08.mp3",
+        "maxVoiceAudio": "audio/cards/sanrio/san_08_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #bef264 0%, #22c55e 36%, #14b8a6 70%, #fef08a 100%)",
           "accentColor": "#22c55e",
@@ -2005,13 +2251,16 @@
         "name": "酷企鹅",
         "enName": "Badtz-Maru",
         "title": "星糖耍酷小企鹅",
-        "rarity": "SR",
-        "rarityLabel": "HOLO RARE · 实景动态闪卡",
+        "rarity": "N",
+        "baseRarity": "N",
+        "rarityLabel": "NORMAL · 实景典藏普通卡",
         "img": "assets/characters/sanrio/badtz_maru/renders/render.png",
         "render": "assets/characters/sanrio/badtz_maru/renders/render.png",
         "scene": "assets/characters/sanrio/badtz_maru/screenshots/scene.jpg",
         "sceneName": "星夜恐龙广场 · Starry Night Dino Plaza",
         "line": "酷企鹅抱起胳膊点点头：不错嘛，这题答得相当帅气！",
+        "voiceAudio": "audio/cards/sanrio/san_09.mp3",
+        "maxVoiceAudio": "audio/cards/sanrio/san_09_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #1e293b 0%, #3b82f6 34%, #facc15 68%, #0f172a 100%)",
           "accentColor": "#facc15",
@@ -2041,13 +2290,16 @@
         "name": "汉顿",
         "enName": "Hangyodon",
         "title": "珊瑚泡泡好伙伴",
-        "rarity": "SR",
-        "rarityLabel": "HOLO RARE · 实景动态闪卡",
+        "rarity": "N",
+        "baseRarity": "N",
+        "rarityLabel": "NORMAL · 实景典藏普通卡",
         "img": "assets/characters/sanrio/hangyodon/renders/render.png",
         "render": "assets/characters/sanrio/hangyodon/renders/render.png",
         "scene": "assets/characters/sanrio/hangyodon/screenshots/scene.jpg",
         "sceneName": "珊瑚海滨棕榈屋 · Coral Seaside Villa",
         "line": "汉顿和头顶小章鱼一起冒泡祝贺你，越学越厉害啦！",
+        "voiceAudio": "audio/cards/sanrio/san_10.mp3",
+        "maxVoiceAudio": "audio/cards/sanrio/san_10_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #67e8f9 0%, #06b6d4 36%, #fb7185 70%, #0ea5e9 100%)",
           "accentColor": "#06b6d4",
@@ -2079,6 +2331,11 @@
     "soft": "rgba(243, 232, 255, 0.9)",
     "glow": "rgba(168, 85, 247, 0.48)",
     "foilGrad": "linear-gradient(145deg, #C084FC 0%, #9333EA 52%, #581C87 100%)",
+    "voiceActor": {
+      "name": "友谊彩虹灵动声",
+      "badge": "🎙️ 彩虹魔法声",
+      "style": "清亮灵动 · 友谊魔法"
+    },
     "cards": [
       {
         "id": "mlp_01",
@@ -2089,12 +2346,15 @@
         "enName": "Twilight Sparkle",
         "title": "友谊魔法公主马",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
         "img": "assets/characters/mylittlepony/twilight_sparkle/renders/render_cutout.png",
         "render": "assets/characters/mylittlepony/twilight_sparkle/renders/render_cutout.png",
         "scene": "assets/characters/mylittlepony/twilight_sparkle/screenshots/scene.jpg",
         "sceneName": "小马谷 · 友谊城堡",
         "line": "友谊就是最强大的魔法，一起去探索知识吧！",
+        "voiceAudio": "audio/cards/mylittlepony/mlp_01.mp3",
+        "maxVoiceAudio": "audio/cards/mylittlepony/mlp_01_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #2e1065 0%, #7c3aed 34%, #ec4899 68%, #c084fc 100%)",
           "accentColor": "#a855f7",
@@ -2132,12 +2392,15 @@
         "enName": "Pinkie Pie",
         "title": "派对气球开心果",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
         "img": "assets/characters/mylittlepony/pinkie_pie/renders/render_cutout.png",
         "render": "assets/characters/mylittlepony/pinkie_pie/renders/render_cutout.png",
         "scene": "assets/characters/mylittlepony/pinkie_pie/screenshots/scene.jpg",
         "sceneName": "小马谷 · 方糖角落甜品屋",
         "line": "砰砰彩带飞起来！碧琪要为你举办一场答对庆祝派对！",
+        "voiceAudio": "audio/cards/mylittlepony/mlp_02.mp3",
+        "maxVoiceAudio": "audio/cards/mylittlepony/mlp_02_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #be185d 0%, #f472b6 36%, #fde047 70%, #38bdf8 100%)",
           "accentColor": "#ec4899",
@@ -2175,12 +2438,15 @@
         "enName": "Rainbow Dash",
         "title": "彩虹音爆飞马",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
         "img": "assets/characters/mylittlepony/rainbow_dash/renders/render_cutout.png",
         "render": "assets/characters/mylittlepony/rainbow_dash/renders/render_cutout.png",
         "scene": "assets/characters/mylittlepony/rainbow_dash/screenshots/scene.jpg",
         "sceneName": "云中城 · 天马彩虹之都",
         "line": "酷毙了！你解题的速度像云宝的彩虹音爆一样精彩！",
+        "voiceAudio": "audio/cards/mylittlepony/mlp_03.mp3",
+        "maxVoiceAudio": "audio/cards/mylittlepony/mlp_03_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #0369a1 0%, #38bdf8 30%, #facc15 62%, #f43f5e 100%)",
           "accentColor": "#0ea5e9",
@@ -2218,12 +2484,15 @@
         "enName": "Fluttershy",
         "title": "蝴蝶草地温柔马",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
         "img": "assets/characters/mylittlepony/fluttershy/renders/render_cutout.png",
         "render": "assets/characters/mylittlepony/fluttershy/renders/render_cutout.png",
         "scene": "assets/characters/mylittlepony/fluttershy/screenshots/scene.jpg",
         "sceneName": "小马谷 · 柔柔林间小屋",
         "line": "柔柔和蝴蝶小伙伴们轻声说：你做得真的太好了！",
+        "voiceAudio": "audio/cards/mylittlepony/mlp_04.mp3",
+        "maxVoiceAudio": "audio/cards/mylittlepony/mlp_04_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #eab308 0%, #fde047 34%, #f9a8d4 68%, #4ade80 100%)",
           "accentColor": "#f472b6",
@@ -2261,12 +2530,15 @@
         "enName": "Rarity",
         "title": "蓝钻时尚独角兽",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
         "img": "assets/characters/mylittlepony/rarity/renders/render_cutout.png",
         "render": "assets/characters/mylittlepony/rarity/renders/render_cutout.png",
         "scene": "assets/characters/mylittlepony/rarity/screenshots/scene.jpg",
         "sceneName": "小马谷 · 旋转木马精品屋",
         "line": "太优雅了亲爱的！珍奇把最闪耀的宝石奖章送给你！",
+        "voiceAudio": "audio/cards/mylittlepony/mlp_05.mp3",
+        "maxVoiceAudio": "audio/cards/mylittlepony/mlp_05_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #3b0764 0%, #7c3aed 36%, #38bdf8 72%, #e0e7ff 100%)",
           "accentColor": "#8b5cf6",
@@ -2304,12 +2576,15 @@
         "enName": "Applejack",
         "title": "果园诚实牛仔马",
         "rarity": "R",
+        "baseRarity": "R",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
         "img": "assets/characters/mylittlepony/applejack/renders/render_cutout.png",
         "render": "assets/characters/mylittlepony/applejack/renders/render_cutout.png",
         "scene": "assets/characters/mylittlepony/applejack/screenshots/scene.jpg",
         "sceneName": "小马谷 · 甜苹果园",
         "line": "干得漂亮！苹果嘉儿摘了最甜的大红苹果奖励你！",
+        "voiceAudio": "audio/cards/mylittlepony/mlp_06.mp3",
+        "maxVoiceAudio": "audio/cards/mylittlepony/mlp_06_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #9a3412 0%, #f97316 36%, #ef4444 68%, #facc15 100%)",
           "accentColor": "#f97316",
@@ -2346,13 +2621,16 @@
         "name": "穗龙",
         "enName": "Spike",
         "title": "紫鳞送信小火龙",
-        "rarity": "R",
-        "rarityLabel": "HOLO RARE · 实景动态闪卡",
+        "rarity": "N",
+        "baseRarity": "N",
+        "rarityLabel": "NORMAL · 实景典藏普通卡",
         "img": "assets/characters/mylittlepony/spike/renders/render_cutout.png",
         "render": "assets/characters/mylittlepony/spike/renders/render_cutout.png",
         "scene": "assets/characters/mylittlepony/spike/screenshots/scene.jpg",
         "sceneName": "小马谷 · 金橡树图书馆",
         "line": "穗龙喷出绿色魔法信件，把你的好成绩传遍小马谷！",
+        "voiceAudio": "audio/cards/mylittlepony/mlp_07.mp3",
+        "maxVoiceAudio": "audio/cards/mylittlepony/mlp_07_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #4c1d95 0%, #9333ea 38%, #22c55e 74%, #a855f7 100%)",
           "accentColor": "#22c55e",
@@ -2383,12 +2661,15 @@
         "enName": "Princess Celestia",
         "title": "晨光圣洁天角兽",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
         "img": "assets/characters/mylittlepony/princess_celestia/renders/render_cutout.png",
         "render": "assets/characters/mylittlepony/princess_celestia/renders/render_cutout.png",
         "scene": "assets/characters/mylittlepony/princess_celestia/screenshots/scene.jpg",
         "sceneName": "坎特洛特 · 晨光皇家城堡",
         "line": "阳光洒满大地！宇宙公主称赞你智慧与勇气并存！",
+        "voiceAudio": "audio/cards/mylittlepony/mlp_08.mp3",
+        "maxVoiceAudio": "audio/cards/mylittlepony/mlp_08_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #b45309 0%, #fbbf24 32%, #f9a8d4 66%, #67e8f9 100%)",
           "accentColor": "#f59e0b",
@@ -2419,12 +2700,15 @@
         "enName": "Princess Luna",
         "title": "星夜极光守护者",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
         "img": "assets/characters/mylittlepony/princess_luna/renders/render_cutout.png",
         "render": "assets/characters/mylittlepony/princess_luna/renders/render_cutout.png",
         "scene": "assets/characters/mylittlepony/princess_luna/screenshots/scene.jpg",
         "sceneName": "坎特洛特 · 月夜星空城堡",
         "line": "夜空星辰为你闪耀！月亮公主嘉奖专注思考的你！",
+        "voiceAudio": "audio/cards/mylittlepony/mlp_09.mp3",
+        "maxVoiceAudio": "audio/cards/mylittlepony/mlp_09_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #0f172a 0%, #1e3a8a 34%, #6366f1 68%, #93c5fd 100%)",
           "accentColor": "#6366f1",
@@ -2454,13 +2738,16 @@
         "name": "音韵公主",
         "enName": "Princess Cadance",
         "title": "水晶爱心公主马",
-        "rarity": "R",
-        "rarityLabel": "HOLO RARE · 实景动态闪卡",
+        "rarity": "N",
+        "baseRarity": "N",
+        "rarityLabel": "NORMAL · 实景典藏普通卡",
         "img": "assets/characters/mylittlepony/princess_cadance/renders/render_cutout.png",
         "render": "assets/characters/mylittlepony/princess_cadance/renders/render_cutout.png",
         "scene": "assets/characters/mylittlepony/princess_cadance/screenshots/scene.jpg",
         "sceneName": "水晶帝国 · 闪耀水晶城堡",
         "line": "音韵公主展开水晶爱心翅膀，祝福你越学越开心！",
+        "voiceAudio": "audio/cards/mylittlepony/mlp_10.mp3",
+        "maxVoiceAudio": "audio/cards/mylittlepony/mlp_10_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #9d174d 0%, #f472b6 36%, #c084fc 68%, #fde68a 100%)",
           "accentColor": "#f472b6",
@@ -2492,6 +2779,11 @@
     "soft": "rgba(255, 228, 230, 0.9)",
     "glow": "rgba(244, 63, 94, 0.48)",
     "foilGrad": "linear-gradient(145deg, #FB7185 0%, #E11D48 52%, #881337 100%)",
+    "voiceActor": {
+      "name": "晴日泥坑奶萌童声",
+      "badge": "🎙️ 佩奇童声",
+      "style": "天真奶萌 · 快乐泥坑"
+    },
     "cards": [
       {
         "id": "pep_01",
@@ -2502,12 +2794,15 @@
         "enName": "Peppa Pig",
         "title": "爱跳泥坑小粉猪",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
         "img": "assets/characters/peppapig/peppa_pig/renders/render.png",
         "render": "assets/characters/peppapig/peppa_pig/renders/render.png",
         "scene": "assets/characters/peppapig/peppa_pig/screenshots/scene.jpg",
         "sceneName": "山坡上的佩奇黄房子 · Peppa's House",
         "line": "穿上小雨靴，一起去快乐跳泥坑吧！",
+        "voiceAudio": "audio/cards/peppapig/pep_01.mp3",
+        "maxVoiceAudio": "audio/cards/peppapig/pep_01_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #fda4af 0%, #fb7185 32%, #fde047 68%, #4ade80 100%)",
           "accentColor": "#fb7185",
@@ -2545,12 +2840,15 @@
         "enName": "George Pig",
         "title": "恐龙迷小弟弟",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
         "img": "assets/characters/peppapig/george_pig/renders/render.png",
         "render": "assets/characters/peppapig/george_pig/renders/render.png",
         "scene": "assets/characters/peppapig/george_pig/screenshots/scene.jpg",
         "sceneName": "自然历史博物馆 · The Museum",
         "line": "恐龙！吼呜！乔治抱着小恐龙为你开心鼓掌！",
+        "voiceAudio": "audio/cards/peppapig/pep_02.mp3",
+        "maxVoiceAudio": "audio/cards/peppapig/pep_02_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #38bdf8 0%, #2563eb 36%, #4ade80 72%, #fde047 100%)",
           "accentColor": "#38bdf8",
@@ -2588,12 +2886,15 @@
         "enName": "Mummy Pig",
         "title": "温柔智慧好妈妈",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
         "img": "assets/characters/peppapig/mummy_pig/renders/render.png",
         "render": "assets/characters/peppapig/mummy_pig/renders/render.png",
         "scene": "assets/characters/peppapig/mummy_pig/screenshots/scene.jpg",
         "sceneName": "佩奇小镇玻璃商城 · Peppatown Mall",
         "line": "猪妈妈笑眯眯地夸你：真是个爱动脑筋的好孩子！",
+        "voiceAudio": "audio/cards/peppapig/pep_03.mp3",
+        "maxVoiceAudio": "audio/cards/peppapig/pep_03_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #fdba74 0%, #fb923c 38%, #f472b6 74%, #fef08a 100%)",
           "accentColor": "#fb923c",
@@ -2624,12 +2925,15 @@
         "enName": "Daddy Pig",
         "title": "幽默眼镜好爸爸",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
         "img": "assets/characters/peppapig/daddy_pig/renders/render.png",
         "render": "assets/characters/peppapig/daddy_pig/renders/render.png",
         "scene": "assets/characters/peppapig/daddy_pig/screenshots/scene.jpg",
         "sceneName": "风吹城堡山顶 · Windy Castle",
         "line": "哈哈！猪爸爸说这方面你可真是小专家，完全答对啦！",
+        "voiceAudio": "audio/cards/peppapig/pep_04.mp3",
+        "maxVoiceAudio": "audio/cards/peppapig/pep_04_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #5eead4 0%, #0d9488 38%, #38bdf8 74%, #fde047 100%)",
           "accentColor": "#14b8a6",
@@ -2660,12 +2964,15 @@
         "enName": "Suzy Sheep",
         "title": "佩奇最好闺蜜",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
         "img": "assets/characters/peppapig/suzy_sheep/renders/render.png",
         "render": "assets/characters/peppapig/suzy_sheep/renders/render.png",
         "scene": "assets/characters/peppapig/suzy_sheep/screenshots/scene.jpg",
         "sceneName": "小羊苏西绿山坡 · Suzy's House",
         "line": "咩咩！小羊苏西为你贴上一枚闪亮小贴纸！",
+        "voiceAudio": "audio/cards/peppapig/pep_05.mp3",
+        "maxVoiceAudio": "audio/cards/peppapig/pep_05_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #f9a8d4 0%, #ec4899 36%, #e9d5ff 70%, #93c5fd 100%)",
           "accentColor": "#ec4899",
@@ -2696,12 +3003,15 @@
         "enName": "Rebecca Rabbit",
         "title": "爱吃胡萝卜萌兔",
         "rarity": "R",
+        "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
         "img": "assets/characters/peppapig/rebecca_rabbit/renders/render.png",
         "render": "assets/characters/peppapig/rebecca_rabbit/renders/render.png",
         "scene": "assets/characters/peppapig/rebecca_rabbit/screenshots/scene.jpg",
         "sceneName": "山坡上的兔兔洞屋 · Rebecca Rabbit's House",
         "line": "瑞贝卡竖起长耳朵为你欢呼，你答得又快又准！",
+        "voiceAudio": "audio/cards/peppapig/pep_06.mp3",
+        "maxVoiceAudio": "audio/cards/peppapig/pep_06_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #67e8f9 0%, #06b6d4 38%, #fb923c 72%, #86efac 100%)",
           "accentColor": "#06b6d4",
@@ -2732,12 +3042,15 @@
         "enName": "Danny Dog",
         "title": "海盗船长小猎犬",
         "rarity": "R",
+        "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
         "img": "assets/characters/peppapig/danny_dog/renders/render.png",
         "render": "assets/characters/peppapig/danny_dog/renders/render.png",
         "scene": "assets/characters/peppapig/danny_dog/screenshots/scene.jpg",
         "sceneName": "小狗丹尼海盗旗小屋 · Danny's House",
         "line": "汪汪！丹尼举起望远镜发现了一位答题小冠军！",
+        "voiceAudio": "audio/cards/peppapig/pep_07.mp3",
+        "maxVoiceAudio": "audio/cards/peppapig/pep_07_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #c4b5fd 0%, #8b5cf6 36%, #38bdf8 70%, #fcd34d 100%)",
           "accentColor": "#8b5cf6",
@@ -2768,12 +3081,15 @@
         "enName": "Emily Elephant",
         "title": "长鼻喇叭好伙伴",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
         "img": "assets/characters/peppapig/emily_elephant/renders/render.png",
         "render": "assets/characters/peppapig/emily_elephant/renders/render.png",
         "scene": "assets/characters/peppapig/emily_elephant/screenshots/scene.jpg",
         "sceneName": "佩奇小镇绿山坡 · Peppatown",
         "line": "嘟嘟！艾米丽吹响长鼻子小喇叭为你喝彩！",
+        "voiceAudio": "audio/cards/peppapig/pep_08.mp3",
+        "maxVoiceAudio": "audio/cards/peppapig/pep_08_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #fef08a 0%, #facc15 36%, #93c5fd 72%, #a5b4fc 100%)",
           "accentColor": "#eab308",
@@ -2803,13 +3119,16 @@
         "name": "小马佩德罗",
         "enName": "Pedro Pony",
         "title": "眼镜超人小伙伴",
-        "rarity": "R",
-        "rarityLabel": "RARE · 实景动态闪卡",
+        "rarity": "N",
+        "baseRarity": "N",
+        "rarityLabel": "NORMAL · 实景典藏普通卡",
         "img": "assets/characters/peppapig/pedro_pony/renders/render.png",
         "render": "assets/characters/peppapig/pedro_pony/renders/render.png",
         "scene": "assets/characters/peppapig/pedro_pony/screenshots/scene.jpg",
         "sceneName": "小马佩德罗的家 · Pedro's House",
         "line": "小马佩德罗推推眼镜说：这题可难不倒聪明的你！",
+        "voiceAudio": "audio/cards/peppapig/pep_09.mp3",
+        "maxVoiceAudio": "audio/cards/peppapig/pep_09_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #fde047 0%, #f59e0b 38%, #f97316 70%, #4ade80 100%)",
           "accentColor": "#f59e0b",
@@ -2839,13 +3158,16 @@
         "name": "猪爷爷",
         "enName": "Grandpa Pig",
         "title": "花园温室大船长",
-        "rarity": "R",
-        "rarityLabel": "RARE · 实景动态闪卡",
+        "rarity": "N",
+        "baseRarity": "N",
+        "rarityLabel": "NORMAL · 实景典藏普通卡",
         "img": "assets/characters/peppapig/grandpa_pig/renders/render.png",
         "render": "assets/characters/peppapig/grandpa_pig/renders/render.png",
         "scene": "assets/characters/peppapig/grandpa_pig/screenshots/scene.jpg",
         "sceneName": "猪爷爷花园山坡屋 · Grandpa Pig's House",
         "line": "猪爷爷在花园里为你点赞，你就像向日葵一样天天向上！",
+        "voiceAudio": "audio/cards/peppapig/pep_10.mp3",
+        "maxVoiceAudio": "audio/cards/peppapig/pep_10_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(135deg, #a78bfa 0%, #7c3aed 38%, #22c55e 72%, #facc15 100%)",
           "accentColor": "#7c3aed",
@@ -2877,6 +3199,11 @@
     "soft": "rgba(224, 242, 254, 0.9)",
     "glow": "rgba(2, 132, 199, 0.50)",
     "foilGrad": "linear-gradient(145deg, #38BDF8 0%, #0284C7 52%, #1E3A8A 100%)",
+    "voiceActor": {
+      "name": "布里斯班活力伙伴声",
+      "badge": "🎙️ 布鲁伊声",
+      "style": "爽朗顽皮 · 欢乐伙伴"
+    },
     "cards": [
       {
         "id": "blu_01",
@@ -2887,12 +3214,15 @@
         "enName": "Bluey Heeler",
         "title": "活力小蓝犬主角",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
         "img": "assets/characters/bluey/bluey/renders/render.png",
         "render": "assets/characters/bluey/bluey/renders/render.png",
         "scene": "assets/characters/bluey/bluey/screenshots/scene.jpg",
         "sceneName": "希勒家阳光小红屋 · Heeler House",
         "line": "太棒啦！布鲁伊要和你玩一局最开心的新游戏！",
+        "voiceAudio": "audio/cards/bluey/blu_01.mp3",
+        "maxVoiceAudio": "audio/cards/bluey/blu_01_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #0c234d 0%, #2563eb 30%, #60a5fa 50%, #fde047 68%, #1d4ed8 86%, #0a1936 100%)",
           "accentColor": "#3b82f6",
@@ -2930,12 +3260,15 @@
         "enName": "Bingo Heeler",
         "title": "温柔橙色小妹妹",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
         "img": "assets/characters/bluey/bingo/renders/render.png",
         "render": "assets/characters/bluey/bingo/renders/render.png",
         "scene": "assets/characters/bluey/bingo/screenshots/scene.jpg",
         "sceneName": "希勒家彩色游戏室 · Heeler Playroom",
         "line": "哇哦！宾果为你轻轻鼓掌，你思考的样子真认真！",
+        "voiceAudio": "audio/cards/bluey/blu_02.mp3",
+        "maxVoiceAudio": "audio/cards/bluey/blu_02_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #431407 0%, #ea580c 30%, #fb923c 50%, #fef08a 68%, #c2410c 86%, #2e0d05 100%)",
           "accentColor": "#f97316",
@@ -2973,12 +3306,15 @@
         "enName": "Bandit Heeler",
         "title": "幽默创意好爸爸",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
         "img": "assets/characters/bluey/bandit/renders/render.png",
         "render": "assets/characters/bluey/bandit/renders/render.png",
         "scene": "assets/characters/bluey/bandit/screenshots/scene.jpg",
         "sceneName": "希勒家凤凰木后院 · Heeler Backyard",
         "line": "干得漂亮小家伙！爸爸为你上演一段搞怪庆祝舞！",
+        "voiceAudio": "audio/cards/bluey/blu_03.mp3",
+        "maxVoiceAudio": "audio/cards/bluey/blu_03_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #0f172a 0%, #1e40af 32%, #38bdf8 52%, #fbbf24 68%, #1e3a8a 86%, #091124 100%)",
           "accentColor": "#2563eb",
@@ -3009,12 +3345,15 @@
         "enName": "Chilli Heeler",
         "title": "温暖智慧好妈妈",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
         "img": "assets/characters/bluey/chilli/renders/render.png",
         "render": "assets/characters/bluey/chilli/renders/render.png",
         "scene": "assets/characters/bluey/chilli/screenshots/scene.jpg",
         "sceneName": "布里斯班阳光露台 · Brisbane Veranda",
         "line": "妈妈为你骄傲！一步一步慢慢来，你做得太棒啦！",
+        "voiceAudio": "audio/cards/bluey/blu_04.mp3",
+        "maxVoiceAudio": "audio/cards/bluey/blu_04_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #451a03 0%, #d97706 32%, #fbbf24 52%, #fed7aa 68%, #b45309 86%, #2c1002 100%)",
           "accentColor": "#d97706",
@@ -3045,12 +3384,15 @@
         "enName": "Muffin Heeler",
         "title": "元气可爱小表妹",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
         "img": "assets/characters/bluey/muffin/renders/render.png",
         "render": "assets/characters/bluey/muffin/renders/render.png",
         "scene": "assets/characters/bluey/muffin/screenshots/scene.jpg",
         "sceneName": "玛芬家阳光小院 · Stripe's House",
         "line": "我是火烈鸟女王！玛芬宣布你今天答得超级厉害！",
+        "voiceAudio": "audio/cards/bluey/blu_05.mp3",
+        "maxVoiceAudio": "audio/cards/bluey/blu_05_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #3b0764 0%, #c026d3 32%, #f472b6 52%, #fde047 68%, #9333ea 86%, #240542 100%)",
           "accentColor": "#d946ef",
@@ -3081,12 +3423,15 @@
         "enName": "Socks Heeler",
         "title": "软萌好奇小宝宝",
         "rarity": "R",
+        "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
         "img": "assets/characters/bluey/socks/renders/render.png",
         "render": "assets/characters/bluey/socks/renders/render.png",
         "scene": "assets/characters/bluey/socks/screenshots/scene.jpg",
         "sceneName": "温暖奇趣儿童房 · Heeler Kids' Room",
         "line": "汪呜！小袜子摇着尾巴跑过来给你点个大大的赞！",
+        "voiceAudio": "audio/cards/bluey/blu_06.mp3",
+        "maxVoiceAudio": "audio/cards/bluey/blu_06_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #1e1b4b 0%, #6366f1 32%, #a5b4fc 52%, #f9a8d4 68%, #4f46e5 86%, #141236 100%)",
           "accentColor": "#6366f1",
@@ -3117,12 +3462,15 @@
         "enName": "Chloe",
         "title": "斑点狗好闺蜜",
         "rarity": "R",
+        "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
         "img": "assets/characters/bluey/chloe/renders/render.png",
         "render": "assets/characters/bluey/chloe/renders/render.png",
         "scene": "assets/characters/bluey/chloe/screenshots/scene.jpg",
         "sceneName": "玻璃屋森林小学 · Glasshouse Primary School",
         "line": "克洛伊最喜欢和你一起动脑筋了，这题解得真巧妙！",
+        "voiceAudio": "audio/cards/bluey/blu_07.mp3",
+        "maxVoiceAudio": "audio/cards/bluey/blu_07_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #064e3b 0%, #10b981 32%, #6ee7b7 52%, #fef08a 68%, #059669 86%, #042f24 100%)",
           "accentColor": "#10b981",
@@ -3153,12 +3501,15 @@
         "enName": "Mackenzie",
         "title": "帅气边牧冒险家",
         "rarity": "R",
+        "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
         "img": "assets/characters/bluey/mackenzie/renders/render.png",
         "render": "assets/characters/bluey/mackenzie/renders/render.png",
         "scene": "assets/characters/bluey/mackenzie/screenshots/scene.jpg",
         "sceneName": "布里斯班星空山坡 · Brisbane Starry Night",
         "line": "边境牧羊犬冲呀！麦肯齐夸你思路清晰又勇敢！",
+        "voiceAudio": "audio/cards/bluey/blu_08.mp3",
+        "maxVoiceAudio": "audio/cards/bluey/blu_08_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #042f2e 0%, #0d9488 32%, #2dd4bf 52%, #e2e8f0 68%, #0f766e 86%, #021f1e 100%)",
           "accentColor": "#14b8a6",
@@ -3188,13 +3539,16 @@
         "name": "罗斯蒂",
         "enName": "Rusty",
         "title": "勇敢红犬好伙伴",
-        "rarity": "R",
-        "rarityLabel": "RARE · 实景动态闪卡",
+        "rarity": "N",
+        "baseRarity": "N",
+        "rarityLabel": "NORMAL · 实景典藏普通卡",
         "img": "assets/characters/bluey/rusty/renders/render.png",
         "render": "assets/characters/bluey/rusty/renders/render.png",
         "scene": "assets/characters/bluey/rusty/screenshots/scene.jpg",
         "sceneName": "布里斯班欢乐大卖场 · Hammerbarn",
         "line": "好球！罗斯蒂向你敬礼，小小勇敢家表现满分！",
+        "voiceAudio": "audio/cards/bluey/blu_09.mp3",
+        "maxVoiceAudio": "audio/cards/bluey/blu_09_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #450a0a 0%, #c2410c 32%, #f97316 52%, #fde047 68%, #9a3412 86%, #2c0707 100%)",
           "accentColor": "#ea580c",
@@ -3224,13 +3578,16 @@
         "name": "可可",
         "enName": "Coco",
         "title": "粉色卷毛贵宾犬",
-        "rarity": "R",
-        "rarityLabel": "RARE · 实景动态闪卡",
+        "rarity": "N",
+        "baseRarity": "N",
+        "rarityLabel": "NORMAL · 实景典藏普通卡",
         "img": "assets/characters/bluey/coco/renders/render.png",
         "render": "assets/characters/bluey/coco/renders/render.png",
         "scene": "assets/characters/bluey/coco/screenshots/scene.jpg",
         "sceneName": "希勒家温馨大客厅 · Heeler Living Room",
         "line": "可可转个圈为你欢呼！你真是又细心又聪明！",
+        "voiceAudio": "audio/cards/bluey/blu_10.mp3",
+        "maxVoiceAudio": "audio/cards/bluey/blu_10_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #500724 0%, #ec4899 32%, #f9a8d4 52%, #38bdf8 68%, #db2777 86%, #36051a 100%)",
           "accentColor": "#ec4899",
@@ -3262,6 +3619,11 @@
     "soft": "rgba(254, 226, 226, 0.9)",
     "glow": "rgba(220, 38, 38, 0.50)",
     "foilGrad": "linear-gradient(145deg, #F87171 0%, #DC2626 52%, #7F1D1D 100%)",
+    "voiceActor": {
+      "name": "环球超音速飞侠声",
+      "badge": "🎙️ 飞侠冲刺声",
+      "style": "脆亮元气 · 环球速递"
+    },
     "cards": [
       {
         "id": "swg_01",
@@ -3272,12 +3634,15 @@
         "enName": "Jett",
         "title": "极速红色小飞机",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
         "img": "assets/characters/superwings/jett/renders/render.png",
         "render": "assets/characters/superwings/jett/renders/render.png",
         "scene": "assets/characters/superwings/jett/screenshots/scene.jpg",
         "sceneName": "世界机场总部 · World Airport",
         "line": "我是乐迪，每时每刻准时送达！你的聪明答案满分到达！",
+        "voiceAudio": "audio/cards/superwings/swg_01.mp3",
+        "maxVoiceAudio": "audio/cards/superwings/swg_01_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #450a0a 0%, #dc2626 30%, #f87171 48%, #f8fafc 64%, #38bdf8 80%, #7f1d1d 100%)",
           "accentColor": "#ef4444",
@@ -3308,12 +3673,15 @@
         "enName": "Dizzy",
         "title": "粉色救援直升机",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
         "img": "assets/characters/superwings/dizzy/renders/render.png",
         "render": "assets/characters/superwings/dizzy/renders/render.png",
         "scene": "assets/characters/superwings/dizzy/screenshots/scene.jpg",
         "sceneName": "小爱粉色救援基地 · Dizzy's Rescue Base",
         "line": "我是小爱，我就是救援飞侠！给你送上温暖的胜利欢呼！",
+        "voiceAudio": "audio/cards/superwings/swg_02.mp3",
+        "maxVoiceAudio": "audio/cards/superwings/swg_02_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #500724 0%, #ec4899 32%, #f9a8d4 52%, #fef08a 68%, #db2777 86%, #3b071e 100%)",
           "accentColor": "#ec4899",
@@ -3344,12 +3712,15 @@
         "enName": "Donnie",
         "title": "黄金工具发明家",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
         "img": "assets/characters/superwings/donnie/renders/render.png",
         "render": "assets/characters/superwings/donnie/renders/render.png",
         "scene": "assets/characters/superwings/donnie/screenshots/scene.jpg",
         "sceneName": "多多黄金工程基地 · Donnie's Engineering Base",
         "line": "我是多多，没有什么修不好！你的解题工具箱太厉害啦！",
+        "voiceAudio": "audio/cards/superwings/swg_03.mp3",
+        "maxVoiceAudio": "audio/cards/superwings/swg_03_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #422006 0%, #eab308 32%, #fde047 52%, #3b82f6 70%, #ca8a04 86%, #2e1504 100%)",
           "accentColor": "#eab308",
@@ -3380,12 +3751,15 @@
         "enName": "Jerome",
         "title": "特技舞蹈战斗机",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
         "img": "assets/characters/superwings/jerome/renders/render.png",
         "render": "assets/characters/superwings/jerome/renders/render.png",
         "scene": "assets/characters/superwings/jerome/screenshots/scene.jpg",
         "sceneName": "酷飞特技云端塔 · Jerome's Stunt Tower",
         "line": "酷飞时间到！跳一段空中特技舞庆祝你答对啦！",
+        "voiceAudio": "audio/cards/superwings/swg_04.mp3",
+        "maxVoiceAudio": "audio/cards/superwings/swg_04_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #0b193d 0%, #1d4ed8 32%, #38bdf8 52%, #facc15 68%, #2563eb 86%, #09132e 100%)",
           "accentColor": "#2563eb",
@@ -3416,12 +3790,15 @@
         "enName": "Paul",
         "title": "蓝白守护警车侠",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
         "img": "assets/characters/superwings/paul/renders/render.png",
         "render": "assets/characters/superwings/paul/renders/render.png",
         "scene": "assets/characters/superwings/paul/screenshots/scene.jpg",
         "sceneName": "包警长守护警局 · Paul's Police Station",
         "line": "包警长来执勤啦！细致认真又守规则，给你颁发金星勋章！",
+        "voiceAudio": "audio/cards/superwings/swg_05.mp3",
+        "maxVoiceAudio": "audio/cards/superwings/swg_05_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #0f172a 0%, #1e3a8a 30%, #e2e8f0 50%, #3b82f6 68%, #f59e0b 84%, #0c1427 100%)",
           "accentColor": "#1d4ed8",
@@ -3452,12 +3829,15 @@
         "enName": "Mira",
         "title": "深海探险潜水艇",
         "rarity": "R",
+        "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
         "img": "assets/characters/superwings/mira/renders/render.png",
         "render": "assets/characters/superwings/mira/renders/render.png",
         "scene": "assets/characters/superwings/mira/screenshots/scene.jpg",
         "sceneName": "小青深海珊瑚基地 · Mira's Underwater Base",
         "line": "我是小青，水下世界任我游！你的思考像海浪一样灵动！",
+        "voiceAudio": "audio/cards/superwings/swg_06.mp3",
+        "maxVoiceAudio": "audio/cards/superwings/swg_06_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #042f2e 0%, #16a34a 30%, #4ade80 50%, #22d3ee 68%, #0d9488 86%, #022c22 100%)",
           "accentColor": "#10b981",
@@ -3488,12 +3868,15 @@
         "enName": "Bello",
         "title": "丛林动物沟通侠",
         "rarity": "R",
+        "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
         "img": "assets/characters/superwings/bello/renders/render.png",
         "render": "assets/characters/superwings/bello/renders/render.png",
         "scene": "assets/characters/superwings/bello/screenshots/scene.jpg",
         "sceneName": "肯尼亚草原自然村 · Kenya Safari Village",
         "line": "卡文和森林小动物一起为你鼓掌，你真是个观察小天才！",
+        "voiceAudio": "audio/cards/superwings/swg_07.mp3",
+        "maxVoiceAudio": "audio/cards/superwings/swg_07_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #271506 0%, #92400e 30%, #f59e0b 50%, #84cc16 68%, #65a30d 86%, #1a2e05 100%)",
           "accentColor": "#b45309",
@@ -3524,12 +3907,15 @@
         "enName": "Grand Albert",
         "title": "博学双翼老飞机",
         "rarity": "R",
+        "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
         "img": "assets/characters/superwings/grand_albert/renders/render.png",
         "render": "assets/characters/superwings/grand_albert/renders/render.png",
         "scene": "assets/characters/superwings/grand_albert/screenshots/scene.jpg",
         "sceneName": "云端世界超级飞艇 · World Aircraft",
         "line": "哈哈，胡须爷爷走遍全世界，最佩服爱动脑筋的你！",
+        "voiceAudio": "audio/cards/superwings/swg_08.mp3",
+        "maxVoiceAudio": "audio/cards/superwings/swg_08_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #431407 0%, #ea580c 32%, #fb923c 52%, #fde047 68%, #c2410c 86%, #270c04 100%)",
           "accentColor": "#ea580c",
@@ -3559,13 +3945,16 @@
         "name": "米莉",
         "enName": "Astra",
         "title": "银河星际太空侠",
-        "rarity": "R",
-        "rarityLabel": "RARE · 实景动态闪卡",
+        "rarity": "N",
+        "baseRarity": "N",
+        "rarityLabel": "NORMAL · 实景典藏普通卡",
         "img": "assets/characters/superwings/astra/renders/render.png",
         "render": "assets/characters/superwings/astra/renders/render.png",
         "scene": "assets/characters/superwings/astra/screenshots/scene.jpg",
         "sceneName": "银河世界太空站 · World Spaceport",
         "line": "我是米莉，银河系都在为你闪烁，这一题回答太耀眼了！",
+        "voiceAudio": "audio/cards/superwings/swg_09.mp3",
+        "maxVoiceAudio": "audio/cards/superwings/swg_09_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #0f172a 0%, #4f46e5 30%, #38bdf8 50%, #e0f2fe 68%, #7c3aed 86%, #090d1f 100%)",
           "accentColor": "#6366f1",
@@ -3595,13 +3984,16 @@
         "name": "淘淘",
         "enName": "Todd",
         "title": "钻地冒险工程侠",
-        "rarity": "R",
-        "rarityLabel": "RARE · 实景动态闪卡",
+        "rarity": "N",
+        "baseRarity": "N",
+        "rarityLabel": "NORMAL · 实景典藏普通卡",
         "img": "assets/characters/superwings/todd/renders/render.png",
         "render": "assets/characters/superwings/todd/renders/render.png",
         "scene": "assets/characters/superwings/todd/screenshots/scene.jpg",
         "sceneName": "苏格兰岩石山谷 · Scottish Highlands",
         "line": "钻进难题深处挖出宝藏！淘淘为你送上超级大拇指！",
+        "voiceAudio": "audio/cards/superwings/swg_10.mp3",
+        "maxVoiceAudio": "audio/cards/superwings/swg_10_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #291408 0%, #b45309 32%, #f59e0b 52%, #fde047 68%, #9a3412 86%, #1c0d05 100%)",
           "accentColor": "#d97706",
@@ -3633,6 +4025,11 @@
     "soft": "rgba(254, 243, 199, 0.9)",
     "glow": "rgba(217, 119, 6, 0.54)",
     "foilGrad": "linear-gradient(145deg, #FDE047 0%, #D97706 48%, #4C1D95 100%)",
+    "voiceActor": {
+      "name": "光之国巨人英雄声",
+      "badge": "🎙️ 光之巨人声",
+      "style": "浑厚燃情 · 光之战士"
+    },
     "cards": [
       {
         "id": "ult_01",
@@ -3643,12 +4040,15 @@
         "enName": "Ultraman Tiga",
         "title": "光之巨人 · 复合型",
         "rarity": "SSR",
+        "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 光之巨人实景闪卡",
         "img": "assets/characters/ultraman/ultraman_tiga/renders/render.png",
         "render": "assets/characters/ultraman/ultraman_tiga/renders/render.png",
         "scene": "assets/characters/ultraman/ultraman_tiga/screenshots/scene.jpg",
         "sceneName": "迪迦金字塔圣地 · Tiga's Pyramid",
         "line": "你也可以变成光！迪迦奥特曼为你点亮最耀眼的希望之光！",
+        "voiceAudio": "audio/cards/ultraman/ult_01.mp3",
+        "maxVoiceAudio": "audio/cards/ultraman/ult_01_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #2e1065 0%, #4c1d95 22%, #dc2626 46%, #f59e0b 68%, #fde047 84%, #4c1d95 100%)",
           "accentColor": "#f59e0b",
@@ -3686,12 +4086,15 @@
         "enName": "Ultraman Zero",
         "title": "光之国最强战士",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
         "img": "assets/characters/ultraman/ultraman_zero/renders/render.png",
         "render": "assets/characters/ultraman/ultraman_zero/renders/render.png",
         "scene": "assets/characters/ultraman/ultraman_zero/screenshots/scene.jpg",
         "sceneName": "宇宙警备队总部 · Space Garrison HQ",
         "line": "你还早两万年呢！不过这道题你答得太帅了，赛罗给你点赞！",
+        "voiceAudio": "audio/cards/ultraman/ult_02.mp3",
+        "maxVoiceAudio": "audio/cards/ultraman/ult_02_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #0b193d 0%, #1d4ed8 30%, #dc2626 54%, #38bdf8 74%, #1e3a8a 90%, #09132e 100%)",
           "accentColor": "#3b82f6",
@@ -3729,12 +4132,15 @@
         "enName": "Ultraman Dyna",
         "title": "闪亮奇迹战士",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
         "img": "assets/characters/ultraman/ultraman_dyna/renders/render.png",
         "render": "assets/characters/ultraman/ultraman_dyna/renders/render.png",
         "scene": "assets/characters/ultraman/ultraman_dyna/screenshots/scene.jpg",
         "sceneName": "TPC 海上基地 · TPC Dive Hangar",
         "line": "真正的战斗现在才开始！戴拿奥特曼为你闪耀勇敢之星！",
+        "voiceAudio": "audio/cards/ultraman/ult_03.mp3",
+        "maxVoiceAudio": "audio/cards/ultraman/ult_03_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #0c1b47 0%, #2563eb 28%, #e11d48 52%, #facc15 72%, #1d4ed8 88%, #0a1538 100%)",
           "accentColor": "#2563eb",
@@ -3772,12 +4178,15 @@
         "enName": "Ultraman Gaia",
         "title": "大地红光守护者",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
         "img": "assets/characters/ultraman/ultraman_gaia/renders/render.png",
         "render": "assets/characters/ultraman/ultraman_gaia/renders/render.png",
         "scene": "assets/characters/ultraman/ultraman_gaia/screenshots/scene.jpg",
         "sceneName": "大地蔚蓝行星 · Planet Earth (Gaia)",
         "line": "汇聚大地的力量！盖亚奥特曼称赞你沉着又聪明！",
+        "voiceAudio": "audio/cards/ultraman/ult_04.mp3",
+        "maxVoiceAudio": "audio/cards/ultraman/ult_04_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #3b0808 0%, #dc2626 30%, #f59e0b 54%, #18181b 72%, #b91c1c 88%, #270505 100%)",
           "accentColor": "#dc2626",
@@ -3815,12 +4224,15 @@
         "enName": "Ultraman Z",
         "title": "热血超级战士",
         "rarity": "SR",
+        "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
         "img": "assets/characters/ultraman/ultraman_z/renders/render.png",
         "render": "assets/characters/ultraman/ultraman_z/renders/render.png",
         "scene": "assets/characters/ultraman/ultraman_z/screenshots/scene.jpg",
         "sceneName": "璀璨地球轨道 · Earth Space Orbit",
         "line": "请大声喊出我的名字！泽塔奥特曼觉得你简直是超级学霸！",
+        "voiceAudio": "audio/cards/ultraman/ult_05.mp3",
+        "maxVoiceAudio": "audio/cards/ultraman/ult_05_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #082f49 0%, #0284c7 30%, #38bdf8 52%, #e0f2fe 68%, #0369a1 86%, #062135 100%)",
           "accentColor": "#0ea5e9",
@@ -3851,12 +4263,15 @@
         "enName": "Ultraman",
         "title": "光之国初代英雄",
         "rarity": "R",
+        "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
         "img": "assets/characters/ultraman/ultraman/renders/render.png",
         "render": "assets/characters/ultraman/ultraman/renders/render.png",
         "scene": "assets/characters/ultraman/ultraman/screenshots/scene.jpg",
         "sceneName": "M78 光之国水晶都市 · Land of Light",
         "line": "来自 M78 星云的赞美！初代奥特曼为你发射胜利光线！",
+        "voiceAudio": "audio/cards/ultraman/ult_06.mp3",
+        "maxVoiceAudio": "audio/cards/ultraman/ult_06_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #3f0a0a 0%, #dc2626 30%, #e2e8f0 52%, #10b981 70%, #b91c1c 88%, #260606 100%)",
           "accentColor": "#ef4444",
@@ -3894,12 +4309,15 @@
         "enName": "Ultraseven",
         "title": "冰斧红族英雄",
         "rarity": "R",
+        "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
         "img": "assets/characters/ultraman/ultraseven/renders/render.png",
         "render": "assets/characters/ultraman/ultraseven/renders/render.png",
         "scene": "assets/characters/ultraman/ultraseven/screenshots/scene.jpg",
         "sceneName": "等离子火花塔 · Plasma Spark Tower",
         "line": "冷静观察才能克敌制胜！赛文奥特曼为你送上满分肯定！",
+        "voiceAudio": "audio/cards/ultraman/ult_07.mp3",
+        "maxVoiceAudio": "audio/cards/ultraman/ult_07_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #450a0a 0%, #b91c1c 32%, #cbd5e1 52%, #22c55e 70%, #991b1b 88%, #2a0606 100%)",
           "accentColor": "#dc2626",
@@ -3937,12 +4355,15 @@
         "enName": "Ultraman Mebius",
         "title": "宇宙警备队新星",
         "rarity": "R",
+        "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
         "img": "assets/characters/ultraman/ultraman_mebius/renders/render.png",
         "render": "assets/characters/ultraman/ultraman_mebius/renders/render.png",
         "scene": "assets/characters/ultraman/ultraman_mebius/screenshots/scene.jpg",
         "sceneName": "GUYS 凤凰巢基地 · Phoenix Nest",
         "line": "牵绊就是无限力量！梦比优斯为你点燃灿烂的勇气火花！",
+        "voiceAudio": "audio/cards/ultraman/ult_08.mp3",
+        "maxVoiceAudio": "audio/cards/ultraman/ult_08_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #431407 0%, #dc2626 30%, #f97316 52%, #fde047 70%, #b91c1c 88%, #2b0904 100%)",
           "accentColor": "#f97316",
@@ -3979,13 +4400,16 @@
         "name": "欧布奥特曼",
         "enName": "Ultraman Orb",
         "title": "银河浪客光之英雄",
-        "rarity": "R",
-        "rarityLabel": "RARE · 实景动态闪卡",
+        "rarity": "N",
+        "baseRarity": "N",
+        "rarityLabel": "NORMAL · 实景典藏普通卡",
         "img": "assets/characters/ultraman/ultraman_orb/renders/render.png",
         "render": "assets/characters/ultraman/ultraman_orb/renders/render.png",
         "scene": "assets/characters/ultraman/ultraman_orb/screenshots/scene.jpg",
         "sceneName": "行星 O-50 战士之巅 · Planet O-50",
         "line": "借用智慧的光芒吧！欧布奥特曼为你吹响胜利的旋律！",
+        "voiceAudio": "audio/cards/ultraman/ult_09.mp3",
+        "maxVoiceAudio": "audio/cards/ultraman/ult_09_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #18181b 0%, #be123c 30%, #e2e8f0 52%, #38bdf8 70%, #881337 88%, #09090b 100%)",
           "accentColor": "#e11d48",
@@ -4015,13 +4439,16 @@
         "name": "捷德奥特曼",
         "enName": "Ultraman Geed",
         "title": "改写命运光之子",
-        "rarity": "R",
-        "rarityLabel": "RARE · 实景动态闪卡",
+        "rarity": "N",
+        "baseRarity": "N",
+        "rarityLabel": "NORMAL · 实景典藏普通卡",
         "img": "assets/characters/ultraman/ultraman_geed/renders/render.png",
         "render": "assets/characters/ultraman/ultraman_geed/renders/render.png",
         "scene": "assets/characters/ultraman/ultraman_geed/screenshots/scene.jpg",
         "sceneName": "宇宙极光怪兽墓场 · Monster Graveyard",
         "line": "遇到困难绝不放弃！捷德奥特曼为你欢呼，你真是小英雄！",
+        "voiceAudio": "audio/cards/ultraman/ult_10.mp3",
+        "maxVoiceAudio": "audio/cards/ultraman/ult_10_max.mp3",
         "visual": {
           "frameGradient": "linear-gradient(145deg, #1f0510 0%, #9f1239 28%, #18181b 50%, #38bdf8 70%, #be123c 88%, #0f0308 100%)",
           "accentColor": "#f43f5e",
@@ -4069,15 +4496,34 @@
 
   function resolveImg(rel) {
     if (!rel) return '';
-    const inSubdir = /\/games\//.test(location.pathname);
+    const pathname = (typeof location !== 'undefined' && location && location.pathname) ? location.pathname : '';
+    const inSubdir = /\/games\//.test(pathname);
     return (inSubdir ? '../' : '') + rel;
+  }
+
+  function resolveCard(cardOrId) {
+    if (!cardOrId) return null;
+    if (typeof cardOrId === 'string') return CARD_MAP[cardOrId] || null;
+    if (typeof cardOrId === 'object') {
+      if (cardOrId.id && CARD_MAP[cardOrId.id]) return CARD_MAP[cardOrId.id];
+      return cardOrId;
+    }
+    return null;
+  }
+
+  function dispatchLabEvent(name, detail) {
+    try {
+      if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+        window.dispatchEvent(new CustomEvent(name, { detail }));
+      }
+    } catch (_) {}
   }
 
   function loadCollection() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       const parsed = raw ? JSON.parse(raw) : {};
-      return parsed && typeof parsed === 'object' ? parsed : {};
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
     } catch (_) {
       return {};
     }
@@ -4085,33 +4531,339 @@
 
   function saveCollection(map) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(map || {}));
     } catch (_) {}
+  }
+
+  function normalizeProgression(raw) {
+    const obj = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    const stars = Math.max(0, Math.floor(Number(obj.stars) || 0));
+    const totalStarsEarned = Number.isFinite(Number(obj.totalStarsEarned))
+      ? Math.max(0, Math.floor(Number(obj.totalStarsEarned)))
+      : stars;
+    const tiers = (obj.tiers && typeof obj.tiers === 'object' && !Array.isArray(obj.tiers)) ? Object.assign({}, obj.tiers) : {};
+    const history = Array.isArray(obj.history) ? obj.history.slice(-80) : [];
+    return { stars, totalStarsEarned, tiers, history };
+  }
+
+  function saveProgression(prog) {
+    const clean = normalizeProgression(prog);
+    try {
+      localStorage.setItem(PROGRESSION_KEY, JSON.stringify(clean));
+    } catch (_) {}
+    return clean;
+  }
+
+  function loadProgression() {
+    try {
+      const raw = localStorage.getItem(PROGRESSION_KEY);
+      if (raw == null) {
+        const col = loadCollection();
+        let totalPastDraws = 0;
+        for (const c of ALL_CARDS) {
+          const n = Math.max(0, Math.floor(Number(col[c.id] || 0)));
+          if (n > 0) totalPastDraws += n;
+        }
+        const migrated = {
+          stars: totalPastDraws,
+          totalStarsEarned: totalPastDraws,
+          tiers: {},
+          history: [],
+        };
+        saveProgression(migrated);
+        return migrated;
+      }
+      return normalizeProgression(JSON.parse(raw));
+    } catch (_) {
+      return { stars: 0, totalStarsEarned: 0, tiers: {}, history: [] };
+    }
+  }
+
+  // 脚本初始化时执行一次幂等迁移，避免旧档案首次触发单卡写入时被重复计星
+  if (typeof localStorage !== 'undefined') {
+    loadProgression();
   }
 
   function getCount(cardId) {
     const col = loadCollection();
-    return Number(col[cardId] || 0);
+    return Math.max(0, Math.floor(Number(col[cardId] || 0)));
+  }
+
+  function rarityRank(r) {
+    if (r === 'MAX') return 5;
+    if (r === 'SSR') return 4;
+    if (r === 'SR') return 3;
+    if (r === 'R') return 2;
+    if (r === 'N') return 1;
+    return 1;
+  }
+
+  function getNextTier(tier) {
+    const idx = TIER_ORDER.indexOf(tier);
+    if (idx < 0 || idx >= TIER_ORDER.length - 1) return null;
+    return TIER_ORDER[idx + 1];
+  }
+
+  function getBaseRarity(cardOrId) {
+    const card = resolveCard(cardOrId);
+    if (!card) return 'R';
+    return card.baseRarity || card.rarity || 'R';
+  }
+
+  function getEffectiveRarity(cardOrId, progOverride) {
+    const card = resolveCard(cardOrId);
+    if (!card) return 'R';
+    const base = card.baseRarity || card.rarity || 'R';
+    const prog = progOverride || loadProgression();
+    const upgraded = prog && prog.tiers ? prog.tiers[card.id] : null;
+    if (upgraded && TIER_META[upgraded] && rarityRank(upgraded) > rarityRank(base)) {
+      return upgraded;
+    }
+    return base;
+  }
+
+  function getFoilType(cardOrRarity) {
+    let r = 'R';
+    if (typeof cardOrRarity === 'string') {
+      if (TIER_META[cardOrRarity]) {
+        r = cardOrRarity;
+      } else if (CARD_MAP[cardOrRarity]) {
+        r = getEffectiveRarity(cardOrRarity);
+      } else {
+        r = cardOrRarity;
+      }
+    } else if (cardOrRarity && typeof cardOrRarity === 'object') {
+      r = (cardOrRarity._rarityOverride && TIER_META[cardOrRarity._rarityOverride])
+        ? cardOrRarity._rarityOverride
+        : getEffectiveRarity(cardOrRarity);
+    }
+    return (TIER_META[r] && TIER_META[r].foilType) || 'holo';
+  }
+
+  function getStars() {
+    return loadProgression().stars;
+  }
+
+  function addStars(delta, reason) {
+    const d = Math.trunc(Number(delta) || 0);
+    const prog = loadProgression();
+    const nextStars = Math.max(0, prog.stars + d);
+    prog.stars = nextStars;
+    if (d > 0) {
+      prog.totalStarsEarned = Math.max(0, prog.totalStarsEarned + d);
+    }
+    saveProgression(prog);
+    dispatchLabEvent('lab-stars-changed', {
+      stars: nextStars,
+      delta: d,
+      reason: reason || '',
+    });
+    return nextStars;
+  }
+
+  function recordCardDrawReward(cardId) {
+    const card = resolveCard(cardId);
+    const base = card ? (card.baseRarity || card.rarity || 'R') : 'R';
+    const starsAdded = (TIER_META[base] && TIER_META[base].starReward) || 1;
+    const totalStars = addStars(starsAdded, `draw:${card ? card.id : String(cardId || '')}`);
+    return { starsAdded, totalStars };
+  }
+
+  function getUpgradeStatus(cardId, colOverride, progOverride) {
+    const card = resolveCard(cardId);
+    const id = card ? card.id : String(cardId || '');
+    const col = colOverride || loadCollection();
+    const prog = progOverride || loadProgression();
+    const count = Math.max(0, Math.floor(Number(col[id] || 0)));
+    const unlocked = count > 0;
+    const baseTier = card ? (card.baseRarity || card.rarity || 'R') : 'R';
+    const currentTier = card ? getEffectiveRarity(card, prog) : baseTier;
+    const nextTier = getNextTier(currentTier);
+    const isMax = !nextTier;
+    const dupHave = count;
+    const dupNeed = DUP_UPGRADE_REQUIRED;
+    const dupConsume = DUP_UPGRADE_CONSUME;
+    const starsHave = prog.stars;
+    const starCost = nextTier ? Number(STAR_UPGRADE_COSTS[currentTier] || 0) : 0;
+    const canUpgradeByDup = Boolean(card && unlocked && !isMax && dupHave >= dupNeed);
+    const canUpgradeByStars = Boolean(card && unlocked && !isMax && starCost > 0 && starsHave >= starCost);
+    const canUpgrade = canUpgradeByDup || canUpgradeByStars;
+    const recommendedMethod = canUpgradeByDup
+      ? 'dup'
+      : (canUpgradeByStars ? 'stars' : null);
+
+    return {
+      cardId: id,
+      unlocked,
+      count,
+      baseTier,
+      currentTier,
+      nextTier,
+      isMax,
+      dupHave,
+      dupNeed,
+      dupConsume,
+      canUpgradeByDup,
+      starsHave,
+      starCost,
+      canUpgradeByStars,
+      canUpgrade,
+      recommendedMethod,
+    };
+  }
+
+  function upgradeCard(cardId, method) {
+    const card = resolveCard(cardId);
+    if (!card) return { ok: false, reason: 'invalid_card' };
+
+    const col = loadCollection();
+    const prog = loadProgression();
+    const status = getUpgradeStatus(card.id, col, prog);
+
+    if (!status.unlocked) return { ok: false, reason: 'not_unlocked' };
+    if (status.isMax || !status.nextTier) return { ok: false, reason: 'already_max' };
+
+    const reqMethod = method || 'auto';
+    let chosenMethod = null;
+    if (reqMethod === 'auto') {
+      if (status.canUpgradeByDup) chosenMethod = 'dup';
+      else if (status.canUpgradeByStars) chosenMethod = 'stars';
+      else return { ok: false, reason: 'insufficient_resources' };
+    } else if (reqMethod === 'dup') {
+      if (!status.canUpgradeByDup) return { ok: false, reason: 'insufficient_duplicates' };
+      chosenMethod = 'dup';
+    } else if (reqMethod === 'stars') {
+      if (!status.canUpgradeByStars) return { ok: false, reason: 'insufficient_stars' };
+      chosenMethod = 'stars';
+    } else {
+      return { ok: false, reason: 'invalid_method' };
+    }
+
+    if (chosenMethod === 'dup') {
+      col[card.id] = Math.max(1, status.count - DUP_UPGRADE_CONSUME);
+    } else {
+      prog.stars = Math.max(0, prog.stars - status.starCost);
+    }
+
+    prog.tiers[card.id] = status.nextTier;
+    prog.history.push({
+      at: Date.now(),
+      cardId: card.id,
+      fromTier: status.currentTier,
+      toTier: status.nextTier,
+      method: chosenMethod,
+      cost: chosenMethod === 'dup' ? DUP_UPGRADE_CONSUME : status.starCost,
+    });
+    if (prog.history.length > 80) {
+      prog.history = prog.history.slice(-80);
+    }
+
+    saveCollection(col);
+    saveProgression(prog);
+
+    if (chosenMethod === 'stars') {
+      dispatchLabEvent('lab-stars-changed', {
+        stars: prog.stars,
+        delta: -status.starCost,
+        reason: `upgrade:${card.id}:${status.nextTier}`,
+      });
+    }
+
+    const detail = {
+      card,
+      pack: PACK_MAP[card.packId] || null,
+      fromTier: status.currentTier,
+      toTier: status.nextTier,
+      method: chosenMethod,
+      remainingCount: Math.max(0, Math.floor(Number(col[card.id] || 0))),
+      remainingStars: prog.stars,
+    };
+
+    dispatchLabEvent('lab-card-upgraded', detail);
+
+    return Object.assign({ ok: true }, detail);
+  }
+
+  function getCardVoiceAudio(cardOrId, tierOverride) {
+    const card = resolveCard(cardOrId);
+    if (!card) return '';
+    const tier = tierOverride || getEffectiveRarity(card);
+    const rel = (tier === 'MAX' && card.maxVoiceAudio) ? card.maxVoiceAudio : (card.voiceAudio || '');
+    return resolveImg(rel);
+  }
+
+  function getCardSpokenLine(cardOrId, tierOverride) {
+    const card = resolveCard(cardOrId);
+    if (!card) return '';
+    const tier = tierOverride || getEffectiveRarity(card);
+    if (tier === 'MAX' && typeof window !== 'undefined' && window.LabMaxRegistry && typeof window.LabMaxRegistry.getMeta === 'function') {
+      const meta = window.LabMaxRegistry.getMeta(card.id);
+      if (meta && meta.maxLine) return meta.maxLine;
+    }
+    return card.line || '';
+  }
+
+  function getPackVoiceActor(packId) {
+    const pack = packId && PACK_MAP[packId];
+    return (pack && pack.voiceActor) || PACK_VOICE_ACTORS[packId] || null;
   }
 
   function getStats() {
     const col = loadCollection();
+    const prog = loadProgression();
     let uniqueCount = 0;
     let totalDraws = 0;
+    let maxCount = 0;
+    let upgradableCount = 0;
     const byPack = {};
+    const byTier = { N: 0, R: 0, SR: 0, SSR: 0, MAX: 0 };
+
     for (const pack of PACKS) {
       let packUnique = 0;
+      let packMax = 0;
+      let packUpgradable = 0;
       for (const c of pack.cards) {
-        const n = Number(col[c.id] || 0);
+        const n = Math.max(0, Math.floor(Number(col[c.id] || 0)));
         if (n > 0) {
           uniqueCount += 1;
           packUnique += 1;
           totalDraws += n;
+          const eff = getEffectiveRarity(c.id, prog);
+          if (Object.prototype.hasOwnProperty.call(byTier, eff)) {
+            byTier[eff] += 1;
+          }
+          if (eff === 'MAX') {
+            maxCount += 1;
+            packMax += 1;
+          }
+          const st = getUpgradeStatus(c.id, col, prog);
+          if (st.canUpgrade) {
+            upgradableCount += 1;
+            packUpgradable += 1;
+          }
         }
       }
-      byPack[pack.id] = { unique: packUnique, total: pack.cards.length };
+      byPack[pack.id] = {
+        unique: packUnique,
+        total: pack.cards.length,
+        maxCount: packMax,
+        upgradableCount: packUpgradable,
+      };
     }
-    return { uniqueCount, totalCards: ALL_CARDS.length, totalDraws, byPack, collection: col };
+
+    return {
+      uniqueCount,
+      totalCards: ALL_CARDS.length,
+      totalDraws,
+      stars: prog.stars,
+      totalStarsEarned: prog.totalStarsEarned,
+      maxCount,
+      upgradableCount,
+      byPack,
+      byTier,
+      collection: col,
+      tiers: Object.assign({}, prog.tiers),
+    };
   }
 
   // 10 大主题专属特效卡背体系（零外网依赖、轻量化矢量金属浮雕，兼顾 2017 iPad Pro 满帧流畅）
@@ -4281,11 +5033,36 @@
     { l: '13%', t: '71%', s: '14px', d: '2.8s', dl: '1.2s' },
   ];
 
-  // 构建统一的「专属动画实景 + 5 层立体 Live 镭射」画框内芯 HTML（供 cards.html / sound.js / live_card_demo.html 复用）
-  function buildLiveVisualStyle(card) {
-    const v = card.visual || {};
+  let _ascFxUid = 0;
+
+  function buildFallbackSSRLayerHTML(card) {
+    _ascFxUid += 1;
+    const u = _ascFxUid;
+    const pack = (card && PACK_MAP[card.packId]) || null;
+    const accent = (card && card.visual && card.visual.accentColor) || (pack && pack.accent) || '#38BDF8';
+    return `<svg class="ssr-svg ssr-ascended-svg" viewBox="0 0 260 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="g-ssr-asc-${u}" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FDE047"/>
+          <stop offset="50%" stop-color="${accent}"/>
+          <stop offset="100%" stop-color="#FFFFFF"/>
+        </linearGradient>
+      </defs>
+      <circle cx="130" cy="146" r="96" fill="none" stroke="url(#g-ssr-asc-${u})" stroke-width="1.6" stroke-dasharray="6 6" opacity="0.62"/>
+      <polygon points="130,36 226,146 130,256 34,146" fill="none" stroke="url(#g-ssr-asc-${u})" stroke-width="1.5" opacity="0.54"/>
+      <path d="M22 44 L54 44 L22 76 Z M238 44 L206 44 L238 76 Z M22 276 L54 276 L22 244 Z M238 276 L206 276 L238 244 Z" fill="url(#g-ssr-asc-${u})" opacity="0.45"/>
+      <path class="ssr-twinkle-a" d="M130 22 L134 34 L146 38 L134 42 L130 54 L126 42 L114 38 L126 34 Z" fill="#FEF08A"/>
+      <path class="ssr-twinkle-b" d="M40 132 L43 140 L51 143 L43 146 L40 154 L37 146 L29 143 L37 140 Z" fill="${accent}"/>
+      <path class="ssr-twinkle-c" d="M220 132 L223 140 L231 143 L223 146 L220 154 L217 146 L209 143 L217 140 Z" fill="#FFFFFF"/>
+    </svg>`;
+  }
+
+  // 构建统一的「专属动画实景 + 5 层立体 Live 镭射」画框样式变量（支持 opts.rarityOverride 与 MAX 至臻样式合并）
+  function buildLiveVisualStyle(card, opts) {
+    const o = opts || {};
+    const v = (card && card.visual) || {};
     const bottomPx = Math.round((v.charBottomPct != null ? v.charBottomPct : 16) * 1.15);
-    return [
+    const parts = [
       `--frame-grad:${v.frameGradient || 'linear-gradient(135deg,#fde047,#f59e0b)'}`,
       `--card-glow:${v.accentGlow || 'rgba(250,204,21,0.45)'}`,
       `--scene-pos:${v.scenePosition || 'center 40%'}`,
@@ -4294,19 +5071,34 @@
       `--char-scale:${v.charScale || 0.90}`,
       `--char-bottom:${bottomPx}px`,
       `--char-shadow:${v.charShadow || 'drop-shadow(0 12px 18px rgba(15,10,28,0.42))'}`,
-    ].join(';');
+    ];
+    const effRarity = (o.rarityOverride && TIER_META[o.rarityOverride])
+      ? o.rarityOverride
+      : ((card && card._rarityOverride && TIER_META[card._rarityOverride])
+        ? card._rarityOverride
+        : getEffectiveRarity(card));
+    if (effRarity === 'MAX' && card && typeof window !== 'undefined' && window.LabMaxRegistry && typeof window.LabMaxRegistry.getMaxStyleVars === 'function') {
+      const extra = window.LabMaxRegistry.getMaxStyleVars(card.id);
+      if (typeof extra === 'string' && extra.trim()) {
+        parts.push(extra.trim().replace(/^;+|;+$/g, ''));
+      } else if (extra && typeof extra === 'object') {
+        for (const [k, val] of Object.entries(extra)) {
+          if (val != null && val !== '') parts.push(`${k}:${val}`);
+        }
+      }
+    }
+    return parts.join(';');
   }
 
-  function getFoilType(card) {
-    const r = typeof card === 'string' ? card : (card && card.rarity) || 'R';
-    if (r === 'SSR') return 'etched';
-    if (r === 'SR') return 'reverse-holo';
-    return 'holo';
-  }
-
+  // 构建统一的「专属动画实景 + 5 层立体 Live 镭射」画框内芯 HTML（供 cards.html / sound.js / live_card_demo.html 复用）
   function buildLiveLayersHTML(card, opts) {
     const o = opts || {};
-    const v = card.visual || {};
+    const v = (card && card.visual) || {};
+    const effRarity = (o.rarityOverride && TIER_META[o.rarityOverride])
+      ? o.rarityOverride
+      : ((card && card._rarityOverride && TIER_META[card._rarityOverride])
+        ? card._rarityOverride
+        : getEffectiveRarity(card));
     const sceneUrl = resolveImg(card.scene);
     const renderUrl = resolveImg(card.render || card.img);
     const particlesHtml = (v.particles || ['✨', '⭐', '💫', '🌟']).slice(0, 4).map((ch, pi) => {
@@ -4316,16 +5108,34 @@
     const leftBadge = o.leftBadgeHtml !== undefined
       ? o.leftBadgeHtml
       : `<span class="live-pill-badge"><span class="live-pill-dot"></span>LIVE 实景</span>`;
+    const defaultRightBadge = effRarity === 'MAX'
+      ? `<span class="rarity-foil-pill MAX">👑 MAX 至臻</span>`
+      : effRarity === 'N'
+        ? `<span class="rarity-foil-pill N">普通卡</span>`
+        : `<span class="rarity-foil-pill ${effRarity}">${effRarity} 闪卡</span>`;
     const rightBadge = o.rightBadgeHtml !== undefined
       ? o.rightBadgeHtml
-      : `<span class="rarity-foil-pill ${card.rarity}">${card.rarity} 闪卡</span>`;
+      : defaultRightBadge;
     const showScenePill = o.showScenePill !== false;
-    const ssrInner = (card.rarity === 'SSR' && window.LabSSRRegistry && typeof window.LabSSRRegistry.buildSSRLayerHTML === 'function')
-      ? window.LabSSRRegistry.buildSSRLayerHTML(card.id)
+
+    let tierFxLayerHtml = '';
+    if (effRarity === 'MAX') {
+      const maxInner = (typeof window !== 'undefined' && window.LabMaxRegistry && typeof window.LabMaxRegistry.buildMaxLayerHTML === 'function')
+        ? (window.LabMaxRegistry.buildMaxLayerHTML(card.id) || '')
+        : '';
+      tierFxLayerHtml = `<div class="layer-max-fx" data-max-fx="${card.id}">${maxInner}</div>`;
+    } else if (effRarity === 'SSR') {
+      const regInner = (typeof window !== 'undefined' && window.LabSSRRegistry && typeof window.LabSSRRegistry.buildSSRLayerHTML === 'function')
+        ? (window.LabSSRRegistry.buildSSRLayerHTML(card.id) || '')
+        : '';
+      const ssrInner = regInner || buildFallbackSSRLayerHTML(card);
+      tierFxLayerHtml = `<div class="layer-ssr-fx" data-ssr-fx="${card.id}">${ssrInner}</div>`;
+    }
+
+    const maxCrownHtml = effRarity === 'MAX'
+      ? `<span class="max-crown-crest" aria-hidden="true">👑</span>`
       : '';
-    const ssrLayerHtml = card.rarity === 'SSR'
-      ? `<div class="layer-ssr-fx" data-ssr-fx="${card.id}">${ssrInner}</div>`
-      : '';
+
     return `
       <div class="layer-scene">
         <img src="${sceneUrl}" alt="${card.sceneName || card.name}" loading="${o.eager ? 'eager' : 'lazy'}" />
@@ -4338,23 +5148,24 @@
       <div class="layer-subject">
         <img src="${renderUrl}" alt="${card.name}" loading="${o.eager ? 'eager' : 'lazy'}" />
       </div>
-      ${ssrLayerHtml}
+      ${tierFxLayerHtml}
       <div class="layer-fg-particles">${particlesHtml}</div>
       <div class="layer-glare"></div>
       ${leftBadge}
+      ${maxCrownHtml}
       ${rightBadge}
       ${showScenePill ? `<span class="scene-bottom-pill">📍 ${card.sceneName || ''}</span>` : ''}
     `;
   }
 
-  function rarityRank(r) {
-    return r === 'SSR' ? 3 : r === 'SR' ? 2 : 1;
-  }
-
   function pickWeightedCard(pool) {
     if (!pool || !pool.length) return ALL_CARDS[0];
-    const weights = pool.map((c) => (c.rarity === 'SSR' ? 15 : c.rarity === 'SR' ? 33 : 52));
+    const weights = pool.map((c) => {
+      const base = (c && (c.baseRarity || c.rarity)) || 'R';
+      return Object.prototype.hasOwnProperty.call(DRAW_WEIGHTS, base) ? DRAW_WEIGHTS[base] : 30;
+    });
     const sum = weights.reduce((a, b) => a + b, 0);
+    if (sum <= 0) return pool[Math.floor(Math.random() * pool.length)];
     let r = Math.random() * sum;
     for (let i = 0; i < pool.length; i++) {
       r -= weights[i];
@@ -4363,7 +5174,7 @@
     return pool[pool.length - 1];
   }
 
-  // 随机抽取 1 张卡（允许重复，R 52% / SR 33% / SSR 15%；options.save === false 时为试拆体验不入册）
+  // 随机抽取 1 张卡（N 34% / R 30% / SR 22% / SSR 14% / MAX 0%；options.save === false 时为试拆体验不入册）
   function drawOne(optionalPackId, options) {
     const shouldSave = !(options && options.save === false);
     const pool = optionalPackId && PACK_MAP[optionalPackId]
@@ -4373,19 +5184,24 @@
     if (options && options.forceCardId && CARD_MAP[options.forceCardId]) {
       picked = CARD_MAP[options.forceCardId];
     } else if (options && options.guaranteeSSR) {
-      const ssrPool = pool.filter((c) => c.rarity === 'SSR');
-      const srcPool = ssrPool.length ? ssrPool : ALL_CARDS.filter((c) => c.rarity === 'SSR');
+      const ssrPool = pool.filter((c) => (c.baseRarity || c.rarity) === 'SSR');
+      const srcPool = ssrPool.length ? ssrPool : ALL_CARDS.filter((c) => (c.baseRarity || c.rarity) === 'SSR');
       picked = srcPool[Math.floor(Math.random() * srcPool.length)];
     } else {
       picked = pickWeightedCard(pool);
     }
+    if (shouldSave) loadProgression();
     const col = loadCollection();
-    const prev = Number(col[picked.id] || 0);
+    const prev = Math.max(0, Math.floor(Number(col[picked.id] || 0)));
     let next = prev;
+    let starsEarned = 0;
     if (shouldSave) {
       next = prev + 1;
       col[picked.id] = next;
       saveCollection(col);
+      const base = picked.baseRarity || picked.rarity || 'R';
+      starsEarned = (TIER_META[base] && TIER_META[base].starReward) || 1;
+      addStars(starsEarned, `draw:${picked.id}`);
     }
     return {
       card: picked,
@@ -4393,6 +5209,8 @@
       count: next,
       isNew: shouldSave ? prev === 0 : false,
       isPreview: !shouldSave,
+      starsEarned,
+      effectiveRarity: getEffectiveRarity(picked),
     };
   }
 
@@ -4417,8 +5235,8 @@
       climaxCard = forced;
       usedIds.add(forced.id);
     } else if (opts.guaranteeSSR) {
-      const ssrPool = pool.filter((c) => c.rarity === 'SSR');
-      const src = ssrPool.length ? ssrPool : ALL_CARDS.filter((c) => c.rarity === 'SSR');
+      const ssrPool = pool.filter((c) => (c.baseRarity || c.rarity) === 'SSR');
+      const src = ssrPool.length ? ssrPool : ALL_CARDS.filter((c) => (c.baseRarity || c.rarity) === 'SSR');
       climaxCard = src[Math.floor(Math.random() * src.length)];
       usedIds.add(climaxCard.id);
     }
@@ -4426,9 +5244,9 @@
     const neededBefore = climaxCard ? count - 1 : count;
     for (let i = 0; i < neededBefore; i++) {
       let candidates = pool.filter((c) => !usedIds.has(c.id));
-      // 若已锁定压轴卡，前两张优先抽 R/SR 制造递进悬念
+      // 若已锁定压轴卡，前两张优先抽非 SSR 制造递进悬念
       if (climaxCard) {
-        const nonSsr = candidates.filter((c) => c.rarity !== 'SSR');
+        const nonSsr = candidates.filter((c) => (c.baseRarity || c.rarity) !== 'SSR');
         if (nonSsr.length) candidates = nonSsr;
       }
       if (!candidates.length) candidates = ALL_CARDS.filter((c) => !usedIds.has(c.id));
@@ -4437,19 +5255,25 @@
       chosen.push(pick);
     }
 
-    // 升序排序（R -> SR -> SSR），若有指定/保底压轴卡则严格放在最后
-    chosen.sort((a, b) => rarityRank(a.rarity) - rarityRank(b.rarity));
+    // 升序排序（N -> R -> SR -> SSR），若有指定/保底压轴卡则严格放在最后
+    chosen.sort((a, b) => rarityRank(a.baseRarity || a.rarity) - rarityRank(b.baseRarity || b.rarity));
     if (climaxCard) {
       chosen.push(climaxCard);
     }
 
+    if (shouldSave) loadProgression();
     const col = loadCollection();
+    let totalStarsEarned = 0;
     const draws = chosen.map((c) => {
-      const prev = Number(col[c.id] || 0);
+      const prev = Math.max(0, Math.floor(Number(col[c.id] || 0)));
       let next = prev;
+      let starsEarned = 0;
       if (shouldSave) {
         next = prev + 1;
         col[c.id] = next;
+        const base = c.baseRarity || c.rarity || 'R';
+        starsEarned = (TIER_META[base] && TIER_META[base].starReward) || 1;
+        totalStarsEarned += starsEarned;
       }
       return {
         card: c,
@@ -4457,30 +5281,61 @@
         count: next,
         isNew: shouldSave ? prev === 0 : false,
         isPreview: !shouldSave,
+        starsEarned,
+        effectiveRarity: getEffectiveRarity(c),
       };
     });
-    if (shouldSave) saveCollection(col);
+    if (shouldSave) {
+      saveCollection(col);
+      if (totalStarsEarned > 0) {
+        addStars(totalStarsEarned, `drawPack:${pack.id}`);
+      }
+    }
 
     return {
       pack,
       draws,
+      starsEarned: totalStarsEarned,
       isPreview: !shouldSave,
     };
   }
 
   window.LabCards = {
+    STORAGE_KEY,
+    PROGRESSION_KEY,
+    TIER_ORDER,
+    TIER_META,
+    DUP_UPGRADE_REQUIRED,
+    DUP_UPGRADE_CONSUME,
+    STAR_UPGRADE_COSTS,
+    PACK_VOICE_ACTORS,
     PACKS,
     ALL_CARDS,
     CARD_MAP,
     PACK_MAP,
     PACK_BACK_THEMES,
     getPackBackTheme,
+    rarityRank,
+    getNextTier,
+    getBaseRarity,
+    getEffectiveRarity,
     getFoilType,
     buildLiveVisualStyle,
     buildLiveLayersHTML,
     resolveImg,
     loadCollection,
+    saveCollection,
+    loadProgression,
+    saveProgression,
     getCount,
+    getStars,
+    addStars,
+    recordCardDrawReward,
+    getUpgradeStatus,
+    upgradeCard,
+    getCardVoiceAudio,
+    getCardSpokenLine,
+    getPackVoiceActor,
     getStats,
     drawOne,
     drawPack,

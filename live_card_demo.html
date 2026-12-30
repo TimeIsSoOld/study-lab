@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>云书卡包 · 10大主题 × 10张专属动画实景 Live 镭射展台</title>
-  <link rel="stylesheet" href="assets/style.css?v=20261230b" />
-  <link rel="stylesheet" href="assets/holo_cards.css?v=20261230b" />
-  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261230b" />
-  <link rel="stylesheet" href="assets/pack_opening.css?v=20261230b" />
+  <title>云书卡包 · 100卡实景 Live 镭射 & MAX 至臻 3D 展台</title>
+  <link rel="stylesheet" href="assets/style.css?v=20261230c" />
+  <link rel="stylesheet" href="assets/holo_cards.css?v=20261230c" />
+  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261230c" />
+  <link rel="stylesheet" href="assets/max_fx.css?v=20261230c" />
+  <link rel="stylesheet" href="assets/pack_opening.css?v=20261230c" />
+  <link rel="stylesheet" href="assets/max_3d_studio.css?v=20261230c" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -20,7 +22,7 @@
         radial-gradient(circle at 50% 50%, #171722 0%, #0C0C13 64%, #06060A 100%);
       color: #fff;
       font-family: var(--font-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif);
-      padding: 22px 18px 54px;
+      padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(54px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     }
 
     .demo-wrap {
@@ -34,7 +36,7 @@
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .demo-head h1 {
       margin: 0 0 6px;
@@ -46,8 +48,8 @@
       margin: 0;
       font-size: 13px;
       line-height: 1.55;
-      color: rgba(255, 255, 255, 0.72);
-      max-width: 760px;
+      color: rgba(255, 255, 255, 0.74);
+      max-width: 780px;
     }
     .demo-actions {
       display: flex;
@@ -56,7 +58,98 @@
       flex-wrap: wrap;
     }
 
-    /* 10 主题 + 全旗舰切换胶囊栏 */
+    /* 音频倍速与静音控制胶囊 */
+    .demo-audio-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.16s, border-color 0.16s;
+    }
+    .demo-audio-pill:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .demo-audio-pill.active {
+      border-color: rgba(251, 113, 133, 0.65);
+      background: rgba(244, 63, 94, 0.22);
+      color: #FFE4E6;
+    }
+    select.demo-audio-pill {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 28px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M2.5 4.25L6 7.75l3.5-3.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 12px 12px;
+    }
+
+    /* 形态分段切换栏（常规形态 vs MAX 至臻形态） */
+    .demo-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .mode-seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .mode-seg-btn {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.16s, color 0.16s, border-color 0.16s, box-shadow 0.16s;
+    }
+    .mode-seg-btn.active {
+      background: #FFFFFF;
+      color: #141316;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36);
+    }
+    .mode-seg-btn.is-max.active {
+      background: linear-gradient(135deg, #241938 0%, #7C4F0B 52%, #201532 100%);
+      border-color: rgba(253, 224, 71, 0.90);
+      color: #FEF08A;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.38);
+    }
+    .mode-bar-hint {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.66);
+    }
+
+    /* 100卡 MAX + SSR + 全旗舰 + 10 主题切换胶囊栏 */
     .theme-tabs {
       display: flex;
       align-items: center;
@@ -85,8 +178,11 @@
       font-family: inherit;
       font-size: 13px;
       font-weight: 800;
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
       cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
       transition: background 0.16s, color 0.16s, transform 0.12s, border-color 0.16s;
     }
     .theme-tab-btn:hover {
@@ -98,6 +194,17 @@
       color: #141316;
       border-color: #FFFFFF;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+    .theme-tab-btn.is-max-tab:not(.active) {
+      background: linear-gradient(135deg, rgba(28, 20, 44, 0.92), rgba(113, 63, 18, 0.56));
+      border-color: rgba(253, 224, 71, 0.56);
+      color: #FEF08A;
+    }
+    .theme-tab-btn.is-max-tab.active {
+      background: linear-gradient(135deg, #FDE047 0%, #F59E0B 100%);
+      border-color: #FEF08A;
+      color: #161124;
+      box-shadow: 0 6px 22px rgba(245, 158, 11, 0.48);
     }
     .tab-dot {
       width: 8px;
@@ -116,7 +223,7 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin: 12px 0 18px;
+      margin: 10px 0 18px;
       padding-bottom: 10px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.11);
     }
@@ -128,7 +235,7 @@
     }
     .section-kicker span {
       font-size: 12px;
-      color: rgba(255, 255, 255, 0.64);
+      color: rgba(255, 255, 255, 0.66);
     }
 
     /* 10 张卡在宽屏呈优雅 5×2 对称矩阵，平板 2~3 列，手机 1 列 */
@@ -136,11 +243,11 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 24px 20px;
+      gap: 24px 18px;
     }
 
     .card-unit {
-      width: 266px;
+      width: 274px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -276,6 +383,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
       font-size: 9.5px;
       font-weight: 800;
       color: #8A7F72;
@@ -284,8 +392,102 @@
       padding-top: 4px;
       border-top: 1px solid rgba(24, 22, 21, 0.08);
     }
+    .live-meta-foot span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 64%;
+    }
 
-    /* 单卡底部模式切换条 */
+    /* 顶部专属特性条：MAX / SSR / 常规角色配音 */
+    .ssr-fx-pill {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: rgba(250, 204, 21, 0.10);
+      border: 1px solid rgba(253, 224, 71, 0.34);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #FEF08A;
+    }
+    .ssr-fx-pill em {
+      font-style: normal;
+      font-size: 9.5px;
+      color: rgba(255, 255, 255, 0.66);
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .max-fx-pill {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(24, 18, 40, 0.94) 0%, rgba(92, 56, 10, 0.62) 100%);
+      border: 1px solid rgba(253, 224, 71, 0.58);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36);
+    }
+    .max-fx-pill-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #FEF08A;
+    }
+    .max-fx-pill-top span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .max-fx-pill-sub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(254, 243, 199, 0.86);
+    }
+    .max-fx-pill-sub em {
+      font-style: normal;
+      font-size: 9.5px;
+      color: rgba(255, 255, 255, 0.62);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .voice-meta-pill {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #BAE6FD;
+    }
+    .voice-meta-pill em {
+      font-style: normal;
+      font-size: 9.5px;
+      color: rgba(255, 255, 255, 0.64);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* 单卡底部操作条 */
     .unit-controls {
       width: 100%;
       display: flex;
@@ -295,28 +497,59 @@
     }
     .mode-btn {
       flex: 1;
-      height: 32px;
+      min-width: 0;
+      height: 34px;
+      padding: 0 7px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.07);
-      color: rgba(255, 255, 255, 0.88);
-      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.90);
+      font-family: inherit;
+      font-size: 11px;
       font-weight: 800;
+      white-space: nowrap;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
       transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
     }
     .mode-btn:hover {
       background: rgba(255, 255, 255, 0.14);
       border-color: rgba(255, 255, 255, 0.30);
     }
-    .mode-btn.active {
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.24), rgba(245, 158, 11, 0.26));
-      border-color: rgba(253, 224, 71, 0.65);
+    .mode-btn:active {
+      transform: scale(0.95);
+    }
+    .mode-btn.is-voice {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(125, 211, 252, 0.44);
+      color: #E0F2FE;
+    }
+    .mode-btn.is-voice:hover {
+      background: rgba(56, 189, 248, 0.28);
+      border-color: #BAE6FD;
+    }
+    .mode-btn.is-max-3d {
+      background: linear-gradient(135deg, rgba(14, 41, 68, 0.92), rgba(37, 99, 235, 0.56));
+      border-color: rgba(125, 211, 252, 0.62);
+      color: #E0F2FE;
+    }
+    .mode-btn.is-max-3d:hover {
+      background: linear-gradient(135deg, rgba(19, 56, 92, 0.96), rgba(59, 130, 246, 0.72));
+      border-color: #BAE6FD;
+    }
+    .mode-btn.is-max-burst {
+      background: linear-gradient(135deg, rgba(146, 64, 14, 0.82), rgba(217, 119, 6, 0.62), rgba(157, 23, 77, 0.72));
+      border-color: rgba(253, 224, 71, 0.76);
       color: #FEF08A;
+    }
+    .mode-btn.is-max-burst:hover {
+      background: linear-gradient(135deg, rgba(180, 83, 9, 0.92), rgba(245, 158, 11, 0.78), rgba(190, 24, 93, 0.84));
+      border-color: #FEF08A;
     }
     .mode-btn.is-ssr-burst {
       background: linear-gradient(135deg, rgba(250, 204, 21, 0.24), rgba(244, 114, 182, 0.26));
@@ -335,32 +568,12 @@
     .mode-btn.is-pack-try:hover {
       background: linear-gradient(135deg, rgba(168, 85, 247, 0.36), rgba(236, 72, 153, 0.38));
     }
-    .ssr-fx-pill {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 10px;
-      background: rgba(250, 204, 21, 0.10);
-      border: 1px solid rgba(253, 224, 71, 0.34);
-      font-size: 10.5px;
-      font-weight: 800;
-      color: #FEF08A;
-    }
-    .ssr-fx-pill em {
-      font-style: normal;
-      font-size: 9.5px;
-      color: rgba(255, 255, 255, 0.66);
-      font-weight: 700;
-    }
     .mode-btn:disabled {
       opacity: 0.48;
       cursor: default;
     }
 
-    /* 分页导览胶囊（移动端/iPad 防止 26 张 8 层 SSR 同屏撑爆 WebKit Jetsam 显存导致闪退） */
+    /* 分页导览胶囊（移动端/iPad 防止同屏撑爆 WebKit Jetsam 显存导致闪退） */
     .demo-pager {
       display: flex;
       align-items: center;
@@ -379,7 +592,10 @@
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 800;
+      font-variant-numeric: tabular-nums;
       cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
       transition: background 0.16s, border-color 0.16s, color 0.16s;
     }
     .demo-page-btn.active {
@@ -398,8 +614,29 @@
     .card-unit.is-offscreen .layer-holo-foil,
     .card-unit.is-offscreen .layer-holo-etched,
     .card-unit.is-offscreen .layer-ssr-fx,
+    .card-unit.is-offscreen .layer-max-fx,
     .card-unit.is-offscreen .layer-glare {
       display: none !important;
+    }
+
+    /* 移动端 44px 触控底线与精致暗房留白 */
+    @media (pointer: coarse), (max-width: 639px) {
+      .demo-head h1 { font-size: 19px; }
+      .demo-actions .gr-hud-btn,
+      .demo-audio-pill,
+      .mode-seg-btn,
+      .theme-tab-btn,
+      .demo-page-btn,
+      .mode-btn {
+        min-height: 44px;
+        height: 44px;
+      }
+      .card-unit {
+        width: min(100%, 306px);
+      }
+      .mode-btn {
+        font-size: 11.5px;
+      }
     }
   </style>
 </head>
@@ -407,13 +644,15 @@
   <div class="demo-wrap">
     <div class="demo-head">
       <div>
-        <h1>✨ 云书卡包 · 10 大主题 × 10 张专属动画实景 Live 镭射展台</h1>
+        <h1>✨ 云书卡包 · 100卡实景 Live 镭射 & MAX 至臻 3D 展台</h1>
         <p>
-          全主题每主题精选 10 张官方透明立绘 × 单帧动画实景 × 5 层立体 Live 镭射闪卡。
-          100% 本地离线流畅运行，支持手指拖动体验前-中-后五层景深与角色呼吸/弹跳律动，轻点卡片可触发全息大招特效。
+          10 大主题 × 10 张专属透明立绘 + 5 阶全息形态（普通 N → R → SR → SSR → 👑 MAX 至臻）+ 10 主题独立角色配音 + 100% 离线 WebGL 实时 3D 建模工坊。
+          随时切换「常规形态 / MAX 至臻形态」，轻点卡片或下方按钮体验 3D 建模、终极爆发与角色原声。
         </p>
       </div>
       <div class="demo-actions">
+        <select id="demoRateSelect" class="demo-audio-pill" aria-label="选择播放倍速"></select>
+        <button id="demoMuteBtn" class="demo-audio-pill" type="button" title="音效与角色配音开关" aria-label="声音开关">🔊</button>
         <button class="gr-hud-btn gold" id="btnTrySSRPack" type="button">💎 必出 SSR 3选1拆包</button>
         <button class="gr-hud-btn primary" id="btnReplayLive" type="button">💥 触发全卡大招</button>
         <button class="gr-hud-btn" id="btnGyro" type="button">📱 开启陀螺仪</button>
@@ -422,27 +661,60 @@
       </div>
     </div>
 
+    <div class="demo-mode-bar">
+      <div class="mode-seg" id="formModeSeg" role="tablist" aria-label="切换卡片展示形态">
+        <button type="button" class="mode-seg-btn active" id="btnFormBase" data-form="base" role="tab" aria-selected="true">✨ 常规形态</button>
+        <button type="button" class="mode-seg-btn is-max" id="btnFormMax" data-form="max" role="tab" aria-selected="false">👑 预览 MAX 至臻形态</button>
+      </div>
+      <span class="mode-bar-hint" id="modeBarHint">切换形态可在任意主题下即时对比每张卡的「常规 N/R/SR/SSR」与「👑 MAX 黑金至臻 + 3D 建模」</span>
+    </div>
+
     <div class="theme-tabs" id="themeTabs" role="tablist" aria-label="选择主题展区"></div>
 
     <div class="section-kicker">
-      <h2 id="sectionTitle">全 10 大主题旗舰卡 · 专属动画主题实景 + 5 层立体 Live 镭射</h2>
-      <span id="sectionSub">每张卡独立配场景景深 + 专属角色呼吸/弹跳律动 + 透明官方立绘（零 AI 崩脸）</span>
+      <h2 id="sectionTitle">全站 100 卡 MAX 至臻 & 3D 展台</h2>
+      <span id="sectionSub">每张卡均拥有独立 MAX 称号、黑金钻石棱镜、终极爆发、独立配音与 WebGL 实时 3D 圣坛建模</span>
     </div>
 
     <div class="demo-pager" id="demoPager" style="display:none;"></div>
     <div class="cards-grid" id="liveGrid"></div>
   </div>
 
-  <script src="assets/ssr_fx_registry.js?v=20261230b"></script>
-  <script src="assets/cards_data.js?v=20261230b"></script>
-  <script src="assets/holo_engine.js?v=20261230b"></script>
-  <script src="assets/ssr_fx_canvas.js?v=20261230b"></script>
-  <script src="assets/sound.js?v=20261230b"></script>
+  <script src="assets/ssr_fx_registry.js?v=20261230c"></script>
+  <script src="assets/max_registry.js?v=20261230c"></script>
+  <script src="assets/cards_data.js?v=20261230c"></script>
+  <script src="assets/holo_engine.js?v=20261230c"></script>
+  <script src="assets/ssr_fx_canvas.js?v=20261230c"></script>
+  <script src="assets/max_fx_canvas.js?v=20261230c"></script>
+  <script src="assets/max_3d_engine.js?v=20261230c"></script>
+  <script src="assets/sound.js?v=20261230c"></script>
+  <script src="data/narration_manifest.js?v=20261230c"></script>
+  <script src="assets/tts_player.js?v=20261230c"></script>
   <script>
     (function () {
       const params = new URLSearchParams(location.search);
       const isStatic = params.get('static') === '1';
       if (isStatic) document.body.classList.add('static-capture');
+
+      // 音频倍速与静音控制
+      const demoRateSelect = document.getElementById('demoRateSelect');
+      const demoMuteBtn = document.getElementById('demoMuteBtn');
+      if (window.LabTTS && typeof window.LabTTS.bindRateControl === 'function') {
+        window.LabTTS.bindRateControl(demoRateSelect);
+      }
+      function syncMuteUI() {
+        const m = window.LabTTS ? window.LabTTS.isMuted() : (window.LabSound && window.LabSound.isMuted());
+        demoMuteBtn.textContent = m ? '🔇' : '🔊';
+        demoMuteBtn.classList.toggle('active', !!m);
+      }
+      demoMuteBtn.addEventListener('click', () => {
+        const m = window.LabTTS ? window.LabTTS.toggleMute() : (window.LabSound && window.LabSound.toggleMute());
+        if (window.LabSound && typeof window.LabSound.setMuted === 'function') {
+          window.LabSound.setMuted(m);
+        }
+        syncMuteUI();
+      });
+      syncMuteUI();
 
       const PACKS = window.LabCards.PACKS;
       const themeTabs = document.getElementById('themeTabs');
@@ -450,18 +722,23 @@
       const liveGrid = document.getElementById('liveGrid');
       const sectionTitle = document.getElementById('sectionTitle');
       const sectionSub = document.getElementById('sectionSub');
+      const btnFormBase = document.getElementById('btnFormBase');
+      const btnFormMax = document.getElementById('btnFormMax');
+      const modeBarHint = document.getElementById('modeBarHint');
 
       const initThemeParam = params.get('theme');
-      let activeTab = initThemeParam && (initThemeParam === 'ssr_all' || initThemeParam === 'flagship' || window.LabCards.PACK_MAP[initThemeParam])
+      const initModeParam = params.get('mode');
+      let activeTab = initThemeParam && (initThemeParam === 'max_all' || initThemeParam === 'ssr_all' || initThemeParam === 'flagship' || window.LabCards.PACK_MAP[initThemeParam])
         ? initThemeParam
         : 'ssr_all';
+      let previewForm = (activeTab === 'max_all' || initModeParam === 'max') ? 'max' : 'base'; // 'base' | 'max'
       let activePage = 0;
 
       const IS_MOBILE_TOUCH = !!(
         (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
         /iPad|iPhone|iPod|Android/i.test(navigator.userAgent || '')
       );
-      // 移动端/iPad 每页精展 6 张（100% 满血 SSR 特效且峰值显存 <60MB，彻底根除 iOS Safari 26 卡同屏 Jetsam 闪退），桌面端每页 10 张
+      // 移动端/iPad 每页精展 6 张（100% 满血特效且峰值显存 <60MB，彻底根除 iOS Safari 闪退），桌面端每页 10 张
       const PAGE_LIMIT = IS_MOBILE_TOUCH ? 6 : 10;
       let liveCards = [];
       let swayOn = !isStatic && !IS_MOBILE_TOUCH && !(window.LabHolo && window.LabHolo.prefersReducedMotion());
@@ -481,6 +758,43 @@
         [-0.42, -0.16], [0.40, -0.18], [-0.34, 0.16], [0.42, 0.15], [-0.36, -0.14],
         [0.36, 0.16], [-0.40, 0.14], [0.38, -0.16], [-0.34, 0.18], [0.40, -0.14],
       ];
+
+      function isAnyModalOpen() {
+        return !!(
+          document.querySelector('.gr-overlay.open, .max3d-overlay.open') ||
+          (window.LabMax3D && typeof window.LabMax3D.isOpen === 'function' && window.LabMax3D.isOpen())
+        );
+      }
+
+      function playCardVoiceSafe(card, tierOverride) {
+        if (!card) return;
+        const tier = tierOverride || (card.baseRarity || card.rarity || 'R');
+        if (window.LabSound && typeof window.LabSound.playCardVoice === 'function') {
+          try {
+            window.LabSound.playCardVoice(card, tier);
+            return;
+          } catch (_) {}
+        }
+        if (window.LabTTS && typeof window.LabTTS.play === 'function') {
+          const src = typeof window.LabCards.getCardVoiceAudio === 'function'
+            ? window.LabCards.getCardVoiceAudio(card, tier)
+            : (tier === 'MAX' ? (card.maxVoiceAudio || card.voiceAudio || '') : (card.voiceAudio || ''));
+          const text = typeof window.LabCards.getCardSpokenLine === 'function'
+            ? window.LabCards.getCardSpokenLine(card, tier)
+            : (card.line || card.name || '');
+          window.LabTTS.play({ src, text, lang: 'zh' });
+        }
+      }
+
+      function playMaxClimaxSafe() {
+        if (window.LabSound && typeof window.LabSound.playMAXClimax === 'function') {
+          window.LabSound.playMAXClimax();
+        } else if (window.LabSound && typeof window.LabSound.playSSRClimax === 'function') {
+          window.LabSound.playSSRClimax();
+        } else if (window.LabSound && typeof window.LabSound.magic === 'function') {
+          window.LabSound.magic();
+        }
+      }
 
       function applyTilt(cardEl, nx, ny, sc) {
         if (window.LabHolo && typeof window.LabHolo.applyVars === 'function') {
@@ -509,16 +823,46 @@
         cardEl.style.setProperty('--sc', String(sc || 1));
       }
 
-      const totalSSRs = window.LabCards.ALL_CARDS.filter((c) => c.rarity === 'SSR').length;
+      const totalCards = window.LabCards.ALL_CARDS.length;
+      const totalSSRs = window.LabCards.ALL_CARDS.filter((c) => (c.baseRarity || c.rarity) === 'SSR').length;
+
+      function syncFormModeUI() {
+        const isMax = previewForm === 'max';
+        btnFormBase.classList.toggle('active', !isMax);
+        btnFormBase.setAttribute('aria-selected', !isMax ? 'true' : 'false');
+        btnFormMax.classList.toggle('active', isMax);
+        btnFormMax.setAttribute('aria-selected', isMax ? 'true' : 'false');
+        if (modeBarHint) {
+          modeBarHint.textContent = isMax
+            ? '当前展示：👑 MAX 至臻黑金形态（含专属称号、终极爆发、MAX 角色原声与 🧊 WebGL 3D 建模工坊）'
+            : '当前展示：✨ 常规形态（普通 N / R 银箔 / SR 金箔闪粉 / SSR 独立三幕大招，点「👑 预览 MAX 至臻形态」可一键觉醒）';
+        }
+      }
+
+      btnFormBase.addEventListener('click', () => {
+        if (previewForm === 'base') return;
+        previewForm = 'base';
+        if (window.LabSound) window.LabSound.pop();
+        syncFormModeUI();
+        renderCards();
+      });
+      btnFormMax.addEventListener('click', () => {
+        if (previewForm === 'max') return;
+        previewForm = 'max';
+        if (window.LabSound) window.LabSound.pop();
+        syncFormModeUI();
+        renderCards();
+      });
 
       function renderTabs() {
         const tabs = [
+          { id: 'max_all', name: `👑 ${totalCards}卡 MAX 至臻 & 3D 展台`, count: totalCards, accent: '#FDE047', cls: 'is-max-tab' },
           { id: 'ssr_all', name: `💎 ${totalSSRs} 张 SSR 独立特效`, count: totalSSRs, accent: '#FACC15' },
           { id: 'flagship', name: `🌟 全 ${PACKS.length} 主题旗舰`, count: PACKS.length, accent: '#38BDF8' },
           ...PACKS.map((p) => ({ id: p.id, name: p.name, count: p.cards.length, accent: p.accent })),
         ];
         themeTabs.innerHTML = tabs.map((t) => `
-          <button type="button" class="theme-tab-btn ${t.id === activeTab ? 'active' : ''}" data-tab="${t.id}">
+          <button type="button" class="theme-tab-btn ${t.cls || ''} ${t.id === activeTab ? 'active' : ''}" data-tab="${t.id}" role="tab" aria-selected="${t.id === activeTab ? 'true' : 'false'}">
             <span class="tab-dot" style="background:${t.accent};"></span>
             <span>${t.name}</span>
             <span class="tab-cnt">${t.count}张</span>
@@ -529,6 +873,13 @@
             if (btn.dataset.tab === activeTab) return;
             activeTab = btn.dataset.tab;
             activePage = 0;
+            if (activeTab === 'max_all') {
+              previewForm = 'max';
+            } else if (activeTab === 'ssr_all') {
+              previewForm = 'base';
+            }
+            if (window.LabSound) window.LabSound.pop();
+            syncFormModeUI();
             renderTabs();
             renderCards();
           });
@@ -537,13 +888,61 @@
 
       function buildCardUnit(c, pack, idx) {
         const v = c.visual || {};
-        const isSSR = c.rarity === 'SSR';
-        const foilType = window.LabCards.getFoilType ? window.LabCards.getFoilType(c) : (isSSR ? 'etched' : c.rarity === 'SR' ? 'reverse-holo' : 'holo');
+        const showingMax = previewForm === 'max';
+        const baseRarity = c.baseRarity || c.rarity || 'R';
+        const displayRarity = showingMax ? 'MAX' : baseRarity;
+        const isSSR = displayRarity === 'SSR';
+        const foilType = window.LabCards.getFoilType
+          ? window.LabCards.getFoilType(displayRarity)
+          : (showingMax ? 'max-prism' : isSSR ? 'etched' : displayRarity === 'SR' ? 'reverse-holo' : displayRarity === 'N' ? 'normal' : 'holo');
+        const maxMeta = window.LabMaxRegistry ? window.LabMaxRegistry.getMeta(c.id) : null;
         const ssrMeta = isSSR && window.LabSSRRegistry ? window.LabSSRRegistry.getMeta(c.id) : null;
+        const voiceActor = typeof window.LabCards.getPackVoiceActor === 'function'
+          ? window.LabCards.getPackVoiceActor(pack.id)
+          : pack.voiceActor;
+        const voiceBadgeText = voiceActor ? voiceActor.badge : '🎙️ 角色原声';
+        const voiceStyleShort = voiceActor && voiceActor.style ? voiceActor.style.split('·')[0].trim() : '';
         const shortScene = (c.sceneName || '').split('·')[0].trim();
         const headerTitle = pack.name === c.name
           ? c.name
           : (pack.name.length + c.name.length > 10 ? `#${c.num} ${c.name}` : `${pack.name} · ${c.name}`);
+
+        const topPillHtml = showingMax
+          ? `<div class="max-fx-pill">
+               <div class="max-fx-pill-top"><span>👑 ${maxMeta ? maxMeta.maxTitle : `${c.name} MAX`}</span></div>
+               <div class="max-fx-pill-sub"><span>✦ ${maxMeta ? maxMeta.maxFxName : 'MAX 至臻觉醒'}</span><em>${maxMeta ? maxMeta.maxFoilStyle : 'Diamond Prism'}</em></div>
+             </div>`
+          : (ssrMeta
+              ? `<div class="ssr-fx-pill"><span>✦ ${ssrMeta.fxName}</span><em>${ssrMeta.foilStyle}</em></div>`
+              : `<div class="voice-meta-pill"><span>${voiceBadgeText}${voiceStyleShort ? ` · ${voiceStyleShort}` : ''}</span><em>${displayRarity === 'N' ? '普通 N' : displayRarity === 'SR' ? 'SR 闪耀' : 'R 银箔'}</em></div>`);
+
+        const rightBadgeHtml = showingMax
+          ? `<span class="rarity-foil-pill MAX">MAX 至臻</span>`
+          : (displayRarity === 'N'
+              ? `<span class="rarity-foil-pill N">普通 N</span>`
+              : `<span class="rarity-foil-pill ${displayRarity}">${displayRarity} 闪卡</span>`);
+
+        const descText = showingMax && maxMeta ? maxMeta.maxLine : c.line;
+        const footRight = showingMax
+          ? `👑 ${maxMeta ? maxMeta.maxFxName : 'MAX 至臻'}`
+          : (ssrMeta ? `✦ ${ssrMeta.fxName}` : (c.rarityLabel || '').split('·')[0].trim());
+
+        const controlsHtml = showingMax
+          ? `<div class="unit-controls">
+               <button type="button" class="mode-btn is-max-3d" data-act="max3d" title="打开 WebGL 实时 3D 建模工坊">🧊 3D 建模</button>
+               <button type="button" class="mode-btn is-max-burst" data-act="maxburst" title="释放 4 幕 MAX 至尊终极爆发">💥 终极爆发</button>
+               <button type="button" class="mode-btn is-voice" data-act="voice" title="${voiceBadgeText} · 播放 MAX 觉醒原声">🎙️ MAX 原声</button>
+             </div>`
+          : (isSSR
+              ? `<div class="unit-controls">
+                   <button type="button" class="mode-btn is-voice" data-act="voice" title="${voiceBadgeText} · 播放角色原声">🎙️ 原声</button>
+                   <button type="button" class="mode-btn is-ssr-burst" data-act="burst">💥 释放大招</button>
+                   <button type="button" class="mode-btn is-pack-try" data-act="pack">🎁 拆这张</button>
+                 </div>`
+              : `<div class="unit-controls">
+                   <button type="button" class="mode-btn is-voice" data-act="voice" title="${voiceBadgeText} · 播放角色原声">🎙️ 角色原声</button>
+                   <button type="button" class="mode-btn is-max-3d" data-act="max3d" title="抢先预览该角色 MAX 实时 3D 建模">👑 预览 MAX 3D</button>
+                 </div>`);
 
         const unit = document.createElement('div');
         unit.className = 'card-unit';
@@ -552,14 +951,16 @@
             <div class="unit-tag"><span class="unit-dot" style="background:${v.accentColor || pack.accent}"></span>${headerTitle}</div>
             <span class="unit-scene-chip" title="${c.sceneName || ''}">📍 ${shortScene}</span>
           </div>
-          ${ssrMeta ? `<div class="ssr-fx-pill"><span>✦ ${ssrMeta.fxName}</span><em>${ssrMeta.foilStyle}</em></div>` : ''}
+          ${topPillHtml}
           <div class="live-stage">
-            <div class="live-card motion-${v.liveMotion || 'float-bounce'}" data-rarity="${c.rarity}" data-foil-type="${foilType}"${isSSR ? ` data-ssr-fx="${c.id}"` : ''} style="${window.LabCards.buildLiveVisualStyle(c)}">
+            <div class="live-card motion-${v.liveMotion || 'float-bounce'}" data-rarity="${displayRarity}" data-foil-type="${foilType}"${showingMax ? ` data-max-fx="${c.id}"` : (isSSR ? ` data-ssr-fx="${c.id}"` : '')} style="${window.LabCards.buildLiveVisualStyle(c, { rarityOverride: displayRarity })}">
               <div class="card-outer-foil"></div>
               <div class="live-card-shell">
                 <div class="live-window">
                   ${window.LabCards.buildLiveLayersHTML(c, {
-                    eager: idx < 10,
+                    rarityOverride: displayRarity,
+                    eager: idx < 6,
+                    rightBadgeHtml,
                     showScenePill: true,
                     include3DHost: false,
                   })}
@@ -569,45 +970,77 @@
                     <h3 class="live-meta-name">${c.name}</h3>
                     <span class="gr-theme-tag">${pack.name}</span>
                   </div>
-                  <p class="live-meta-desc">${c.line}</p>
+                  <p class="live-meta-desc" title="${descText}">${descText}</p>
                   <div class="live-meta-foot">
                     <span>${c.cardNo}</span>
-                    <span>${ssrMeta ? `✦ ${ssrMeta.fxName}` : (c.rarityLabel || '').split('·')[0].trim()}</span>
+                    <span title="${footRight}">${footRight}</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          ${isSSR ? `<div class="unit-controls">
-            <button type="button" class="mode-btn is-ssr-burst" data-act="burst">💥 释放大招</button>
-            <button type="button" class="mode-btn is-pack-try" data-act="pack">🎁 拆这张</button>
-          </div>` : ''}
+          ${controlsHtml}
         `;
 
         const stage = unit.querySelector('.live-stage');
         const card = unit.querySelector('.live-card');
+        const btnMax3D = unit.querySelector('[data-act="max3d"]');
+        const btnMaxBurst = unit.querySelector('[data-act="maxburst"]');
+        const btnVoice = unit.querySelector('[data-act="voice"]');
         const btnBurst = unit.querySelector('[data-act="burst"]');
         const btnPack = unit.querySelector('[data-act="pack"]');
 
         const ang = initAngles[idx % initAngles.length];
-        const state = { unit, card, stage, data: c, phase: idx * 0.95, dragging: false, hovering: false, ang, inView: idx < 6, rect: null };
+        const state = {
+          unit,
+          card,
+          stage,
+          data: c,
+          displayRarity,
+          phase: idx * 0.95,
+          dragging: false,
+          hovering: false,
+          ang,
+          inView: idx < 6,
+          rect: null,
+        };
         stage.__liveState = state;
         if (viewObserver) viewObserver.observe(stage);
         applyTilt(card, ang[0], ang[1], 1);
 
         if (window.LabHolo && typeof window.LabHolo.registerGyroTarget === 'function') {
-          window.LabHolo.registerGyroTarget(card, () => !state.dragging && !state.hovering);
+          window.LabHolo.registerGyroTarget(card, () => !state.dragging && !state.hovering && !isAnyModalOpen());
         }
 
+        if (btnMax3D) {
+          btnMax3D.addEventListener('click', () => {
+            if (window.LabSound) window.LabSound.pop();
+            if (window.LabMax3D && typeof window.LabMax3D.openModal === 'function') {
+              window.LabMax3D.openModal(c, pack, { isPreview: true });
+            }
+          });
+        }
+        if (btnMaxBurst) {
+          btnMaxBurst.addEventListener('click', () => {
+            triggerBurst(card, c, 'MAX');
+          });
+        }
+        if (btnVoice) {
+          btnVoice.addEventListener('click', () => {
+            playCardVoiceSafe(c, showingMax ? 'MAX' : baseRarity);
+          });
+        }
         if (btnBurst) {
           btnBurst.addEventListener('click', () => {
-            triggerBurst(card, c);
+            triggerBurst(card, c, displayRarity);
           });
         }
         if (btnPack) {
           btnPack.addEventListener('click', () => {
-            if (window.LabSound) {
+            if (window.LabSound && typeof window.LabSound.win === 'function') {
               window.LabSound.win({ force: true, preview: true, packId: pack.id, forceCardId: c.id });
+            } else if (window.LabGlassReward && typeof window.LabGlassReward.show === 'function') {
+              window.LabGlassReward.show({ force: true, preview: true, packId: pack.id, forceCardId: c.id });
             }
           });
         }
@@ -664,7 +1097,7 @@
           state.dragging = false;
           card.classList.remove('dragging');
           if (e && Math.hypot(e.clientX - downX, e.clientY - downY) < 12) {
-            triggerBurst(card, c);
+            triggerBurst(card, c, displayRarity);
           }
         }
         stage.addEventListener('pointerup', endDrag);
@@ -685,13 +1118,27 @@
         return unit;
       }
 
-      function triggerBurst(card, cardData) {
+      function triggerBurst(card, cardData, tierOverride) {
+        const tier = tierOverride || (cardData && (cardData.baseRarity || cardData.rarity)) || 'R';
+        if (tier === 'MAX') {
+          if (window.LabMaxFx && typeof window.LabMaxFx.burstOnElement === 'function') {
+            window.LabMaxFx.burstOnElement(card, cardData.id);
+          } else {
+            card.classList.remove('max-exploding');
+            void card.offsetWidth;
+            card.classList.add('max-exploding');
+            setTimeout(() => card.classList.remove('max-exploding'), 4600);
+          }
+          playMaxClimaxSafe();
+          return;
+        }
+
         card.classList.remove('playing-live');
         void card.offsetWidth;
         card.classList.add('playing-live');
         setTimeout(() => card.classList.remove('playing-live'), 2150);
 
-        if (cardData && cardData.rarity === 'SSR' && window.LabSSRFx) {
+        if (cardData && tier === 'SSR' && window.LabSSRFx) {
           window.LabSSRFx.burstOnElement(card, cardData.id);
           if (window.LabSound && typeof window.LabSound.playSSRClimax === 'function') {
             window.LabSound.playSSRClimax();
@@ -700,7 +1147,7 @@
           }
         } else if (cardData && window.LabSSRFx) {
           const rect = card.getBoundingClientRect();
-          window.LabSSRFx.triggerRarityBurst(cardData.rarity, rect.left + rect.width * 0.5, rect.top + rect.height * 0.5);
+          window.LabSSRFx.triggerRarityBurst(tier === 'N' ? 'R' : tier, rect.left + rect.width * 0.5, rect.top + rect.height * 0.5);
           if (window.LabSound) window.LabSound.chime();
         }
       }
@@ -715,24 +1162,51 @@
         liveCards = [];
         liveGrid.innerHTML = '';
 
+        const isMaxMode = previewForm === 'max';
         let list = [];
-        if (activeTab === 'ssr_all') {
-          sectionTitle.textContent = `💎 全站 ${totalSSRs} 张 SSR · 每张 100% 独立定制全息箔材 + 三幕式专属大招`;
-          sectionSub.textContent = '轻点任意 SSR 卡面或点「💥 释放大招」触发角色专属三幕大特效；点「🎁 拆这张」直接体验3选1拆包揭晓！';
+        if (activeTab === 'max_all') {
+          sectionTitle.textContent = isMaxMode
+            ? `👑 全站 ${totalCards} 卡 MAX 至臻 & WebGL 3D 建模展台`
+            : `✨ 全站 ${totalCards} 张实景 Live 闪卡 · 常规形态总览`;
+          sectionSub.textContent = isMaxMode
+            ? '100 张全角色独一无二黑金钻石棱镜 + 专属圣坛 3D 建模 + 4 幕史诗终极爆发 + 10 主题独立觉醒原声！'
+            : '浏览全部 100 张卡的常规 N/R/SR/SSR 形态；点上方「👑 预览 MAX 至臻形态」一键对比觉醒版！';
+          PACKS.forEach((p) => {
+            p.cards.forEach((c) => list.push({ card: c, pack: p }));
+          });
+        } else if (activeTab === 'ssr_all') {
+          sectionTitle.textContent = isMaxMode
+            ? `👑 ${totalSSRs} 张传说 SSR · MAX 至臻觉醒 & 3D 建模对比`
+            : `💎 全站 ${totalSSRs} 张 SSR · 每张 100% 独立定制全息箔材 + 三幕式专属大招`;
+          sectionSub.textContent = isMaxMode
+            ? '点「🧊 3D 建模」进入全屏实时 3D 工坊，点「💥 终极爆发」触发 4 幕 MAX 特效，点「🎙️ MAX 原声」听觉醒配音！'
+            : '轻点任意 SSR 卡面或点「💥 释放大招」触发角色专属三幕大特效；点「🎙️ 原声」收听主题专属配音！';
           PACKS.forEach((p) => {
             p.cards.forEach((c) => {
-              if (c.rarity === 'SSR') list.push({ card: c, pack: p });
+              if ((c.baseRarity || c.rarity) === 'SSR') list.push({ card: c, pack: p });
             });
           });
         } else if (activeTab === 'flagship') {
-          sectionTitle.textContent = '全主题旗舰卡 · 专属动画主题实景 + 3 层全息镭射';
-          sectionSub.textContent = '点上方任意主题标签查看该主题全部 10 张闪卡（R 银箔 / SR 金箔+闪粉 / SSR 独立棱镜蚀刻+爆炸特效）';
+          sectionTitle.textContent = isMaxMode
+            ? `👑 全 ${PACKS.length} 大主题旗舰 · MAX 至臻黑金 & 10 大主题 3D 圣坛`
+            : `🌟 全 ${PACKS.length} 大主题旗舰卡 · 专属动画主题实景 + 3 层全息镭射`;
+          sectionSub.textContent = isMaxMode
+            ? '一次体验 10 大主题各自专属的程序化 3D 圣坛雕塑与 10 套独立主题配音！'
+            : '点上方任意主题标签查看该主题全部 10 张闪卡，或切至 MAX 至臻形态体验黑金觉醒与 3D 建模！';
           list = PACKS.map((p) => ({ card: p.cards[0], pack: p }));
         } else {
           const pack = window.LabCards.PACK_MAP[activeTab];
-          const countSSR = pack.cards.filter((c) => c.rarity === 'SSR').length;
-          sectionTitle.textContent = `${pack.name} · 全套 10 张专属实景镭射闪卡（含 ${countSSR} 张独立 SSR）`;
-          sectionSub.textContent = `${pack.subtitle} · R 银箔弱光 / SR 金箔闪粉 / SSR 独立蚀刻+爆炸特效`;
+          const countSSR = pack.cards.filter((c) => (c.baseRarity || c.rarity) === 'SSR').length;
+          const va = typeof window.LabCards.getPackVoiceActor === 'function'
+            ? window.LabCards.getPackVoiceActor(pack.id)
+            : pack.voiceActor;
+          const vaLabel = va ? `${va.badge}（${va.style}）` : '';
+          sectionTitle.textContent = isMaxMode
+            ? `👑 ${pack.name} · 全套 10 张 MAX 至臻黑金 & 3D 建模`
+            : `${pack.name} · 全套 10 张专属实景镭射闪卡（含 ${countSSR} 张独立 SSR）`;
+          sectionSub.textContent = isMaxMode
+            ? `${pack.subtitle} · ${vaLabel} · 每张卡支持独立 🧊 3D 实时建模与 💥 终极爆发`
+            : `${pack.subtitle} · ${vaLabel} · 普通 N / R 银箔 / SR 金箔闪粉 / SSR 独立大招`;
           list = pack.cards.map((c) => ({ card: c, pack }));
         }
 
@@ -755,6 +1229,7 @@
               const np = Number(b.dataset.page);
               if (np === activePage) return;
               activePage = np;
+              if (window.LabSound) window.LabSound.pop();
               renderCards();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             });
@@ -771,13 +1246,13 @@
         liveGrid.appendChild(frag);
       }
 
-      // 柔和自动微动循环：用户悬停/拖动任意卡片时立刻静默避让（避免 21 张卡 GPU 合成层抢占导致全屏频闪），且仅驱动视口内可见卡片
+      // 柔和自动微动循环：用户悬停/拖动任意卡片或打开弹窗时立刻静默避让，仅驱动视口内可见卡片
       let t0 = 0;
       let lastTick = 0;
       function tick(now) {
         if (!t0) t0 = now;
         const gyroRunning = window.LabHolo && window.LabHolo.isGyroActive && window.LabHolo.isGyroActive();
-        const modalOpen = !!document.querySelector('.gr-overlay.open');
+        const modalOpen = isAnyModalOpen();
         const anyInteracting = liveCards.some((st) => st.dragging || st.hovering);
         if (swayOn && !isStatic && !gyroRunning && !modalOpen && !anyInteracting && now - lastTick >= 55) {
           lastTick = now;
@@ -797,15 +1272,17 @@
 
       document.getElementById('btnTrySSRPack').addEventListener('click', () => {
         const packArg = window.LabCards.PACK_MAP[activeTab] ? activeTab : undefined;
-        if (window.LabSound) {
+        if (window.LabSound && typeof window.LabSound.win === 'function') {
           window.LabSound.win({ force: true, preview: true, guaranteeSSR: true, packId: packArg });
+        } else if (window.LabGlassReward && typeof window.LabGlassReward.show === 'function') {
+          window.LabGlassReward.show({ force: true, preview: true, guaranteeSSR: true, packId: packArg });
         }
       });
 
       document.getElementById('btnReplayLive').addEventListener('click', () => {
         const targets = liveCards.slice(0, 6);
         targets.forEach((st, i) => {
-          setTimeout(() => triggerBurst(st.card, st.data), i * 180);
+          setTimeout(() => triggerBurst(st.card, st.data, st.displayRarity), i * 180);
         });
       });
 
@@ -829,6 +1306,7 @@
         }
       });
 
+      syncFormModeUI();
       renderTabs();
       renderCards();
     })();

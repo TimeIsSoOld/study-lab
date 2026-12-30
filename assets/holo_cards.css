@@ -211,8 +211,74 @@
 }
 
 /* ============================================================================
- * 6. 稀有度视觉分层：[data-rarity="R" | "SR" | "SSR"]
+ * 6. 稀有度视觉分层：[data-rarity="N" | "R" | "SR" | "SSR" | "MAX"]
  * ========================================================================== */
+
+/* --- N 级：清雅珠光缎面（纯净收藏卡质感，无彩虹重闪，为 R → SR → SSR → MAX 留足跃升台阶） --- */
+[data-rarity="N"] {
+  --holo-intensity: 0.34;
+  --etched-intensity: 0.12;
+  --glare-intensity: 0.34;
+  --outer-foil-op: 0;
+}
+
+[data-rarity="N"] .layer-holo-foil {
+  background-image:
+    linear-gradient(
+      128deg,
+      transparent 18%,
+      rgba(241, 245, 249, 0.24) 36%,
+      rgba(255, 255, 255, 0.38) 50%,
+      rgba(226, 232, 240, 0.22) 64%,
+      transparent 82%
+    );
+  background-size: 240% 240%;
+  background-position: var(--bgx, 50%) var(--bgy, 50%);
+  mix-blend-mode: soft-light;
+  filter: none;
+}
+
+[data-rarity="N"] .layer-holo-etched {
+  background-image:
+    repeating-linear-gradient(
+      135deg,
+      rgba(248, 250, 252, 0.08) 0px,
+      rgba(248, 250, 252, 0.08) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+  background-size: 24px 24px;
+  background-position: var(--foil-x, 50%) var(--foil-y, 50%);
+  mix-blend-mode: soft-light;
+}
+
+[data-rarity="N"] .layer-holo-etched::before,
+[data-rarity="N"] .layer-holo-etched::after {
+  opacity: 0;
+  animation: none;
+}
+
+[data-rarity="N"] .layer-glare {
+  background-image:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 255, 255, 0.46) 0%,
+      rgba(241, 245, 249, 0.16) 18%,
+      transparent 48%
+    );
+  mix-blend-mode: soft-light;
+}
+
+.live-card[data-rarity="N"],
+.cf-front[data-rarity="N"],
+.gr-collector-front[data-rarity="N"],
+[data-rarity="N"] > .cf-front,
+[data-rarity="N"] > .gr-collector-front {
+  border-color: rgba(203, 213, 225, 0.88);
+  box-shadow:
+    calc(var(--shx, 0px)) calc(18px + var(--shy, 0px)) 36px rgba(0, 0, 0, 0.54),
+    inset 0 0 0 1px rgba(248, 250, 252, 0.72);
+}
 
 /* --- R 级：银箔弱光（冷静优雅的银蓝拉丝金属感） --- */
 [data-rarity="R"] {
@@ -527,9 +593,191 @@
     inset 0 0 0 1.5px rgba(255, 255, 255, 0.72);
 }
 
+/* --- MAX 至尊级：液态钻石棱镜衍射 + 反向晶格星尘蚀刻（与 max_fx.css 协同，角色前景 0 白雾） --- */
+[data-rarity="MAX"] {
+  --holo-intensity: 0.84;
+  --etched-intensity: 0.78;
+  --glare-intensity: 0.44;
+  --outer-foil-op: 1;
+
+  --max-foil-grad: linear-gradient(
+    122deg,
+    transparent 3%,
+    rgba(253, 224, 71, 0.72) 14%,
+    rgba(255, 255, 255, 0.62) 23%,
+    rgba(56, 189, 248, 0.70) 34%,
+    rgba(244, 114, 182, 0.72) 47%,
+    rgba(192, 132, 252, 0.70) 59%,
+    rgba(253, 224, 71, 0.76) 72%,
+    rgba(56, 189, 248, 0.64) 84%,
+    rgba(255, 255, 255, 0.56) 92%,
+    transparent 99%
+  );
+  --max-etch-pattern:
+    repeating-linear-gradient(
+      60deg,
+      rgba(255, 255, 255, 0.94) 0px,
+      rgba(255, 255, 255, 0.94) 1.2px,
+      rgba(255, 255, 255, 0.06) 1.2px,
+      rgba(255, 255, 255, 0.06) 6px
+    ),
+    repeating-linear-gradient(
+      -60deg,
+      rgba(255, 255, 255, 0.86) 0px,
+      rgba(255, 255, 255, 0.86) 1.1px,
+      rgba(255, 255, 255, 0.05) 1.1px,
+      rgba(255, 255, 255, 0.05) 6px
+    );
+  --max-sweep-grad: linear-gradient(
+    114deg,
+    transparent 0%,
+    transparent 41%,
+    rgba(255, 255, 255, 0.14) 45%,
+    rgba(255, 255, 255, 0.88) 49.4%,
+    rgba(253, 224, 71, 0.58) 52.2%,
+    rgba(56, 189, 248, 0.34) 55%,
+    rgba(244, 114, 182, 0.24) 57.5%,
+    transparent 62%,
+    transparent 100%
+  );
+}
+
+/* MAX 液态钻石棱镜主衍射层（z:2，位于 .layer-subject 后方，完全不发雾遮挡角色） */
+[data-rarity="MAX"] .layer-holo-foil {
+  background-image:
+    repeating-linear-gradient(
+      -35deg,
+      rgba(255, 255, 255, 0.22) 0px,
+      rgba(255, 255, 255, 0.22) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    var(--max-foil-grad),
+    linear-gradient(
+      42deg,
+      transparent 5%,
+      rgba(56, 189, 248, 0.50) 22%,
+      rgba(253, 224, 71, 0.56) 44%,
+      rgba(244, 114, 182, 0.52) 66%,
+      rgba(255, 255, 255, 0.46) 84%,
+      transparent 96%
+    );
+  background-size: 100% 100%, 340% 340%, 280% 280%;
+  background-position:
+    0 0,
+    var(--bgx, 50%) var(--bgy, 50%),
+    var(--foil-x, 50%) var(--foil-y, 50%);
+  mix-blend-mode: color-dodge;
+  opacity: clamp(
+    0.26,
+    calc(var(--holo-op, 0.48) * var(--holo-intensity, 0.84) * (0.78 + var(--pointer-from-center, 0) * 0.42)),
+    0.92
+  );
+  filter: none;
+}
+
+/* MAX 反向星尘钻石蚀刻层（z:3，与 .layer-max-fx 同处角色后方） */
+[data-rarity="MAX"] .layer-holo-etched {
+  background-image:
+    radial-gradient(circle at 14% 16%, var(--max-p1, #FDE047) 0 1.5px, transparent 3.4px),
+    radial-gradient(circle at 36% 32%, var(--max-p4, #FFFFFF) 0 1.2px, transparent 2.8px),
+    radial-gradient(circle at 60% 14%, var(--max-p3, #38BDF8) 0 1.6px, transparent 3.6px),
+    radial-gradient(circle at 82% 28%, var(--max-p2, #F472B6) 0 1.5px, transparent 3.4px),
+    radial-gradient(circle at 88% 64%, var(--max-p1, #FDE047) 0 1.6px, transparent 3.6px),
+    radial-gradient(circle at 62% 80%, var(--max-p4, #FFFFFF) 0 1.4px, transparent 3.2px),
+    radial-gradient(circle at 34% 72%, var(--max-p2, #F472B6) 0 1.3px, transparent 3px),
+    radial-gradient(circle at 16% 84%, var(--max-p3, #38BDF8) 0 1.5px, transparent 3.4px),
+    radial-gradient(ellipse 11px 1.6px at 60% 14%, rgba(255, 255, 255, 0.92) 0%, transparent 100%),
+    radial-gradient(ellipse 1.6px 11px at 60% 14%, rgba(255, 255, 255, 0.92) 0%, transparent 100%),
+    radial-gradient(ellipse 10px 1.5px at 88% 64%, rgba(254, 240, 138, 0.92) 0%, transparent 100%),
+    radial-gradient(ellipse 1.5px 10px at 88% 64%, rgba(254, 240, 138, 0.92) 0%, transparent 100%),
+    radial-gradient(ellipse 9px 1.4px at 14% 16%, rgba(186, 230, 253, 0.88) 0%, transparent 100%),
+    radial-gradient(ellipse 1.4px 9px at 14% 16%, rgba(186, 230, 253, 0.88) 0%, transparent 100%);
+  background-size:
+    116px 116px, 92px 92px, 138px 138px, 110px 110px,
+    128px 128px, 104px 104px, 88px 88px, 146px 146px,
+    138px 138px, 138px 138px, 128px 128px, 128px 128px,
+    116px 116px, 116px 116px;
+  background-position:
+    var(--foil-x, 50%) var(--foil-y, 50%),
+    calc(100% - var(--foil-x, 50%)) var(--foil-y, 50%),
+    var(--bgx, 50%) calc(100% - var(--bgy, 50%)),
+    var(--foil-x, 50%) var(--bgy, 50%),
+    calc(100% - var(--bgx, 50%)) var(--foil-y, 50%),
+    var(--bgx, 50%) var(--foil-y, 50%),
+    var(--foil-x, 50%) calc(100% - var(--foil-y, 50%)),
+    var(--bgx, 50%) var(--bgy, 50%),
+    var(--bgx, 50%) calc(100% - var(--bgy, 50%)),
+    var(--bgx, 50%) calc(100% - var(--bgy, 50%)),
+    calc(100% - var(--bgx, 50%)) var(--foil-y, 50%),
+    calc(100% - var(--bgx, 50%)) var(--foil-y, 50%),
+    var(--foil-x, 50%) var(--foil-y, 50%),
+    var(--foil-x, 50%) var(--foil-y, 50%);
+  mix-blend-mode: color-dodge;
+}
+
+/* MAX 钻石菱格蚀刻蒙版 */
+[data-rarity="MAX"] .layer-holo-etched::before {
+  opacity: 0.54;
+  background-image: var(--max-foil-grad);
+  background-size: 340% 340%;
+  background-position: calc(100% - var(--foil-x, 50%)) var(--foil-y, 50%);
+  -webkit-mask-image: var(--max-etch-pattern);
+  mask-image: var(--max-etch-pattern);
+  mix-blend-mode: color-dodge;
+}
+
+/* MAX 双刃钻石斜掠光（锐利清透，零白雾） */
+[data-rarity="MAX"] .layer-holo-etched::after {
+  opacity: 0.54;
+  background-image: var(--max-sweep-grad);
+  background-size: 260% 260%;
+  background-position: -120% -120%;
+  mix-blend-mode: overlay;
+  animation: holoLightSweep 3.8s cubic-bezier(0.32, 0.08, 0.22, 1) infinite;
+}
+
+/* MAX 聚光高光保持通透，绝不给角色蒙上一层白膜 */
+[data-rarity="MAX"] .layer-glare {
+  background-image:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 255, 255, 0.52) 0%,
+      rgba(254, 240, 138, 0.18) 15%,
+      rgba(56, 189, 248, 0.06) 30%,
+      transparent 52%
+    );
+  mix-blend-mode: soft-light;
+}
+
+.live-card[data-rarity="MAX"],
+.cf-front[data-rarity="MAX"],
+.gr-collector-front[data-rarity="MAX"],
+[data-rarity="MAX"] > .cf-front,
+[data-rarity="MAX"] > .gr-collector-front {
+  box-shadow:
+    calc(var(--shx, 0px)) calc(24px + var(--shy, 0px)) 52px rgba(0, 0, 0, 0.78),
+    0 0 26px var(--max-glow, rgba(253, 224, 71, 0.72)),
+    0 0 56px var(--max-aura, rgba(244, 114, 182, 0.46)),
+    inset 0 0 0 1.5px rgba(254, 240, 138, 0.92);
+}
+
 /* ============================================================================
- * 7. 箔膜蒙版类型区分：[data-foil-type="holo" | "reverse-holo" | "full-art" | "etched"]
+ * 7. 箔膜蒙版类型区分：[data-foil-type="normal" | "holo" | "reverse-holo" | "full-art" | "etched" | "max-prism"]
  * ========================================================================== */
+
+/* --- normal (N)：纯净收藏卡面，外框无全息覆膜 --- */
+[data-foil-type="normal"] {
+  --outer-foil-op: 0;
+}
+[data-foil-type="normal"] .card-outer-foil {
+  opacity: 0;
+}
+[data-foil-type="normal"] .layer-holo-etched::before,
+[data-foil-type="normal"] .layer-holo-etched::after {
+  opacity: 0;
+  animation: none;
+}
 
 /* --- holo (R)：仅画框内 .live-window 闪耀，外卡框保持克制/关闭 --- */
 [data-foil-type="holo"] {
@@ -677,6 +925,62 @@
   animation: holoLightSweep 5.2s cubic-bezier(0.36, 0.08, 0.24, 1) infinite;
 }
 
+/* --- max-prism (MAX)：黑金液态钻石镂空棱镜外框 + 纤细晶刃掠光（中心画窗 100% 清透零白雾） --- */
+[data-foil-type="max-prism"] {
+  --outer-foil-op: 1;
+}
+
+[data-foil-type="max-prism"] .card-outer-foil {
+  opacity: 1;
+}
+
+[data-foil-type="max-prism"] .card-outer-foil::before {
+  padding: 12px;
+  background-image: var(
+    --max-border-grad,
+    linear-gradient(
+      128deg,
+      rgba(253, 224, 71, 0.96) 0%,
+      rgba(255, 255, 255, 0.95) 20%,
+      rgba(244, 114, 182, 0.92) 44%,
+      rgba(56, 189, 248, 0.94) 68%,
+      rgba(253, 224, 71, 0.96) 88%,
+      rgba(255, 255, 255, 0.92) 100%
+    )
+  );
+  background-size: 320% 320%;
+  background-position: var(--foil-x, 50%) var(--foil-y, 50%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  mix-blend-mode: color-dodge;
+  opacity: clamp(0.48, calc(0.52 + var(--pointer-from-center, 0) * 0.46), 0.98);
+  filter: none;
+}
+
+[data-foil-type="max-prism"] .card-outer-foil::after {
+  background-image: linear-gradient(
+    114deg,
+    transparent 0%,
+    transparent 45.5%,
+    rgba(255, 255, 255, 0.48) 49%,
+    rgba(253, 224, 71, 0.30) 51.2%,
+    rgba(56, 189, 248, 0.22) 53%,
+    transparent 56%,
+    transparent 100%
+  );
+  background-size: 280% 280%;
+  background-position: -120% -120%;
+  mix-blend-mode: overlay;
+  opacity: clamp(0.24, calc(0.26 + var(--pointer-from-center, 0) * 0.32), 0.56);
+  animation: holoLightSweep 4.2s cubic-bezier(0.32, 0.08, 0.22, 1) infinite;
+}
+
 /* ============================================================================
  * 8. 动画关键帧
  * ========================================================================== */
@@ -771,8 +1075,10 @@
   }
 
   [data-rarity="SSR"] .layer-holo-etched::after,
+  [data-rarity="MAX"] .layer-holo-etched::after,
   [data-foil-type="full-art"] .card-outer-foil::after,
-  [data-foil-type="etched"] .card-outer-foil::after {
+  [data-foil-type="etched"] .card-outer-foil::after,
+  [data-foil-type="max-prism"] .card-outer-foil::after {
     background-position: 42% 42%, center;
     opacity: 0.42;
   }
@@ -782,19 +1088,22 @@ body.static-capture .layer-holo-etched::after,
 body.static-capture .card-outer-foil::after,
 body.static-capture .live-card[data-rarity="SSR"],
 body.static-capture .cf-front[data-rarity="SSR"],
-body.static-capture .gr-collector-front[data-rarity="SSR"] {
+body.static-capture .gr-collector-front[data-rarity="SSR"],
+body.static-capture .live-card[data-rarity="MAX"],
+body.static-capture .cf-front[data-rarity="MAX"],
+body.static-capture .gr-collector-front[data-rarity="MAX"] {
   animation: none !important;
 }
 
 /* ============================================================================
  * 11. 焦点卡 100% 满血绽放 & 后台非焦点卡 0 抢帧调度（手机 / iPad / 电脑全端一视同仁惊艳）
  *   - 拆包主角卡 (.gr-collector-front)、3D 轮播中央激活卡 (.cf-slot.is-active)、
- *     正在爆发/交互展示卡 (.ssr-exploding / .playing-live / .hovering / .dragging)
+ *     正在爆发/交互展示卡 (.ssr-exploding / .max-exploding / .playing-live / .hovering / .dragging)
  *     在全端完整保留蚀刻凹槽闪耀 (::before)、斜向扫光刃 (::after) 与金属外框流光！
  *   - 仅对轮播侧面背景卡与触屏多卡静置列表卡自动暂停后台扫光动画。
  * ========================================================================== */
-.cf-slot:not(.is-active):not(.ssr-exploding) .cf-front:not(.ssr-exploding) .layer-holo-etched::after,
-.cf-slot:not(.is-active):not(.ssr-exploding) .cf-front:not(.ssr-exploding) .card-outer-foil::after,
+.cf-slot:not(.is-active):not(.ssr-exploding):not(.max-exploding) .cf-front:not(.ssr-exploding):not(.max-exploding) .layer-holo-etched::after,
+.cf-slot:not(.is-active):not(.ssr-exploding):not(.max-exploding) .cf-front:not(.ssr-exploding):not(.max-exploding) .card-outer-foil::after,
 .gr-fan-slot:not(.flipped) .layer-holo-etched::after,
 .gr-fan-slot:not(.flipped) .card-outer-foil::after {
   animation-play-state: paused;
@@ -802,8 +1111,8 @@ body.static-capture .gr-collector-front[data-rarity="SSR"] {
 
 @media (pointer: coarse), (max-width: 1024px) {
   /* 触屏多卡同屏网格中，仅静置且未交互的卡片暂停后台扫光，点击/拖动/爆发时立即 100% 唤醒 */
-  .live-card:not(.ssr-exploding):not(.playing-live):not(.hovering):not(.dragging) .layer-holo-etched::after,
-  .live-card:not(.ssr-exploding):not(.playing-live):not(.hovering):not(.dragging) .card-outer-foil::after {
+  .live-card:not(.ssr-exploding):not(.max-exploding):not(.playing-live):not(.hovering):not(.dragging) .layer-holo-etched::after,
+  .live-card:not(.ssr-exploding):not(.max-exploding):not(.playing-live):not(.hovering):not(.dragging) .card-outer-foil::after {
     animation-play-state: paused;
   }
 

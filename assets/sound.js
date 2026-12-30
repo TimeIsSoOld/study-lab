@@ -15,7 +15,7 @@
 
   const DROP_COUNTER_KEY = 'lab_win_since_pack_v1';
   const COLLECTION_KEY = 'lab_card_collection_v1';
-  const RARITY_RANK = { R: 1, SR: 2, SSR: 3 };
+  const RARITY_RANK = { N: 1, R: 2, SR: 3, SSR: 4, MAX: 5 };
 
   function safeNum(v, fallback, minV, maxV) {
     const n = Number(v);
@@ -26,13 +26,23 @@
     return out;
   }
 
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
   function isReducedMotion() {
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
   function foilTypeForRarity(rarity) {
+    if (rarity === 'MAX') return 'max-prism';
     if (rarity === 'SSR') return 'etched';
     if (rarity === 'SR') return 'reverse-holo';
+    if (rarity === 'N') return 'normal';
     return 'holo';
   }
 
@@ -130,19 +140,26 @@
     } catch (_) {}
   }
 
-  // 摇包：真实铝箔袋揉搓沙沙声 + 最高候选稀有度微光回响
+  // 摇包：真实铝箔袋揉搓沙沙声 + 最高候选稀有度微光回响（支持 N / R / SR / SSR / MAX）
   function playPackShake(rarity) {
     noiseBurst(0.00, 0.11, 3400, 4800, 3.2, 0.14);
     noiseBurst(0.14, 0.12, 4200, 2600, 2.8, 0.15);
     noiseBurst(0.28, 0.10, 3000, 5200, 3.5, 0.12);
     noiseBurst(0.42, 0.09, 3800, 2800, 3.0, 0.09);
-    if (rarity === 'SSR') {
+    if (rarity === 'MAX') {
+      tone(880, 0.08, 0.36, 'sine', 0.075);
+      tone(1318.5, 0.16, 0.42, 'triangle', 0.085);
+      tone(1760, 0.24, 0.44, 'sine', 0.07);
+      tone(2637.0, 0.32, 0.38, 'sine', 0.055);
+    } else if (rarity === 'SSR') {
       tone(880, 0.12, 0.32, 'sine', 0.065);
       tone(1318.5, 0.22, 0.38, 'triangle', 0.075);
       tone(1760, 0.32, 0.32, 'sine', 0.045);
     } else if (rarity === 'SR') {
       tone(740, 0.12, 0.28, 'sine', 0.055);
       tone(987.8, 0.22, 0.30, 'sine', 0.06);
+    } else if (rarity === 'N') {
+      tone(523.25, 0.16, 0.22, 'sine', 0.042);
     } else {
       tone(587.3, 0.14, 0.26, 'sine', 0.05);
     }
@@ -167,19 +184,24 @@
     }
   }
 
-  // 第二幕光爆爆发：封口脆断 + 空气光波冲击 + 彩带破空呼啸 + 虹彩晶莹升调
+  // 第二幕光爆爆发：封口脆断 + 空气光波冲击 + 彩带破空呼啸 + 虹彩晶莹升调（含 N 清雅 / MAX 天穹超频）
   function playLightBurst(rarity) {
-    noiseBurst(0.00, 0.075, 5200, 1800, 1.9, 0.24);
-    tone(148, 0.01, 0.38, 'sine', 0.22, 42);
-    noiseBurst(0.03, 0.85, 380, 2800, 1.3, 0.17);
+    noiseBurst(0.00, 0.075, 5200, 1800, 1.9, rarity === 'N' ? 0.18 : 0.24);
+    tone(rarity === 'MAX' ? 118 : 148, 0.01, rarity === 'MAX' ? 0.48 : 0.38, 'sine', rarity === 'MAX' ? 0.26 : 0.22, 38);
+    noiseBurst(0.03, 0.85, 380, rarity === 'MAX' ? 3800 : 2800, 1.3, rarity === 'N' ? 0.12 : 0.17);
     noiseBurst(0.22, 0.78, 1700, 620, 1.8, 0.09);
-    const notes = rarity === 'SSR'
-      ? [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093.0]
-      : rarity === 'SR'
-        ? [493.88, 659.25, 739.99, 987.77, 1318.5, 1479.98]
-        : [440, 554.37, 659.25, 880, 1108.73];
+    const notes = rarity === 'MAX'
+      ? [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093.0, 2637.0, 3135.96]
+      : rarity === 'SSR'
+        ? [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093.0]
+        : rarity === 'SR'
+          ? [493.88, 659.25, 739.99, 987.77, 1318.5, 1479.98]
+          : rarity === 'N'
+            ? [440, 523.25, 659.25, 783.99]
+            : [440, 554.37, 659.25, 880, 1108.73];
+    const pk = rarity === 'MAX' ? 0.096 : rarity === 'N' ? 0.068 : 0.085;
     notes.forEach((f, idx) => {
-      tone(f, 0.05 + idx * 0.065, 0.56, idx % 2 === 0 ? 'sine' : 'triangle', 0.085);
+      tone(f, 0.04 + idx * (rarity === 'MAX' ? 0.052 : 0.065), rarity === 'MAX' ? 0.66 : 0.56, idx % 2 === 0 ? 'sine' : 'triangle', pk);
     });
   }
 
@@ -192,22 +214,31 @@
     tone(660 * pitchMul, 0.04, 0.22, 'triangle', 0.055, 880 * pitchMul);
   }
 
-  // 第三幕：3选1锁定聚能 + 破空抽出专属音效
+  // 第三幕：3选1锁定聚能 + 破空抽出专属音效（含 N 轻盈清铃 / MAX 天穹超频）
   function playCardExtract(rarity) {
     // 1. 清脆水晶锁定叮声
-    tone(880, 0.0, 0.11, 'sine', 0.14, 1318.5);
-    tone(1760, 0.03, 0.18, 'triangle', 0.11);
+    tone(rarity === 'MAX' ? 1046.5 : 880, 0.0, 0.12, 'sine', rarity === 'N' ? 0.10 : 0.14, rarity === 'MAX' ? 1567.98 : 1318.5);
+    tone(rarity === 'MAX' ? 2093.0 : 1760, 0.03, 0.20, 'triangle', rarity === 'N' ? 0.08 : 0.11);
     // 2. 聚能拉升破空风声
-    noiseBurst(0.08, 0.42, 620, 3600, 1.8, 0.14);
-    tone(293.66, 0.10, 0.42, 'sine', 0.095, rarity === 'SSR' ? 1046.5 : rarity === 'SR' ? 880 : 783.99);
+    noiseBurst(0.08, 0.42, 620, rarity === 'MAX' ? 4600 : 3600, 1.8, rarity === 'N' ? 0.10 : 0.14);
+    const endGlide = rarity === 'MAX' ? 1318.5 : rarity === 'SSR' ? 1046.5 : rarity === 'SR' ? 880 : rarity === 'N' ? 659.25 : 783.99;
+    tone(293.66, 0.10, 0.42, 'sine', rarity === 'N' ? 0.075 : 0.095, endGlide);
     // 3. 稀有度流光共鸣星音
-    if (rarity === 'SSR') {
+    if (rarity === 'MAX') {
+      [1046.5, 1318.5, 1567.98, 2093.0, 2637.0].forEach((f, i) => {
+        tone(f, 0.15 + i * 0.048, 0.54, i % 2 === 0 ? 'triangle' : 'sine', 0.096);
+      });
+    } else if (rarity === 'SSR') {
       [1046.5, 1318.5, 1567.98, 2093.0].forEach((f, i) => {
         tone(f, 0.18 + i * 0.055, 0.46, 'triangle', 0.085);
       });
     } else if (rarity === 'SR') {
       [783.99, 987.77, 1318.5].forEach((f, i) => {
         tone(f, 0.18 + i * 0.06, 0.40, 'triangle', 0.078);
+      });
+    } else if (rarity === 'N') {
+      [587.33, 880].forEach((f, i) => {
+        tone(f, 0.18 + i * 0.07, 0.30, 'sine', 0.062);
       });
     } else {
       [659.25, 880, 1046.5].forEach((f, i) => {
@@ -222,16 +253,89 @@
     tone(310, 0.02, 0.20, 'sine', 0.075, 690);
   }
 
-  // 第四幕 SSR 520ms 史诗金光蓄力上升音效
-  function playSSRChargeUp() {
-    tone(196, 0.00, 0.50, 'triangle', 0.12, 783.99);
-    tone(392, 0.03, 0.48, 'sine', 0.10, 1567.98);
-    tone(587.33, 0.12, 0.40, 'triangle', 0.075, 2093.0);
-    noiseBurst(0.00, 0.50, 520, 4800, 2.0, 0.11);
+  // 第四幕 SSR/MAX 520ms 史诗金光蓄力上升音效
+  function playSSRChargeUp(isMax) {
+    tone(isMax ? 164.81 : 196, 0.00, 0.52, 'triangle', isMax ? 0.15 : 0.12, isMax ? 1046.5 : 783.99);
+    tone(isMax ? 329.63 : 392, 0.03, 0.50, 'sine', isMax ? 0.12 : 0.10, isMax ? 2093.0 : 1567.98);
+    tone(587.33, 0.10, 0.42, 'triangle', isMax ? 0.095 : 0.075, isMax ? 2637.0 : 2093.0);
+    noiseBurst(0.00, 0.52, 520, isMax ? 6200 : 4800, 2.0, isMax ? 0.14 : 0.11);
   }
 
-  // 揭晓分级礼赞音效（多层 SSR 史诗交响号角 + 星芒钟琴）
+  // 集星晶莹双音星芒音效
+  function playStarEarn() {
+    tone(1318.5, 0.0, 0.15, 'sine', 0.11);
+    tone(2093.0, 0.065, 0.26, 'triangle', 0.105);
+    tone(2637.0, 0.11, 0.20, 'sine', 0.055);
+  }
+
+  // MAX 至臻创世级多八度黑金钻棱镜交响礼赞（气势与层次全面超越 SSR！）
+  function playMAXClimax() {
+    // 1. 殿堂深潜低音震撼 + 金铜和声基座
+    tone(65.41, 0.0, 0.96, 'sine', 0.29, 32.7);
+    tone(130.81, 0.01, 0.92, 'triangle', 0.17, 130.81);
+    tone(196.0, 0.02, 0.86, 'triangle', 0.14);
+    tone(261.63, 0.04, 0.82, 'sawtooth', 0.048);
+    noiseBurst(0.01, 0.62, 850, 6200, 1.3, 0.13);
+
+    // 2. 第一浪：多八度创世上升光辉琶音（C5 → G7）
+    const primary = [523.25, 659.25, 783.99, 1046.5, 1174.66, 1318.5, 1567.98, 2093.0, 2637.0, 3135.96];
+    primary.forEach((f, i) => {
+      tone(f, 0.02 + i * 0.044, 0.92, i % 2 === 0 ? 'triangle' : 'sine', i < 5 ? 0.115 : 0.088);
+    });
+
+    // 3. 第二浪：0.44s 皇冠加冕星钻齐鸣和弦 + 高音星辰钟琴
+    tone(130.81, 0.44, 0.72, 'sine', 0.14, 98.0);
+    [523.25, 783.99, 1046.5, 1318.5, 1567.98, 2093.0].forEach((f, i) => {
+      tone(f, 0.44 + i * 0.025, 0.84, 'sine', 0.082);
+    });
+    [2093.0, 2637.0, 3135.96, 3951.07, 4186.0].forEach((f, i) => {
+      tone(f, 0.56 + i * 0.068, 0.48, 'sine', 0.052);
+    });
+  }
+
+  // 升阶融合谐波爬升 + 破界星爆音效（晋升 MAX 自动串联 playMAXClimax！）
+  function playAscensionFusion(toTier) {
+    const target = String(toTier || 'R').toUpperCase();
+    const fast = isReducedMotion();
+    const breakAt = fast ? 0.14 : 0.66;
+
+    // 1. 三颗星核/三张同卡螺旋聚能叮声
+    if (!fast) {
+      tone(523.25, 0.00, 0.20, 'sine', 0.095, 659.25);
+      tone(659.25, 0.15, 0.20, 'sine', 0.105, 880.0);
+      tone(880.0, 0.30, 0.24, 'triangle', 0.115, 1318.5);
+    }
+
+    // 2. 和声爬升聚能光束
+    tone(220, 0.03, breakAt, 'triangle', 0.12, target === 'MAX' ? 1567.98 : 1046.5);
+    tone(440, 0.06, breakAt, 'sine', 0.095, target === 'MAX' ? 2637.0 : 1760.0);
+    noiseBurst(0.04, breakAt, 480, target === 'MAX' ? 5800 : 4200, 1.9, 0.11);
+
+    // 3. 破界升阶瞬爆
+    noiseBurst(breakAt, 0.18, 4800, 1200, 1.5, 0.17);
+    tone(110, breakAt, 0.42, 'sine', 0.20, 48);
+
+    if (target === 'MAX') {
+      setTimeout(() => {
+        playMAXClimax();
+      }, Math.round(breakAt * 1000));
+    } else if (target === 'SSR') {
+      [523.25, 659.25, 783.99, 1046.5, 1567.98, 2093.0].forEach((f, i) => {
+        tone(f, breakAt + 0.02 + i * 0.045, 0.62, 'triangle', 0.095);
+      });
+    } else {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+        tone(f, breakAt + 0.02 + i * 0.05, 0.50, 'sine', 0.088);
+      });
+    }
+  }
+
+  // 揭晓分级礼赞音效（覆盖 N / R / SR / SSR / MAX 五档阶梯！）
   function playRevealFanfare(rarity) {
+    if (rarity === 'MAX') {
+      playMAXClimax();
+      return;
+    }
     if (rarity === 'SSR') {
       tone(74, 0.0, 0.58, 'sine', 0.26, 36);
       tone(130.81, 0.01, 0.68, 'triangle', 0.15, 130.81);
@@ -251,6 +355,11 @@
         tone(f, 0.02 + i * 0.056, 0.56, 'triangle', 0.095);
       });
       tone(1760, 0.32, 0.34, 'sine', 0.045);
+    } else if (rarity === 'N') {
+      const chord = [523.25, 659.25, 783.99];
+      chord.forEach((f, i) => {
+        tone(f, 0.02 + i * 0.068, 0.34, 'sine', 0.072);
+      });
     } else {
       const chord = [523.25, 659.25, 783.99, 1046.5];
       chord.forEach((f, i) => {
@@ -322,6 +431,46 @@
     { front: '#D946EF', back: '#701A75', hi: '#F5D0FE' },
   ];
 
+  let _markGlassVoiceHook = null;
+
+  // 10 主题独立角色原声播放（支持普通语音 & MAX 专属觉醒语音）
+  function playCardVoice(cardOrId, tierOverride, opts) {
+    if (muted || !cardOrId) return false;
+    const LC = window.LabCards;
+    const TTS = window.LabTTS;
+    if (!TTS || typeof TTS.play !== 'function') return false;
+    if (typeof TTS.isMuted === 'function' && TTS.isMuted()) return false;
+
+    const card = (typeof cardOrId === 'string')
+      ? (LC && LC.CARD_MAP && LC.CARD_MAP[cardOrId])
+      : cardOrId;
+    if (!card) return false;
+
+    const src = (LC && typeof LC.getCardVoiceAudio === 'function')
+      ? LC.getCardVoiceAudio(card, tierOverride)
+      : '';
+    const text = (LC && typeof LC.getCardSpokenLine === 'function')
+      ? LC.getCardSpokenLine(card, tierOverride)
+      : (card.line || '');
+    if (!src && !text) return false;
+
+    if (typeof _markGlassVoiceHook === 'function') {
+      try { _markGlassVoiceHook(!!(opts && opts.fromGlassReward)); } catch (_) {}
+    }
+
+    try {
+      TTS.play({
+        src: src || undefined,
+        text,
+        lang: 'zh',
+        onEnd: opts && typeof opts.onEnd === 'function' ? opts.onEnd : undefined,
+      });
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   // ============================================================================
   // 三选一候选抽卡引擎（未点选前绝不写入 localStorage！仅在点选抽出那 1 张时落库）
   // ============================================================================
@@ -332,6 +481,7 @@
     const shouldSave = o.save !== false;
     const count = 3;
     const guaranteeSSR = !!o.guaranteeSSR;
+    const forceTier = o.forceTier || null;
     const forceCardId = o.forceCardId || null;
     const forcedCard = (forceCardId && LC.CARD_MAP && LC.CARD_MAP[forceCardId]) ? LC.CARD_MAP[forceCardId] : null;
 
@@ -350,8 +500,8 @@
     } else if (guaranteeSSR) {
       const packSSR = (pack.cards || [])
         .map((c) => (LC.CARD_MAP && LC.CARD_MAP[c.id]) || c)
-        .filter((c) => c && c.rarity === 'SSR');
-      const allSSR = (LC.ALL_CARDS || []).filter((c) => c && c.rarity === 'SSR');
+        .filter((c) => c && (c.baseRarity || c.rarity) === 'SSR');
+      const allSSR = (LC.ALL_CARDS || []).filter((c) => c && (c.baseRarity || c.rarity) === 'SSR');
       const ssrPool = packSSR.length ? packSSR : allSSR;
       if (ssrPool.length) {
         lockedTargetCard = ssrPool[Math.floor(Math.random() * ssrPool.length)];
@@ -406,14 +556,18 @@
     }
 
     // 计算本包最高候选稀有度（仅供摇包验包氛围感应）
-    let hintRarity = 'R';
+    let hintRarity = 'N';
     for (const c of candidates) {
-      if (c && (RARITY_RANK[c.rarity] || 1) > (RARITY_RANK[hintRarity] || 1)) {
-        hintRarity = c.rarity;
+      const r = (c && (c.baseRarity || c.rarity)) || 'R';
+      if ((RARITY_RANK[r] || 1) > (RARITY_RANK[hintRarity] || 1)) {
+        hintRarity = r;
       }
     }
     if (lockedTargetCard) {
-      hintRarity = lockedTargetCard.rarity || hintRarity;
+      hintRarity = lockedTargetCard.baseRarity || lockedTargetCard.rarity || hintRarity;
+    }
+    if (forceTier && RARITY_RANK[forceTier]) {
+      hintRarity = forceTier;
     }
 
     return {
@@ -421,6 +575,7 @@
       candidates,
       lockedTargetCard,
       hintRarity,
+      forceTier,
       shouldSave,
       isPreview: !shouldSave,
       pickedSlotIdx: -1,
@@ -444,15 +599,29 @@
     const prev = Number(col[pickedCard.id] || 0);
     let next = prev;
     let isNew = false;
+    let starsEarned = 0;
+    let totalStars = (LC && typeof LC.getStars === 'function') ? LC.getStars() : 0;
 
     if (session.shouldSave) {
       next = prev + 1;
       isNew = prev === 0;
       col[pickedCard.id] = next;
-      try {
-        localStorage.setItem(COLLECTION_KEY, JSON.stringify(col));
-      } catch (_) {}
+      if (LC && typeof LC.saveCollection === 'function') {
+        LC.saveCollection(col);
+      } else {
+        try {
+          localStorage.setItem(COLLECTION_KEY, JSON.stringify(col));
+        } catch (_) {}
+      }
+      if (LC && typeof LC.recordCardDrawReward === 'function') {
+        const reward = LC.recordCardDrawReward(pickedCard.id);
+        starsEarned = (reward && reward.starsAdded) || 0;
+        totalStars = (reward && reward.totalStars) != null ? reward.totalStars : totalStars;
+      }
     }
+
+    const effectiveRarity = session.forceTier
+      || ((LC && typeof LC.getEffectiveRarity === 'function') ? LC.getEffectiveRarity(pickedCard) : (pickedCard.rarity || 'R'));
 
     const cardPack = (LC && LC.PACK_MAP && LC.PACK_MAP[pickedCard.packId]) || session.pack;
     const drawResult = {
@@ -460,6 +629,10 @@
       pack: cardPack,
       count: next,
       isNew,
+      starsEarned,
+      totalStars,
+      effectiveRarity,
+      rarityOverride: session.forceTier || null,
       isPreview: session.isPreview,
       inspectOnly: false,
     };
@@ -612,15 +785,29 @@
     }
 
     function ensurePackCss() {
-      if (document.querySelector('link[href*="pack_opening.css"]')) return;
       const prefix = /\/games\//.test(location.pathname) ? '../' : '';
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = `${prefix}assets/pack_opening.css?v=20261230b`;
-      document.head.appendChild(link);
+      const files = ['pack_opening.css', 'max_fx.css', 'max_3d_studio.css'];
+      for (const file of files) {
+        if (document.querySelector(`link[href*="${file}"]`)) continue;
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = `${prefix}assets/${file}?v=20261230c`;
+        document.head.appendChild(link);
+      }
     }
 
     function rarityTheme(rarity) {
+      if (rarity === 'MAX') {
+        return {
+          label: 'MAX SUPREME',
+          pips: '👑 MAX SUPREME',
+          variant: '黑金钻棱镜',
+          sense: '创世级 MAX 至臻气息',
+          auraColor: '#FDE047',
+          auraGlow: 'rgba(253, 224, 71, 0.78)',
+          stageAura: 'rgba(253, 224, 71, 0.36)',
+        };
+      }
       if (rarity === 'SSR') {
         return {
           label: 'SECRET RARE',
@@ -643,6 +830,17 @@
           stageAura: 'rgba(192, 132, 252, 0.26)',
         };
       }
+      if (rarity === 'N') {
+        return {
+          label: 'NORMAL',
+          pips: '◇ NORMAL',
+          variant: '清雅珠光',
+          sense: '清雅普通卡气息',
+          auraColor: '#CBD5E1',
+          auraGlow: 'rgba(203, 213, 225, 0.44)',
+          stageAura: 'rgba(148, 163, 184, 0.20)',
+        };
+      }
       return {
         label: 'HOLO RARE',
         pips: '✦ HOLO RARE',
@@ -654,14 +852,55 @@
       };
     }
 
-    function applyCardAttributes(el, card) {
+    function resolveDrawRarity(drawResult) {
+      if (!drawResult) return 'R';
+      if (drawResult.rarityOverride) return drawResult.rarityOverride;
+      const item = drawResult.card;
+      if (item && window.LabCards && typeof window.LabCards.getEffectiveRarity === 'function') {
+        return window.LabCards.getEffectiveRarity(item);
+      }
+      return drawResult.effectiveRarity || (item && item.rarity) || 'R';
+    }
+
+    function applyCardAttributes(el, card, tierOverride) {
       if (!el || !card) return;
-      el.setAttribute('data-rarity', card.rarity || 'R');
-      el.setAttribute('data-foil-type', foilTypeForRarity(card.rarity));
-      if (card.rarity === 'SSR') {
+      const eff = tierOverride
+        || ((window.LabCards && typeof window.LabCards.getEffectiveRarity === 'function')
+          ? window.LabCards.getEffectiveRarity(card)
+          : (card.rarity || 'R'));
+      el.setAttribute('data-rarity', eff);
+      el.setAttribute('data-foil-type', foilTypeForRarity(eff));
+      if (eff === 'MAX') {
+        el.setAttribute('data-max-fx', card.id);
+        el.removeAttribute('data-ssr-fx');
+      } else if (eff === 'SSR') {
         el.setAttribute('data-ssr-fx', card.id);
+        el.removeAttribute('data-max-fx');
       } else {
         el.removeAttribute('data-ssr-fx');
+        el.removeAttribute('data-max-fx');
+      }
+    }
+
+    const MAX_CSS_VAR_KEYS = ['--max-p1', '--max-p2', '--max-p3', '--max-p4', '--max-border-grad', '--max-glow', '--max-aura'];
+    function syncMaxCssVars(el, cardId, isMax) {
+      if (!el) return;
+      if (!isMax) {
+        for (const k of MAX_CSS_VAR_KEYS) el.style.removeProperty(k);
+        return;
+      }
+      if (window.LabMaxRegistry && typeof window.LabMaxRegistry.getMaxStyleVars === 'function') {
+        const raw = window.LabMaxRegistry.getMaxStyleVars(cardId);
+        if (typeof raw === 'string' && raw) {
+          const decls = raw.split(';');
+          for (const d of decls) {
+            const idx = d.indexOf(':');
+            if (idx <= 0) continue;
+            const prop = d.slice(0, idx).trim();
+            const val = d.slice(idx + 1).trim();
+            if (prop.startsWith('--') && val) el.style.setProperty(prop, val);
+          }
+        }
       }
     }
 
@@ -793,9 +1032,22 @@
 
     function spawnRibbonFountain(mouthX, mouthY, mouthW, rarity) {
       if (isReducedMotion()) return;
-      const rayColor = rarity === 'SSR' ? '250, 204, 21' : rarity === 'SR' ? '192, 132, 252' : '56, 189, 248';
-      shockwaves.push({ x: mouthX, y: mouthY, r: 18, maxR: 340, life: 0, maxLife: 0.65, color: '#FFFFFF', lineW: 5 });
-      shockwaves.push({ x: mouthX, y: mouthY, r: 12, maxR: 420, life: -0.07, maxLife: 0.82, color: rarity === 'SSR' ? '#FDE047' : '#38BDF8', lineW: 3 });
+      const isHigh = rarity === 'SSR' || rarity === 'MAX';
+      const rayColor = rarity === 'MAX'
+        ? '253, 224, 71'
+        : rarity === 'SSR'
+          ? '250, 204, 21'
+          : rarity === 'SR'
+            ? '192, 132, 252'
+            : rarity === 'N'
+              ? '203, 213, 225'
+              : '56, 189, 248';
+      shockwaves.push({ x: mouthX, y: mouthY, r: 18, maxR: rarity === 'MAX' ? 390 : 340, life: 0, maxLife: 0.65, color: '#FFFFFF', lineW: 5 });
+      shockwaves.push({
+        x: mouthX, y: mouthY, r: 12, maxR: rarity === 'MAX' ? 470 : 420, life: -0.07, maxLife: 0.82,
+        color: isHigh ? '#FDE047' : rarity === 'SR' ? '#D8B4FE' : rarity === 'N' ? '#CBD5E1' : '#38BDF8',
+        lineW: 3,
+      });
 
       const beamCount = IS_MOBILE_GPU ? 4 : 8;
       for (let i = 0; i < beamCount; i++) {
@@ -820,7 +1072,7 @@
         const waveIdx = Math.floor(i / stride);
         const waveDelay = waveIdx * 0.18 + (i % stride) * 0.016;
         const isForeground = i >= Math.floor(total * 0.82);
-        const palette = (rarity === 'SSR' && i % 4 === 0)
+        const palette = (isHigh && i % 4 === 0)
           ? { front: '#FFE066', back: '#B47B06', hi: '#FFFBEB' }
           : RIBBON_PALETTES[i % RIBBON_PALETTES.length];
 
@@ -864,7 +1116,7 @@
           r: 1.9 + Math.random() * 3.3,
           life: -Math.random() * 0.18,
           maxLife: 0.95 + Math.random() * 0.85,
-          col: i % 3 === 0 ? '#FFFFFF' : (rarity === 'SSR' ? '#FDE047' : RIBBON_PALETTES[i % RIBBON_PALETTES.length].front),
+          col: i % 3 === 0 ? '#FFFFFF' : (isHigh ? '#FDE047' : RIBBON_PALETTES[i % RIBBON_PALETTES.length].front),
         });
       }
     }
@@ -872,13 +1124,16 @@
     // 第三幕专属：3选1锁定光环 + 星芒粒子束 + 向主舞台中央汇聚的上升流光拖尾
     function spawnExtractionBurst(cx, cy, rarity, targetX, targetY) {
       if (isReducedMotion()) return;
-      const ringCol = rarity === 'SSR' ? '#FDE047' : rarity === 'SR' ? '#E9D5FF' : '#7DD3FC';
-      const subCol = rarity === 'SSR' ? '#F59E0B' : rarity === 'SR' ? '#A855F7' : '#0EA5E9';
-      const beamRgb = rarity === 'SSR' ? '253, 224, 71' : rarity === 'SR' ? '216, 180, 254' : '125, 211, 252';
+      const ringCol = rarity === 'MAX' ? '#FDE047' : rarity === 'SSR' ? '#FDE047' : rarity === 'SR' ? '#E9D5FF' : rarity === 'N' ? '#E2E8F0' : '#7DD3FC';
+      const subCol = rarity === 'MAX' ? '#F472B6' : rarity === 'SSR' ? '#F59E0B' : rarity === 'SR' ? '#A855F7' : rarity === 'N' ? '#94A3B8' : '#0EA5E9';
+      const beamRgb = rarity === 'MAX' ? '253, 224, 71' : rarity === 'SSR' ? '253, 224, 71' : rarity === 'SR' ? '216, 180, 254' : rarity === 'N' ? '203, 213, 225' : '125, 211, 252';
 
       // 1. 双层锁定扩散光环
-      shockwaves.push({ x: cx, y: cy, r: 16, maxR: 220, life: 0, maxLife: 0.58, color: '#FFFFFF', lineW: 5.5 });
-      shockwaves.push({ x: cx, y: cy, r: 24, maxR: 290, life: -0.06, maxLife: 0.72, color: ringCol, lineW: 4 });
+      shockwaves.push({ x: cx, y: cy, r: 16, maxR: rarity === 'MAX' ? 260 : 220, life: 0, maxLife: 0.58, color: '#FFFFFF', lineW: 5.5 });
+      shockwaves.push({ x: cx, y: cy, r: 24, maxR: rarity === 'MAX' ? 340 : 290, life: -0.06, maxLife: 0.72, color: ringCol, lineW: 4 });
+      if (rarity === 'MAX') {
+        shockwaves.push({ x: cx, y: cy, r: 20, maxR: 380, life: -0.12, maxLife: 0.84, color: '#F472B6', lineW: 3.5 });
+      }
 
       // 2. 垂直与扇形上升聚能光柱
       const beamTotal = IS_MOBILE_GPU ? 4 : 7;
@@ -893,12 +1148,12 @@
           life: -i * 0.02,
           maxLife: 0.92 + Math.random() * 0.25,
           color: i % 2 === 0 ? '255, 255, 255' : beamRgb,
-          alphaMax: 0.32,
+          alphaMax: rarity === 'N' ? 0.20 : 0.32,
         });
       }
 
       // 3. 璀璨星芒粒子束喷射
-      const sparkCount = IS_MOBILE_GPU ? 22 : 44;
+      const sparkCount = IS_MOBILE_GPU ? 22 : (rarity === 'N' ? 24 : 44);
       for (let i = 0; i < sparkCount; i++) {
         const ang = Math.random() * Math.PI * 2;
         const spd = 120 + Math.random() * 320;
@@ -938,32 +1193,39 @@
 
     function spawnRevealCelebration(cx, cy, rarity, isMini) {
       if (isReducedMotion()) return;
-      const ringCol = rarity === 'SSR' ? '#FDE047' : rarity === 'SR' ? '#D8B4FE' : '#7DD3FC';
+      const isMax = rarity === 'MAX';
+      const isSSR = rarity === 'SSR';
+      const ringCol = (isMax || isSSR) ? '#FDE047' : rarity === 'SR' ? '#D8B4FE' : rarity === 'N' ? '#CBD5E1' : '#7DD3FC';
       shockwaves.push({
         x: cx, y: cy,
         r: isMini ? 16 : 30,
-        maxR: isMini ? 175 : (rarity === 'SSR' ? 380 : 290),
+        maxR: isMini ? 175 : (isMax ? 440 : isSSR ? 380 : 290),
         life: 0,
-        maxLife: isMini ? 0.52 : 0.76,
+        maxLife: isMini ? 0.52 : (isMax ? 0.88 : 0.76),
         color: ringCol,
-        lineW: isMini ? 3.5 : (rarity === 'SSR' ? 6 : 4.5),
+        lineW: isMini ? 3.5 : ((isMax || isSSR) ? 6.5 : 4.5),
       });
-      if (!isMini && rarity === 'SSR') {
-        shockwaves.push({ x: cx, y: cy, r: 16, maxR: 460, life: -0.08, maxLife: 0.96, color: '#FFFFFF', lineW: 3 });
-        shockwaves.push({ x: cx, y: cy, r: 22, maxR: 320, life: -0.16, maxLife: 0.84, color: '#F59E0B', lineW: 4 });
+      if (!isMini && (isSSR || isMax)) {
+        shockwaves.push({ x: cx, y: cy, r: 16, maxR: isMax ? 520 : 460, life: -0.08, maxLife: 0.96, color: '#FFFFFF', lineW: 3 });
+        shockwaves.push({ x: cx, y: cy, r: 22, maxR: isMax ? 390 : 320, life: -0.16, maxLife: 0.84, color: isMax ? '#F472B6' : '#F59E0B', lineW: 4 });
+        if (isMax) {
+          shockwaves.push({ x: cx, y: cy, r: 28, maxR: 460, life: -0.24, maxLife: 0.92, color: '#38BDF8', lineW: 3.5 });
+        }
       }
       const rawCount = isMini
-        ? (rarity === 'SR' ? 16 : 10)
-        : (rarity === 'SSR' ? 60 : rarity === 'SR' ? 32 : 22);
-      const count = IS_MOBILE_GPU ? Math.max(10, Math.round(rawCount * 0.5)) : rawCount;
+        ? (rarity === 'SR' ? 16 : rarity === 'N' ? 8 : 10)
+        : (isMax ? 76 : isSSR ? 60 : rarity === 'SR' ? 32 : rarity === 'N' ? 14 : 22);
+      const count = IS_MOBILE_GPU ? Math.max(8, Math.round(rawCount * 0.5)) : rawCount;
       for (let i = 0; i < count; i++) {
         const ang = Math.random() * Math.PI * 2;
-        const spd = (isMini ? 110 : 165) + Math.random() * (isMini ? 200 : (rarity === 'SSR' ? 420 : 300));
-        const pal = (rarity === 'SSR' && i % 2 === 0)
+        const spd = (isMini ? 110 : 165) + Math.random() * (isMini ? 200 : ((isMax || isSSR) ? 440 : 300));
+        const pal = ((isMax || isSSR) && i % 2 === 0)
           ? { front: '#FDE047', back: '#B45309' }
           : (rarity === 'SR' && i % 2 === 0)
             ? { front: '#D8B4FE', back: '#6B21A8' }
-            : RIBBON_PALETTES[i % RIBBON_PALETTES.length];
+            : (rarity === 'N' && i % 2 === 0)
+              ? { front: '#E2E8F0', back: '#64748B' }
+              : RIBBON_PALETTES[i % RIBBON_PALETTES.length];
         confetti.push({
           x: cx + (Math.random() - 0.5) * (isMini ? 24 : 46),
           y: cy + (Math.random() - 0.5) * (isMini ? 24 : 46),
@@ -981,11 +1243,11 @@
           back: pal.back,
         });
       }
-      if (!isMini && rarity === 'SSR') {
-        const ssrSparks = IS_MOBILE_GPU ? 16 : 36;
+      if (!isMini && (isSSR || isMax)) {
+        const ssrSparks = IS_MOBILE_GPU ? (isMax ? 22 : 16) : (isMax ? 52 : 36);
         for (let i = 0; i < ssrSparks; i++) {
           const ang = Math.random() * Math.PI * 2;
-          const spd = 140 + Math.random() * 380;
+          const spd = 140 + Math.random() * (isMax ? 440 : 380);
           sparks.push({
             x: cx, y: cy,
             vx: Math.cos(ang) * spd,
@@ -993,7 +1255,7 @@
             r: 2.2 + Math.random() * 3.6,
             life: -Math.random() * 0.14,
             maxLife: 0.75 + Math.random() * 0.7,
-            col: i % 3 === 0 ? '#FFFFFF' : '#FDE047',
+            col: i % 4 === 0 ? '#FFFFFF' : (isMax && i % 4 === 1 ? '#F472B6' : (isMax && i % 4 === 2 ? '#38BDF8' : '#FDE047')),
           });
         }
       }
@@ -1400,14 +1662,14 @@
 
     function triggerLightBurstVisual(variantClass) {
       if (!lightBurstEl || isReducedMotion()) return;
-      lightBurstEl.classList.remove('fire', 'gold-burst', 'sr-burst');
+      lightBurstEl.classList.remove('fire', 'gold-burst', 'sr-burst', 'max-burst');
       void lightBurstEl.offsetWidth;
       lightBurstEl.classList.add(variantClass || 'fire');
     }
 
     function setSunburstMode(mode, chargingSpin) {
       if (!sunburstEl) return;
-      sunburstEl.classList.remove('active', 'charging-spin', 'mode-burst', 'mode-R', 'mode-SR', 'mode-SSR');
+      sunburstEl.classList.remove('active', 'charging-spin', 'mode-burst', 'mode-N', 'mode-R', 'mode-SR', 'mode-SSR', 'mode-MAX');
       if (mode) {
         sunburstEl.classList.add('active', `mode-${mode}`);
         if (chargingSpin) sunburstEl.classList.add('charging-spin');
@@ -1415,7 +1677,7 @@
     }
 
     function hideSSRBanner() {
-      if (ssrBannerEl) ssrBannerEl.classList.remove('visible');
+      if (ssrBannerEl) ssrBannerEl.classList.remove('visible', 'gr-max-banner');
     }
 
     function showSSRBanner(card) {
@@ -1425,9 +1687,25 @@
         : null;
       const fxName = (meta && meta.fxName) || `${card.name} · 棱镜极光`;
       const burstDesc = (meta && meta.burstDesc) || `${card.title || '典藏 SSR'} 专属全息爆发`;
+      ssrBannerEl.classList.remove('gr-max-banner', 'visible');
       ssrBannerTitle.textContent = `✦ SSR 专属特效 · ${fxName} ✦`;
       ssrBannerSub.textContent = burstDesc;
+      void ssrBannerEl.offsetWidth;
+      ssrBannerEl.classList.add('visible');
+    }
+
+    function showMAXBanner(card) {
+      if (!ssrBannerEl || !card) return;
+      const maxMeta = (window.LabMaxRegistry && typeof window.LabMaxRegistry.getMeta === 'function')
+        ? window.LabMaxRegistry.getMeta(card.id)
+        : null;
+      const title = (maxMeta && maxMeta.maxTitle) || `${card.name} · 殿堂 MAX`;
+      const fxName = (maxMeta && maxMeta.maxFxName) || '创世星冕觉醒';
+      const burstDesc = (maxMeta && maxMeta.burstDesc) || '终极 MAX 至臻四幕全息爆发';
       ssrBannerEl.classList.remove('visible');
+      ssrBannerEl.classList.add('gr-max-banner');
+      ssrBannerTitle.textContent = `👑 ${title}`;
+      ssrBannerSub.textContent = `✦ ${fxName} · ${burstDesc}`;
       void ssrBannerEl.offsetWidth;
       ssrBannerEl.classList.add('visible');
     }
@@ -1827,26 +2105,49 @@
       });
 
       window.addEventListener('keydown', (e) => {
-        if (!overlay || !overlay.classList.contains('open')) return;
-        if (e.key === 'Escape') {
+        if (e.key !== 'Escape') return;
+        if (upOverlay && upOverlay.classList.contains('open')) {
           e.preventDefault();
-          close();
+          closeUpgradeDialog();
+          return;
         }
+        if (window.LabMax3D && typeof window.LabMax3D.isOpen === 'function' && window.LabMax3D.isOpen()) {
+          return;
+        }
+        if (!overlay || !overlay.classList.contains('open')) return;
+        e.preventDefault();
+        close();
       });
     }
 
     function buildLeftBadgeHtml(drawResult) {
-      if (drawResult.isPreview) return '<span class="gr-preview-corner">试拆体验</span>';
-      if (drawResult.inspectOnly) return `<span class="gr-dup-corner">已收藏 ×${drawResult.count || 1}</span>`;
-      if (drawResult.isNew) return '<span class="gr-new-corner">NEW</span>';
-      return `<span class="gr-dup-corner">×${drawResult.count || 1}</span>`;
+      const effRarity = resolveDrawRarity(drawResult);
+      if (drawResult.isPreview) {
+        return effRarity === 'MAX'
+          ? '<span class="gr-preview-corner gr-preview-max">👑 MAX 试玩</span>'
+          : '<span class="gr-preview-corner">试拆体验</span>';
+      }
+      let primary = '';
+      if (drawResult.inspectOnly) primary = `<span class="gr-dup-corner">已收藏 ×${drawResult.count || 1}</span>`;
+      else if (drawResult.isNew) primary = '<span class="gr-new-corner">NEW</span>';
+      else primary = `<span class="gr-dup-corner">×${drawResult.count || 1}</span>`;
+
+      if (drawResult.starsEarned > 0) {
+        return `<span class="gr-left-badge-stack">${primary}<span class="gr-star-reward-pill">⭐ +${drawResult.starsEarned}</span></span>`;
+      }
+      return primary;
     }
 
-    // 装配主舞台被抽出的那 1 张单卡（或图鉴近赏单卡）
+    // 装配主舞台被抽出的那 1 张单卡（或图鉴近赏单卡），完整兼容 N / R / SR / SSR / MAX 五档
     function populateHeroCard(drawResult) {
       currentDraw = drawResult;
       const { card: item, pack } = drawResult;
-      const rt = rarityTheme(item.rarity);
+      const effRarity = resolveDrawRarity(drawResult);
+      const isMax = effRarity === 'MAX';
+      const maxMeta = (isMax && window.LabMaxRegistry && typeof window.LabMaxRegistry.getMeta === 'function')
+        ? window.LabMaxRegistry.getMeta(item.id)
+        : null;
+      const rt = rarityTheme(effRarity);
       const bt = window.LabCards.getPackBackTheme
         ? window.LabCards.getPackBackTheme(pack.id)
         : { code: 'ARCHIVE · S01', badge: pack.name, bg: 'radial-gradient(circle at 50% 42%, #1D3E8A 0%, #08122E 100%)', svg: '' };
@@ -1864,12 +2165,15 @@
       overlay.style.setProperty('--gr-aura-glow', rt.auraGlow);
 
       const liveMotion = (item.visual && item.visual.liveMotion) || 'float-bounce';
-      card3DBody.className = `gr-card-3d-body rarity-${item.rarity}`;
+      card3DBody.className = `gr-card-3d-body rarity-${effRarity}`;
       faceFront.className = `gr-collector-face gr-collector-front motion-${liveMotion}`;
-      applyCardAttributes(card3DBody, item);
-      applyCardAttributes(faceFront, item);
+      applyCardAttributes(card3DBody, item, effRarity);
+      applyCardAttributes(faceFront, item, effRarity);
+      syncMaxCssVars(card3DBody, item.id, isMax);
+      syncMaxCssVars(faceFront, item.id, isMax);
+      faceBack.classList.toggle('is-max-back', isMax);
 
-      if (item.visual && item.visual.frameGradient) {
+      if (!isMax && item.visual && item.visual.frameGradient) {
         faceFront.style.setProperty('--gr-frame-metal', item.visual.frameGradient);
         faceFront.style.setProperty('--gr-aura-glow', item.visual.accentGlow || rt.auraGlow);
       } else {
@@ -1882,25 +2186,32 @@
       backRarityPips.textContent = rt.pips;
       backEmblemCore.innerHTML = bt.svg;
       backArchiveFoot.textContent = `${pack.name} · ${bt.badge}`;
-      backTapCta.textContent = '✨ 轻点卡片或横滑打开闪卡！';
+      backTapCta.textContent = isMax ? '👑 轻点卡片觉醒 MAX 至臻闪卡！' : '✨ 轻点卡片或横滑打开闪卡！';
       backTapCta.style.display = '';
 
       const leftBadgeHtml = buildLeftBadgeHtml(drawResult);
+      const rightBadgeHtml = isMax
+        ? '<span class="rarity-foil-pill MAX">👑 MAX 至臻</span>'
+        : effRarity === 'N'
+          ? '<span class="rarity-foil-pill N">普通卡</span>'
+          : `<span class="rarity-foil-pill ${effRarity}">${effRarity} 闪卡</span>`;
+
       if (item.scene && window.LabCards.buildLiveLayersHTML && frontArtWindow) {
-        frontArtWindow.setAttribute('style', window.LabCards.buildLiveVisualStyle(item));
+        frontArtWindow.setAttribute('style', window.LabCards.buildLiveVisualStyle(item, { rarityOverride: effRarity }));
         frontArtWindow.innerHTML = window.LabCards.buildLiveLayersHTML(item, {
+          rarityOverride: effRarity,
           eager: true,
           leftBadgeHtml,
-          rightBadgeHtml: `<span class="rarity-foil-pill ${item.rarity}">${item.rarity} 闪卡</span>`,
+          rightBadgeHtml,
           showScenePill: true,
           include3DHost: false,
         });
       } else if (frontArtWindow) {
         frontArtWindow.removeAttribute('style');
         frontArtWindow.innerHTML = `
-          <img class="gr-front-art-img" src="${imgUrl}" alt="${item.name}" decoding="async" />
+          <img class="gr-front-art-img" src="${imgUrl}" alt="${escapeHtml(item.name)}" decoding="async" />
           ${leftBadgeHtml}
-          <span class="rarity-foil-pill ${item.rarity}">${item.rarity} 闪卡</span>
+          ${rightBadgeHtml}
           <div class="gr-foil-clip">
             <div class="gr-holo-rainbow"></div>
             <div class="gr-holo-sparkle"></div>
@@ -1911,7 +2222,9 @@
 
       frontName.textContent = item.name;
       frontThemeTag.textContent = pack.name;
-      frontDesc.textContent = item.sceneName ? `${item.title} · ${item.sceneName.split('·')[0].trim()}` : `${item.title} · ${bt.badge}`;
+      frontDesc.textContent = (isMax && maxMeta && maxMeta.maxTitle)
+        ? maxMeta.maxTitle
+        : (item.sceneName ? `${item.title} · ${item.sceneName.split('·')[0].trim()}` : `${item.title} · ${bt.badge}`);
       frontNum.textContent = item.cardNo || `NO. ${String(item.num).padStart(3, '0')}/${String(pack.cards.length).padStart(3, '0')}`;
       frontRarLabel.textContent = rt.pips;
     }
@@ -1966,6 +2279,9 @@
           pack: picked.pack || currentPackSession.pack,
           count: picked.count,
           isNew: picked.isNew,
+          starsEarned: picked.starsEarned || 0,
+          totalStars: picked.totalStars,
+          effectiveRarity: resolveDrawRarity(picked),
           isPreview: false,
         },
       }));
@@ -1986,13 +2302,15 @@
       gyroActive = false;
       currentDraw = null;
 
-      if (faceFront) faceFront.classList.remove('playing-live', 'ssr-exploding');
+      if (faceFront) faceFront.classList.remove('playing-live', 'ssr-exploding', 'max-exploding');
+      if (faceBack) faceBack.classList.remove('is-max-back');
       if (card3DBody) {
-        card3DBody.classList.remove('extracting-flight', 'final-anticipation', 'ssr-charging', 'ssr-exploding');
+        card3DBody.classList.remove('extracting-flight', 'final-anticipation', 'ssr-charging', 'ssr-exploding', 'max-exploding');
       }
+      if (ambientEl) ambientEl.classList.remove('is-max-stage');
       setSunburstMode(null, false);
       hideSSRBanner();
-      if (lightBurstEl) lightBurstEl.classList.remove('fire', 'gold-burst', 'sr-burst');
+      if (lightBurstEl) lightBurstEl.classList.remove('fire', 'gold-burst', 'sr-burst', 'max-burst');
 
       if (fanStage) {
         fanStage.innerHTML = '';
@@ -2086,10 +2404,12 @@
       populateHeroCard(drawResult);
       syncOverlayMuteUI();
 
-      const rt = rarityTheme(drawResult.card.rarity);
+      const effRarity = resolveDrawRarity(drawResult);
+      const rt = rarityTheme(effRarity);
       ambientEl.style.setProperty('--gr-stage-aura', rt.stageAura);
       ambientEl.classList.add('surge');
-      setSunburstMode(drawResult.card.rarity, false);
+      ambientEl.classList.toggle('is-max-stage', effRarity === 'MAX');
+      setSunburstMode(effRarity, false);
 
       packRig.classList.add('inactive');
       packRig.style.opacity = '0';
@@ -2183,9 +2503,10 @@
       flapPeelWrap.classList.add('fly-off');
       ambientEl.style.setProperty('--gr-stage-aura', rt.stageAura);
       ambientEl.classList.add('surge');
+      ambientEl.classList.toggle('is-max-stage', hintRarity === 'MAX');
       ringsEl.classList.add('pulse');
-      setSunburstMode('burst', false);
-      triggerLightBurstVisual(hintRarity === 'SSR' ? 'gold-burst' : 'fire');
+      setSunburstMode(hintRarity === 'MAX' ? 'MAX' : 'burst', false);
+      triggerLightBurstVisual(hintRarity === 'MAX' ? 'max-burst' : hintRarity === 'SSR' ? 'gold-burst' : 'fire');
       playLightBurst(hintRarity);
 
       packTilt.style.setProperty('--psc', '0.96');
@@ -2335,7 +2656,8 @@
       if (!pickedDraw || !pickedDraw.card) return;
 
       const pickedCard = pickedDraw.card;
-      const rt = rarityTheme(pickedCard.rarity);
+      const effRarity = resolveDrawRarity(pickedDraw);
+      const rt = rarityTheme(effRarity);
       const pickedSlotEl = fanSlotEls[slotIdx];
 
       fanStage.classList.remove('active');
@@ -2354,20 +2676,21 @@
       }
 
       // 1. 触发锁定与抽出音效 + 光环星芒粒子束 + 舞台稀有度圣光
-      playCardExtract(pickedCard.rarity);
-      spawnExtractionBurst(slotCx, slotCy, pickedCard.rarity, stageCx, stageCy);
+      playCardExtract(effRarity);
+      spawnExtractionBurst(slotCx, slotCy, effRarity, stageCx, stageCy);
       ambientEl.style.setProperty('--gr-stage-aura', rt.stageAura);
       ambientEl.classList.add('surge');
-      setSunburstMode(pickedCard.rarity, false);
+      ambientEl.classList.toggle('is-max-stage', effRarity === 'MAX');
+      setSunburstMode(effRarity, false);
 
       // 2. 未选中的 2 张卡立即向后缩退、压暗沉降消散；选中的卡锁定发光
       fanSlotEls.forEach((el, idx) => {
         el.classList.remove('pickable');
         if (idx === slotIdx) {
-          el.setAttribute('data-picked-rarity', pickedCard.rarity);
+          el.setAttribute('data-picked-rarity', effRarity);
           el.classList.add('picked-lock');
           const pill = el.querySelector('.gr-fan-back-pill');
-          if (pill) pill.textContent = '✨ 已锁定抽出！';
+          if (pill) pill.textContent = effRarity === 'MAX' ? '👑 已锁定至臻！' : '✨ 已锁定抽出！';
         } else {
           el.classList.add('unpicked-recede');
         }
@@ -2453,29 +2776,73 @@
       backTapCta.textContent = '✨ 轻点卡片或横滑打开闪卡！';
       backTapCta.style.display = '';
 
-      const { card, isPreview } = currentDraw;
-      const rt = rarityTheme(card.rarity);
+      const { isPreview } = currentDraw;
+      const effRarity = resolveDrawRarity(currentDraw);
+      const rt = rarityTheme(effRarity);
       const stats = window.LabCards.getStats();
 
-      setStepIndicator(2, '幸运闪卡已抽出 · 轻点打开');
+      setStepIndicator(2, effRarity === 'MAX' ? '至臻 MAX 已抽出 · 轻点觉醒' : '幸运闪卡已抽出 · 轻点打开');
       captionEl.textContent = `抽出来啦！卡背正泛着【${rt.sense}】· 轻点卡片或横滑打开闪卡！`;
 
       dockEl.innerHTML = `
-        <span class="gr-hud-btn" style="cursor:default;">${isPreview ? '试拆体验（不入册）' : `典藏册 ${stats.uniqueCount}/${stats.totalCards}`}</span>
-        <button class="gr-hud-btn gold" id="grFlipNowBtn" type="button">✨ 打开这张闪卡</button>
+        <span class="gr-hud-btn" style="cursor:default;">${isPreview ? (effRarity === 'MAX' ? '👑 MAX 试玩（不入册）' : '试拆体验（不入册）') : `典藏册 ${stats.uniqueCount}/${stats.totalCards}`}</span>
+        <button class="gr-hud-btn ${effRarity === 'MAX' ? 'max-gold' : 'gold'}" id="grFlipNowBtn" type="button">${effRarity === 'MAX' ? '👑 觉醒 MAX 至臻闪卡' : '✨ 打开这张闪卡'}</button>
       `;
       dockEl.querySelector('#grFlipNowBtn').addEventListener('click', () => triggerHeroFlip(true, true));
 
       speakPackGuide('抽出来啦！快点一下卡片把它打开吧！');
     }
 
+    // 触发 MAX 至臻创世四幕高潮（首次觉醒 / 升阶晋升 / 点击「💥 重放 MAX 终极技」共用）
+    function triggerMAXClimax(item, isReplay, opts) {
+      if (!item) return;
+      ensureCtx();
+      const rect = card3DBody ? card3DBody.getBoundingClientRect() : null;
+      const cx = (rect && rect.width > 10) ? (rect.left + rect.width * 0.5) : (window.innerWidth * 0.5);
+      const cy = (rect && rect.height > 10) ? (rect.top + rect.height * 0.5) : (window.innerHeight * 0.48);
+
+      if (card3DBody) {
+        card3DBody.setAttribute('data-max-fx', item.id);
+        card3DBody.classList.remove('max-exploding');
+        void card3DBody.offsetWidth;
+        card3DBody.classList.add('max-exploding');
+      }
+      if (faceFront) {
+        faceFront.setAttribute('data-max-fx', item.id);
+        faceFront.classList.remove('max-exploding');
+        void faceFront.offsetWidth;
+        faceFront.classList.add('max-exploding');
+      }
+
+      if (ambientEl) ambientEl.classList.add('is-max-stage', 'surge');
+      setSunburstMode('MAX', false);
+      triggerLightBurstVisual('max-burst');
+      spawnRevealCelebration(cx, cy, 'MAX', false);
+      showMAXBanner(item);
+
+      if (window.LabMaxFx && typeof window.LabMaxFx.triggerMaxReveal === 'function') {
+        try {
+          window.LabMaxFx.triggerMaxReveal(item.id, cx, cy, { fullscreen: true });
+        } catch (_) {}
+      }
+
+      if (!(opts && opts.skipSound)) {
+        playMAXClimax();
+      }
+
+      later(() => {
+        if (card3DBody) card3DBody.classList.remove('max-exploding');
+        if (faceFront) faceFront.classList.remove('max-exploding');
+      }, 4600);
+    }
+
     // 触发 SSR 专属爆炸高潮（首次翻开揭晓 & 点击「💥 重放专属大招」共用）
     function triggerSSRClimax(item, isReplay) {
-      if (!item || item.rarity !== 'SSR') return;
+      if (!item) return;
       ensureCtx();
       const rect = card3DBody.getBoundingClientRect();
-      const cx = rect.left + rect.width * 0.5;
-      const cy = rect.top + rect.height * 0.5;
+      const cx = (rect && rect.width > 10) ? (rect.left + rect.width * 0.5) : (window.innerWidth * 0.5);
+      const cy = (rect && rect.height > 10) ? (rect.top + rect.height * 0.5) : (window.innerHeight * 0.48);
 
       card3DBody.setAttribute('data-ssr-fx', item.id);
       faceFront.setAttribute('data-ssr-fx', item.id);
@@ -2506,20 +2873,36 @@
       }, 3200);
     }
 
-    function triggerRarityRevealEffects(item) {
+    function triggerRarityRevealEffects(item, effRarity) {
+      const tier = effRarity || resolveDrawRarity(currentDraw);
       const rect = card3DBody.getBoundingClientRect();
-      const cx = rect.left + rect.width * 0.5;
-      const cy = rect.top + rect.height * 0.5;
+      const cx = (rect && rect.width > 10) ? (rect.left + rect.width * 0.5) : (window.innerWidth * 0.5);
+      const cy = (rect && rect.height > 10) ? (rect.top + rect.height * 0.5) : (window.innerHeight * 0.48);
 
-      if (item.rarity === 'SSR') {
+      if (currentDraw && !currentDraw.isPreview && currentDraw.starsEarned > 0) {
+        later(() => {
+          if (phase === 'CARD_FRONT' && currentDraw && currentDraw.card && currentDraw.card.id === item.id) {
+            playStarEarn();
+          }
+        }, 280);
+      }
+
+      if (tier === 'MAX') {
+        triggerMAXClimax(item, false);
+        later(() => {
+          if (phase === 'CARD_FRONT' && currentDraw && currentDraw.card && currentDraw.card.id === item.id) {
+            playCardVoice(item, 'MAX', { fromGlassReward: true });
+          }
+        }, 780);
+      } else if (tier === 'SSR') {
         playRevealFanfare('SSR');
         triggerSSRClimax(item, false);
         later(() => {
           if (phase === 'CARD_FRONT' && currentDraw && currentDraw.card && currentDraw.card.id === item.id) {
-            speakPackGuide(`${item.name}：${item.line}`);
+            playCardVoice(item, 'SSR', { fromGlassReward: true });
           }
         }, 650);
-      } else if (item.rarity === 'SR') {
+      } else if (tier === 'SR') {
         setSunburstMode('SR', false);
         triggerLightBurstVisual('sr-burst');
         spawnRevealCelebration(cx, cy, 'SR', false);
@@ -2529,9 +2912,18 @@
         }
         later(() => {
           if (phase === 'CARD_FRONT' && currentDraw && currentDraw.card && currentDraw.card.id === item.id) {
-            speakPackGuide(`${item.name}：${item.line}`);
+            playCardVoice(item, 'SR', { fromGlassReward: true });
           }
         }, 520);
+      } else if (tier === 'N') {
+        setSunburstMode('N', false);
+        spawnRevealCelebration(cx, cy, 'N', true);
+        playRevealFanfare('N');
+        later(() => {
+          if (phase === 'CARD_FRONT' && currentDraw && currentDraw.card && currentDraw.card.id === item.id) {
+            playCardVoice(item, 'N', { fromGlassReward: true });
+          }
+        }, 450);
       } else {
         setSunburstMode('R', false);
         spawnRevealCelebration(cx, cy, 'R', false);
@@ -2541,7 +2933,7 @@
         }
         later(() => {
           if (phase === 'CARD_FRONT' && currentDraw && currentDraw.card && currentDraw.card.id === item.id) {
-            speakPackGuide(`${item.name}：${item.line}`);
+            playCardVoice(item, 'R', { fromGlassReward: true });
           }
         }, 500);
       }
@@ -2551,28 +2943,31 @@
       if (phase === 'FLIPPING' || !currentDraw) return;
       ensureCtx();
 
-      const item = currentDraw.card;
-      const needsSSRCharge = toFront && withCelebration && item.rarity === 'SSR' && !isReducedMotion();
+      const effRarity = resolveDrawRarity(currentDraw);
+      const isMax = effRarity === 'MAX';
+      const needsCharge = toFront && withCelebration && (effRarity === 'SSR' || isMax) && !isReducedMotion();
 
-      if (needsSSRCharge) {
+      if (needsCharge) {
         phase = 'FLIPPING';
         idleSwayEnabled = false;
         pointerActive = false;
         card3DBody.classList.remove('final-anticipation');
         card3DBody.style.transform = '';
         card3DBody.classList.add('ssr-charging');
-        setSunburstMode('SSR', true);
-        playSSRChargeUp();
+        setSunburstMode(isMax ? 'MAX' : 'SSR', true);
+        playSSRChargeUp(isMax);
 
         const rect = card3DBody.getBoundingClientRect();
-        emitTearSparks(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, IS_MOBILE_GPU ? 12 : 22);
-        captionEl.textContent = '✨ 史诗金光蓄力中… SSR 专属大招即将引爆！';
-        dockEl.innerHTML = `<button class="gr-hud-btn gold" disabled type="button">✨ SSR 金光蓄力中...</button>`;
+        emitTearSparks(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, IS_MOBILE_GPU ? 14 : 26);
+        captionEl.textContent = isMax
+          ? '👑 创世黑金光柱蓄力中… MAX 至臻四幕终极技即将引爆！'
+          : '✨ 史诗金光蓄力中… SSR 专属大招即将引爆！';
+        dockEl.innerHTML = `<button class="gr-hud-btn ${isMax ? 'max-gold' : 'gold'}" disabled type="button">${isMax ? '👑 MAX 觉醒蓄力中...' : '✨ SSR 金光蓄力中...'}</button>`;
 
         later(() => {
           if (phase !== 'FLIPPING') return;
           card3DBody.classList.remove('ssr-charging');
-          setSunburstMode('SSR', false);
+          setSunburstMode(isMax ? 'MAX' : 'SSR', false);
           executeFlipAnimation(toFront, withCelebration);
         }, 520);
         return;
@@ -2590,6 +2985,7 @@
       tiltTarget = { nx: 0, ny: 0, sc: 1 };
 
       const item = currentDraw.card;
+      const effRarity = resolveDrawRarity(currentDraw);
 
       if (isReducedMotion()) {
         showingFront = toFront;
@@ -2599,7 +2995,7 @@
         if (toFront && withCelebration) {
           hasRevealedOnce = true;
           isFinalClimaxPending = false;
-          triggerRarityRevealEffects(item);
+          triggerRarityRevealEffects(item, effRarity);
           dispatchPackCollectedOnce();
         }
         if (toFront) enterCardFrontPhase(withCelebration);
@@ -2618,9 +3014,9 @@
 
       playFlipWhoosh();
 
-      // SSR 采用 140ms 蓄势反拉 + 720ms 厚重翻转 = 860ms 史诗翻面（同源 rAF 时钟 + 硬兜底防睡眠时钟偏移卡死）
-      const windupMs = withCelebration && item.rarity === 'SSR' ? 140 : 120;
-      const spinMs = withCelebration ? (item.rarity === 'SSR' ? 720 : 620) : 520;
+      // SSR/MAX 采用蓄势反拉 + 厚重史诗翻转（同源 rAF 时钟 + 硬兜底防睡眠时钟偏移卡死）
+      const windupMs = withCelebration && (effRarity === 'SSR' || effRarity === 'MAX') ? 145 : 120;
+      const spinMs = withCelebration ? (effRarity === 'MAX' ? 780 : effRarity === 'SSR' ? 720 : 620) : 520;
       let t0 = 0;
       let flipFinished = false;
 
@@ -2635,7 +3031,7 @@
           if (toFront && withCelebration) {
             hasRevealedOnce = true;
             isFinalClimaxPending = false;
-            triggerRarityRevealEffects(item);
+            triggerRarityRevealEffects(item, effRarity);
             dispatchPackCollectedOnce();
           }
         }
@@ -2693,7 +3089,7 @@
           if (toFront && withCelebration) {
             hasRevealedOnce = true;
             isFinalClimaxPending = false;
-            triggerRarityRevealEffects(item);
+            triggerRarityRevealEffects(item, effRarity);
             dispatchPackCollectedOnce();
           }
         }
@@ -2716,7 +3112,11 @@
       swayStartAt = 0;
       gyroBaseline = null;
 
-      const { card: item, isPreview } = currentDraw;
+      const LC = window.LabCards;
+      const { card: item, pack, isPreview, starsEarned, justAscended } = currentDraw;
+      const effRarity = resolveDrawRarity(currentDraw);
+      const isMax = effRarity === 'MAX';
+
       if (faceFront) {
         faceFront.classList.remove('playing-live');
         void faceFront.offsetWidth;
@@ -2724,31 +3124,86 @@
         later(() => faceFront && faceFront.classList.remove('playing-live'), 2150);
       }
 
-      if (item.rarity === 'SSR') {
+      if (isMax) {
+        showMAXBanner(item);
+        if (ambientEl) ambientEl.classList.add('is-max-stage');
+      } else if (effRarity === 'SSR') {
         showSSRBanner(item);
+        if (ambientEl) ambientEl.classList.remove('is-max-stage');
       } else {
         hideSSRBanner();
+        if (ambientEl) ambientEl.classList.remove('is-max-stage');
       }
 
-      setStepIndicator(3, isPreview ? '试拆体验（不入册）· 拖动/倾斜赏玩' : '实景 Live 闪卡已揭晓 · 拖动/倾斜赏玩');
-      captionEl.innerHTML = `<span class="gr-quote-bar gr-tip-box">${item.name}：${item.line}</span>`;
+      const stepLabel = justAscended
+        ? (justAscended.toTier === 'MAX' ? '👑 终极觉醒 · 已晋升至臻 MAX 殿堂' : `⬆️ 升阶成功 · ${justAscended.fromTier} → ${justAscended.toTier}`)
+        : isPreview
+          ? (isMax ? '👑 MAX 至臻试玩（不入册）· 拖动/倾斜或进 3D 建模' : '试拆体验（不入册）· 拖动/倾斜赏玩')
+          : (isMax ? '👑 MAX 至臻闪卡 · 支持 WebGL 3D 实时建模' : '实景 Live 闪卡已揭晓 · 拖动/倾斜赏玩');
+      setStepIndicator(3, stepLabel);
+
+      const spokenLine = (LC && typeof LC.getCardSpokenLine === 'function')
+        ? LC.getCardSpokenLine(item, effRarity)
+        : (item.line || '');
+      const actor = (LC && typeof LC.getPackVoiceActor === 'function' && pack)
+        ? LC.getPackVoiceActor(pack.id)
+        : null;
+      const actorTagHtml = actor && actor.badge
+        ? `<span class="gr-caption-voice-tag">${escapeHtml(actor.badge)}</span>`
+        : '';
+      const starBadgeHtml = (!isPreview && starsEarned > 0)
+        ? `<span class="gr-caption-star-pill">+${starsEarned} ⭐ 集星</span>`
+        : '';
+      const ascendBannerHtml = justAscended
+        ? (justAscended.toTier === 'MAX'
+          ? `<div class="gr-ascend-banner is-max">👑 终极觉醒！晋升最高级 MAX 至臻！</div>`
+          : `<div class="gr-ascend-banner">🎉 升阶成功！${escapeHtml(justAscended.fromTier)} → ${escapeHtml(justAscended.toTier)}</div>`)
+        : '';
+
+      captionEl.innerHTML = `${ascendBannerHtml}<span class="gr-quote-bar gr-tip-box">${actorTagHtml}<span>${escapeHtml(item.name)}：${escapeHtml(spokenLine)}</span>${starBadgeHtml}</span>`;
       updateRevealedHUD(true);
     }
 
     function updateRevealedHUD(isOnFront) {
       if (!currentDraw) return;
-      const { card: item, inspectOnly, isPreview } = currentDraw;
-      const stats = window.LabCards.getStats();
+      const LC = window.LabCards;
+      const { card: item, pack, inspectOnly, isPreview } = currentDraw;
+      const effRarity = resolveDrawRarity(currentDraw);
+      const stats = LC.getStats();
       const onAlbumPage = /cards\.html/.test(location.pathname);
-      const isSSR = !!(isOnFront && item && item.rarity === 'SSR');
+      const isMax = !!(isOnFront && item && effRarity === 'MAX');
+      const isSSR = !!(isOnFront && item && effRarity === 'SSR');
 
+      const actor = (LC && typeof LC.getPackVoiceActor === 'function' && pack)
+        ? LC.getPackVoiceActor(pack.id)
+        : null;
+      const voiceLabel = (actor && actor.badge) ? actor.badge : '🎙️ 角色发声';
+
+      const btnMax3DHtml = isMax
+        ? `<button class="gr-hud-btn max-gold" id="grOpenMax3DBtn" type="button">🧊 3D 实时建模</button>`
+        : '';
+      const btnMaxReplayHtml = isMax
+        ? `<button class="gr-hud-btn gold gr-max-replay-btn" id="grReplayMAXBtn" type="button">💥 重放 MAX 终极技</button>`
+        : '';
       const btnSSRHtml = isSSR
         ? `<button class="gr-hud-btn gold gr-ssr-replay-btn" id="grReplaySSRBtn" type="button">💥 重放专属大招</button>`
         : '';
+      const btnVoiceHtml = `<button class="gr-hud-btn voice-btn" id="grPlayVoiceBtn" type="button">${escapeHtml(voiceLabel)}</button>`;
+
+      let btnUpgradeHtml = '';
+      if (!isPreview && !currentDraw.rarityOverride && item && LC && typeof LC.getUpgradeStatus === 'function') {
+        const up = LC.getUpgradeStatus(item.id);
+        if (up && up.canUpgrade && up.nextTier) {
+          btnUpgradeHtml = `<button class="gr-hud-btn ascend-glow" id="grHudUpgradeBtn" type="button">⬆️ 升阶 → ${escapeHtml(up.nextTier)}</button>`;
+        }
+      }
 
       if (isPreview) {
         dockEl.innerHTML = `
+          ${btnMax3DHtml}
+          ${btnMaxReplayHtml}
           ${btnSSRHtml}
+          ${btnVoiceHtml}
           <button class="gr-hud-btn" id="grToggleSideBtn" type="button">🔄 ${isOnFront ? '翻看卡背' : '翻回正面'}</button>
           <button class="gr-hud-btn" id="grRetryPreviewBtn" type="button">✨ 再试拆一包</button>
           <button class="gr-hud-btn primary" id="grDoneBtn" type="button">关闭（不入册）</button>
@@ -2759,6 +3214,7 @@
             packId: lastShowOpts && lastShowOpts.packId,
             save: false,
             guaranteeSSR: !!(lastShowOpts && lastShowOpts.guaranteeSSR),
+            forceTier: lastShowOpts && lastShowOpts.forceTier,
             forceCardId: lastShowOpts && lastShowOpts.forceCardId,
           });
           if (nextSession) startBoosterSequence(nextSession);
@@ -2766,7 +3222,11 @@
         dockEl.querySelector('#grDoneBtn').addEventListener('click', close);
       } else {
         dockEl.innerHTML = `
+          ${btnMax3DHtml}
+          ${btnMaxReplayHtml}
           ${btnSSRHtml}
+          ${btnUpgradeHtml}
+          ${btnVoiceHtml}
           <button class="gr-hud-btn" id="grToggleSideBtn" type="button">🔄 ${isOnFront ? '翻看卡背' : '翻回正面'}</button>
           ${!onAlbumPage ? `<a class="gr-hud-btn" href="${albumHref()}">典藏册 ${stats.uniqueCount}/${stats.totalCards}</a>` : ''}
           <button class="gr-hud-btn primary" id="grDoneBtn" type="button">${inspectOnly ? '返回展示台' : '收入典藏册 · 继续'}</button>
@@ -2775,12 +3235,454 @@
         dockEl.querySelector('#grDoneBtn').addEventListener('click', close);
       }
 
+      const btnVoice = dockEl.querySelector('#grPlayVoiceBtn');
+      if (btnVoice) {
+        btnVoice.addEventListener('click', () => {
+          ensureCtx();
+          playCardVoice(item, effRarity, { fromGlassReward: true });
+        });
+      }
+
+      const btnMax3D = dockEl.querySelector('#grOpenMax3DBtn');
+      if (btnMax3D) {
+        btnMax3D.addEventListener('click', () => {
+          ensureCtx();
+          if (window.LabMax3D && typeof window.LabMax3D.openModal === 'function') {
+            window.LabMax3D.openModal(item, pack, { isPreview: !!isPreview });
+          }
+        });
+      }
+
+      const btnMaxReplay = dockEl.querySelector('#grReplayMAXBtn');
+      if (btnMaxReplay) {
+        btnMaxReplay.addEventListener('click', () => {
+          triggerMAXClimax(item, true);
+        });
+      }
+
       const btnSSR = dockEl.querySelector('#grReplaySSRBtn');
       if (btnSSR) {
         btnSSR.addEventListener('click', () => {
           triggerSSRClimax(item, true);
         });
       }
+
+      const btnUp = dockEl.querySelector('#grHudUpgradeBtn');
+      if (btnUp) {
+        btnUp.addEventListener('click', () => {
+          openUpgradeDialog(item.id);
+        });
+      }
+    }
+
+    // ========================================================================
+    // 升阶确认工坊弹窗 (openUpgradeDialog) & 集星升阶中心 (openStarCenter)
+    // ========================================================================
+    let upOverlay = null;
+    let upSheet = null;
+    let upCloseTimer = null;
+    let prevUpFocus = null;
+    let upBusy = false;
+
+    function ensureUpgradeDom() {
+      ensurePackCss();
+      if (upOverlay) return;
+      upOverlay = document.createElement('div');
+      upOverlay.className = 'gr-up-overlay';
+      upOverlay.style.display = 'none';
+      upOverlay.setAttribute('role', 'dialog');
+      upOverlay.setAttribute('aria-modal', 'true');
+      upOverlay.setAttribute('aria-hidden', 'true');
+      upOverlay.setAttribute('aria-label', '卡片升阶与集星中心');
+      upOverlay.innerHTML = `<div class="gr-up-sheet" id="grUpSheet"></div>`;
+      document.body.appendChild(upOverlay);
+      upSheet = upOverlay.querySelector('#grUpSheet');
+
+      upOverlay.addEventListener('click', (e) => {
+        if (e.target === upOverlay) closeUpgradeDialog();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && upOverlay && upOverlay.classList.contains('open')) {
+          e.preventDefault();
+          closeUpgradeDialog();
+        }
+      });
+    }
+
+    function openUpgradeOverlayBox() {
+      if (upCloseTimer) {
+        clearTimeout(upCloseTimer);
+        upCloseTimer = null;
+      }
+      prevUpFocus = document.activeElement;
+      upOverlay.style.display = 'flex';
+      upOverlay.setAttribute('aria-hidden', 'false');
+      void upOverlay.offsetWidth;
+      upOverlay.classList.add('open');
+      const closeBtn = upSheet && upSheet.querySelector('[data-up-close]');
+      if (closeBtn) {
+        try { closeBtn.focus({ preventScroll: true }); } catch (_) {}
+      }
+    }
+
+    function closeUpgradeDialog(skipFocusRestore) {
+      if (!upOverlay) return;
+      upBusy = false;
+      upOverlay.classList.remove('open');
+      upOverlay.setAttribute('aria-hidden', 'true');
+      if (upCloseTimer) clearTimeout(upCloseTimer);
+      upCloseTimer = setTimeout(() => {
+        upCloseTimer = null;
+        if (upOverlay && !upOverlay.classList.contains('open')) {
+          upOverlay.style.display = 'none';
+        }
+      }, 240);
+      if (!skipFocusRestore && prevUpFocus && typeof prevUpFocus.focus === 'function') {
+        try { prevUpFocus.focus({ preventScroll: true }); } catch (_) {}
+      }
+      prevUpFocus = null;
+    }
+
+    function describeTierPerks(nextTier, maxMeta) {
+      if (nextTier === 'MAX') {
+        const title = (maxMeta && maxMeta.maxTitle) || '至臻殿堂 MAX';
+        return `👑 专属称号「${title}」· 独一无二四幕终极技 · 专属 MAX 角色语音 · 🧊 WebGL 3D 实时建模`;
+      }
+      if (nextTier === 'SSR') {
+        return '✦✦✦ 传说蚀刻鎏金框 · 史诗金光蓄力翻面 · 全屏专属大招与特效横幅';
+      }
+      if (nextTier === 'SR') {
+        return '✦✦ 逆闪星辉箔面 · 香槟紫晶框体 · 紫晶星爆揭晓特效';
+      }
+      return '✦ 全息彩虹闪卡箔面 · 银蓝拉丝金属边框 · 虹彩星芒揭晓特效';
+    }
+
+    function openUpgradeDialog(cardId, opts) {
+      const LC = window.LabCards;
+      if (!LC || !cardId) return false;
+      const card = LC.CARD_MAP && LC.CARD_MAP[cardId];
+      if (!card) return false;
+      const pack = (LC.PACK_MAP && LC.PACK_MAP[card.packId]) || { id: card.packId, name: '典藏主题' };
+      const up = LC.getUpgradeStatus(card.id);
+      const maxMeta = (window.LabMaxRegistry && typeof window.LabMaxRegistry.getMeta === 'function')
+        ? window.LabMaxRegistry.getMeta(card.id)
+        : null;
+      const imgUrl = LC.resolveImg(card.render || card.img);
+
+      ensureUpgradeDom();
+      upBusy = false;
+
+      if (!up.unlocked) {
+        upSheet.innerHTML = `
+          <div class="gr-up-head">
+            <div>
+              <div class="gr-up-kicker">升阶工坊</div>
+              <h2 class="gr-up-title">${escapeHtml(card.name)} · 尚未解锁</h2>
+            </div>
+            <button class="gr-up-close" type="button" data-up-close aria-label="关闭">✕</button>
+          </div>
+          <div class="gr-up-empty">
+            <div class="gr-up-empty-ico">🔒</div>
+            <div class="gr-up-empty-text">还没有收集到这张卡片哦！答对题目拆卡包解锁后即可开启升阶。</div>
+          </div>
+          <div class="gr-up-foot">
+            <button class="gr-up-btn secondary" type="button" data-up-close>我知道了</button>
+          </div>
+        `;
+        upSheet.querySelectorAll('[data-up-close]').forEach((b) => b.addEventListener('click', () => closeUpgradeDialog()));
+        openUpgradeOverlayBox();
+        return true;
+      }
+
+      if (up.isMax) {
+        const title = (maxMeta && maxMeta.maxTitle) || `${card.name} · 殿堂 MAX`;
+        const fxName = (maxMeta && maxMeta.maxFxName) || '四幕创世觉醒';
+        upSheet.innerHTML = `
+          <div class="gr-up-head">
+            <div>
+              <div class="gr-up-kicker is-max">👑 MAX SUPREME HALL</div>
+              <h2 class="gr-up-title">已达最高等级 MAX 至臻</h2>
+            </div>
+            <button class="gr-up-close" type="button" data-up-close aria-label="关闭">✕</button>
+          </div>
+          <div class="gr-up-hero is-max">
+            <div class="gr-up-thumb is-max">
+              <img src="${imgUrl}" alt="${escapeHtml(card.name)}" />
+            </div>
+            <div class="gr-up-hero-info">
+              <div class="gr-up-tier-pill is-max">👑 MAX 至臻 · 已满阶</div>
+              <div class="gr-up-card-name">${escapeHtml(card.name)}</div>
+              <div class="gr-up-card-sub">${escapeHtml(title)}</div>
+              <div class="gr-up-card-meta">${escapeHtml(pack.name)} · 专属终极技「${escapeHtml(fxName)}」</div>
+            </div>
+          </div>
+          <div class="gr-up-max-actions">
+            <button class="gr-up-btn max-gold" id="grUpEnter3DBtn" type="button">🧊 进入 3D 实时建模</button>
+            <button class="gr-up-btn secondary" id="grUpPlayMaxVoiceBtn" type="button">🎙️ 听 MAX 专属语音</button>
+          </div>
+          <div class="gr-up-foot">
+            <button class="gr-up-btn ghost" type="button" data-up-close>关闭</button>
+          </div>
+        `;
+        upSheet.querySelectorAll('[data-up-close]').forEach((b) => b.addEventListener('click', () => closeUpgradeDialog()));
+        upSheet.querySelector('#grUpEnter3DBtn').addEventListener('click', () => {
+          ensureCtx();
+          closeUpgradeDialog(true);
+          if (window.LabMax3D && typeof window.LabMax3D.openModal === 'function') {
+            window.LabMax3D.openModal(card, pack, { isPreview: false });
+          }
+        });
+        upSheet.querySelector('#grUpPlayMaxVoiceBtn').addEventListener('click', () => {
+          ensureCtx();
+          playCardVoice(card, 'MAX', { fromGlassReward: isOpen() });
+        });
+        openUpgradeOverlayBox();
+        return true;
+      }
+
+      const toMax = up.nextTier === 'MAX';
+      const perksText = describeTierPerks(up.nextTier, maxMeta);
+      const dupShortfall = Math.max(0, up.dupNeed - up.dupHave);
+      const starShortfall = Math.max(0, up.starCost - up.starsHave);
+      const dupPct = Math.min(100, Math.round((up.dupHave / Math.max(1, up.dupNeed)) * 100));
+      const starPct = Math.min(100, Math.round((up.starsHave / Math.max(1, up.starCost)) * 100));
+
+      upSheet.innerHTML = `
+        <div class="gr-up-head">
+          <div>
+            <div class="gr-up-kicker ${toMax ? 'is-max' : ''}">${toMax ? '👑 终极 MAX 觉醒工坊' : '⬆️ 卡片升阶确认'}</div>
+            <h2 class="gr-up-title">${escapeHtml(card.name)} · 晋升 ${escapeHtml(up.nextTier)}</h2>
+          </div>
+          <button class="gr-up-close" type="button" data-up-close aria-label="关闭">✕</button>
+        </div>
+
+        <div class="gr-up-hero ${toMax ? 'is-max' : ''}">
+          <div class="gr-up-thumb ${toMax ? 'is-max' : ''}">
+            <img src="${imgUrl}" alt="${escapeHtml(card.name)}" />
+          </div>
+          <div class="gr-up-hero-info">
+            <div class="gr-up-tier-pill ${toMax ? 'is-max' : ''}">
+              <span class="tier-chip t-${escapeHtml(up.currentTier)}">${escapeHtml(up.currentTier)}</span>
+              <span class="tier-arrow">→</span>
+              <span class="tier-chip t-${escapeHtml(up.nextTier)}">${toMax ? '👑 MAX' : escapeHtml(up.nextTier)}</span>
+            </div>
+            <div class="gr-up-card-name">${escapeHtml(card.name)} <small>${escapeHtml(pack.name)}</small></div>
+            <div class="gr-up-perks ${toMax ? 'is-max' : ''}">
+              <strong>升阶解锁：</strong>${escapeHtml(perksText)}
+            </div>
+          </div>
+        </div>
+
+        <div class="gr-up-paths">
+          <div class="gr-up-path-card ${up.canUpgradeByDup ? 'is-ready' : 'is-locked'}">
+            <div class="gr-up-path-head">
+              <span class="gr-up-path-title">🃏 同卡 3 合 1 升阶</span>
+              ${up.recommendedMethod === 'dup' ? '<span class="gr-up-rec-tag">推荐</span>' : ''}
+            </div>
+            <div class="gr-up-path-metric">当前持有 <strong>${up.dupHave} / ${up.dupNeed} 张</strong></div>
+            <div class="gr-up-bar"><span style="width:${dupPct}%"></span></div>
+            <div class="gr-up-path-note">消耗 ${up.dupConsume} 张副卡，永久保留 1 张本体</div>
+            <button class="gr-up-btn ${up.canUpgradeByDup ? (toMax ? 'max-gold' : 'primary') : 'disabled'}" id="grUpByDupBtn" type="button" ${up.canUpgradeByDup ? '' : 'disabled'}>
+              ${up.canUpgradeByDup ? `🃏 消耗 ${up.dupConsume} 张副卡 · 升至 ${escapeHtml(up.nextTier)}` : `还差 ${dupShortfall} 张同名卡`}
+            </button>
+          </div>
+
+          <div class="gr-up-path-card ${up.canUpgradeByStars ? 'is-ready' : 'is-locked'}">
+            <div class="gr-up-path-head">
+              <span class="gr-up-path-title">⭐ 集星池直升</span>
+              ${up.recommendedMethod === 'stars' ? '<span class="gr-up-rec-tag">推荐</span>' : ''}
+            </div>
+            <div class="gr-up-path-metric">需要 <strong>${up.starCost} ⭐</strong>（余额 ${up.starsHave} ⭐）</div>
+            <div class="gr-up-bar is-star"><span style="width:${starPct}%"></span></div>
+            <div class="gr-up-path-note">保留全部卡片数量，仅消耗星币池星星</div>
+            <button class="gr-up-btn ${up.canUpgradeByStars ? (toMax ? 'max-gold' : 'gold') : 'disabled'}" id="grUpByStarsBtn" type="button" ${up.canUpgradeByStars ? '' : 'disabled'}>
+              ${up.canUpgradeByStars ? `⭐ 消耗 ${up.starCost} 颗星 · 升至 ${escapeHtml(up.nextTier)}` : `还差 ${starShortfall} 颗星`}
+            </button>
+          </div>
+        </div>
+
+        <div class="gr-up-error" id="grUpErrorMsg" role="alert" style="display:none;"></div>
+
+        <div class="gr-up-foot">
+          <button class="gr-up-btn ghost" type="button" data-up-close>暂不升阶</button>
+        </div>
+      `;
+
+      upSheet.querySelectorAll('[data-up-close]').forEach((b) => b.addEventListener('click', () => closeUpgradeDialog()));
+
+      function performUpgrade(method) {
+        if (upBusy) return;
+        ensureCtx();
+        upBusy = true;
+        const res = LC.upgradeCard(card.id, method);
+        if (!res || !res.ok) {
+          upBusy = false;
+          const errEl = upSheet.querySelector('#grUpErrorMsg');
+          if (errEl) {
+            errEl.textContent = '升阶条件尚未满足，请先收集足够副卡或星星再试。';
+            errEl.style.display = 'block';
+          }
+          return;
+        }
+
+        const cx = window.innerWidth * 0.5;
+        const cy = window.innerHeight * 0.46;
+        closeUpgradeDialog(true);
+        playAscensionFusion(res.toTier);
+
+        if (window.LabMaxFx && typeof window.LabMaxFx.triggerAscensionFx === 'function') {
+          try {
+            window.LabMaxFx.triggerAscensionFx(res.fromTier, res.toTier, cx, cy, res.card.id);
+          } catch (_) {}
+        }
+
+        if (opts && typeof opts.onUpgraded === 'function') {
+          try { opts.onUpgraded(res); } catch (_) {}
+        }
+
+        const delayMs = isReducedMotion() ? 160 : 720;
+        setTimeout(() => {
+          inspectCard({
+            card: res.card,
+            pack: res.pack,
+            count: res.remainingCount,
+            justAscended: { fromTier: res.fromTier, toTier: res.toTier },
+          });
+          if (res.toTier === 'MAX') {
+            triggerMAXClimax(res.card, false, { skipSound: true });
+          } else if (res.toTier === 'SSR') {
+            triggerSSRClimax(res.card, true);
+          } else {
+            const rect = card3DBody ? card3DBody.getBoundingClientRect() : null;
+            const rcx = (rect && rect.width > 10) ? (rect.left + rect.width * 0.5) : (window.innerWidth * 0.5);
+            const rcy = (rect && rect.height > 10) ? (rect.top + rect.height * 0.5) : (window.innerHeight * 0.48);
+            spawnRevealCelebration(rcx, rcy, res.toTier, false);
+          }
+          later(() => {
+            if (phase === 'CARD_FRONT' && currentDraw && currentDraw.card && currentDraw.card.id === res.card.id) {
+              playCardVoice(res.card, res.toTier, { fromGlassReward: true });
+            }
+          }, res.toTier === 'MAX' ? 760 : 540);
+        }, delayMs);
+      }
+
+      const dupBtn = upSheet.querySelector('#grUpByDupBtn');
+      if (dupBtn && !dupBtn.disabled) {
+        dupBtn.addEventListener('click', () => performUpgrade('dup'));
+      }
+      const starBtn = upSheet.querySelector('#grUpByStarsBtn');
+      if (starBtn && !starBtn.disabled) {
+        starBtn.addEventListener('click', () => performUpgrade('stars'));
+      }
+
+      openUpgradeOverlayBox();
+      return true;
+    }
+
+    function openStarCenter() {
+      const LC = window.LabCards;
+      if (!LC) return false;
+      ensureUpgradeDom();
+      upBusy = false;
+
+      const stats = LC.getStats();
+      const upgradable = [];
+      for (const c of (LC.ALL_CARDS || [])) {
+        const up = LC.getUpgradeStatus(c.id, stats.collection);
+        if (up && up.canUpgrade) {
+          upgradable.push({ card: c, pack: LC.PACK_MAP[c.packId], up });
+        }
+      }
+      upgradable.sort((a, b) => (RARITY_RANK[b.up.currentTier] || 1) - (RARITY_RANK[a.up.currentTier] || 1));
+
+      const listHtml = upgradable.length
+        ? `<div class="gr-sc-list">${upgradable.map(({ card, pack, up }) => {
+            const imgUrl = LC.resolveImg(card.render || card.img);
+            const methods = [];
+            if (up.canUpgradeByDup) methods.push(`🃏 3合1可用 (${up.dupHave}/3)`);
+            if (up.canUpgradeByStars) methods.push(`⭐ ${up.starCost}星可用`);
+            const toMax = up.nextTier === 'MAX';
+            return `
+              <div class="gr-sc-row ${toMax ? 'is-to-max' : ''}">
+                <img class="gr-sc-thumb" src="${imgUrl}" alt="${escapeHtml(card.name)}" loading="lazy" />
+                <div class="gr-sc-info">
+                  <div class="gr-sc-name">${escapeHtml(card.name)} <span class="gr-sc-pack">${escapeHtml((pack && pack.name) || '')}</span></div>
+                  <div class="gr-sc-meta">
+                    <span class="tier-chip t-${escapeHtml(up.currentTier)}">${escapeHtml(up.currentTier)}</span>
+                    <span class="tier-arrow">→</span>
+                    <span class="tier-chip t-${escapeHtml(up.nextTier)}">${toMax ? '👑 MAX' : escapeHtml(up.nextTier)}</span>
+                    <span class="gr-sc-method">${escapeHtml(methods.join(' · '))}</span>
+                  </div>
+                </div>
+                <button class="gr-up-btn sm ${toMax ? 'max-gold' : 'gold'} gr-sc-go-btn" data-up-card="${escapeHtml(card.id)}" type="button">⬆️ 去升阶</button>
+              </div>
+            `;
+          }).join('')}</div>`
+        : `<div class="gr-up-empty">
+            <div class="gr-up-empty-ico">🌟</div>
+            <div class="gr-up-empty-text">答对题目拆卡包即可收集星星和重复卡！</div>
+            <div class="gr-up-empty-sub">每抽 1 张卡立得 +1～+2 ⭐，集齐星星或 3 张同卡就能让角色升阶觉醒！</div>
+          </div>`;
+
+      upSheet.innerHTML = `
+        <div class="gr-up-head">
+          <div>
+            <div class="gr-up-kicker">⭐ STAR &amp; ASCENSION CENTER</div>
+            <h2 class="gr-up-title">集星升阶中心</h2>
+          </div>
+          <button class="gr-up-close" type="button" data-up-close aria-label="关闭">✕</button>
+        </div>
+
+        <div class="gr-sc-stats">
+          <div class="gr-sc-stat">
+            <div class="gr-sc-stat-val">⭐ ${stats.stars}</div>
+            <div class="gr-sc-stat-lbl">当前星星余额</div>
+          </div>
+          <div class="gr-sc-stat">
+            <div class="gr-sc-stat-val">✨ ${stats.totalStarsEarned}</div>
+            <div class="gr-sc-stat-lbl">累计收集星星</div>
+          </div>
+          <div class="gr-sc-stat is-max">
+            <div class="gr-sc-stat-val">👑 ${stats.maxCount}/${stats.totalCards}</div>
+            <div class="gr-sc-stat-lbl">MAX 至臻殿堂</div>
+          </div>
+        </div>
+
+        <div class="gr-sc-ladder">
+          <div class="gr-sc-ladder-title">5 阶荣耀晋升路线</div>
+          <div class="gr-sc-ladder-track">
+            <span class="tier-chip t-N">N 普通</span>
+            <span class="ladder-step">3⭐ ▸</span>
+            <span class="tier-chip t-R">R 闪卡</span>
+            <span class="ladder-step">5⭐ ▸</span>
+            <span class="tier-chip t-SR">SR 闪耀</span>
+            <span class="ladder-step">8⭐ ▸</span>
+            <span class="tier-chip t-SSR">SSR 传说</span>
+            <span class="ladder-step">12⭐ ▸</span>
+            <span class="tier-chip t-MAX">👑 MAX</span>
+          </div>
+          <div class="gr-sc-ladder-note">💡 任意同卡凑满 3 张也可免费 3 合 1 升阶（保留 1 张本体）</div>
+        </div>
+
+        <div class="gr-sc-sec-title">当前可升阶卡片（${upgradable.length} 张）</div>
+        ${listHtml}
+
+        <div class="gr-up-foot">
+          <button class="gr-up-btn secondary" type="button" data-up-close>返回</button>
+        </div>
+      `;
+
+      upSheet.querySelectorAll('[data-up-close]').forEach((b) => b.addEventListener('click', () => closeUpgradeDialog()));
+      upSheet.querySelectorAll('.gr-sc-go-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cid = btn.getAttribute('data-up-card');
+          if (cid) openUpgradeDialog(cid);
+        });
+      });
+
+      openUpgradeOverlayBox();
+      return true;
     }
 
     function openOverlayDisplay() {
@@ -2807,6 +3709,9 @@
       tearDragging = false;
       pointerActive = false;
       hideSSRBanner();
+      if (ambientEl) ambientEl.classList.remove('is-max-stage');
+      if (card3DBody) card3DBody.classList.remove('max-exploding', 'ssr-exploding');
+      if (faceFront) faceFront.classList.remove('max-exploding', 'ssr-exploding');
 
       if (packSpokeVoice && window.LabTTS && typeof window.LabTTS.stop === 'function') {
         packSpokeVoice = false;
@@ -2815,6 +3720,9 @@
 
       if (window.LabSSRFx && typeof window.LabSSRFx.clear === 'function') {
         try { window.LabSSRFx.clear(); } catch (_) {}
+      }
+      if (window.LabMaxFx && typeof window.LabMaxFx.clear === 'function') {
+        try { window.LabMaxFx.clear(); } catch (_) {}
       }
       if (bgCtx && fgCtx) {
         bgCtx.clearRect(0, 0, W, H);
@@ -2855,6 +3763,10 @@
       return !!(overlay && overlay.classList.contains('open'));
     }
 
+    _markGlassVoiceHook = (explicit) => {
+      if (explicit || isOpen()) packSpokeVoice = true;
+    };
+
     function show(custom) {
       const now = Date.now();
       if (!custom?.force && now - lastShowAt < 1200) return false;
@@ -2874,6 +3786,7 @@
           packId: custom && custom.packId,
           save: !(custom && custom.preview),
           guaranteeSSR: !!(custom && custom.guaranteeSSR),
+          forceTier: custom && custom.forceTier,
           forceCardId: custom && custom.forceCardId,
         });
         if (session && session.candidates.length > 0) {
@@ -2883,17 +3796,43 @@
       return true;
     }
 
-    function inspectCard({ card: item, pack, count }) {
+    function inspectCard({ card: item, pack, count, rarityOverride, justAscended }) {
+      if (!item) return;
+      const LC = window.LabCards;
+      const resolvedPack = pack
+        || (LC && LC.PACK_MAP && LC.PACK_MAP[item.packId])
+        || { id: item.packId || 'disney', name: '典藏主题', cards: [item] };
+      const resolvedCount = count != null
+        ? count
+        : ((LC && typeof LC.getCount === 'function') ? LC.getCount(item.id) : 1);
       clearPending();
       ensureDom();
       currentOnClose = null;
       openOverlayDisplay();
       resizeCanvases();
       startRenderLoop();
-      startDirectInspect({ card: item, pack, count, isNew: false, inspectOnly: true, isPreview: false });
+      startDirectInspect({
+        card: item,
+        pack: resolvedPack,
+        count: resolvedCount,
+        rarityOverride: rarityOverride || null,
+        justAscended: justAscended || null,
+        isNew: false,
+        inspectOnly: true,
+        isPreview: false,
+      });
     }
 
-    return { show, close, inspectCard, isOpen };
+    return {
+      show,
+      close,
+      inspectCard,
+      isOpen,
+      openUpgradeDialog,
+      openStarCenter,
+      closeUpgradeDialog,
+      triggerMAXClimax,
+    };
   })();
 
   window.LabGlassReward = GlassReward;
@@ -2973,7 +3912,12 @@
     },
     playCardDeal,
     playCardExtract,
+    playCardVoice,
+    playStarEarn,
     playSSRClimax: () => playRevealFanfare('SSR'),
+    playMAXClimax,
+    playMaxClimax: playMAXClimax,
+    playAscensionFusion,
   };
 
   window.addEventListener('pointerdown', unlock, { once: true, passive: true });

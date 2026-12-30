@@ -7,10 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="云书思维实验室" />
   <title>虞云书 · 全科互动复看与思维推演实验室</title>
-  <link rel="stylesheet" href="assets/style.css?v=20261230b" />
-  <link rel="stylesheet" href="assets/holo_cards.css?v=20261230b" />
-  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261230b" />
-  <link rel="stylesheet" href="assets/pack_opening.css?v=20261230b" />
+  <link rel="stylesheet" href="assets/style.css?v=20261230c" />
+  <link rel="stylesheet" href="assets/holo_cards.css?v=20261230c" />
+  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261230c" />
+  <link rel="stylesheet" href="assets/max_fx.css?v=20261230c" />
+  <link rel="stylesheet" href="assets/max_3d_studio.css?v=20261230c" />
+  <link rel="stylesheet" href="assets/pack_opening.css?v=20261230c" />
   <style>
     /* 暖光磨砂玻璃顶部主视觉卡片 */
     .hero-banner {
@@ -443,8 +445,11 @@
             护眼约定 · 每次 3～5 分钟
           </span>
           <a id="cardAlbumEntry" class="badge badge-eng" href="cards.html" style="text-decoration:none;cursor:pointer;">
-            🎁 我的卡包 <span id="albumCountBadge">0/100</span> →
+            🎁 <span id="albumCountBadge">典藏册 0/100 · ⭐ 0 星</span> →
           </a>
+          <button id="starCenterBtn" class="badge badge-gold" type="button" style="cursor:pointer;">
+            ⭐ 集星升阶
+          </button>
           <button id="previewGlassBtn" class="badge badge-pinyin" type="button" style="cursor:pointer;">
             ✨ 试拆一包
           </button>
@@ -609,14 +614,17 @@
     </section>
   </main>
 
-  <script src="assets/ssr_fx_registry.js?v=20261230b"></script>
-  <script src="assets/cards_data.js?v=20261230b"></script>
-  <script src="assets/holo_engine.js?v=20261230b"></script>
-  <script src="assets/ssr_fx_canvas.js?v=20261230b"></script>
-  <script src="assets/sound.js?v=20261230b"></script>
-  <script src="data/narration_manifest.js?v=20261230b"></script>
-  <script src="assets/tts_player.js?v=20261230b"></script>
-  <script src="assets/pinyin_helper.js?v=20261230b"></script>
+  <script src="assets/ssr_fx_registry.js?v=20261230c"></script>
+  <script src="assets/max_registry.js?v=20261230c"></script>
+  <script src="assets/cards_data.js?v=20261230c"></script>
+  <script src="assets/holo_engine.js?v=20261230c"></script>
+  <script src="assets/ssr_fx_canvas.js?v=20261230c"></script>
+  <script src="assets/max_fx_canvas.js?v=20261230c"></script>
+  <script src="assets/max_3d_engine.js?v=20261230c"></script>
+  <script src="assets/sound.js?v=20261230c"></script>
+  <script src="data/narration_manifest.js?v=20261230c"></script>
+  <script src="assets/tts_player.js?v=20261230c"></script>
+  <script src="assets/pinyin_helper.js?v=20261230c"></script>
   <script src="data/sheets/index.js"></script>
   <script>
     (function () {
@@ -770,13 +778,33 @@
 
       function syncAlbumBadge() {
         const el = document.getElementById('albumCountBadge');
-        if (el && window.LabCards) {
+        const starBtn = document.getElementById('starCenterBtn');
+        if (window.LabCards) {
           const st = window.LabCards.getStats();
-          el.textContent = `${st.uniqueCount}/${st.totalCards}`;
+          if (el) {
+            let txt = `典藏册 ${st.uniqueCount}/${st.totalCards} · ⭐ ${st.stars} 星`;
+            if (st.maxCount > 0) txt += ` · 👑 ${st.maxCount} MAX`;
+            el.textContent = txt;
+          }
+          if (starBtn) {
+            starBtn.textContent = st.upgradableCount > 0
+              ? `⬆️ 可升阶 (${st.upgradableCount})`
+              : '⭐ 集星升阶';
+          }
         }
       }
       syncAlbumBadge();
       window.addEventListener('lab-card-collected', syncAlbumBadge);
+      window.addEventListener('lab-card-upgraded', syncAlbumBadge);
+      window.addEventListener('lab-stars-changed', syncAlbumBadge);
+
+      const starCenterBtn = document.getElementById('starCenterBtn');
+      if (starCenterBtn && window.LabGlassReward && typeof window.LabGlassReward.openStarCenter === 'function') {
+        starCenterBtn.addEventListener('click', () => {
+          window.LabSound.pop();
+          window.LabGlassReward.openStarCenter();
+        });
+      }
 
       const previewBtn = document.getElementById('previewGlassBtn');
       if (previewBtn && window.LabGlassReward) {

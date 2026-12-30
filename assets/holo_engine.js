@@ -27,18 +27,74 @@
     return val < min ? min : (val > max ? max : val);
   }
 
-  function isSsrElement(el, opts) {
+  function resolveRarity(el, opts) {
+    var raw = '';
     if (opts && opts.rarity) {
-      return String(opts.rarity).toUpperCase() === 'SSR';
+      raw = String(opts.rarity);
+    } else if (el && el.getAttribute) {
+      raw = el.getAttribute('data-rarity') || '';
+      if (!raw && typeof el.closest === 'function') {
+        var host = el.closest('[data-rarity]');
+        if (host) raw = host.getAttribute('data-rarity') || '';
+      }
+      if (!raw && el.getAttribute('data-foil-type') === 'normal') {
+        raw = 'N';
+      }
     }
-    if (!el || !el.getAttribute) return false;
-    var own = el.getAttribute('data-rarity');
-    if (own) return own.toUpperCase() === 'SSR';
-    if (typeof el.closest === 'function') {
-      var host = el.closest('[data-rarity]');
-      if (host) return (host.getAttribute('data-rarity') || '').toUpperCase() === 'SSR';
+    var upper = raw.trim().toUpperCase();
+    if (upper === 'NORMAL') return 'N';
+    return upper;
+  }
+
+  function getRarityBoost(el, opts) {
+    var rarity = resolveRarity(el, opts);
+    if (rarity === 'MAX') {
+      return {
+        rarity: 'MAX',
+        holoAdd: 0.22,
+        holoMult: 1,
+        glareMult: 1.16,
+        glareAdd: 0.08,
+        foilSpread: 1.18,
+        tiltGleam: 1.25,
+      };
     }
-    return false;
+    if (rarity === 'SSR') {
+      return {
+        rarity: 'SSR',
+        holoAdd: 0.14,
+        holoMult: 1,
+        glareMult: 1,
+        glareAdd: 0,
+        foilSpread: 1,
+        tiltGleam: 1,
+      };
+    }
+    if (rarity === 'N') {
+      return {
+        rarity: 'N',
+        holoAdd: 0,
+        holoMult: 0.45,
+        glareMult: 0.56,
+        glareAdd: 0,
+        foilSpread: 0.65,
+        tiltGleam: 0.55,
+      };
+    }
+    return {
+      rarity: rarity || 'R',
+      holoAdd: 0,
+      holoMult: 1,
+      glareMult: 1,
+      glareAdd: 0,
+      foilSpread: 1,
+      tiltGleam: 1,
+    };
+  }
+
+  function isSsrElement(el, opts) {
+    var r = resolveRarity(el, opts);
+    return r === 'SSR' || r === 'MAX';
   }
 
   // ---------- 元素级状态缓存：阈值短路静止帧无意义样式写入 + 指针/陀螺仪无跳变平滑交接 ----------
@@ -48,7 +104,7 @@
 
   function getElState(el) {
     if (!elStateMap) {
-      return { nx: NaN, ny: NaN, sc: NaN, isSSR: null, reduced: false, props: {}, gx: 0, gy: 0, gyroSynced: false, glideRaf: 0 };
+      return { nx: NaN, ny: NaN, sc: NaN, rarity: '', reduced: false, props: {}, gx: 0, gy: 0, gyroSynced: false, glideRaf: 0 };
     }
     var st = elStateMap.get(el);
     if (!st) {
@@ -56,7 +112,7 @@
         nx: NaN,
         ny: NaN,
         sc: NaN,
-        isSSR: null,
+        rarity: '',
         reduced: false,
         props: {},
         gx: 0,
@@ -93,21 +149,23 @@
       if (stPre && stPre.glideRaf) cancelRestGlide(stPre);
     }
 
-    var isSSR = isSsrElement(el, o);
+    var boost = getRarityBoost(el, o);
+    var rarityKey = boost.rarity;
     var st = getElState(el);
     var props = st.props;
 
     // 无障碍减弱动态模式：零倾角零位移，保留清晰静态全息光泽（仅首次写入，后续零脏标记）
     if (prefersReducedMotion()) {
-      if (st.reduced && st.isSSR === isSSR && !o.force) return;
+      if (st.reduced && st.rarity === rarityKey && !o.force) return;
       st.reduced = true;
-      st.isSSR = isSSR;
+      st.rarity = rarityKey;
       st.nx = 0;
       st.ny = 0;
       st.sc = 1;
       var staticPfc = 0.36;
-      var staticHolo = Math.min(1, (isSSR ? 0.34 : 0.22) + staticPfc * 0.72);
-      var staticGlare = Math.min(1, 0.16 + staticPfc * 0.78);
+      var staticBase = 0.22 + staticPfc * 0.72;
+      var staticHolo = clamp(staticBase * boost.holoMult + boost.holoAdd, 0, 1);
+      var staticGlare = clamp((0.16 + staticPfc * 0.78) * boost.glareMult + boost.glareAdd, 0, 1);
       var s = el.style;
       setPropIfChanged(s, props, '--mx', '36.00%');
       setPropIfChanged(s, props, '--my', '28.00%');
@@ -139,7 +197,7 @@
     if (
       !st.reduced &&
       !o.force &&
-      st.isSSR === isSSR &&
+      st.rarity === rarityKey &&
       Math.abs(cx - st.nx) < EPS_NORM &&
       Math.abs(cy - st.ny) < EPS_NORM &&
       Math.abs(sc - st.sc) < EPS_SCALE
@@ -148,7 +206,7 @@
     }
 
     st.reduced = false;
-    st.isSSR = isSSR;
+    st.rarity = rarityKey;
     st.nx = cx;
     st.ny = cy;
     st.sc = sc;
@@ -166,18 +224,18 @@
     var rx = clamp(-cy * MAX_TILT_DEG, -MAX_TILT_DEG, MAX_TILT_DEG);
     var ry = clamp(cx * MAX_TILT_DEG, -MAX_TILT_DEG, MAX_TILT_DEG);
 
-    var bgx = 50 + cx * 75;
-    var bgy = 50 + cy * 75;
-    var foilX = 50 - cx * 48;
-    var foilY = 50 - cy * 48;
+    var bgx = 50 + cx * 75 * boost.foilSpread;
+    var bgy = 50 + cy * 75 * boost.foilSpread;
+    var foilX = 50 - cx * 48 * boost.foilSpread;
+    var foilY = 50 - cy * 48 * boost.foilSpread;
 
     var px = cx * 10;
     var py = cy * 8;
-    var hue = Math.round(cx * 85 + cy * 42);
+    var hue = Math.round((cx * 85 + cy * 42) * boost.tiltGleam);
 
     var baseHolo = 0.22 + pointerFromCenter * 0.72;
-    var holoOp = clamp(isSSR ? Math.min(1, baseHolo + 0.14) : baseHolo, 0, 1);
-    var glareOp = clamp(0.16 + pointerFromCenter * 0.78, 0, 1);
+    var holoOp = clamp(baseHolo * boost.holoMult + boost.holoAdd, 0, 1);
+    var glareOp = clamp((0.16 + pointerFromCenter * 0.78) * boost.glareMult + boost.glareAdd, 0, 1);
 
     var shx = Math.round(-cx * 14);
     var shy = Math.round(-cy * 9);
@@ -665,6 +723,9 @@
     applyVars: applyVars,
     resetVars: resetVars,
     bindPointer: bindPointer,
+    getRarityBoost: getRarityBoost,
+    resolveRarity: resolveRarity,
+    isSsrElement: isSsrElement,
     isGyroSupported: isGyroSupported,
     isGyroActive: isGyroActive,
     requestGyro: requestGyro,
