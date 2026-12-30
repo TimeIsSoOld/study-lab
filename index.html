@@ -5,14 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="云书思维实验室" />
-  <title>虞云书 · 全科互动复看与思维推演实验室</title>
-  <link rel="stylesheet" href="assets/style.css?v=20261230c" />
-  <link rel="stylesheet" href="assets/holo_cards.css?v=20261230c" />
-  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261230c" />
-  <link rel="stylesheet" href="assets/max_fx.css?v=20261230c" />
-  <link rel="stylesheet" href="assets/max_3d_studio.css?v=20261230c" />
-  <link rel="stylesheet" href="assets/pack_opening.css?v=20261230c" />
+  <meta name="apple-mobile-web-app-title" content="星光思维实验室" />
+  <title>星光思维实验室 · 全科互动复看与思维推演</title>
+  <link rel="stylesheet" href="assets/style.css?v=20261230d" />
+  <link rel="stylesheet" href="assets/holo_cards.css?v=20261230d" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261230d" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="assets/max_fx.css?v=20261230d" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="assets/max_3d_studio.css?v=20261230d" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="assets/pack_opening.css?v=20261230d" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="assets/holo_cards.css?v=20261230d" />
+    <link rel="stylesheet" href="assets/ssr_fx.css?v=20261230d" />
+    <link rel="stylesheet" href="assets/max_fx.css?v=20261230d" />
+    <link rel="stylesheet" href="assets/max_3d_studio.css?v=20261230d" />
+    <link rel="stylesheet" href="assets/pack_opening.css?v=20261230d" />
+  </noscript>
+  <script defer src="assets/ssr_fx_registry.js?v=20261230d"></script>
+  <script defer src="assets/max_registry.js?v=20261230d"></script>
+  <script defer src="assets/cards_data.js?v=20261230d"></script>
+  <script defer src="assets/holo_engine.js?v=20261230d"></script>
+  <script defer src="assets/ssr_fx_canvas.js?v=20261230d"></script>
+  <script defer src="assets/max_fx_canvas.js?v=20261230d"></script>
+  <script defer src="assets/max_3d_engine.js?v=20261230d"></script>
+  <script defer src="assets/sound.js?v=20261230d"></script>
   <style>
     /* 暖光磨砂玻璃顶部主视觉卡片 */
     .hero-banner {
@@ -402,6 +417,21 @@
       .sheets-grid { grid-template-columns: repeat(3, 1fr); }
       .labs-grid { grid-template-columns: repeat(3, 1fr); }
     }
+
+    .badge-action {
+      cursor: pointer;
+      transition: transform 0.16s var(--spring), box-shadow 0.16s var(--ease);
+    }
+    .badge-action:active {
+      transform: scale(0.96);
+    }
+    @media (any-pointer: coarse), (max-width: 639px) {
+      .badge-action {
+        min-height: 44px;
+        padding: 8px 13px;
+        font-size: 13px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -415,7 +445,7 @@
           </svg>
         </div>
         <div>
-          <div class="topbar-title">虞云书 · 思维实验室</div>
+          <div class="topbar-title">星光思维实验室</div>
           <div class="topbar-sub">全科微练 · 数学专项 · RISE 校内英语 · 5 大互动推演</div>
         </div>
       </div>
@@ -444,13 +474,13 @@
             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>
             护眼约定 · 每次 3～5 分钟
           </span>
-          <a id="cardAlbumEntry" class="badge badge-eng" href="cards.html" style="text-decoration:none;cursor:pointer;">
+          <a id="cardAlbumEntry" class="badge badge-eng badge-action" href="cards.html" style="text-decoration:none;cursor:pointer;">
             🎁 <span id="albumCountBadge">典藏册 0/100 · ⭐ 0 星</span> →
           </a>
-          <button id="starCenterBtn" class="badge badge-gold" type="button" style="cursor:pointer;">
+          <button id="starCenterBtn" class="badge badge-gold badge-action" type="button" style="cursor:pointer;">
             ⭐ 集星升阶
           </button>
-          <button id="previewGlassBtn" class="badge badge-pinyin" type="button" style="cursor:pointer;">
+          <button id="previewGlassBtn" class="badge badge-pinyin badge-action" type="button" style="cursor:pointer;">
             ✨ 试拆一包
           </button>
         </div>
@@ -614,31 +644,66 @@
     </section>
   </main>
 
-  <script src="assets/ssr_fx_registry.js?v=20261230c"></script>
-  <script src="assets/max_registry.js?v=20261230c"></script>
-  <script src="assets/cards_data.js?v=20261230c"></script>
-  <script src="assets/holo_engine.js?v=20261230c"></script>
-  <script src="assets/ssr_fx_canvas.js?v=20261230c"></script>
-  <script src="assets/max_fx_canvas.js?v=20261230c"></script>
-  <script src="assets/max_3d_engine.js?v=20261230c"></script>
-  <script src="assets/sound.js?v=20261230c"></script>
-  <script src="data/narration_manifest.js?v=20261230c"></script>
-  <script src="assets/tts_player.js?v=20261230c"></script>
-  <script src="assets/pinyin_helper.js?v=20261230c"></script>
-  <script src="data/sheets/index.js"></script>
+  <script src="assets/game_common.js?v=20261230d"></script>
+  <script src="data/narration_manifest.js?v=20261230d"></script>
+  <script src="assets/tts_player.js?v=20261230d"></script>
+  <script src="assets/pinyin_helper.js?v=20261230d"></script>
+  <script src="data/sheets/index.js?v=20261230d"></script>
   <script>
     (function () {
+      const escapeHtml = (window.LabCommon && typeof window.LabCommon.escapeHtml === 'function')
+        ? window.LabCommon.escapeHtml
+        : function (str) {
+            return String(str == null ? '' : str)
+              .replace(/&/g, '&amp;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;')
+              .replace(/"/g, '&quot;')
+              .replace(/'/g, '&#39;');
+          };
+
+      function safeGetStorage(key, fallback) {
+        if (window.LabCommon && typeof window.LabCommon.safeGetStorage === 'function') {
+          try {
+            const v = window.LabCommon.safeGetStorage(key, fallback);
+            return v === null || v === undefined ? fallback : v;
+          } catch (_) {}
+        }
+        try {
+          const v = localStorage.getItem(key);
+          return v === null ? fallback : v;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function safeSetStorage(key, val) {
+        try {
+          localStorage.setItem(key, String(val));
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
       const rateSelect = document.getElementById('rateSelect');
       const muteBtn = document.getElementById('muteBtn');
-      window.LabTTS.bindRateControl(rateSelect);
+      if (window.LabTTS && typeof window.LabTTS.bindRateControl === 'function') {
+        window.LabTTS.bindRateControl(rateSelect);
+      }
       function syncMuteUI() {
-        const m = window.LabTTS.isMuted();
+        const m = window.LabTTS ? window.LabTTS.isMuted() : (window.LabSound && window.LabSound.isMuted());
+        if (window.LabSound && typeof window.LabSound.setMuted === 'function') {
+          window.LabSound.setMuted(m);
+        }
         muteBtn.textContent = m ? '🔇' : '🔊';
-        muteBtn.classList.toggle('active', m);
+        muteBtn.classList.toggle('active', !!m);
       }
       muteBtn.addEventListener('click', () => {
-        const m = window.LabTTS.toggleMute();
-        window.LabSound.setMuted(m);
+        const m = window.LabTTS ? window.LabTTS.toggleMute() : (window.LabSound && window.LabSound.toggleMute());
+        if (window.LabSound && typeof window.LabSound.setMuted === 'function') {
+          window.LabSound.setMuted(m);
+        }
         syncMuteUI();
       });
       syncMuteUI();
@@ -662,40 +727,45 @@
       document.querySelector('[data-cat="rise"]').innerHTML = `${ICONS.rise}<span>RISE 英语</span><span class="tab-count">${countBy('rise')}</span>`;
       document.querySelector('[data-cat="labs"]').innerHTML = `${ICONS.labs}<span>推演实验室</span><span class="tab-count">5</span>`;
 
-      let activeCat = localStorage.getItem('lab_hub_cat') || 'all_subject';
+      const VALID_CATS = new Set(['all_subject', 'math_special', 'rise', 'labs']);
+      const savedCat = safeGetStorage('lab_hub_cat', 'all_subject');
+      let activeCat = VALID_CATS.has(savedCat) ? savedCat : 'all_subject';
 
       function cardHtml(item) {
-        const badgeCls = item.category === 'rise' ? 'badge-eng'
-          : (item.category === 'math_special' ? 'badge-math' : 'badge-pinyin');
-        const isDone = item.status && (item.status.includes('已完成') || item.status.includes('刚完成'));
-        const tags = (item.summary || '').split(/\s*·\s*/).filter(Boolean).slice(0, 3);
-        return `<a class="sheet-card cat-${item.category} squircle" href="sheet_review.html?sheet=${encodeURIComponent(item.id)}">
+        const safeCat = VALID_CATS.has(item.category) ? item.category : 'all_subject';
+        const badgeCls = safeCat === 'rise' ? 'badge-eng'
+          : (safeCat === 'math_special' ? 'badge-math' : 'badge-pinyin');
+        const statusStr = String(item.status || '');
+        const isDone = statusStr.includes('已完成') || statusStr.includes('刚完成');
+        const tags = String(item.summary || '').split(/\s*·\s*/).filter(Boolean).slice(0, 3);
+        return `<a class="sheet-card cat-${safeCat} squircle" href="sheet_review.html?sheet=${encodeURIComponent(item.id || '')}">
           <div>
             <div class="sheet-card-top">
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span class="badge ${badgeCls}">${item.badge}</span>
-                <span class="ver-tag">${item.version}</span>
+                <span class="badge ${badgeCls}">${escapeHtml(item.badge || '')}</span>
+                <span class="ver-tag">${escapeHtml(item.version || '')}</span>
               </div>
-              <span class="status-pill ${isDone ? 'is-done' : ''}">${isDone ? '✓ ' : ''}${item.status}</span>
+              <span class="status-pill ${isDone ? 'is-done' : ''}">${isDone ? '✓ ' : ''}${escapeHtml(statusStr)}</span>
             </div>
-            <div class="sheet-card-title" style="margin-top:10px;">${item.title}</div>
+            <div class="sheet-card-title" style="margin-top:10px;">${escapeHtml(item.title || '')}</div>
             <div class="sheet-tags">
-              ${tags.map((t) => `<span class="mini-tag">${t}</span>`).join('')}
+              ${tags.map((t) => `<span class="mini-tag">${escapeHtml(t)}</span>`).join('')}
             </div>
           </div>
           <div class="sheet-card-foot">
-            <span class="sheet-date">${ICONS.cal}${item.date}</span>
+            <span class="sheet-date">${ICONS.cal}${escapeHtml(item.date || '')}</span>
             <span class="sheet-cta">进入复看 →</span>
           </div>
         </a>`;
       }
 
       function renderCategory(cat) {
-        activeCat = cat;
-        localStorage.setItem('lab_hub_cat', cat);
-        document.querySelectorAll('#hubTabs .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.cat === cat));
+        const nextCat = VALID_CATS.has(cat) ? cat : 'all_subject';
+        activeCat = nextCat;
+        safeSetStorage('lab_hub_cat', nextCat);
+        document.querySelectorAll('#hubTabs .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.cat === nextCat));
 
-        if (cat === 'labs') {
+        if (nextCat === 'labs') {
           hubContent.innerHTML = '';
           labsSection.style.display = 'block';
           hubMeta.textContent = '每场 3～4 关自动护眼提醒';
@@ -703,14 +773,14 @@
         }
 
         labsSection.style.display = 'none';
-        const list = items.filter((i) => i.category === cat);
+        const list = items.filter((i) => i.category === nextCat);
 
-        if (cat === 'rise') {
+        if (nextCat === 'rise') {
           hubMeta.textContent = '全部历史版本按最新日期倒序排列，随时查阅与复测';
           hubContent.innerHTML = `
             <div class="group-block">
               <div class="group-header">
-                <div class="group-title"><span class="group-dot" style="background:var(--eng);"></span>RISE K3134 全部历史版本（最新倒序）</div>
+                <div class="group-title"><span class="group-dot" style="background:var(--eng);"></span>RISE 英语专项 · 全部历史版本（最新倒序）</div>
                 <span class="group-count">共 ${list.length} 期</span>
               </div>
               <div class="sheets-grid">${list.map(cardHtml).join('')}</div>
@@ -718,10 +788,10 @@
           return;
         }
 
-        if (cat === 'math_special') {
+        if (nextCat === 'math_special') {
           hubMeta.textContent = '《数学30天计划》专项复看与错题靶向复测';
-          const doneList = list.filter((i) => i.status.includes('已完成'));
-          const todoList = list.filter((i) => !i.status.includes('已完成'));
+          const doneList = list.filter((i) => i.status && i.status.includes('已完成'));
+          const todoList = list.filter((i) => !i.status || !i.status.includes('已完成'));
           hubContent.innerHTML = `
             ${doneList.length ? `
               <div class="group-block">
@@ -747,7 +817,7 @@
         const groupOrder = [];
         const groupMap = new Map();
         for (const item of list) {
-          const gKey = `${item.version} · ${item.weekLabel}`;
+          const gKey = `${item.version || ''} · ${item.weekLabel || ''}`;
           if (!groupMap.has(gKey)) {
             groupMap.set(gKey, []);
             groupOrder.push(gKey);
@@ -755,11 +825,11 @@
           groupMap.get(gKey).push(item);
         }
         hubContent.innerHTML = groupOrder.map((gKey) => {
-          const arr = groupMap.get(gKey).slice().sort((a, b) => a.id.localeCompare(b.id));
+          const arr = groupMap.get(gKey).slice().sort((a, b) => String(a.id || '').localeCompare(String(b.id || '')));
           return `
             <div class="group-block">
               <div class="group-header">
-                <div class="group-title"><span class="group-dot" style="background:var(--pinyin);"></span>${gKey}</div>
+                <div class="group-title"><span class="group-dot" style="background:var(--pinyin);"></span>${escapeHtml(gKey)}</div>
                 <span class="group-count">共 ${arr.length} 张</span>
               </div>
               <div class="sheets-grid">${arr.map(cardHtml).join('')}</div>
@@ -769,51 +839,116 @@
 
       document.querySelectorAll('#hubTabs .seg-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          window.LabSound.pop();
+          if (window.LabSound && typeof window.LabSound.pop === 'function') window.LabSound.pop();
           renderCategory(btn.dataset.cat);
         });
       });
 
       renderCategory(activeCat);
 
+      function readCardStatsFallback() {
+        let uniqueCount = 0;
+        let totalDraws = 0;
+        let stars = 0;
+        let maxCount = 0;
+        try {
+          const rawCol = safeGetStorage('lab_card_collection_v1', '');
+          if (rawCol) {
+            const col = JSON.parse(rawCol);
+            if (col && typeof col === 'object' && !Array.isArray(col)) {
+              for (const k of Object.keys(col)) {
+                const n = Math.max(0, Math.floor(Number(col[k]) || 0));
+                if (n > 0) {
+                  uniqueCount += 1;
+                  totalDraws += n;
+                }
+              }
+            }
+          }
+        } catch (_) {}
+        try {
+          const rawProg = safeGetStorage('lab_card_progression_v1', null);
+          if (rawProg !== null && rawProg !== '') {
+            const prog = JSON.parse(rawProg);
+            if (prog && typeof prog === 'object' && !Array.isArray(prog)) {
+              stars = Math.max(0, Math.floor(Number(prog.stars) || 0));
+              if (prog.tiers && typeof prog.tiers === 'object' && !Array.isArray(prog.tiers)) {
+                for (const k of Object.keys(prog.tiers)) {
+                  if (prog.tiers[k] === 'MAX') maxCount += 1;
+                }
+              }
+            }
+          } else {
+            stars = totalDraws;
+          }
+        } catch (_) {
+          stars = totalDraws;
+        }
+        return { uniqueCount, totalCards: 100, stars, maxCount, upgradableCount: 0 };
+      }
+
       function syncAlbumBadge() {
         const el = document.getElementById('albumCountBadge');
         const starBtn = document.getElementById('starCenterBtn');
-        if (window.LabCards) {
-          const st = window.LabCards.getStats();
-          if (el) {
-            let txt = `典藏册 ${st.uniqueCount}/${st.totalCards} · ⭐ ${st.stars} 星`;
-            if (st.maxCount > 0) txt += ` · 👑 ${st.maxCount} MAX`;
-            el.textContent = txt;
-          }
-          if (starBtn) {
-            starBtn.textContent = st.upgradableCount > 0
-              ? `⬆️ 可升阶 (${st.upgradableCount})`
-              : '⭐ 集星升阶';
-          }
+        const st = (window.LabCards && typeof window.LabCards.getStats === 'function')
+          ? window.LabCards.getStats()
+          : readCardStatsFallback();
+        if (el) {
+          let txt = `典藏册 ${st.uniqueCount}/${st.totalCards} · ⭐ ${st.stars} 星`;
+          if (st.maxCount > 0) txt += ` · 👑 ${st.maxCount} MAX`;
+          el.textContent = txt;
+        }
+        if (starBtn && window.LabCards) {
+          starBtn.textContent = st.upgradableCount > 0
+            ? `⬆️ 可升阶 (${st.upgradableCount})`
+            : '⭐ 集星升阶';
         }
       }
       syncAlbumBadge();
       window.addEventListener('lab-card-collected', syncAlbumBadge);
       window.addEventListener('lab-card-upgraded', syncAlbumBadge);
       window.addEventListener('lab-stars-changed', syncAlbumBadge);
+      window.addEventListener('pageshow', syncAlbumBadge);
+      window.addEventListener('storage', (e) => {
+        if (!e || !e.key || e.key === 'lab_card_collection_v1' || e.key === 'lab_card_progression_v1') {
+          syncAlbumBadge();
+        }
+      });
+      document.addEventListener('DOMContentLoaded', () => {
+        syncMuteUI();
+        syncAlbumBadge();
+      });
 
       const starCenterBtn = document.getElementById('starCenterBtn');
-      if (starCenterBtn && window.LabGlassReward && typeof window.LabGlassReward.openStarCenter === 'function') {
+      if (starCenterBtn) {
         starCenterBtn.addEventListener('click', () => {
-          window.LabSound.pop();
-          window.LabGlassReward.openStarCenter();
+          if (window.LabSound && typeof window.LabSound.pop === 'function') window.LabSound.pop();
+          if (window.LabGlassReward && typeof window.LabGlassReward.openStarCenter === 'function') {
+            window.LabGlassReward.openStarCenter();
+          }
         });
       }
 
       const previewBtn = document.getElementById('previewGlassBtn');
-      if (previewBtn && window.LabGlassReward) {
+      let previewLockUntil = 0;
+      if (previewBtn) {
         previewBtn.addEventListener('click', () => {
-          window.LabSound.win({
-            force: true,
-            preview: true,
-            onClose: syncAlbumBadge,
-          });
+          const now = performance.now();
+          if (now < previewLockUntil) return;
+          previewLockUntil = now + 350;
+          if (window.LabSound && typeof window.LabSound.win === 'function') {
+            window.LabSound.win({
+              force: true,
+              preview: true,
+              onClose: syncAlbumBadge,
+            });
+          } else if (window.LabGlassReward && typeof window.LabGlassReward.show === 'function') {
+            window.LabGlassReward.show({
+              force: true,
+              preview: true,
+              onClose: syncAlbumBadge,
+            });
+          }
         });
       }
     })();

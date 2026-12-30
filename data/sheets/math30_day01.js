@@ -7,10 +7,10 @@ window.LAB_SHEET_DATA["math30_day01"] = {
   "date": "2026-12-19",
   "badge": "数学专项 Day01",
   "weekLabel": "2026-12-19 · 双胞胎数与进位加法",
-  "status": "已完成 · 历史复测",
+  "status": "专项练习 · 可随时复看",
   "title": "数学专项 Day01 · 双胞胎数与 20 以内进位加法",
-  "subtitle": "实测 18/20 · 复测错题 8+6 / 7+5 / 5+9，巩固交换律与凑十法",
-  "parentTip": "Day01 错过的 5+9 和 7+5 在 Day02 已全部做对，可随时用凑十能量桥 1 分钟巩固 8+6。",
+  "subtitle": "重点巩固 8+6 / 7+5 / 5+9，理解交换律与凑十法",
+  "parentTip": "可用凑十能量桥 1 分钟练习交换律与凑十法，重点巩固 8+6、7+5、5+9。",
   "pinyin": {
     "title": "",
     "cards": []
@@ -31,7 +31,7 @@ window.LAB_SHEET_DATA["math30_day01"] = {
         "b": 6,
         "ans": 14,
         "labUrl": "games/02_box_croc_bridge.html?tab=bridge&a=8&b=6",
-        "tag": "错题复测"
+        "tag": "凑十巩固"
       },
       {
         "expr": "7 + 5 = ?",
@@ -40,7 +40,7 @@ window.LAB_SHEET_DATA["math30_day01"] = {
         "b": 5,
         "ans": 12,
         "labUrl": "games/02_box_croc_bridge.html?tab=bridge&a=7&b=5",
-        "tag": "已过关·巩固"
+        "tag": "凑十巩固"
       },
       {
         "expr": "5 + 9 = ?",
@@ -49,7 +49,7 @@ window.LAB_SHEET_DATA["math30_day01"] = {
         "b": 9,
         "ans": 14,
         "labUrl": "games/02_box_croc_bridge.html?tab=bridge&a=9&b=5",
-        "tag": "已过关·巩固"
+        "tag": "凑十巩固"
       },
       {
         "expr": "6 + 7 = ?",

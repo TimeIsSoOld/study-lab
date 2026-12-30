@@ -1,5 +1,18 @@
 window.LAB_SHEETS_INDEX = [
   {
+    "id": "sheet_10",
+    "category": "all_subject",
+    "version": "v2.1 双周版",
+    "group": "2027-01/01-03",
+    "badge": "全科第10张",
+    "date": "2027-01-03",
+    "weekLabel": "2027-01/01-03",
+    "status": "待复看",
+    "title": "全科第10张 · 2027新年双周总闯关",
+    "summary": "拼音 gā/hé/qù/xī · 识字 高/长/新 · 英语 cane/pine/cute",
+    "file": "data/sheets/sheet_10.js"
+  },
+  {
     "id": "sheet_09",
     "category": "all_subject",
     "version": "v2.1 双周版",
@@ -78,19 +91,6 @@ window.LAB_SHEETS_INDEX = [
     "file": "data/sheets/math30_day04.js"
   },
   {
-    "id": "sheet_10",
-    "category": "all_subject",
-    "version": "v2.1 双周版",
-    "group": "2027-01/01-03",
-    "badge": "全科第10张",
-    "date": "2026-12-28",
-    "weekLabel": "2027-01/01-03",
-    "status": "待复看",
-    "title": "全科第10张 · 2027新年双周总闯关",
-    "summary": "拼音 gā/hé/qù/xī · 识字 高/长/新 · 英语 cane/pine/cute",
-    "file": "data/sheets/sheet_10.js"
-  },
-  {
     "id": "sheet_04",
     "category": "all_subject",
     "version": "v2.1 双周版",
@@ -137,16 +137,16 @@ window.LAB_SHEETS_INDEX = [
     "badge": "数学专项 Day02",
     "date": "2026-12-26",
     "weekLabel": "2026-12-26 · 9加几与符号/看图",
-    "status": "已完成 · 重点错题复测",
+    "status": "重点练习 · 算理推演",
     "title": "数学专项 Day02 · “9加几”规律、比大小与减法站位",
-    "summary": "实测 17/20 · 精准复测错题 8+7 / 9+2 / 7+4、鳄鱼比大小 > < =、以及 14-5=9 减法站位",
+    "summary": "重点练习 8+7 / 9+2 / 7+4、鳄鱼比大小 > < =、以及 14-5=9 减法站位",
     "file": "data/sheets/math30_day02.js"
   },
   {
     "id": "2026-12-26_rise_u3s",
     "category": "rise",
-    "version": "K3134 · U3",
-    "group": "RISE K3134 校内英语（最新倒序）",
+    "version": "RISE专项 · U3",
+    "group": "RISE 英语专项（最新倒序）",
     "badge": "RISE 12/26 · U3 Letter S",
     "date": "2026-12-26",
     "weekLabel": "2026-12-26 · U2WS + U3 Letter S",
@@ -171,8 +171,8 @@ window.LAB_SHEETS_INDEX = [
   {
     "id": "2026-12-23_rise_u2l24",
     "category": "rise",
-    "version": "K3134 · U2",
-    "group": "RISE K3134 校内英语（最新倒序）",
+    "version": "RISE专项 · U2",
+    "group": "RISE 英语专项（最新倒序）",
     "badge": "RISE 12/23 · U2 L2-4",
     "date": "2026-12-23",
     "weekLabel": "2026-12-23 · Unit 2 Lesson 2-4",
@@ -197,12 +197,12 @@ window.LAB_SHEETS_INDEX = [
   {
     "id": "2026-12-20_rise_u2l1",
     "category": "rise",
-    "version": "K3134 · U1-U2",
-    "group": "RISE K3134 校内英语（最新倒序）",
+    "version": "RISE专项 · U1-U2",
+    "group": "RISE 英语专项（最新倒序）",
     "badge": "RISE 12/20 · U1WS-U2L1",
     "date": "2026-12-20",
     "weekLabel": "2026-12-20 · U1 Writing + U2 L1",
-    "status": "已完成 · 历史复测",
+    "status": "专项复看",
     "title": "RISE U2 L1 · I Can Write My Name",
     "summary": "视觉词 make/pull/want · 4 句美音跟读（全中文对照）",
     "file": "data/sheets/2026-12-20_rise_u2l1.js"
@@ -215,9 +215,9 @@ window.LAB_SHEETS_INDEX = [
     "badge": "数学专项 Day01",
     "date": "2026-12-19",
     "weekLabel": "2026-12-19 · 双胞胎数与进位加法",
-    "status": "已完成 · 历史复测",
+    "status": "专项练习 · 可随时复看",
     "title": "数学专项 Day01 · 双胞胎数与 20 以内进位加法",
-    "summary": "实测 18/20 · 复测错题 8+6 / 7+5 / 5+9，巩固交换律与凑十法",
+    "summary": "重点巩固 8+6 / 7+5 / 5+9，理解交换律与凑十法",
     "file": "data/sheets/math30_day01.js"
   }
 ];

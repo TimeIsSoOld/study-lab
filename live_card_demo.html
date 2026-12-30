@@ -3,18 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>云书卡包 · 100卡实景 Live 镭射 & MAX 至臻 3D 展台</title>
-  <link rel="stylesheet" href="assets/style.css?v=20261230c" />
-  <link rel="stylesheet" href="assets/holo_cards.css?v=20261230c" />
-  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261230c" />
-  <link rel="stylesheet" href="assets/max_fx.css?v=20261230c" />
-  <link rel="stylesheet" href="assets/pack_opening.css?v=20261230c" />
-  <link rel="stylesheet" href="assets/max_3d_studio.css?v=20261230c" />
+  <title>星光卡包 · 100卡实景 Live 镭射 & MAX 至臻 3D 展台</title>
+  <link rel="stylesheet" href="assets/style.css?v=20261230d" />
+  <link rel="stylesheet" href="assets/holo_cards.css?v=20261230d" />
+  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261230d" />
+  <link rel="stylesheet" href="assets/max_fx.css?v=20261230d" />
+  <link rel="stylesheet" href="assets/pack_opening.css?v=20261230d" />
+  <link rel="stylesheet" href="assets/max_3d_studio.css?v=20261230d" />
   <style>
     * { box-sizing: border-box; }
+    html {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: #06060A;
+    }
     body {
       margin: 0;
       min-height: 100vh;
+      min-height: 100dvh;
+      background-color: #06060A;
       background:
         radial-gradient(ellipse 56% 42% at 50% 0%, rgba(255, 232, 186, 0.14) 0%, transparent 72%),
         radial-gradient(circle at 18% 30%, rgba(99, 102, 241, 0.10) 0%, transparent 46%),
@@ -22,11 +29,11 @@
         radial-gradient(circle at 50% 50%, #171722 0%, #0C0C13 64%, #06060A 100%);
       color: #fff;
       font-family: var(--font-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif);
-      padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(54px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      padding: max(20px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(54px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
     }
 
     .demo-wrap {
-      max-width: 1460px;
+      max-width: 1440px;
       margin: 0 auto;
     }
 
@@ -238,16 +245,16 @@
       color: rgba(255, 255, 255, 0.66);
     }
 
-    /* 10 张卡在宽屏呈优雅 5×2 对称矩阵，平板 2~3 列，手机 1 列 */
+    /* 10 张卡在 1440px 宽屏呈整洁 5×2 对称矩阵（268×5 + 14×4 = 1396px），平板 2~3 列，手机 1 列 */
     .cards-grid {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 24px 18px;
+      gap: 24px 14px;
     }
 
     .card-unit {
-      width: 274px;
+      width: 268px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -615,12 +622,13 @@
     .card-unit.is-offscreen .layer-holo-etched,
     .card-unit.is-offscreen .layer-ssr-fx,
     .card-unit.is-offscreen .layer-max-fx,
-    .card-unit.is-offscreen .layer-glare {
+    .card-unit.is-offscreen .layer-glare,
+    .card-unit.is-offscreen .card-outer-foil {
       display: none !important;
     }
 
-    /* 移动端 44px 触控底线与精致暗房留白 */
-    @media (pointer: coarse), (max-width: 639px) {
+    /* 移动端与触控平板 44px 触控底线与精致暗房留白 */
+    @media (any-pointer: coarse), (max-width: 639px) {
       .demo-head h1 { font-size: 19px; }
       .demo-actions .gr-hud-btn,
       .demo-audio-pill,
@@ -644,7 +652,7 @@
   <div class="demo-wrap">
     <div class="demo-head">
       <div>
-        <h1>✨ 云书卡包 · 100卡实景 Live 镭射 & MAX 至臻 3D 展台</h1>
+        <h1>✨ 星光卡包 · 100卡实景 Live 镭射 & MAX 至臻 3D 展台</h1>
         <p>
           10 大主题 × 10 张专属透明立绘 + 5 阶全息形态（普通 N → R → SR → SSR → 👑 MAX 至臻）+ 10 主题独立角色配音 + 100% 离线 WebGL 实时 3D 建模工坊。
           随时切换「常规形态 / MAX 至臻形态」，轻点卡片或下方按钮体验 3D 建模、终极爆发与角色原声。
@@ -680,23 +688,35 @@
     <div class="cards-grid" id="liveGrid"></div>
   </div>
 
-  <script src="assets/ssr_fx_registry.js?v=20261230c"></script>
-  <script src="assets/max_registry.js?v=20261230c"></script>
-  <script src="assets/cards_data.js?v=20261230c"></script>
-  <script src="assets/holo_engine.js?v=20261230c"></script>
-  <script src="assets/ssr_fx_canvas.js?v=20261230c"></script>
-  <script src="assets/max_fx_canvas.js?v=20261230c"></script>
-  <script src="assets/max_3d_engine.js?v=20261230c"></script>
-  <script src="assets/sound.js?v=20261230c"></script>
-  <script src="data/narration_manifest.js?v=20261230c"></script>
-  <script src="assets/tts_player.js?v=20261230c"></script>
+  <script src="assets/game_common.js?v=20261230d"></script>
+  <script src="assets/ssr_fx_registry.js?v=20261230d"></script>
+  <script src="assets/max_registry.js?v=20261230d"></script>
+  <script src="assets/cards_data.js?v=20261230d"></script>
+  <script src="assets/holo_engine.js?v=20261230d"></script>
+  <script src="assets/ssr_fx_canvas.js?v=20261230d"></script>
+  <script src="assets/max_fx_canvas.js?v=20261230d"></script>
+  <script src="assets/max_3d_engine.js?v=20261230d"></script>
+  <script src="assets/sound.js?v=20261230d"></script>
+  <script src="data/narration_manifest.js?v=20261230d"></script>
+  <script src="assets/tts_player.js?v=20261230d"></script>
   <script>
     (function () {
+      const escapeHtml = (window.LabCommon && typeof window.LabCommon.escapeHtml === 'function')
+        ? window.LabCommon.escapeHtml
+        : function (str) {
+            return String(str == null ? '' : str)
+              .replace(/&/g, '&amp;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;')
+              .replace(/"/g, '&quot;')
+              .replace(/'/g, '&#39;');
+          };
+
       const params = new URLSearchParams(location.search);
       const isStatic = params.get('static') === '1';
       if (isStatic) document.body.classList.add('static-capture');
 
-      // 音频倍速与静音控制
+      // 音频倍速与静音控制（与 LabTTS / LabSound 双向同步）
       const demoRateSelect = document.getElementById('demoRateSelect');
       const demoMuteBtn = document.getElementById('demoMuteBtn');
       if (window.LabTTS && typeof window.LabTTS.bindRateControl === 'function') {
@@ -704,6 +724,9 @@
       }
       function syncMuteUI() {
         const m = window.LabTTS ? window.LabTTS.isMuted() : (window.LabSound && window.LabSound.isMuted());
+        if (window.LabSound && typeof window.LabSound.setMuted === 'function') {
+          window.LabSound.setMuted(m);
+        }
         demoMuteBtn.textContent = m ? '🔇' : '🔊';
         demoMuteBtn.classList.toggle('active', !!m);
       }
@@ -734,14 +757,43 @@
       let previewForm = (activeTab === 'max_all' || initModeParam === 'max') ? 'max' : 'base'; // 'base' | 'max'
       let activePage = 0;
 
-      const IS_MOBILE_TOUCH = !!(
-        (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
-        /iPad|iPhone|iPod|Android/i.test(navigator.userAgent || '')
-      );
+      const IS_MOBILE_TOUCH = (function () {
+        if (window.LabCommon && 'isAppleTouchOrMobile' in window.LabCommon) {
+          const v = window.LabCommon.isAppleTouchOrMobile;
+          return typeof v === 'function' ? !!v() : !!v;
+        }
+        const ua = (navigator && navigator.userAgent) || '';
+        const platform = (navigator && navigator.platform) || '';
+        const maxTouch = (navigator && navigator.maxTouchPoints) || 0;
+        const isIpadDesktopUA = (platform === 'MacIntel' || /Macintosh/i.test(ua)) && maxTouch > 1;
+        const isCoarse = !!(window.matchMedia && (
+          window.matchMedia('(any-pointer: coarse)').matches ||
+          window.matchMedia('(pointer: coarse)').matches
+        ));
+        const isMobileUA = /iPad|iPhone|iPod|Android|Mobile/i.test(ua);
+        return !!(isIpadDesktopUA || isCoarse || isMobileUA);
+      })();
       // 移动端/iPad 每页精展 6 张（100% 满血特效且峰值显存 <60MB，彻底根除 iOS Safari 闪退），桌面端每页 10 张
       const PAGE_LIMIT = IS_MOBILE_TOUCH ? 6 : 10;
+      const EAGER_LIMIT = IS_MOBILE_TOUCH ? 2 : 6;
       let liveCards = [];
+      let replayTimers = [];
+      let rectEpoch = 0;
+      let swayRafId = null;
       let swayOn = !isStatic && !IS_MOBILE_TOUCH && !(window.LabHolo && window.LabHolo.prefersReducedMotion());
+      const liveAnimTimers = new WeakMap();
+      const maxFallbackTimers = new WeakMap();
+
+      window.addEventListener('scroll', () => { rectEpoch += 1; }, { passive: true });
+      window.addEventListener('resize', () => { rectEpoch += 1; }, { passive: true });
+
+      function cancelReplayBursts() {
+        for (let i = 0; i < replayTimers.length; i++) {
+          clearTimeout(replayTimers[i]);
+        }
+        replayTimers = [];
+      }
+
       const viewObserver = ('IntersectionObserver' in window)
         ? new IntersectionObserver((entries) => {
           for (let i = 0; i < entries.length; i++) {
@@ -761,7 +813,9 @@
 
       function isAnyModalOpen() {
         return !!(
-          document.querySelector('.gr-overlay.open, .max3d-overlay.open') ||
+          document.body.classList.contains('gr-modal-active') ||
+          document.body.classList.contains('max3d-modal-open') ||
+          document.querySelector('.gr-overlay.open, .gr-up-overlay.open, .max3d-overlay.open') ||
           (window.LabMax3D && typeof window.LabMax3D.isOpen === 'function' && window.LabMax3D.isOpen())
         );
       }
@@ -862,10 +916,10 @@
           ...PACKS.map((p) => ({ id: p.id, name: p.name, count: p.cards.length, accent: p.accent })),
         ];
         themeTabs.innerHTML = tabs.map((t) => `
-          <button type="button" class="theme-tab-btn ${t.cls || ''} ${t.id === activeTab ? 'active' : ''}" data-tab="${t.id}" role="tab" aria-selected="${t.id === activeTab ? 'true' : 'false'}">
-            <span class="tab-dot" style="background:${t.accent};"></span>
-            <span>${t.name}</span>
-            <span class="tab-cnt">${t.count}张</span>
+          <button type="button" class="theme-tab-btn ${escapeHtml(t.cls || '')} ${t.id === activeTab ? 'active' : ''}" data-tab="${escapeHtml(t.id)}" role="tab" aria-selected="${t.id === activeTab ? 'true' : 'false'}">
+            <span class="tab-dot" style="background:${escapeHtml(t.accent)};"></span>
+            <span>${escapeHtml(t.name)}</span>
+            <span class="tab-cnt">${Number(t.count) || 0}张</span>
           </button>
         `).join('');
         themeTabs.querySelectorAll('.theme-tab-btn').forEach((btn) => {
@@ -907,20 +961,24 @@
           ? c.name
           : (pack.name.length + c.name.length > 10 ? `#${c.num} ${c.name}` : `${pack.name} · ${c.name}`);
 
+        const maxTitleStr = maxMeta ? maxMeta.maxTitle : `${c.name} MAX`;
+        const maxFxStr = maxMeta ? maxMeta.maxFxName : 'MAX 至臻觉醒';
+        const maxFoilStr = maxMeta ? maxMeta.maxFoilStyle : 'Diamond Prism';
+
         const topPillHtml = showingMax
           ? `<div class="max-fx-pill">
-               <div class="max-fx-pill-top"><span>👑 ${maxMeta ? maxMeta.maxTitle : `${c.name} MAX`}</span></div>
-               <div class="max-fx-pill-sub"><span>✦ ${maxMeta ? maxMeta.maxFxName : 'MAX 至臻觉醒'}</span><em>${maxMeta ? maxMeta.maxFoilStyle : 'Diamond Prism'}</em></div>
+               <div class="max-fx-pill-top"><span>👑 ${escapeHtml(maxTitleStr)}</span></div>
+               <div class="max-fx-pill-sub"><span>✦ ${escapeHtml(maxFxStr)}</span><em>${escapeHtml(maxFoilStr)}</em></div>
              </div>`
           : (ssrMeta
-              ? `<div class="ssr-fx-pill"><span>✦ ${ssrMeta.fxName}</span><em>${ssrMeta.foilStyle}</em></div>`
-              : `<div class="voice-meta-pill"><span>${voiceBadgeText}${voiceStyleShort ? ` · ${voiceStyleShort}` : ''}</span><em>${displayRarity === 'N' ? '普通 N' : displayRarity === 'SR' ? 'SR 闪耀' : 'R 银箔'}</em></div>`);
+              ? `<div class="ssr-fx-pill"><span>✦ ${escapeHtml(ssrMeta.fxName)}</span><em>${escapeHtml(ssrMeta.foilStyle)}</em></div>`
+              : `<div class="voice-meta-pill"><span>${escapeHtml(voiceBadgeText)}${voiceStyleShort ? ` · ${escapeHtml(voiceStyleShort)}` : ''}</span><em>${displayRarity === 'N' ? '普通 N' : displayRarity === 'SR' ? 'SR 闪耀' : 'R 银箔'}</em></div>`);
 
         const rightBadgeHtml = showingMax
           ? `<span class="rarity-foil-pill MAX">MAX 至臻</span>`
           : (displayRarity === 'N'
               ? `<span class="rarity-foil-pill N">普通 N</span>`
-              : `<span class="rarity-foil-pill ${displayRarity}">${displayRarity} 闪卡</span>`);
+              : `<span class="rarity-foil-pill ${escapeHtml(displayRarity)}">${escapeHtml(displayRarity)} 闪卡</span>`);
 
         const descText = showingMax && maxMeta ? maxMeta.maxLine : c.line;
         const footRight = showingMax
@@ -931,16 +989,16 @@
           ? `<div class="unit-controls">
                <button type="button" class="mode-btn is-max-3d" data-act="max3d" title="打开 WebGL 实时 3D 建模工坊">🧊 3D 建模</button>
                <button type="button" class="mode-btn is-max-burst" data-act="maxburst" title="释放 4 幕 MAX 至尊终极爆发">💥 终极爆发</button>
-               <button type="button" class="mode-btn is-voice" data-act="voice" title="${voiceBadgeText} · 播放 MAX 觉醒原声">🎙️ MAX 原声</button>
+               <button type="button" class="mode-btn is-voice" data-act="voice" title="${escapeHtml(voiceBadgeText)} · 播放 MAX 觉醒原声">🎙️ MAX 原声</button>
              </div>`
           : (isSSR
               ? `<div class="unit-controls">
-                   <button type="button" class="mode-btn is-voice" data-act="voice" title="${voiceBadgeText} · 播放角色原声">🎙️ 原声</button>
+                   <button type="button" class="mode-btn is-voice" data-act="voice" title="${escapeHtml(voiceBadgeText)} · 播放角色原声">🎙️ 原声</button>
                    <button type="button" class="mode-btn is-ssr-burst" data-act="burst">💥 释放大招</button>
                    <button type="button" class="mode-btn is-pack-try" data-act="pack">🎁 拆这张</button>
                  </div>`
               : `<div class="unit-controls">
-                   <button type="button" class="mode-btn is-voice" data-act="voice" title="${voiceBadgeText} · 播放角色原声">🎙️ 角色原声</button>
+                   <button type="button" class="mode-btn is-voice" data-act="voice" title="${escapeHtml(voiceBadgeText)} · 播放角色原声">🎙️ 角色原声</button>
                    <button type="button" class="mode-btn is-max-3d" data-act="max3d" title="抢先预览该角色 MAX 实时 3D 建模">👑 预览 MAX 3D</button>
                  </div>`);
 
@@ -948,18 +1006,18 @@
         unit.className = 'card-unit';
         unit.innerHTML = `
           <div class="unit-header">
-            <div class="unit-tag"><span class="unit-dot" style="background:${v.accentColor || pack.accent}"></span>${headerTitle}</div>
-            <span class="unit-scene-chip" title="${c.sceneName || ''}">📍 ${shortScene}</span>
+            <div class="unit-tag"><span class="unit-dot" style="background:${escapeHtml(v.accentColor || pack.accent)}"></span>${escapeHtml(headerTitle)}</div>
+            <span class="unit-scene-chip" title="${escapeHtml(c.sceneName || '')}">📍 ${escapeHtml(shortScene)}</span>
           </div>
           ${topPillHtml}
           <div class="live-stage">
-            <div class="live-card motion-${v.liveMotion || 'float-bounce'}" data-rarity="${displayRarity}" data-foil-type="${foilType}"${showingMax ? ` data-max-fx="${c.id}"` : (isSSR ? ` data-ssr-fx="${c.id}"` : '')} style="${window.LabCards.buildLiveVisualStyle(c, { rarityOverride: displayRarity })}">
+            <div class="live-card motion-${escapeHtml(v.liveMotion || 'float-bounce')}" data-rarity="${escapeHtml(displayRarity)}" data-foil-type="${escapeHtml(foilType)}"${showingMax ? ` data-max-fx="${escapeHtml(c.id)}"` : (isSSR ? ` data-ssr-fx="${escapeHtml(c.id)}"` : '')} style="${escapeHtml(window.LabCards.buildLiveVisualStyle(c, { rarityOverride: displayRarity }))}">
               <div class="card-outer-foil"></div>
               <div class="live-card-shell">
                 <div class="live-window">
                   ${window.LabCards.buildLiveLayersHTML(c, {
                     rarityOverride: displayRarity,
-                    eager: idx < 6,
+                    eager: idx < EAGER_LIMIT,
                     rightBadgeHtml,
                     showScenePill: true,
                     include3DHost: false,
@@ -967,13 +1025,13 @@
                 </div>
                 <div class="live-meta">
                   <div class="live-meta-top">
-                    <h3 class="live-meta-name">${c.name}</h3>
-                    <span class="gr-theme-tag">${pack.name}</span>
+                    <h3 class="live-meta-name">${escapeHtml(c.name)}</h3>
+                    <span class="gr-theme-tag">${escapeHtml(pack.name)}</span>
                   </div>
-                  <p class="live-meta-desc" title="${descText}">${descText}</p>
+                  <p class="live-meta-desc" title="${escapeHtml(descText)}">${escapeHtml(descText)}</p>
                   <div class="live-meta-foot">
-                    <span>${c.cardNo}</span>
-                    <span title="${footRight}">${footRight}</span>
+                    <span>${escapeHtml(c.cardNo)}</span>
+                    <span title="${escapeHtml(footRight)}">${escapeHtml(footRight)}</span>
                   </div>
                 </div>
               </div>
@@ -1001,8 +1059,9 @@
           dragging: false,
           hovering: false,
           ang,
-          inView: idx < 6,
+          inView: idx < EAGER_LIMIT,
           rect: null,
+          rectEpoch: -1,
         };
         stage.__liveState = state;
         if (viewObserver) viewObserver.observe(stage);
@@ -1014,6 +1073,7 @@
 
         if (btnMax3D) {
           btnMax3D.addEventListener('click', () => {
+            stopSwayLoop();
             if (window.LabSound) window.LabSound.pop();
             if (window.LabMax3D && typeof window.LabMax3D.openModal === 'function') {
               window.LabMax3D.openModal(c, pack, { isPreview: true });
@@ -1037,12 +1097,21 @@
         }
         if (btnPack) {
           btnPack.addEventListener('click', () => {
+            stopSwayLoop();
             if (window.LabSound && typeof window.LabSound.win === 'function') {
               window.LabSound.win({ force: true, preview: true, packId: pack.id, forceCardId: c.id });
             } else if (window.LabGlassReward && typeof window.LabGlassReward.show === 'function') {
               window.LabGlassReward.show({ force: true, preview: true, packId: pack.id, forceCardId: c.id });
             }
           });
+        }
+
+        function getFreshRect() {
+          if (!state.rect || state.rectEpoch !== rectEpoch) {
+            state.rect = stage.getBoundingClientRect();
+            state.rectEpoch = rectEpoch;
+          }
+          return state.rect;
         }
 
         // 拖动与悬停体验 3 层全息折射 + 5 层视差（悬停时立即接管当前卡，绝不与自动微动互相抢帧频闪）
@@ -1054,6 +1123,7 @@
           if (e.pointerType !== 'mouse') return;
           state.hovering = true;
           state.rect = stage.getBoundingClientRect();
+          state.rectEpoch = rectEpoch;
           card.classList.remove('swaying');
           card.classList.add('hovering');
         });
@@ -1062,6 +1132,7 @@
           downX = e.clientX;
           downY = e.clientY;
           state.rect = stage.getBoundingClientRect();
+          state.rectEpoch = rectEpoch;
           card.classList.remove('swaying');
           card.classList.add('dragging');
           if (e.pointerType === 'mouse') {
@@ -1075,6 +1146,7 @@
           if (e.pointerType === 'mouse' && !state.hovering) {
             state.hovering = true;
             state.rect = stage.getBoundingClientRect();
+            state.rectEpoch = rectEpoch;
             card.classList.remove('swaying');
             card.classList.add('hovering');
           }
@@ -1083,7 +1155,7 @@
           pendingMoveRaf = requestAnimationFrame(() => {
             pendingMoveRaf = null;
             if (!lastMoveEvt || (!state.dragging && !state.hovering)) return;
-            const rect = state.rect || stage.getBoundingClientRect();
+            const rect = getFreshRect();
             applyTilt(
               card,
               ((lastMoveEvt.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1,
@@ -1096,7 +1168,16 @@
           if (!state.dragging) return;
           state.dragging = false;
           card.classList.remove('dragging');
-          if (e && Math.hypot(e.clientX - downX, e.clientY - downY) < 12) {
+          if (pendingMoveRaf !== null) {
+            cancelAnimationFrame(pendingMoveRaf);
+            pendingMoveRaf = null;
+          }
+          // 严格区分 pointercancel（手机滚屏/系统中断仅复位，绝不误爆全屏特效）
+          if (!e || e.type === 'pointercancel') {
+            applyTilt(card, ang[0], ang[1], 1);
+            return;
+          }
+          if (Math.hypot(e.clientX - downX, e.clientY - downY) < 12) {
             triggerBurst(card, c, displayRarity);
           }
         }
@@ -1104,6 +1185,8 @@
         stage.addEventListener('pointercancel', endDrag);
         stage.addEventListener('pointerleave', () => {
           state.hovering = false;
+          state.rect = null;
+          state.rectEpoch = -1;
           card.classList.remove('hovering');
           if (pendingMoveRaf !== null) {
             cancelAnimationFrame(pendingMoveRaf);
@@ -1118,41 +1201,64 @@
         return unit;
       }
 
-      function triggerBurst(card, cardData, tierOverride) {
+      function triggerBurst(card, cardData, tierOverride, burstOpts) {
+        const o = burstOpts || {};
         const tier = tierOverride || (cardData && (cardData.baseRarity || cardData.rarity)) || 'R';
         if (tier === 'MAX') {
           if (window.LabMaxFx && typeof window.LabMaxFx.burstOnElement === 'function') {
-            window.LabMaxFx.burstOnElement(card, cardData.id);
+            window.LabMaxFx.burstOnElement(card, cardData.id, {
+              intensity: o.intensity,
+              scale: o.scale,
+              fullscreenWash: o.fullscreenWash,
+            });
           } else {
+            const prevMaxT = maxFallbackTimers.get(card);
+            if (prevMaxT) clearTimeout(prevMaxT);
             card.classList.remove('max-exploding');
             void card.offsetWidth;
             card.classList.add('max-exploding');
-            setTimeout(() => card.classList.remove('max-exploding'), 4600);
+            maxFallbackTimers.set(card, setTimeout(() => {
+              card.classList.remove('max-exploding');
+              maxFallbackTimers.delete(card);
+            }, 4600));
           }
-          playMaxClimaxSafe();
+          if (!o.silent) playMaxClimaxSafe();
           return;
         }
 
+        const prevLiveT = liveAnimTimers.get(card);
+        if (prevLiveT) clearTimeout(prevLiveT);
         card.classList.remove('playing-live');
         void card.offsetWidth;
         card.classList.add('playing-live');
-        setTimeout(() => card.classList.remove('playing-live'), 2150);
+        liveAnimTimers.set(card, setTimeout(() => {
+          card.classList.remove('playing-live');
+          liveAnimTimers.delete(card);
+        }, 2150));
 
         if (cardData && tier === 'SSR' && window.LabSSRFx) {
-          window.LabSSRFx.burstOnElement(card, cardData.id);
-          if (window.LabSound && typeof window.LabSound.playSSRClimax === 'function') {
-            window.LabSound.playSSRClimax();
-          } else if (window.LabSound) {
-            window.LabSound.magic();
+          window.LabSSRFx.burstOnElement(card, cardData.id, {
+            intensity: o.intensity || 1,
+            fullscreenWash: o.fullscreenWash,
+          });
+          if (!o.silent) {
+            if (window.LabSound && typeof window.LabSound.playSSRClimax === 'function') {
+              window.LabSound.playSSRClimax();
+            } else if (window.LabSound) {
+              window.LabSound.magic();
+            }
           }
         } else if (cardData && window.LabSSRFx) {
           const rect = card.getBoundingClientRect();
-          window.LabSSRFx.triggerRarityBurst(tier === 'N' ? 'R' : tier, rect.left + rect.width * 0.5, rect.top + rect.height * 0.5);
-          if (window.LabSound) window.LabSound.chime();
+          window.LabSSRFx.triggerRarityBurst(tier === 'N' ? 'R' : tier, rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, {
+            intensity: o.intensity || 1,
+          });
+          if (!o.silent && window.LabSound) window.LabSound.chime();
         }
       }
 
       function renderCards() {
+        cancelReplayBursts();
         liveCards.forEach((s) => {
           if (viewObserver && s.stage) viewObserver.unobserve(s.stage);
           if (window.LabHolo && typeof window.LabHolo.unregisterGyroTarget === 'function') {
@@ -1244,17 +1350,34 @@
           frag.appendChild(buildCardUnit(item.card, item.pack, idx));
         });
         liveGrid.appendChild(frag);
+        ensureSwayLoop();
       }
 
-      // 柔和自动微动循环：用户悬停/拖动任意卡片或打开弹窗时立刻静默避让，仅驱动视口内可见卡片
+      // 按需启停自动微动循环（关闭微动 / 切后台 / 弹窗打开 / 静态截屏 / 陀螺仪接管时 0 rAF 空转）
       let t0 = 0;
       let lastTick = 0;
+
+      function canRunSway() {
+        if (!swayOn || isStatic || document.hidden || isAnyModalOpen() || !liveCards.length) return false;
+        if (window.LabHolo && window.LabHolo.isGyroActive && window.LabHolo.isGyroActive()) return false;
+        return true;
+      }
+
+      function stopSwayLoop() {
+        if (swayRafId !== null) {
+          cancelAnimationFrame(swayRafId);
+          swayRafId = null;
+        }
+      }
+
       function tick(now) {
+        if (!canRunSway()) {
+          swayRafId = null;
+          return;
+        }
         if (!t0) t0 = now;
-        const gyroRunning = window.LabHolo && window.LabHolo.isGyroActive && window.LabHolo.isGyroActive();
-        const modalOpen = isAnyModalOpen();
         const anyInteracting = liveCards.some((st) => st.dragging || st.hovering);
-        if (swayOn && !isStatic && !gyroRunning && !modalOpen && !anyInteracting && now - lastTick >= 55) {
+        if (!anyInteracting && now - lastTick >= 55) {
           lastTick = now;
           const elapsed = (now - t0) * 0.001;
           for (let i = 0; i < liveCards.length; i++) {
@@ -1266,11 +1389,53 @@
             applyTilt(st.card, nx, ny, 1);
           }
         }
-        requestAnimationFrame(tick);
+        swayRafId = requestAnimationFrame(tick);
       }
-      requestAnimationFrame(tick);
+
+      function ensureSwayLoop() {
+        if (!canRunSway()) {
+          stopSwayLoop();
+          return;
+        }
+        if (swayRafId === null) {
+          swayRafId = requestAnimationFrame(tick);
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopSwayLoop();
+        else ensureSwayLoop();
+      });
+
+      if (typeof MutationObserver !== 'undefined') {
+        const watchedOverlays = new WeakSet();
+        const syncModalSway = () => {
+          if (isAnyModalOpen()) stopSwayLoop();
+          else ensureSwayLoop();
+        };
+        const overlayClassObserver = new MutationObserver(syncModalSway);
+        const attachOverlayWatcher = (node) => {
+          if (!node || node.nodeType !== 1 || watchedOverlays.has(node)) return;
+          if (node.classList && (node.classList.contains('gr-overlay') || node.classList.contains('gr-up-overlay') || node.classList.contains('max3d-overlay'))) {
+            watchedOverlays.add(node);
+            overlayClassObserver.observe(node, { attributes: true, attributeFilter: ['class'] });
+          }
+        };
+        document.querySelectorAll('.gr-overlay, .gr-up-overlay, .max3d-overlay').forEach(attachOverlayWatcher);
+        const bodyObserver = new MutationObserver((mutations) => {
+          for (let i = 0; i < mutations.length; i++) {
+            const m = mutations[i];
+            if (m.type === 'childList') {
+              m.addedNodes.forEach(attachOverlayWatcher);
+            }
+          }
+          syncModalSway();
+        });
+        bodyObserver.observe(document.body, { attributes: true, attributeFilter: ['class'], childList: true });
+      }
 
       document.getElementById('btnTrySSRPack').addEventListener('click', () => {
+        stopSwayLoop();
         const packArg = window.LabCards.PACK_MAP[activeTab] ? activeTab : undefined;
         if (window.LabSound && typeof window.LabSound.win === 'function') {
           window.LabSound.win({ force: true, preview: true, guaranteeSSR: true, packId: packArg });
@@ -1280,15 +1445,45 @@
       });
 
       document.getElementById('btnReplayLive').addEventListener('click', () => {
-        const targets = liveCards.slice(0, 6);
+        cancelReplayBursts();
+        const targets = liveCards.slice();
+        if (!targets.length) return;
+        const hasMax = targets.some((st) => st.displayRarity === 'MAX');
+        const hasSSR = targets.some((st) => st.displayRarity === 'SSR');
+        if (hasMax) {
+          playMaxClimaxSafe();
+        } else if (hasSSR) {
+          if (window.LabSound && typeof window.LabSound.playSSRClimax === 'function') {
+            window.LabSound.playSSRClimax();
+          } else if (window.LabSound) {
+            window.LabSound.magic();
+          }
+        } else if (window.LabSound) {
+          window.LabSound.chime();
+        }
         targets.forEach((st, i) => {
-          setTimeout(() => triggerBurst(st.card, st.data, st.displayRarity), i * 180);
+          const tid = setTimeout(() => {
+            if (!st.card || !st.card.isConnected) return;
+            triggerBurst(st.card, st.data, st.displayRarity, {
+              intensity: 0.45,
+              scale: 0.62,
+              fullscreenWash: i === 0,
+              silent: true,
+            });
+          }, i * 240);
+          replayTimers.push(tid);
         });
       });
 
       const btnGyro = document.getElementById('btnGyro');
       if (btnGyro && window.LabHolo && typeof window.LabHolo.bindGyroButton === 'function') {
         window.LabHolo.bindGyroButton(btnGyro);
+        btnGyro.addEventListener('click', () => {
+          setTimeout(() => {
+            if (window.LabHolo.isGyroActive && window.LabHolo.isGyroActive()) stopSwayLoop();
+            else ensureSwayLoop();
+          }, 120);
+        });
       } else if (btnGyro) {
         btnGyro.style.display = 'none';
       }
@@ -1299,10 +1494,13 @@
         swayOn = !swayOn;
         btnToggleSway.textContent = swayOn ? '🌊 暂停自动微动' : '🌊 恢复自动微动';
         if (!swayOn) {
+          stopSwayLoop();
           liveCards.forEach((st) => {
             st.card.classList.remove('swaying');
             applyTilt(st.card, st.ang[0], st.ang[1], 1);
           });
+        } else {
+          ensureSwayLoop();
         }
       });
 

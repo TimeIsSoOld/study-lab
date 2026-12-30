@@ -1,10 +1,10 @@
 /**
- * 虞云书思维实验室 · 物理级全息闪卡变量驱动与移动端陀螺仪引擎 (holo_engine.js)
+ * 星光思维实验室 · 物理级全息闪卡变量驱动与移动端陀螺仪引擎 (holo_engine.js)
  * 暴露全局 API：window.LabHolo
  * 铁律：
  *   - JS 仅写入 CSS 自定义变量（零 inline filter/background/transform 修改）
  *   - 倾角严格限幅 ±14deg，所有计算在 rAF / 轻量数学内完成，零外部依赖
- *   - 完整支持 iOS 13+ DeviceOrientationEvent.requestPermission()、Android 陀螺仪低通平滑与 prefers-reduced-motion
+ *   - 完整支持 iOS 13+ DeviceOrientationEvent.requestPermission()、Android 陀螺仪低通平滑、后台暂停/静止休眠与 prefers-reduced-motion
  */
 (function () {
   'use strict';
@@ -12,6 +12,19 @@
   var MAX_TILT_DEG = 14;
   var GYRO_RANGE_DEG = 28;
   var GYRO_LERP = 0.16;
+  var GYRO_IDLE_LIMIT = 20;
+
+  // ---------- 移动端/触控设备统一判定（完整覆盖 iPadOS 13+ 桌面 UA 与 any-pointer: coarse） ----------
+  var IS_MOBILE_TOUCH = (function () {
+    if (typeof window === 'undefined') return false;
+    var ua = (typeof navigator !== 'undefined' && navigator && navigator.userAgent) || '';
+    var maxTouch = (typeof navigator !== 'undefined' && navigator && navigator.maxTouchPoints) || 0;
+    return (
+      /iPad|iPhone|iPod|Android/i.test(ua) ||
+      (/Macintosh/i.test(ua) && maxTouch > 1) ||
+      Boolean(window.matchMedia && window.matchMedia('(any-pointer: coarse)').matches)
+    );
+  })();
 
   // ---------- prefers-reduced-motion 实时监听 ----------
   var reducedMotionMQ = (typeof window !== 'undefined' && typeof window.matchMedia === 'function')
@@ -286,6 +299,11 @@
         st.glideRaf = 0;
         return;
       }
+      if (typeof document !== 'undefined' && document.hidden) {
+        st.glideRaf = 0;
+        applyVars(el, destX, destY, { scale: 1, rarity: rarity, _fromGlide: true });
+        return;
+      }
       curX += (destX - curX) * 0.18;
       curY += (destY - curY) * 0.18;
       curSc += (1 - curSc) * 0.22;
@@ -428,9 +446,10 @@
     };
   }
 
-  // ---------- 移动端陀螺仪驱动 (deviceorientation + 首帧零点校准 + 低通平滑) ----------
+  // ---------- 移动端陀螺仪驱动 (deviceorientation + 首帧零点校准 + 低通平滑 + 静止休眠/后台暂停) ----------
   var gyroActive = false;
   var gyroRafId = 0;
+  var gyroIdleFrames = 0;
   var beta0 = null;
   var gamma0 = null;
   var targetNx = 0;
@@ -440,6 +459,18 @@
 
   var gyroTargets = new Map(); // el -> shouldDriveFn
   var gyroButtons = new Map(); // btnEl -> { opts, onClick }
+
+  function isDocHidden() {
+    return typeof document !== 'undefined' && Boolean(document.hidden);
+  }
+
+  function wakeGyroLoop() {
+    if (!gyroActive || prefersReducedMotion() || isDocHidden()) return;
+    gyroIdleFrames = 0;
+    if (!gyroRafId && typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+      gyroRafId = window.requestAnimationFrame(gyroTick);
+    }
+  }
 
   function isGyroSupported() {
     return typeof window !== 'undefined' && typeof window.DeviceOrientationEvent !== 'undefined';
@@ -500,22 +531,41 @@
       rawY = dBeta / GYRO_RANGE_DEG;
     }
 
-    targetNx = clamp(rawX, -1, 1);
-    targetNy = clamp(rawY, -1, 1);
+    var nextNx = clamp(rawX, -1, 1);
+    var nextNy = clamp(rawY, -1, 1);
+    var delta = Math.max(
+      Math.abs(nextNx - targetNx),
+      Math.abs(nextNy - targetNy),
+      Math.abs(nextNx - smoothNx),
+      Math.abs(nextNy - smoothNy)
+    );
+    targetNx = nextNx;
+    targetNy = nextNy;
+    if (delta >= EPS_NORM) {
+      wakeGyroLoop();
+    }
   }
 
   function onOrientationChange() {
     beta0 = null;
     gamma0 = null;
+    wakeGyroLoop();
   }
 
   function gyroTick() {
-    if (!gyroActive) {
+    if (!gyroActive || isDocHidden()) {
       gyroRafId = 0;
       return;
     }
+    var prevSmoothNx = smoothNx;
+    var prevSmoothNy = smoothNy;
     smoothNx += (targetNx - smoothNx) * GYRO_LERP;
     smoothNy += (targetNy - smoothNy) * GYRO_LERP;
+
+    var frameMaxDelta = Math.max(
+      Math.abs(smoothNx - prevSmoothNx),
+      Math.abs(smoothNy - prevSmoothNy)
+    );
 
     gyroTargets.forEach(function (shouldDriveFn, el) {
       if (!el || !el.isConnected) {
@@ -538,16 +588,36 @@
         st.gy = Number.isFinite(st.ny) ? st.ny : smoothNy;
         st.gyroSynced = true;
       }
+      var prevGx = st.gx;
+      var prevGy = st.gy;
       st.gx += (smoothNx - st.gx) * GYRO_LERP;
       st.gy += (smoothNy - st.gy) * GYRO_LERP;
+      var elDelta = Math.max(Math.abs(st.gx - prevGx), Math.abs(st.gy - prevGy));
+      if (elDelta > frameMaxDelta) frameMaxDelta = elDelta;
       applyVars(el, st.gx, st.gy, { scale: 1, _fromGyro: true });
     });
+
+    // 连续 20 帧增量小于 EPS_NORM 自动休眠 rAF，待下一次 deviceorientation 变化再唤醒
+    if (frameMaxDelta < EPS_NORM) {
+      gyroIdleFrames += 1;
+      if (gyroIdleFrames >= GYRO_IDLE_LIMIT) {
+        gyroRafId = 0;
+        return;
+      }
+    } else {
+      gyroIdleFrames = 0;
+    }
 
     gyroRafId = window.requestAnimationFrame(gyroTick);
   }
 
+  function isNarrowViewport() {
+    return typeof window !== 'undefined' && (window.innerWidth || 0) > 0 && window.innerWidth <= 639;
+  }
+
   function updateGyroButtons(tempMessage) {
     var supported = isGyroSupported() && !prefersReducedMotion();
+    var narrow = isNarrowViewport();
     gyroButtons.forEach(function (entry, btnEl) {
       if (!btnEl || !btnEl.isConnected) {
         gyroButtons.delete(btnEl);
@@ -565,7 +635,7 @@
         } else {
           btnEl.hidden = false;
           btnEl.removeAttribute('aria-hidden');
-          btnEl.textContent = opts.unsupportedText || '📱 陀螺仪不可用';
+          btnEl.textContent = opts.unsupportedText || (narrow ? '📱 无体感' : '📱 陀螺仪不可用');
         }
         return;
       }
@@ -578,9 +648,11 @@
       if (tempMessage) {
         btnEl.textContent = tempMessage;
       } else {
+        var defaultActive = narrow ? '📱 体感开' : '📱 陀螺仪已开启';
+        var defaultInactive = narrow ? '📱 体感' : '📱 开启陀螺仪';
         btnEl.textContent = gyroActive
-          ? (opts.activeText || '📱 陀螺仪已开启')
-          : (opts.inactiveText || '📱 开启陀螺仪');
+          ? (opts.activeText || defaultActive)
+          : (opts.inactiveText || defaultInactive);
       }
     });
   }
@@ -588,6 +660,7 @@
   function startGyroStream() {
     if (gyroActive) return true;
     gyroActive = true;
+    gyroIdleFrames = 0;
     beta0 = null;
     gamma0 = null;
     targetNx = 0;
@@ -596,9 +669,7 @@
     smoothNy = 0;
     window.addEventListener('deviceorientation', onDeviceOrientation, true);
     window.addEventListener('orientationchange', onOrientationChange);
-    if (!gyroRafId) {
-      gyroRafId = window.requestAnimationFrame(gyroTick);
-    }
+    wakeGyroLoop();
     updateGyroButtons();
     return true;
   }
@@ -671,7 +742,16 @@
 
   function registerGyroTarget(el, shouldDriveFn) {
     if (!el) return function () {};
+    // 写入前顺手清理已脱离文档树的游离 DOM 节点，兜底防止内存泄漏
+    gyroTargets.forEach(function (_fn, existingEl) {
+      if (!existingEl || !existingEl.isConnected) {
+        gyroTargets.delete(existingEl);
+      }
+    });
     gyroTargets.set(el, typeof shouldDriveFn === 'function' ? shouldDriveFn : null);
+    if (gyroActive && Math.max(Math.abs(smoothNx), Math.abs(smoothNy)) >= EPS_NORM) {
+      wakeGyroLoop();
+    }
     return function () {
       gyroTargets.delete(el);
     };
@@ -719,6 +799,33 @@
     }
   }
 
+  // 切后台立即暂停 gyroTick()，回到前台时按需恢复
+  function onVisibilityChange() {
+    if (isDocHidden()) {
+      if (gyroRafId && typeof window !== 'undefined') {
+        window.cancelAnimationFrame(gyroRafId);
+        gyroRafId = 0;
+      }
+    } else if (gyroActive && !prefersReducedMotion() && gyroTargets.size > 0) {
+      wakeGyroLoop();
+    }
+  }
+
+  if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+    document.addEventListener('visibilitychange', onVisibilityChange);
+  }
+
+  var lastNarrowState = isNarrowViewport();
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('resize', function () {
+      var curNarrow = isNarrowViewport();
+      if (curNarrow !== lastNarrowState) {
+        lastNarrowState = curNarrow;
+        if (gyroButtons.size > 0) updateGyroButtons();
+      }
+    }, { passive: true });
+  }
+
   window.LabHolo = {
     applyVars: applyVars,
     resetVars: resetVars,
@@ -726,6 +833,7 @@
     getRarityBoost: getRarityBoost,
     resolveRarity: resolveRarity,
     isSsrElement: isSsrElement,
+    isMobileTouch: function () { return IS_MOBILE_TOUCH; },
     isGyroSupported: isGyroSupported,
     isGyroActive: isGyroActive,
     requestGyro: requestGyro,

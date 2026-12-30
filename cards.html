@@ -5,18 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="云书 3D 卡包台" />
-  <title>暗房聚光 · 3D 实景 Live 镭射卡包与 MAX 升阶中心 · 虞云书思维实验室</title>
-  <link rel="stylesheet" href="assets/style.css?v=20261230c" />
-  <link rel="stylesheet" href="assets/holo_cards.css?v=20261230c" />
-  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261230c" />
-  <link rel="stylesheet" href="assets/max_fx.css?v=20261230c" />
-  <link rel="stylesheet" href="assets/pack_opening.css?v=20261230c" />
-  <link rel="stylesheet" href="assets/max_3d_studio.css?v=20261230c" />
+  <meta name="apple-mobile-web-app-title" content="星光 3D 卡包台" />
+  <title>暗房聚光 · 3D 实景 Live 镭射卡包与 MAX 升阶中心 · 星光思维实验室</title>
+  <link rel="stylesheet" href="assets/style.css?v=20261230d" />
+  <link rel="stylesheet" href="assets/holo_cards.css?v=20261230d" />
+  <link rel="stylesheet" href="assets/ssr_fx.css?v=20261230d" />
+  <link rel="stylesheet" href="assets/max_fx.css?v=20261230d" />
+  <link rel="stylesheet" href="assets/pack_opening.css?v=20261230d" />
+  <link rel="stylesheet" href="assets/max_3d_studio.css?v=20261230d" />
   <style>
     html:has(body.dark-studio),
     body.dark-studio {
       min-height: 100vh;
+      min-height: 100dvh;
+      background-color: #09090B;
       background:
         radial-gradient(ellipse 40% 62% at 50% 0%, rgba(255, 240, 214, 0.16) 0%, rgba(255, 232, 200, 0.03) 48%, transparent 72%),
         radial-gradient(circle at 50% 50%, #1C1A1C 0%, #101013 58%, #09090B 100%);
@@ -26,6 +28,9 @@
       background: rgba(16, 16, 19, 0.92);
       border-bottom: 1px solid rgba(255, 255, 255, 0.10);
       box-shadow: none;
+      padding-top: max(10px, env(safe-area-inset-top));
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
     }
     body.dark-studio .topbar-title { color: #fff; }
     body.dark-studio .topbar-sub { color: rgba(255, 255, 255, 0.56); }
@@ -48,7 +53,7 @@
       position: relative;
       overflow: hidden;
       border-radius: 28px;
-      padding: 18px 16px max(22px, env(safe-area-inset-bottom));
+      padding: 18px max(16px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
       background:
         radial-gradient(ellipse 46% 68% at 50% 0%, rgba(255, 240, 214, 0.13) 0%, transparent 66%),
         linear-gradient(180deg, #17161A 0%, #0E0E12 100%);
@@ -443,10 +448,23 @@
       width: 262px;
       height: 372px;
       transform-style: preserve-3d;
-      will-change: transform, opacity;
       transition: transform 0.48s var(--spring), opacity 0.32s var(--ease);
     }
+    .cf-slot.is-active,
+    .cf-slot.dragging {
+      will-change: transform, opacity;
+    }
     .cf-slot.dragging { transition: none !important; }
+    .cf-slot:not(.is-active) .layer-subject img,
+    .cf-slot:not(.is-active) .fg-p,
+    .cf-slot:not(.is-active) .live-pill-dot,
+    .cf-slot:not(.is-active) .layer-ssr-fx *,
+    .cf-slot:not(.is-active) .layer-max-fx *,
+    .cf-slot:not(.is-active) .layer-max-fx::before,
+    .cf-slot:not(.is-active) .layer-max-fx::after,
+    .cf-slot:not(.is-active) .cf-front::before {
+      animation-play-state: paused !important;
+    }
 
     .cf-flipper {
       position: relative;
@@ -467,21 +485,21 @@
       -webkit-backface-visibility: hidden;
       overflow: hidden;
     }
-    /* iOS WebKit 强制 90° 中点切显隐，彻底防止背面文字透穿正面 */
+    /* iOS WebKit 强制 90° 中点（68.2ms）切显隐，杜绝翻面闪白与背面文字透穿 */
     .cf-slot:not(.is-flipped) .cf-back {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.01s linear 0.2s;
+      transition: opacity 0.01s linear 0.07s;
     }
     .cf-slot.is-flipped .cf-front {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.01s linear 0.2s;
+      transition: opacity 0.01s linear 0.07s;
     }
     .cf-slot.is-flipped .cf-back,
     .cf-slot:not(.is-flipped) .cf-front {
       opacity: 1;
-      transition: opacity 0.01s linear 0.2s;
+      transition: opacity 0.01s linear 0.07s;
     }
 
     /* 统一精装卡胚材质（与拆包弹窗 100% 同步：N/R/SR/SSR/MAX 5 阶全覆盖） */
@@ -504,6 +522,7 @@
 
     .cf-front {
       transform: rotateY(0deg) translateZ(1px);
+      overflow: visible;
       background: var(--frame-grad, var(--slot-frame, linear-gradient(145deg, #FFFDF9 0%, #F4ECE0 48%, #E8DDCE 100%)));
       border: 1.5px solid var(--slot-rim, #FFFFFF);
       box-shadow:
@@ -519,6 +538,7 @@
       flex: 1;
       min-height: 0;
       border-radius: 18px;
+      overflow: hidden;
       background: linear-gradient(160deg, #FFFDF9 0%, #FFF9EB 56%, #FFFFFF 100%);
       padding: 8px;
       display: flex;
@@ -528,6 +548,7 @@
       -webkit-transform-style: preserve-3d;
     }
     .cf-slot.is-locked .cf-front {
+      overflow: hidden;
       padding: 10px;
       gap: 8px;
     }
@@ -962,16 +983,24 @@
       aspect-ratio: 3 / 4;
       border-radius: 11px;
       overflow: hidden;
+      background: #141520;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .binder-art img {
+    .binder-art img,
+    .thumb-flat-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 20%;
       display: block;
+      filter: none !important;
+    }
+    .thumb-flat-img.is-fallback-render {
+      object-fit: contain;
+      object-position: center bottom;
+      padding: 6% 4% 2%;
     }
     .binder-locked-svg {
       width: 72%;
@@ -1042,7 +1071,18 @@
     }
 
     @media (max-width: 639px) {
-      body.dark-studio .topbar-left > div { display: none; }
+      body.dark-studio .topbar {
+        padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 8px max(10px, env(safe-area-inset-left));
+      }
+      body.dark-studio .topbar-inner { gap: 6px; }
+      body.dark-studio .topbar-left { gap: 6px; min-width: 0; flex: 1; }
+      body.dark-studio .topbar-left > div { display: block; min-width: 56px; flex: 1; }
+      body.dark-studio .topbar-title { font-size: 14.5px; }
+      body.dark-studio .topbar-sub { display: none; }
+      body.dark-studio .topbar-tools { gap: 5px; flex-shrink: 0; }
+      body.dark-studio .back-btn { padding: 0 10px; font-size: 13px; }
+      body.dark-studio .icon-pill { padding: 0 8px; font-size: 12px; }
+      body.dark-studio select.icon-pill { padding-right: 22px; background-position: right 6px center; }
       .cf-slot .gr-meta-name {
         font-size: 15px !important;
         white-space: nowrap;
@@ -1057,8 +1097,16 @@
       .cf-slot .gr-card-meta { gap: 3px; }
     }
 
-    @media (pointer: coarse), (max-width: 639px) {
-      .stage-shell { padding: 14px 10px max(18px, env(safe-area-inset-bottom)); border-radius: 22px; }
+    @media (any-pointer: coarse), (max-width: 639px) {
+      .stage-shell {
+        padding: 14px max(10px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+        border-radius: 22px;
+      }
+      body.dark-studio .back-btn,
+      body.dark-studio .icon-pill {
+        min-height: 44px;
+        min-width: 44px;
+      }
       .carousel-arena { height: 396px; }
       .cf-slot { width: 234px; height: 332px; }
       .mini-slot { width: 46px; height: 60px; }
@@ -1070,7 +1118,12 @@
       .theme-voice-pill,
       .view-seg-btn,
       .theme-chip,
-      .filter-pill { min-height: 40px; }
+      .filter-pill,
+      .group-tab {
+        min-height: 44px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
       .stage-controls .stage-stat-pill { padding: 6px 10px; font-size: 12px; }
       .filter-bar { padding: 8px 10px; }
     }
@@ -1154,19 +1207,70 @@
     </section>
   </main>
 
-  <script src="assets/ssr_fx_registry.js?v=20261230c"></script>
-  <script src="assets/max_registry.js?v=20261230c"></script>
-  <script src="assets/cards_data.js?v=20261230c"></script>
-  <script src="assets/holo_engine.js?v=20261230c"></script>
-  <script src="assets/ssr_fx_canvas.js?v=20261230c"></script>
-  <script src="assets/max_fx_canvas.js?v=20261230c"></script>
-  <script src="assets/max_3d_engine.js?v=20261230c"></script>
-  <script src="assets/sound.js?v=20261230c"></script>
-  <script src="data/narration_manifest.js?v=20261230c"></script>
-  <script src="assets/tts_player.js?v=20261230c"></script>
-  <script src="assets/pinyin_helper.js?v=20261230c"></script>
+  <script src="assets/game_common.js?v=20261230d"></script>
+  <script src="assets/ssr_fx_registry.js?v=20261230d"></script>
+  <script src="assets/max_registry.js?v=20261230d"></script>
+  <script src="assets/cards_data.js?v=20261230d"></script>
+  <script src="assets/holo_engine.js?v=20261230d"></script>
+  <script src="assets/ssr_fx_canvas.js?v=20261230d"></script>
+  <script src="assets/max_fx_canvas.js?v=20261230d"></script>
+  <script src="assets/max_3d_engine.js?v=20261230d"></script>
+  <script src="assets/sound.js?v=20261230d"></script>
+  <script src="data/narration_manifest.js?v=20261230d"></script>
+  <script src="assets/tts_player.js?v=20261230d"></script>
+  <script src="assets/pinyin_helper.js?v=20261230d"></script>
   <script>
     (function () {
+      const escapeHtml = (window.LabCommon && typeof window.LabCommon.escapeHtml === 'function')
+        ? window.LabCommon.escapeHtml
+        : function (str) {
+            return String(str == null ? '' : str)
+              .replace(/&/g, '&amp;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;')
+              .replace(/"/g, '&quot;')
+              .replace(/'/g, '&#39;');
+          };
+
+      function isMobileOrIpad() {
+        if (window.LabCommon && 'isAppleTouchOrMobile' in window.LabCommon) {
+          const v = window.LabCommon.isAppleTouchOrMobile;
+          return typeof v === 'function' ? !!v() : !!v;
+        }
+        const ua = (navigator && navigator.userAgent) || '';
+        const platform = (navigator && navigator.platform) || '';
+        const maxTouch = (navigator && navigator.maxTouchPoints) || 0;
+        const isIpadDesktopUA = (platform === 'MacIntel' || /Macintosh/i.test(ua)) && maxTouch > 1;
+        const isCoarse = !!(window.matchMedia && (
+          window.matchMedia('(any-pointer: coarse)').matches ||
+          window.matchMedia('(pointer: coarse)').matches
+        ));
+        const isMobileUA = /iPad|iPhone|iPod|Android|Mobile/i.test(ua);
+        return !!(isIpadDesktopUA || isCoarse || isMobileUA);
+      }
+
+      function resolveCardThumbInfo(c) {
+        if (!c) return { src: '', isPrecomposited: false };
+        if (window.LabCards && typeof window.LabCards.resolveThumb === 'function') {
+          const resolved = window.LabCards.resolveThumb(c);
+          if (resolved) {
+            const isPrecomposited = !!(c.thumb || /thumb/i.test(resolved));
+            return { src: resolved, isPrecomposited };
+          }
+        }
+        if (c.thumb) {
+          const src = (window.LabCards && typeof window.LabCards.resolveImg === 'function')
+            ? window.LabCards.resolveImg(c.thumb)
+            : c.thumb;
+          return { src, isPrecomposited: true };
+        }
+        const rawFallback = c.render || c.img || c.scene || '';
+        const src = (window.LabCards && typeof window.LabCards.resolveImg === 'function' && rawFallback)
+          ? window.LabCards.resolveImg(rawFallback)
+          : rawFallback;
+        return { src, isPrecomposited: false };
+      }
+
       const rateSelect = document.getElementById('rateSelect');
       const muteBtn = document.getElementById('muteBtn');
       if (window.LabTTS && typeof window.LabTTS.bindRateControl === 'function') {
@@ -1174,6 +1278,9 @@
       }
       function syncMuteUI() {
         const m = window.LabTTS ? window.LabTTS.isMuted() : (window.LabSound && window.LabSound.isMuted());
+        if (window.LabSound && typeof window.LabSound.setMuted === 'function') {
+          window.LabSound.setMuted(m);
+        }
         muteBtn.textContent = m ? '🔇' : '🔊';
         muteBtn.classList.toggle('active', !!m);
       }
@@ -1218,8 +1325,20 @@
       const gyroTopBtn = document.getElementById('gyroTopBtn');
       const view3DBtn = document.getElementById('view3DBtn');
       const viewBinderBtn = document.getElementById('viewBinderBtn');
+
+      const gyroBtnOpts = {
+        inactiveText: window.innerWidth <= 639 ? '📱 体感' : '📱 开启陀螺仪',
+        activeText: window.innerWidth <= 639 ? '📱 已开' : '📱 陀螺仪已开启',
+        unsupportedText: '📱 不可用',
+      };
       if (gyroTopBtn && window.LabHolo && typeof window.LabHolo.bindGyroButton === 'function') {
-        window.LabHolo.bindGyroButton(gyroTopBtn);
+        window.LabHolo.bindGyroButton(gyroTopBtn, gyroBtnOpts);
+        gyroTopBtn.addEventListener('click', () => {
+          setTimeout(() => {
+            if (window.LabHolo.isGyroActive && window.LabHolo.isGyroActive()) stopStageSway();
+            else startStageSway();
+          }, 120);
+        });
       } else if (gyroTopBtn) {
         gyroTopBtn.style.display = 'none';
       }
@@ -1236,12 +1355,62 @@
       let swayRaf = null;
       let hoverActive = false;
       let voicePulseTimer = null;
+      let rectEpoch = 0;
+      let wheelLockUntil = 0;
+      const liveBurstTimers = new WeakMap();
+      const maxFallbackTimers = new WeakMap();
+
+      window.addEventListener('scroll', () => { rectEpoch += 1; }, { passive: true });
+      window.addEventListener('resize', () => {
+        rectEpoch += 1;
+        if (gyroTopBtn && !gyroTopBtn.hidden && !gyroTopBtn.disabled) {
+          const narrow = window.innerWidth <= 639;
+          gyroBtnOpts.inactiveText = narrow ? '📱 体感' : '📱 开启陀螺仪';
+          gyroBtnOpts.activeText = narrow ? '📱 已开' : '📱 陀螺仪已开启';
+          const active = !!(window.LabHolo && window.LabHolo.isGyroActive && window.LabHolo.isGyroActive());
+          gyroTopBtn.textContent = active ? gyroBtnOpts.activeText : gyroBtnOpts.inactiveText;
+        }
+      }, { passive: true });
 
       function isAnyModalOpen() {
         return !!(
-          document.querySelector('.gr-overlay.open, .max3d-overlay.open') ||
+          document.body.classList.contains('gr-modal-active') ||
+          document.body.classList.contains('max3d-modal-open') ||
+          document.querySelector('.gr-overlay.open, .gr-up-overlay.open, .max3d-overlay.open') ||
           (window.LabMax3D && typeof window.LabMax3D.isOpen === 'function' && window.LabMax3D.isOpen())
         );
+      }
+
+      function setFlipped(nextFlipped) {
+        const activeSlot = slotEls[activeIdx];
+        if (activeSlot) {
+          const fl = activeSlot.querySelector('.cf-flipper');
+          if (fl) {
+            const wasTilting = fl.classList.contains('tilting');
+            fl.classList.remove('tilting');
+            fl.style.setProperty('--rx', '0deg');
+            fl.style.setProperty('--ry', '0deg');
+            if (wasTilting) void fl.offsetWidth;
+          }
+        }
+        flipped = !!nextFlipped;
+        if (flipped) {
+          hoverActive = false;
+          stopStageSway();
+        }
+      }
+
+      function cleanupCarouselSlots() {
+        if (window.LabHolo && typeof window.LabHolo.unregisterGyroTarget === 'function') {
+          slotEls.forEach((slot) => {
+            const fl = slot.querySelector('.cf-flipper');
+            const fr = slot.querySelector('.cf-front');
+            if (fl) window.LabHolo.unregisterGyroTarget(fl);
+            if (fr) window.LabHolo.unregisterGyroTarget(fr);
+            window.LabHolo.unregisterGyroTarget(slot);
+          });
+        }
+        slotEls = [];
       }
 
       function currentPack() {
@@ -1366,7 +1535,7 @@
         return idx >= 0 ? idx : 0;
       }
 
-      // 中央已获得闪卡的柔和自动微动展示
+      // 中央已获得闪卡的柔和自动微动展示（切后台 / 弹窗打开 / 翻面时零 rAF 空转）
       function stopStageSway() {
         if (swayRaf !== null) {
           cancelAnimationFrame(swayRaf);
@@ -1374,22 +1543,29 @@
         }
       }
 
+      function canRunStageSway() {
+        if (document.hidden || isAnyModalOpen() || activeView !== 'stage' || flipped || !filteredCards.length) return false;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+        if (isMobileOrIpad()) return false;
+        if (window.LabHolo && window.LabHolo.isGyroActive && window.LabHolo.isGyroActive()) return false;
+        const curCard = filteredCards[activeIdx];
+        if (!curCard || window.LabCards.getCount(curCard.id) <= 0) return false;
+        return true;
+      }
+
       function startStageSway() {
         stopStageSway();
-        if (activeView !== 'stage' || !filteredCards.length) return;
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const isCoarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-        if (isCoarse) return;
-        const curCard = filteredCards[activeIdx];
-        if (!curCard || window.LabCards.getCount(curCard.id) <= 0) return;
+        if (!canRunStageSway()) return;
 
         let t0 = 0;
         let lastPaint = 0;
         function tick(now) {
-          if (activeView !== 'stage') { swayRaf = null; return; }
+          if (!canRunStageSway()) {
+            swayRaf = null;
+            return;
+          }
           if (!t0) t0 = now;
-          const gyroRunning = window.LabHolo && window.LabHolo.isGyroActive && window.LabHolo.isGyroActive();
-          if (!dragActive && !hoverActive && !flipped && !gyroRunning && !isAnyModalOpen()) {
+          if (!dragActive && !hoverActive) {
             const slot = slotEls[activeIdx];
             if (slot && !slot.classList.contains('is-locked') && now - lastPaint >= 36) {
               lastPaint = now;
@@ -1406,13 +1582,15 @@
                 } else {
                   flipper.style.setProperty('--ry', `${(nx * 14).toFixed(1)}deg`);
                   flipper.style.setProperty('--rx', `${(-ny * 14).toFixed(1)}deg`);
-                  slot.style.setProperty('--px', `${(nx * 10).toFixed(1)}px`);
-                  slot.style.setProperty('--py', `${(ny * 8).toFixed(1)}px`);
-                  slot.style.setProperty('--bgx', `${(50 + nx * 75).toFixed(1)}%`);
-                  slot.style.setProperty('--bgy', `${(50 + ny * 75).toFixed(1)}%`);
-                  slot.style.setProperty('--hue', `${Math.round(nx * 85 + ny * 42)}deg`);
-                  slot.style.setProperty('--holo-op', '0.58');
-                  slot.style.setProperty('--glare-op', '0.62');
+                  if (frontFace) {
+                    frontFace.style.setProperty('--px', `${(nx * 10).toFixed(1)}px`);
+                    frontFace.style.setProperty('--py', `${(ny * 8).toFixed(1)}px`);
+                    frontFace.style.setProperty('--bgx', `${(50 + nx * 75).toFixed(1)}%`);
+                    frontFace.style.setProperty('--bgy', `${(50 + ny * 75).toFixed(1)}%`);
+                    frontFace.style.setProperty('--hue', `${Math.round(nx * 85 + ny * 42)}deg`);
+                    frontFace.style.setProperty('--holo-op', '0.58');
+                    frontFace.style.setProperty('--glare-op', '0.62');
+                  }
                 }
               }
             }
@@ -1420,6 +1598,39 @@
           swayRaf = requestAnimationFrame(tick);
         }
         swayRaf = requestAnimationFrame(tick);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopStageSway();
+        else startStageSway();
+      });
+
+      // 监听弹窗挂载与显隐（零轮询：打开即刻停 rAF，关闭自动恢复）
+      if (typeof MutationObserver !== 'undefined') {
+        const watchedOverlays = new WeakSet();
+        const syncModalSway = () => {
+          if (isAnyModalOpen()) stopStageSway();
+          else startStageSway();
+        };
+        const overlayClassObserver = new MutationObserver(syncModalSway);
+        const attachOverlayWatcher = (node) => {
+          if (!node || node.nodeType !== 1 || watchedOverlays.has(node)) return;
+          if (node.classList && (node.classList.contains('gr-overlay') || node.classList.contains('gr-up-overlay') || node.classList.contains('max3d-overlay'))) {
+            watchedOverlays.add(node);
+            overlayClassObserver.observe(node, { attributes: true, attributeFilter: ['class'] });
+          }
+        };
+        document.querySelectorAll('.gr-overlay, .gr-up-overlay, .max3d-overlay').forEach(attachOverlayWatcher);
+        const bodyObserver = new MutationObserver((mutations) => {
+          for (let i = 0; i < mutations.length; i++) {
+            const m = mutations[i];
+            if (m.type === 'childList') {
+              m.addedNodes.forEach(attachOverlayWatcher);
+            }
+          }
+          syncModalSway();
+        });
+        bodyObserver.observe(document.body, { attributes: true, attributeFilter: ['class'], childList: true });
       }
 
       function renderPagerDock(stats) {
@@ -1454,21 +1665,17 @@
           const unlocked = cnt > 0;
           const effRarity = getCardDisplayRarity(c, stats.collection);
           const up = window.LabCards.getUpgradeStatus(c.id, stats.collection);
-          const v = c.visual || {};
+          const thumb = unlocked ? resolveCardThumbInfo(c) : null;
           const titleStr = unlocked
             ? `${c.name} · ${effRarity} (×${cnt}${up.canUpgrade ? ' · 可升阶' : ''})`
             : `#${c.num} ${effRarity} 未获得`;
-          return `<button class="mini-slot ${unlocked ? 'unlocked' : ''} tier-${effRarity} ${up.canUpgrade ? 'can-up' : ''} ${globalIdx === activeIdx ? 'active' : ''}" data-idx="${globalIdx}" type="button" title="${titleStr}">
+          return `<button class="mini-slot ${unlocked ? 'unlocked' : ''} tier-${escapeHtml(effRarity)} ${up.canUpgrade ? 'can-up' : ''} ${globalIdx === activeIdx ? 'active' : ''}" data-idx="${globalIdx}" type="button" title="${escapeHtml(titleStr)}">
             ${unlocked
-              ? `<div class="thumb-live-box" style="--scene-pos:${v.scenePosition || 'center 40%'};--scene-filter:${v.sceneFilter || 'saturate(1.1)'};--scene-overlay:${v.sceneOverlay || 'none'};">
-                   <img class="thumb-live-scene" src="${c.scene || c.img}" alt="" loading="lazy" decoding="async" />
-                   <div class="thumb-live-grade"></div>
-                   <img class="thumb-live-char" src="${c.render || c.img}" alt="${c.name}" loading="lazy" decoding="async" />
-                 </div>
-                 <span class="mini-slot-tier ${effRarity}">${effRarity === 'MAX' ? '👑' : effRarity}</span>
+              ? `<img class="thumb-flat-img${thumb.isPrecomposited ? '' : ' is-fallback-render'}" src="${escapeHtml(thumb.src)}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async" />
+                 <span class="mini-slot-tier ${escapeHtml(effRarity)}">${effRarity === 'MAX' ? '👑' : escapeHtml(effRarity)}</span>
                  ${up.canUpgrade ? '<span class="mini-slot-up" title="可升阶">⬆</span>' : ''}
                  <span class="mini-slot-cnt">×${cnt}</span>`
-              : `<span class="mini-slot-num">#${c.num}</span><span class="mini-slot-rar ${effRarity}">${effRarity}</span>`}
+              : `<span class="mini-slot-num">#${escapeHtml(c.num)}</span><span class="mini-slot-rar ${escapeHtml(effRarity)}">${escapeHtml(effRarity)}</span>`}
           </button>`;
         }).join('');
 
@@ -1481,7 +1688,7 @@
             const slice = filteredCards.slice(s, Math.min(total, s + PAGE_SIZE));
             const firstOwnedInGroup = slice.findIndex((c) => Number(stats.collection[c.id] || 0) > 0);
             activeIdx = s + (firstOwnedInGroup >= 0 ? firstOwnedInGroup : 0);
-            flipped = false;
+            setFlipped(false);
             window.LabSound.pop();
             layoutCarousel(0);
             renderPagerDock(window.LabCards.getStats());
@@ -1491,7 +1698,7 @@
         pagerDock.querySelectorAll('.mini-slot').forEach((btn) => {
           btn.addEventListener('click', () => {
             activeIdx = Number(btn.dataset.idx);
-            flipped = false;
+            setFlipped(false);
             window.LabSound.pop();
             layoutCarousel(0);
             renderPagerDock(window.LabCards.getStats());
@@ -1587,17 +1794,38 @@
             slot.style.zIndex = String(20 - Math.round(abs * 6));
           }
           const isAct = abs < 0.35;
+          const shouldFlip = flipped && isAct;
+          const flipChanged = slot.classList.contains('is-flipped') !== shouldFlip;
+          const fl = slot.querySelector('.cf-flipper');
+          const fr = slot.querySelector('.cf-front');
+          if (flipChanged && fl) {
+            const wasTilting = fl.classList.contains('tilting');
+            fl.classList.remove('tilting');
+            fl.style.setProperty('--rx', '0deg');
+            fl.style.setProperty('--ry', '0deg');
+            if (wasTilting) void fl.offsetWidth;
+          }
           slot.classList.toggle('is-active', isAct);
-          slot.classList.toggle('is-flipped', flipped && isAct);
+          slot.classList.toggle('is-flipped', shouldFlip);
           if (!isAct) {
-            const fl = slot.querySelector('.cf-flipper');
             if (fl) {
               fl.classList.remove('tilting');
+              if (window.LabHolo && typeof window.LabHolo.resetVars === 'function') {
+                window.LabHolo.resetVars(fl, 0, 0);
+              }
               fl.style.setProperty('--ry', '0deg');
               fl.style.setProperty('--rx', '0deg');
             }
-            slot.style.setProperty('--holo-op', '0');
-            slot.style.setProperty('--glare-op', '0');
+            if (fr) {
+              if (window.LabHolo && typeof window.LabHolo.resetVars === 'function') {
+                window.LabHolo.resetVars(fr, 0, 0);
+              }
+              fr.style.setProperty('--holo-op', '0');
+              fr.style.setProperty('--glare-op', '0');
+            }
+          } else if (fr && fr.style.getPropertyValue('--holo-op') === '0') {
+            fr.style.removeProperty('--holo-op');
+            fr.style.removeProperty('--glare-op');
           }
         });
 
@@ -1610,7 +1838,7 @@
         const total = filteredCards.length;
         if (total <= 1) return;
         activeIdx = (activeIdx + dir + total) % total;
-        flipped = false;
+        setFlipped(false);
         window.LabSound.pop();
         layoutCarousel(0);
         renderPagerDock(window.LabCards.getStats());
@@ -1676,31 +1904,27 @@
           const isMax = unlocked && effRarity === 'MAX';
           const maxMeta = isMax && window.LabMaxRegistry ? window.LabMaxRegistry.getMeta(c.id) : null;
           const rm = rarityMeta(effRarity);
-          const v = c.visual || {};
+          const thumb = unlocked ? resolveCardThumbInfo(c) : null;
           const pillLabel = effRarity === 'MAX' ? '👑 MAX' : effRarity === 'N' ? '普通 N' : effRarity;
           const subRight = unlocked
             ? (isMax ? `👑 ${maxMeta ? maxMeta.maxFxName : 'MAX 至臻'}` : (c.sceneName ? c.sceneName.split('·')[0].trim() : rm.variant))
             : '🔒';
 
-          return `<button class="binder-card ${unlocked ? 'unlocked' : ''} ${effRarity} ${up.canUpgrade ? 'can-up' : ''}" data-idx="${idx}" type="button">
+          return `<button class="binder-card ${unlocked ? 'unlocked' : ''} ${escapeHtml(effRarity)} ${up.canUpgrade ? 'can-up' : ''}" data-idx="${idx}" type="button">
             <div class="binder-art" style="${unlocked ? '' : `background:${bt.bg};`}">
               ${unlocked
-                ? `<div class="thumb-live-box" style="--scene-pos:${v.scenePosition || 'center 40%'};--scene-filter:${v.sceneFilter || 'saturate(1.1)'};--scene-overlay:${v.sceneOverlay || 'none'};">
-                     <img class="thumb-live-scene" src="${c.scene || c.img}" alt="${c.sceneName || ''}" loading="lazy" decoding="async" />
-                     <div class="thumb-live-grade"></div>
-                     <img class="thumb-live-char" src="${c.render || c.img}" alt="${c.name}" loading="lazy" decoding="async" />
-                   </div>
+                ? `<img class="thumb-flat-img${thumb.isPrecomposited ? '' : ' is-fallback-render'}" src="${escapeHtml(thumb.src)}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async" />
                    <span class="gr-dup-corner" style="top:6px;left:6px;font-size:9.5px;padding:2px 7px;">×${cnt}</span>
-                   <span class="rarity-foil-pill ${effRarity}" style="top:6px;right:6px;font-size:9px;padding:2px 6px;">${pillLabel}</span>
+                   <span class="rarity-foil-pill ${escapeHtml(effRarity)}" style="top:6px;right:6px;font-size:9px;padding:2px 6px;">${escapeHtml(pillLabel)}</span>
                    ${up.canUpgrade ? `<span class="binder-up-pill">⬆ 可升阶</span>` : ''}`
                 : `<div class="binder-locked-svg">${bt.svg}</div>
-                   <span class="cf-rarity-chip ${effRarity}" style="top:6px;left:6px;font-size:9px;padding:2px 6px;">${effRarity === 'N' ? '普通 N' : effRarity}</span>`}
+                   <span class="cf-rarity-chip ${escapeHtml(effRarity)}" style="top:6px;left:6px;font-size:9px;padding:2px 6px;">${effRarity === 'N' ? '普通 N' : escapeHtml(effRarity)}</span>`}
             </div>
             <div class="binder-meta">
-              <div class="binder-name">${unlocked ? (isMax ? `👑 ${c.name}` : c.name) : '神秘未解锁'}</div>
+              <div class="binder-name">${unlocked ? (isMax ? `👑 ${escapeHtml(c.name)}` : escapeHtml(c.name)) : '神秘未解锁'}</div>
               <div class="binder-sub">
-                <span>#${String(c.num).padStart(3, '0')}/${totalStr}</span>
-                <span>${subRight}</span>
+                <span>#${escapeHtml(String(c.num).padStart(3, '0'))}/${escapeHtml(totalStr)}</span>
+                <span>${escapeHtml(subRight)}</span>
               </div>
             </div>
           </button>`;
@@ -1766,9 +1990,9 @@
           const flagHtml = st.maxCount > 0
             ? '<span class="theme-chip-flag" title="含 MAX 至臻卡">👑</span>'
             : (st.upgradableCount > 0 ? '<span class="theme-chip-flag" title="含可升阶卡">⬆️</span>' : '');
-          return `<button class="theme-chip ${p.id === activePackId ? 'active' : ''}" data-pack="${p.id}" type="button" role="tab" aria-selected="${p.id === activePackId ? 'true' : 'false'}">
-            <span class="theme-dot" style="background:${p.accent};"></span>
-            <span>${p.name}</span>
+          return `<button class="theme-chip ${p.id === activePackId ? 'active' : ''}" data-pack="${escapeHtml(p.id)}" type="button" role="tab" aria-selected="${p.id === activePackId ? 'true' : 'false'}">
+            <span class="theme-dot" style="background:${escapeHtml(p.accent)};"></span>
+            <span>${escapeHtml(p.name)}</span>
             <span style="opacity:0.72;">${st.unique}/${st.total}</span>
             ${flagHtml}
           </button>`;
@@ -1852,8 +2076,12 @@
           activeIdx = Math.max(0, filteredCards.length - 1);
         }
 
-        // 若处于图鉴卡册视图，渲染网格即可（省去 3D DOM 渲染开销）
+        // 清理旧 3D 卡槽注册的陀螺仪目标，杜绝 DOM 泄漏
+        cleanupCarouselSlots();
+
+        // 若处于图鉴卡册视图，释放 3D 舞台 DOM 并渲染网格即可
         if (activeView === 'binder') {
+          arena.innerHTML = '';
           renderBinder(pack, stats);
           return;
         }
@@ -1904,22 +2132,26 @@
 
           const starsFilled = Math.min(3, count);
           const starsEmpty = Math.max(0, 3 - starsFilled);
-          const starProgressHtml = `<span class="star-pips-badge tier-${effRarity}${up.canUpgrade ? ' is-ready' : ''}" title="${up.canUpgrade ? `已可升阶至 ${up.nextTier}` : `集齐 3 张同卡或 ${up.starCost}⭐ 可升阶至 ${up.nextTier}`}">${'★'.repeat(starsFilled)}${'☆'.repeat(starsEmpty)}${up.canUpgrade ? ' ⬆' : ''}</span>`;
+          const starTitle = up.canUpgrade
+            ? `已可升阶至 ${up.nextTier}`
+            : `集齐 3 张同卡或 ${up.starCost}⭐ 可升阶至 ${up.nextTier}`;
+          const starProgressHtml = `<span class="star-pips-badge tier-${escapeHtml(effRarity)}${up.canUpgrade ? ' is-ready' : ''}" title="${escapeHtml(starTitle)}">${'★'.repeat(starsFilled)}${'☆'.repeat(starsEmpty)}${up.canUpgrade ? ' ⬆' : ''}</span>`;
 
           const rightBadgeHtml = effRarity === 'MAX'
             ? `<span class="rarity-foil-pill MAX">MAX 至臻</span>`
             : effRarity === 'N'
               ? `<span class="rarity-foil-pill N">普通 N</span>`
-              : `<span class="rarity-foil-pill ${effRarity}">${effRarity} 闪卡</span>`;
+              : `<span class="rarity-foil-pill ${escapeHtml(effRarity)}">${escapeHtml(effRarity)} 闪卡</span>`;
 
           const frontDescText = isMax && maxMeta ? maxMeta.maxLine : c.line;
+          const maxFxLabel = maxMeta ? maxMeta.maxFxName : 'MAX 至臻觉醒';
           const frontFootRightHtml = isMax
-            ? `<span class="cf-foot-max-fx" title="${maxMeta ? maxMeta.maxFxName : 'MAX 至臻觉醒'}">👑 ${maxMeta ? maxMeta.maxFxName : 'MAX 至臻觉醒'}</span>`
+            ? `<span class="cf-foot-max-fx" title="${escapeHtml(maxFxLabel)}">👑 ${escapeHtml(maxFxLabel)}</span>`
             : starProgressHtml;
 
           const frontInnerHtml = unlocked && c.scene && window.LabCards.buildLiveLayersHTML
             ? `<div class="cf-front-shell">
-                <div class="live-window" style="${visualStyle}">
+                <div class="live-window" style="${escapeHtml(visualStyle)}">
                   ${window.LabCards.buildLiveLayersHTML(c, {
                     rarityOverride: effRarity,
                     eager: idx === activeIdx,
@@ -1931,20 +2163,20 @@
                 </div>
                 <div class="gr-card-meta">
                   <div class="gr-meta-main">
-                    <h3 class="gr-meta-name" style="font-size:18px;">${c.name}</h3>
-                    <span class="gr-theme-tag">${pack.name}</span>
+                    <h3 class="gr-meta-name" style="font-size:18px;">${escapeHtml(c.name)}</h3>
+                    <span class="gr-theme-tag">${escapeHtml(pack.name)}</span>
                   </div>
-                  <p class="gr-meta-desc" title="${frontDescText}">${frontDescText}</p>
+                  <p class="gr-meta-desc" title="${escapeHtml(frontDescText)}">${escapeHtml(frontDescText)}</p>
                   <div class="gr-meta-foot">
-                    <span>NO. ${numStr}/${totalStr}</span>
+                    <span>NO. ${escapeHtml(numStr)}/${escapeHtml(totalStr)}</span>
                     ${frontFootRightHtml}
                   </div>
                 </div>
               </div>`
             : `<div class="gr-art-window" style="background:${bt.bg};">
                 <div class="cf-locked-crest">${bt.svg}</div>
-                <span class="cf-rarity-chip ${effRarity}">${rm.cn}</span>
-                <span class="cf-num-chip">#${numStr}</span>
+                <span class="cf-rarity-chip ${escapeHtml(effRarity)}">${escapeHtml(rm.cn)}</span>
+                <span class="cf-num-chip">#${escapeHtml(numStr)}</span>
                 <div class="cf-lock-badge"><strong>🔒 神秘未获得</strong><span>答对题目拆盲袋解锁</span></div>
                 <div class="gr-foil-clip">
                   <div class="gr-holo-rainbow"></div>
@@ -1954,19 +2186,19 @@
               </div>
               <div class="gr-card-meta">
                 <div class="gr-meta-main">
-                  <h3 class="gr-meta-name" style="font-size:18px;">神秘角色 #${c.num}</h3>
-                  <span class="gr-theme-tag">${pack.name}</span>
+                  <h3 class="gr-meta-name" style="font-size:18px;">神秘角色 #${escapeHtml(c.num)}</h3>
+                  <span class="gr-theme-tag">${escapeHtml(pack.name)}</span>
                 </div>
-                <p class="gr-meta-desc">属于${pack.name} · ${rm.cn}典藏卡</p>
+                <p class="gr-meta-desc">属于${escapeHtml(pack.name)} · ${escapeHtml(rm.cn)}典藏卡</p>
                 <div class="gr-meta-foot">
-                  <span>NO. ${numStr}/${totalStr}</span>
-                  <span>${rm.pips} ${rm.label}</span>
+                  <span>NO. ${escapeHtml(numStr)}/${escapeHtml(totalStr)}</span>
+                  <span>${escapeHtml(rm.pips)} ${escapeHtml(rm.label)}</span>
                 </div>
               </div>`;
 
           const foilType = window.LabCards.getFoilType ? window.LabCards.getFoilType(effRarity) : (isMax ? 'max-prism' : isSSR ? 'etched' : effRarity === 'SR' ? 'reverse-holo' : effRarity === 'N' ? 'normal' : 'holo');
           const frontAttrs = unlocked
-            ? `data-rarity="${effRarity}" data-foil-type="${foilType}"${isMax ? ` data-max-fx="${c.id}"` : (isSSR ? ` data-ssr-fx="${c.id}"` : '')}${visualStyle ? ` style="${visualStyle}"` : ''}`
+            ? `data-rarity="${escapeHtml(effRarity)}" data-foil-type="${escapeHtml(foilType)}"${isMax ? ` data-max-fx="${escapeHtml(c.id)}"` : (isSSR ? ` data-ssr-fx="${escapeHtml(c.id)}"` : '')}${visualStyle ? ` style="${escapeHtml(visualStyle)}"` : ''}`
             : '';
 
           const backTitle = isMax
@@ -1992,14 +2224,14 @@
                 <div class="cf-back-inner" style="background:${bt.bg};">
                   <div class="gr-back-sheen"></div>
                   ${isMax ? '' : '<div class="gr-back-frame" style="inset:8px;border-color:rgba(254,240,138,0.28);"></div>'}
-                  <div class="gr-back-top">${isMax ? 'MAX SUPREME · CROWN EDITION' : bt.code}</div>
+                  <div class="gr-back-top">${isMax ? 'MAX SUPREME · CROWN EDITION' : escapeHtml(bt.code)}</div>
                   <div class="cf-back-emblem">${bt.svg}</div>
                   <div style="position:relative;z-index:2;padding:0 4px;">
-                    <div style="font-size:${isMax ? '15.5px' : '17px'};font-weight:900;margin-bottom:3px;color:${isMax ? '#FEF08A' : '#FFFFFF'};">${backTitle}</div>
-                    <div style="font-size:10.5px;color:#FEF08A;font-weight:800;margin-bottom:7px;">${backSub}</div>
-                    <div class="gr-tip-box" style="background:rgba(12,12,24,0.56);border:1px solid ${isMax ? 'rgba(253,224,71,0.34)' : 'rgba(255,255,255,0.2)'};border-radius:11px;padding:7px 9px;font-size:11.5px;color:rgba(255,255,255,0.94);line-height:1.42;">${backLine}</div>
+                    <div style="font-size:${isMax ? '15.5px' : '17px'};font-weight:900;margin-bottom:3px;color:${isMax ? '#FEF08A' : '#FFFFFF'};">${escapeHtml(backTitle)}</div>
+                    <div style="font-size:10.5px;color:#FEF08A;font-weight:800;margin-bottom:7px;">${escapeHtml(backSub)}</div>
+                    <div class="gr-tip-box" style="background:rgba(12,12,24,0.56);border:1px solid ${isMax ? 'rgba(253,224,71,0.34)' : 'rgba(255,255,255,0.2)'};border-radius:11px;padding:7px 9px;font-size:11.5px;color:rgba(255,255,255,0.94);line-height:1.42;">${escapeHtml(backLine)}</div>
                   </div>
-                  <div class="gr-back-bot">${backBottom}</div>
+                  <div class="gr-back-bot">${escapeHtml(backBottom)}</div>
                 </div>
               </div>
             </div>
@@ -2014,6 +2246,7 @@
             }
           }
           let slotRect = null;
+          let slotRectEpoch = -1;
           let slotMoveRaf = null;
           let lastSlotEvt = null;
           el.addEventListener('pointerenter', (e) => {
@@ -2021,19 +2254,27 @@
             if (e.pointerType !== 'mouse') return;
             hoverActive = true;
             slotRect = el.getBoundingClientRect();
+            slotRectEpoch = rectEpoch;
             flipper.classList.add('tilting');
           });
           el.addEventListener('pointermove', (e) => {
             if (dragActive || idx !== activeIdx || flipped || !unlocked) return;
             if (e.pointerType !== 'mouse') return;
             hoverActive = true;
-            if (!slotRect) slotRect = el.getBoundingClientRect();
+            if (!slotRect || slotRectEpoch !== rectEpoch) {
+              slotRect = el.getBoundingClientRect();
+              slotRectEpoch = rectEpoch;
+            }
             lastSlotEvt = e;
             if (slotMoveRaf !== null) return;
             slotMoveRaf = requestAnimationFrame(() => {
               slotMoveRaf = null;
               if (!lastSlotEvt || !hoverActive || dragActive || idx !== activeIdx || flipped) return;
-              const rect = slotRect || el.getBoundingClientRect();
+              if (!slotRect || slotRectEpoch !== rectEpoch) {
+                slotRect = el.getBoundingClientRect();
+                slotRectEpoch = rectEpoch;
+              }
+              const rect = slotRect;
               const nx = ((lastSlotEvt.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
               const ny = ((lastSlotEvt.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1;
               flipper.classList.add('tilting');
@@ -2044,19 +2285,22 @@
                 const mag = Math.hypot(nx, ny);
                 flipper.style.setProperty('--ry', `${(nx * 14).toFixed(1)}deg`);
                 flipper.style.setProperty('--rx', `${(-ny * 14).toFixed(1)}deg`);
-                el.style.setProperty('--px', `${(nx * 10).toFixed(1)}px`);
-                el.style.setProperty('--py', `${(ny * 8).toFixed(1)}px`);
-                el.style.setProperty('--bgx', `${(50 + nx * 75).toFixed(1)}%`);
-                el.style.setProperty('--bgy', `${(50 + ny * 75).toFixed(1)}%`);
-                el.style.setProperty('--hue', `${Math.round(nx * 85 + ny * 42)}deg`);
-                el.style.setProperty('--holo-op', Math.min(0.88, 0.22 + mag * 0.72).toFixed(2));
-                el.style.setProperty('--glare-op', Math.min(0.88, 0.16 + mag * 0.78).toFixed(2));
+                if (frontFace) {
+                  frontFace.style.setProperty('--px', `${(nx * 10).toFixed(1)}px`);
+                  frontFace.style.setProperty('--py', `${(ny * 8).toFixed(1)}px`);
+                  frontFace.style.setProperty('--bgx', `${(50 + nx * 75).toFixed(1)}%`);
+                  frontFace.style.setProperty('--bgy', `${(50 + ny * 75).toFixed(1)}%`);
+                  frontFace.style.setProperty('--hue', `${Math.round(nx * 85 + ny * 42)}deg`);
+                  frontFace.style.setProperty('--holo-op', Math.min(0.88, 0.22 + mag * 0.72).toFixed(2));
+                  frontFace.style.setProperty('--glare-op', Math.min(0.88, 0.16 + mag * 0.78).toFixed(2));
+                }
               }
             });
           });
           el.addEventListener('pointerleave', () => {
             hoverActive = false;
             slotRect = null;
+            slotRectEpoch = -1;
             if (slotMoveRaf !== null) {
               cancelAnimationFrame(slotMoveRaf);
               slotMoveRaf = null;
@@ -2068,10 +2312,12 @@
             } else {
               flipper.style.setProperty('--ry', '0deg');
               flipper.style.setProperty('--rx', '0deg');
-              el.style.setProperty('--px', '0px');
-              el.style.setProperty('--py', '0px');
-              el.style.setProperty('--holo-op', '0');
-              el.style.setProperty('--glare-op', '0');
+              if (frontFace) {
+                frontFace.style.setProperty('--px', '0px');
+                frontFace.style.setProperty('--py', '0px');
+                frontFace.style.setProperty('--holo-op', '0');
+                frontFace.style.setProperty('--glare-op', '0');
+              }
             }
           });
 
@@ -2086,6 +2332,7 @@
       // 顶部集星池点击 -> 打开集星升阶中心
       if (starPoolPill) {
         starPoolPill.addEventListener('click', () => {
+          stopStageSway();
           window.LabSound.pop();
           if (window.LabGlassReward && typeof window.LabGlassReward.openStarCenter === 'function') {
             window.LabGlassReward.openStarCenter();
@@ -2173,21 +2420,32 @@
           dragRafId = null;
         }
         slotEls.forEach((s) => s.classList.remove('dragging'));
-        if (deltaX <= -48) {
+        const isCancel = !e || e.type === 'pointercancel';
+        const curAxis = axisLock;
+        const curDeltaX = deltaX;
+        deltaX = 0;
+        axisLock = null;
+        if (isCancel) {
+          layoutCarousel(0);
+          return;
+        }
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (curAxis === 'x' && curDeltaX <= -48) {
           stepIndex(1);
-        } else if (deltaX >= 48) {
+        } else if (curAxis === 'x' && curDeltaX >= 48) {
           stepIndex(-1);
-        } else if (Math.abs(deltaX) < 12 && e) {
+        } else if (curAxis !== 'y' && Math.hypot(dx, dy) < 12) {
           const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest('.cf-slot');
           if (hit) {
             const idx = Number(hit.dataset.idx);
             if (idx !== activeIdx) {
               activeIdx = idx;
-              flipped = false;
+              setFlipped(false);
               window.LabSound.pop();
               renderPagerDock(window.LabCards.getStats());
             } else {
-              flipped = !flipped;
+              setFlipped(!flipped);
               window.LabSound.pop();
             }
           }
@@ -2195,11 +2453,22 @@
         } else {
           layoutCarousel(0);
         }
-        deltaX = 0;
       }
 
       arena.addEventListener('pointerup', finishDrag);
-      arena.addEventListener('pointercancel', () => finishDrag(null));
+      arena.addEventListener('pointercancel', finishDrag);
+
+      arena.addEventListener('wheel', (e) => {
+        if (activeView !== 'stage' || filteredCards.length <= 1 || isAnyModalOpen()) return;
+        const ax = Math.abs(e.deltaX);
+        const ay = Math.abs(e.deltaY);
+        if (ax <= ay || ax < 14) return;
+        e.preventDefault();
+        const now = performance.now();
+        if (now < wheelLockUntil) return;
+        wheelLockUntil = now + 320;
+        stepIndex(e.deltaX > 0 ? 1 : -1);
+      }, { passive: false });
 
       document.getElementById('btnPrev').addEventListener('click', () => stepIndex(-1));
       document.getElementById('btnNext').addEventListener('click', () => stepIndex(1));
@@ -2216,7 +2485,7 @@
 
       btnFlip.addEventListener('click', () => {
         if (!filteredCards.length) return;
-        flipped = !flipped;
+        setFlipped(!flipped);
         window.LabSound.pop();
         layoutCarousel(0);
       });
@@ -2228,6 +2497,7 @@
         const count = window.LabCards.getCount(curCard.id);
         if (count <= 0) return;
         const effRarity = window.LabCards.getEffectiveRarity(curCard);
+        stopStageSway();
         window.LabSound.pop();
         window.LabGlassReward.inspectCard({ card: curCard, pack, count, rarityOverride: effRarity });
       });
@@ -2236,6 +2506,7 @@
         btnUpgradeCard.addEventListener('click', () => {
           const curCard = filteredCards[activeIdx];
           if (!curCard || window.LabCards.getCount(curCard.id) <= 0) return;
+          stopStageSway();
           window.LabSound.pop();
           if (window.LabGlassReward && typeof window.LabGlassReward.openUpgradeDialog === 'function') {
             window.LabGlassReward.openUpgradeDialog(curCard.id);
@@ -2251,6 +2522,7 @@
           const curCard = filteredCards[activeIdx];
           if (!curCard || window.LabCards.getCount(curCard.id) <= 0) return;
           if (window.LabCards.getEffectiveRarity(curCard) !== 'MAX') return;
+          stopStageSway();
           window.LabSound.pop();
           if (window.LabMax3D && typeof window.LabMax3D.openModal === 'function') {
             window.LabMax3D.openModal(curCard, pack);
@@ -2264,29 +2536,42 @@
           const slot = slotEls[activeIdx];
           if (!curCard || !slot || window.LabCards.getCount(curCard.id) <= 0) return;
           if (flipped) {
-            flipped = false;
+            setFlipped(false);
             layoutCarousel(0);
           }
           const effRarity = window.LabCards.getEffectiveRarity(curCard);
           const frontFace = slot.querySelector('.cf-front') || slot;
           if (effRarity === 'MAX') {
-            frontFace.classList.remove('max-exploding');
-            void frontFace.offsetWidth;
-            frontFace.classList.add('max-exploding');
+            const prevMaxT = maxFallbackTimers.get(frontFace);
+            if (prevMaxT) {
+              clearTimeout(prevMaxT);
+              maxFallbackTimers.delete(frontFace);
+            }
             if (window.LabMaxFx && typeof window.LabMaxFx.burstOnElement === 'function') {
               window.LabMaxFx.burstOnElement(frontFace, curCard.id);
             } else {
-              setTimeout(() => frontFace.classList.remove('max-exploding'), 4600);
+              frontFace.classList.remove('max-exploding');
+              void frontFace.offsetWidth;
+              frontFace.classList.add('max-exploding');
+              maxFallbackTimers.set(frontFace, setTimeout(() => {
+                frontFace.classList.remove('max-exploding');
+                maxFallbackTimers.delete(frontFace);
+              }, 4600));
             }
             playMaxClimaxSafe();
             setTimeout(() => playCardVoiceSafe(curCard, 'MAX'), 220);
             return;
           }
           if (effRarity === 'SSR') {
+            const prevLiveT = liveBurstTimers.get(frontFace);
+            if (prevLiveT) clearTimeout(prevLiveT);
             frontFace.classList.remove('playing-live');
             void frontFace.offsetWidth;
             frontFace.classList.add('playing-live');
-            setTimeout(() => frontFace.classList.remove('playing-live'), 2600);
+            liveBurstTimers.set(frontFace, setTimeout(() => {
+              frontFace.classList.remove('playing-live');
+              liveBurstTimers.delete(frontFace);
+            }, 2150));
             if (window.LabSSRFx) {
               window.LabSSRFx.burstOnElement(frontFace, curCard.id);
             }
@@ -2301,6 +2586,7 @@
 
       // 三连试拆体验：preview: true，不保存到典藏册！
       document.getElementById('demoPackBtn').addEventListener('click', () => {
+        stopStageSway();
         if (window.LabSound && typeof window.LabSound.win === 'function') {
           window.LabSound.win({
             force: true,
@@ -2315,6 +2601,7 @@
       const demoSSRPackBtn = document.getElementById('demoSSRPackBtn');
       if (demoSSRPackBtn) {
         demoSSRPackBtn.addEventListener('click', () => {
+          stopStageSway();
           if (window.LabSound && typeof window.LabSound.win === 'function') {
             window.LabSound.win({
               force: true,
@@ -2329,12 +2616,14 @@
       }
 
       window.addEventListener('keydown', (e) => {
+        if (e.target && e.target.closest('button, a, select, input, textarea')) return;
         if (isAnyModalOpen() || activeView !== 'stage') return;
         if (e.key === 'ArrowLeft') stepIndex(-1);
         else if (e.key === 'ArrowRight') stepIndex(1);
         else if (e.key === ' ') {
           e.preventDefault();
-          flipped = !flipped;
+          setFlipped(!flipped);
+          window.LabSound.pop();
           layoutCarousel(0);
         }
       });

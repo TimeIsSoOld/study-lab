@@ -1,6 +1,6 @@
 /**
- * 虞云书思维实验室 · MAX 至尊 4 幕史诗觉醒 & 升阶融合 Canvas 2D 引擎 (max_fx_canvas.js)
- * 零外部依赖 · 60fps · 自动 DPR 缩放（上限 2）· 移动端 320 / 桌面端 680 实体上限
+ * 星光思维实验室 · MAX 至尊 4 幕史诗觉醒 & 升阶融合 Canvas 2D 引擎 (max_fx_canvas.js)
+ * 零外部依赖 · 60fps · 像素面积封顶 DPR 缩放 · 64x64 离屏粒子 Sprite 缓存 · 移动端 320 / 桌面端 680 实体上限
  * 自动读取 window.LabMaxRegistry.getMeta(cardId) 获取每张卡独一无二的 4 色板与专属图腾几何体！
  *
  * 暴露全局 API：window.LabMaxFx
@@ -13,10 +13,16 @@
   'use strict';
 
   var TAU = Math.PI * 2;
-  var IS_MOBILE_TOUCH =
-    typeof window !== 'undefined' &&
-    ((window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
-      /iPad|iPhone|iPod|Android/i.test((navigator && navigator.userAgent) || ''));
+  var IS_MOBILE_TOUCH = (function () {
+    if (typeof window === 'undefined') return false;
+    var ua = (typeof navigator !== 'undefined' && navigator && navigator.userAgent) || '';
+    var maxTouch = (typeof navigator !== 'undefined' && navigator && navigator.maxTouchPoints) || 0;
+    return (
+      /iPad|iPhone|iPod|Android/i.test(ua) ||
+      (/Macintosh/i.test(ua) && maxTouch > 1) ||
+      Boolean(window.matchMedia && window.matchMedia('(any-pointer: coarse)').matches)
+    );
+  })();
   var MAX_ENTITIES = IS_MOBILE_TOUCH ? 320 : 680;
   var MAX_EXPLODE_CLASS_MS = 4600;
 
@@ -102,6 +108,100 @@
     } catch (_) {
       return false;
     }
+  }
+
+  /* ==================== 64x64 离屏粒子 Sprite LRU 缓存（上限 64） ==================== */
+  var SPRITE_SIZE = 64;
+  var SPRITE_CACHE_MAX = 64;
+  var spriteCache = new Map();
+
+  function getCachedSprite(key, painter) {
+    if (spriteCache.has(key)) {
+      var hit = spriteCache.get(key);
+      spriteCache.delete(key);
+      spriteCache.set(key, hit);
+      return hit;
+    }
+    if (typeof document === 'undefined' || typeof document.createElement !== 'function') return null;
+    var off = document.createElement('canvas');
+    off.width = SPRITE_SIZE;
+    off.height = SPRITE_SIZE;
+    var octx = off.getContext && off.getContext('2d');
+    if (!octx) return null;
+    painter(octx, SPRITE_SIZE);
+    if (spriteCache.size >= SPRITE_CACHE_MAX) {
+      var oldestKey = spriteCache.keys().next().value;
+      var oldestCanvas = spriteCache.get(oldestKey);
+      if (oldestCanvas) {
+        oldestCanvas.width = 0;
+        oldestCanvas.height = 0;
+      }
+      spriteCache.delete(oldestKey);
+    }
+    spriteCache.set(key, off);
+    return off;
+  }
+
+  function getBokehSprite(color) {
+    var col = color || '#FFFFFF';
+    return getCachedSprite('bokeh:' + col, function (octx, size) {
+      var half = size * 0.5;
+      var r = half - 2;
+      var bg = octx.createRadialGradient(half, half, 0, half, half, r);
+      bg.addColorStop(0, rgba('#FFFFFF', 0.88));
+      bg.addColorStop(0.42, rgba(col, 0.54));
+      bg.addColorStop(1, rgba(col, 0));
+      octx.fillStyle = bg;
+      octx.beginPath();
+      octx.arc(half, half, r, 0, TAU);
+      octx.fill();
+    });
+  }
+
+  function getEmberSprite(color) {
+    var col = color || '#FDE047';
+    return getCachedSprite('ember:' + col, function (octx, size) {
+      var half = size * 0.5;
+      var g = octx.createLinearGradient(4, half, size - 6, half);
+      g.addColorStop(0, rgba(col, 0));
+      g.addColorStop(0.62, rgba(col, 0.92));
+      g.addColorStop(1, '#FFFFFF');
+      octx.strokeStyle = g;
+      octx.lineWidth = 10;
+      octx.lineCap = 'round';
+      octx.beginPath();
+      octx.moveTo(8, half);
+      octx.lineTo(size - 8, half);
+      octx.stroke();
+
+      var tg = octx.createRadialGradient(size - 8, half, 0, size - 8, half, 12);
+      tg.addColorStop(0, 'rgba(255,255,255,0.95)');
+      tg.addColorStop(0.45, rgba(col, 0.54));
+      tg.addColorStop(1, rgba(col, 0));
+      octx.fillStyle = tg;
+      octx.beginPath();
+      octx.arc(size - 8, half, 12, 0, TAU);
+      octx.fill();
+    });
+  }
+
+  function getGlowSprite(inner, mid, outer) {
+    var cIn = inner || '#FFFFFF';
+    var cMid = mid || '#FDE047';
+    var cOut = outer || '#38BDF8';
+    return getCachedSprite('glow:' + cIn + ':' + cMid + ':' + cOut, function (octx, size) {
+      var half = size * 0.5;
+      var r = half - 2;
+      var g = octx.createRadialGradient(half, half, 0, half, half, r);
+      g.addColorStop(0, rgba(cIn, 0.98));
+      g.addColorStop(0.32, rgba(cMid, 0.68));
+      g.addColorStop(0.70, rgba(cOut, 0.22));
+      g.addColorStop(1, rgba(cOut, 0));
+      octx.fillStyle = g;
+      octx.beginPath();
+      octx.arc(half, half, r, 0, TAU);
+      octx.fill();
+    });
   }
 
   var EXACT_EMBLEM_MAP = {
@@ -795,15 +895,21 @@
 
     var r = lerp(e.r0 || 16, e.r1 || 320, easeOutExpo(p));
     if (r > 1) {
-      var g = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, r);
-      g.addColorStop(0, rgba(e.colorInner || '#FFFFFF', 0.98));
-      g.addColorStop(0.32, rgba(e.colorMid || '#FDE047', 0.68));
-      g.addColorStop(0.70, rgba(e.colorOuter || '#38BDF8', 0.22));
-      g.addColorStop(1, rgba(e.colorOuter || '#38BDF8', 0));
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(e.x, e.y, r, 0, TAU);
-      ctx.fill();
+      var sp = getGlowSprite(e.colorInner || '#FFFFFF', e.colorMid || '#FDE047', e.colorOuter || '#38BDF8');
+      if (sp) {
+        var d = r * 2 * (SPRITE_SIZE / (SPRITE_SIZE - 4));
+        ctx.drawImage(sp, e.x - d * 0.5, e.y - d * 0.5, d, d);
+      } else {
+        var g = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, r);
+        g.addColorStop(0, rgba(e.colorInner || '#FFFFFF', 0.98));
+        g.addColorStop(0.32, rgba(e.colorMid || '#FDE047', 0.68));
+        g.addColorStop(0.70, rgba(e.colorOuter || '#38BDF8', 0.22));
+        g.addColorStop(1, rgba(e.colorOuter || '#38BDF8', 0));
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, r, 0, TAU);
+        ctx.fill();
+      }
     }
     ctx.restore();
   }
@@ -1355,30 +1461,45 @@
       var spd = Math.hypot(pt.vx, pt.vy);
       var tailLen = clamp(spd * 0.048, s * 1.5, s * 7.2);
       ctx.rotate(ang);
-      var g = ctx.createLinearGradient(-tailLen, 0, s, 0);
-      g.addColorStop(0, rgba(pt.color, 0));
-      g.addColorStop(0.62, rgba(pt.color, 0.92));
-      g.addColorStop(1, '#FFFFFF');
-      ctx.strokeStyle = g;
-      ctx.lineWidth = Math.max(1.5, s * 0.58);
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(-tailLen, 0);
-      ctx.lineTo(s * 0.6, 0);
-      ctx.stroke();
+      var esp = getEmberSprite(pt.color);
+      if (esp) {
+        var drawW = tailLen + s * 1.25;
+        var drawH = Math.max(4, s * 2.1);
+        ctx.drawImage(esp, -tailLen - s * 0.25, -drawH * 0.5, drawW, drawH);
+      } else {
+        var g = ctx.createLinearGradient(-tailLen, 0, s, 0);
+        g.addColorStop(0, rgba(pt.color, 0));
+        g.addColorStop(0.62, rgba(pt.color, 0.92));
+        g.addColorStop(1, '#FFFFFF');
+        ctx.strokeStyle = g;
+        ctx.lineWidth = Math.max(1.5, s * 0.58);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-tailLen, 0);
+        ctx.lineTo(s * 0.6, 0);
+        ctx.stroke();
+      }
       ctx.restore();
       return;
     }
 
-    if (shape === 'bokeh') {
-      var bg = ctx.createRadialGradient(0, 0, 0, 0, 0, s);
-      bg.addColorStop(0, rgba('#FFFFFF', 0.88));
-      bg.addColorStop(0.42, rgba(pt.color, 0.54));
-      bg.addColorStop(1, rgba(pt.color, 0));
-      ctx.fillStyle = bg;
-      ctx.beginPath();
-      ctx.arc(0, 0, s, 0, TAU);
-      ctx.fill();
+    if (shape === 'bokeh' || shape === 'glow') {
+      var bsp = shape === 'glow'
+        ? getGlowSprite('#FFFFFF', pt.color, pt.color)
+        : getBokehSprite(pt.color);
+      if (bsp) {
+        var bd = s * 2 * (SPRITE_SIZE / (SPRITE_SIZE - 4));
+        ctx.drawImage(bsp, -bd * 0.5, -bd * 0.5, bd, bd);
+      } else {
+        var bg = ctx.createRadialGradient(0, 0, 0, 0, 0, s);
+        bg.addColorStop(0, rgba('#FFFFFF', 0.88));
+        bg.addColorStop(0.42, rgba(pt.color, 0.54));
+        bg.addColorStop(1, rgba(pt.color, 0));
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.arc(0, 0, s, 0, TAU);
+        ctx.fill();
+      }
       ctx.restore();
       return;
     }
@@ -1462,13 +1583,50 @@
     var lastTs = 0;
     var shakePower = 0;
     var shakeTime = 0;
+    var listenersBound = false;
     var isOverlay = !customCanvas;
     var entities = [];
     var scheduled = [];
 
+    function onViewportResize() {
+      if (isOverlay && (!canvas || canvas.style.display === 'none')) return;
+      resize();
+    }
+
+    function onVisibilityChange() {
+      if (typeof document !== 'undefined' && document.hidden) {
+        if (rafId) {
+          global.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        lastTs = 0;
+      } else if ((entities.length > 0 || scheduled.length > 0) && !rafId) {
+        if (isOverlay && canvas) {
+          canvas.style.display = 'block';
+          resize();
+        }
+        lastTs = 0;
+        rafId = global.requestAnimationFrame(tick);
+      }
+    }
+
+    function bindLifecycleListeners() {
+      if (listenersBound) return;
+      listenersBound = true;
+      if (typeof global.addEventListener === 'function') {
+        global.addEventListener('resize', onViewportResize, { passive: true });
+      }
+      if (global.visualViewport && typeof global.visualViewport.addEventListener === 'function') {
+        global.visualViewport.addEventListener('resize', onViewportResize, { passive: true });
+      }
+      if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+        document.addEventListener('visibilitychange', onVisibilityChange);
+      }
+    }
+
     function resize() {
       if (!canvas) return;
-      dpr = Math.min(global.devicePixelRatio || 1, 2);
+      var rawDpr = Math.max(1, global.devicePixelRatio || 1);
       if (isOverlay) {
         vw = global.innerWidth || (document.documentElement && document.documentElement.clientWidth) || 1024;
         vh = global.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 768;
@@ -1477,8 +1635,14 @@
         vw = Math.max(1, rect.width || canvas.width || 600);
         vh = Math.max(1, rect.height || canvas.height || 600);
       }
-      var bw = Math.round(vw * dpr);
-      var bh = Math.round(vh * dpr);
+      // 像素面积封顶 DPR：移动端 ≤ 1.25 / 1.2M px，桌面端 ≤ 1.5 / 2.5M px，严控显存 ≤ 10–12 MB
+      var area = Math.max(1, vw * vh);
+      dpr = IS_MOBILE_TOUCH
+        ? Math.min(rawDpr, Math.sqrt(1200000 / area), 1.25)
+        : Math.min(rawDpr, Math.sqrt(2500000 / area), 1.5);
+      if (!Number.isFinite(dpr) || dpr <= 0) dpr = 1;
+      var bw = Math.max(1, Math.round(vw * dpr));
+      var bh = Math.max(1, Math.round(vh * dpr));
       if (canvas.width !== bw || canvas.height !== bh) {
         canvas.width = bw;
         canvas.height = bh;
@@ -1492,13 +1656,13 @@
         canvas.className = 'lab-max-fx-canvas';
         canvas.setAttribute('aria-hidden', 'true');
         canvas.style.cssText =
-          'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none !important;z-index:10020;display:none;';
+          'position:fixed;inset:0;width:100%;height:100%;pointer-events:none !important;z-index:10020;display:none;';
         canvas.style.setProperty('pointer-events', 'none', 'important');
         document.body.appendChild(canvas);
-        global.addEventListener('resize', resize, { passive: true });
       } else if (canvas.style && typeof canvas.style.setProperty === 'function') {
         canvas.style.setProperty('pointer-events', 'none', 'important');
       }
+      bindLifecycleListeners();
       if (!ctx) ctx = canvas.getContext('2d');
       resize();
       return Boolean(ctx);
@@ -1552,9 +1716,13 @@
     }
 
     function startLoop() {
-      if (isOverlay && canvas && canvas.style.display !== 'block') {
-        canvas.style.display = 'block';
+      if (isOverlay && canvas) {
+        if (canvas.style.display !== 'block') {
+          canvas.style.display = 'block';
+        }
+        resize();
       }
+      if (typeof document !== 'undefined' && document.hidden) return;
       if (!rafId) {
         lastTs = 0;
         rafId = global.requestAnimationFrame(tick);
@@ -1566,12 +1734,15 @@
         global.cancelAnimationFrame(rafId);
         rafId = 0;
       }
-      if (ctx) {
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, vw, vh);
+      if (ctx && canvas && canvas.width > 1 && canvas.height > 1) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
       if (isOverlay && canvas) {
         canvas.style.display = 'none';
+        // 立刻缩减 backing store 释放 GPU IOSurface 显存，下次启动时按需 resize()
+        canvas.width = 1;
+        canvas.height = 1;
       }
     }
 
@@ -1585,6 +1756,10 @@
 
     function tick(now) {
       rafId = 0;
+      if (typeof document !== 'undefined' && document.hidden) {
+        lastTs = 0;
+        return;
+      }
       var rawDt = lastTs ? (now - lastTs) / 1000 : 0.016;
       var dt = Number.isFinite(rawDt) && rawDt > 0 ? Math.min(Math.max(rawDt, 0.001), 0.05) : 0.016;
       lastTs = now;

@@ -8,8 +8,8 @@ window.LAB_SHEET_DATA["sheet_05"] = {
   "weekLabel": "第1周（12/21–12/27）",
   "status": "待做/预习",
   "title": "全科第05张 · 第1周拼音闯关",
-  "subtitle": "第1周拼音闯关 · 《静夜思》 · 赵氏土字旁 ｜ RISE K3134 第1周综合 (a_e / i_e + One More Than) · 数学间隔复测",
-  "parentTip": "① 第 1 周 5 张收官啦！夸夸云书坚持完这一阶段；② 对比“日”和“目”（赵汝飞田格本刚写过这两个字哦！）：太阳 1 横，眼睛 2 横。",
+  "subtitle": "第1周拼音闯关 · 《静夜思》 · 土字旁结构 ｜ RISE 英语 第1周综合 (a_e / i_e + One More Than) · 数学间隔复测",
+  "parentTip": "① 第 1 周 5 张收官啦！夸夸小朋友坚持完这一阶段；② 对比“日”和“目”（田字格控笔常见字）：太阳 1 横，眼睛 2 横。",
   "pinyin": {
     "title": "第1周综合连读",
     "cards": [
@@ -356,7 +356,7 @@ window.LAB_SHEET_DATA["sheet_05"] = {
             "raw": "Emily",
             "word": "Emily",
             "ipa": "",
-            "zh": "艾米丽(云书)",
+            "zh": "艾米丽",
             "isBlank": false,
             "isHighlight": false
           },
@@ -501,8 +501,8 @@ window.LAB_SHEET_DATA["sheet_05"] = {
     ]
   },
   "math": {
-    "title": "五、第 1 周间隔复测（6 题，检验 Day01 错点是否过关！）+ 语数应用",
-    "note": "间隔复测：稳稳做对，不催速，看看上周 4 个小卡点是不是都毕业啦！",
+    "title": "五、第 1 周间隔复测（6 题，巩固进位加与退位减）+ 语数应用",
+    "note": "间隔复测：稳稳做对，不催速，把进位加与退位减练得更熟练！",
     "oral": [
       {
         "expr": "8 + 6 = ?",

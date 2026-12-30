@@ -8,7 +8,7 @@ window.LAB_SHEET_DATA["sheet_07"] = {
   "weekLabel": "第2周（12/28–12/31）",
   "status": "待做/预习",
   "title": "全科第07张 · g/k/h 巩固",
-  "subtitle": "g/k/h 巩固 · 《悯农》 · 赵氏草字头（上下结构） ｜ RISE K3134 Science (Plant Life Cycle 5 阶段) · 退位减法综合",
+  "subtitle": "g/k/h 巩固 · 《悯农》 · 草字头（上下结构） ｜ RISE 英语 Science (Plant Life Cycle 5 阶段) · 退位减法综合",
   "parentTip": "① “花、草”都有草字头，刚好和第 2 页 RISE 科学课“Plant Life Cycle”里的 flower/plant 呼应起来！② 数学不催速，做完自己念一遍检查。",
   "pinyin": {
     "title": "g/k/h 综合",

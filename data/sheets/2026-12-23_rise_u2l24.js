@@ -2,8 +2,8 @@ window.LAB_SHEET_DATA = window.LAB_SHEET_DATA || {};
 window.LAB_SHEET_DATA["2026-12-23_rise_u2l24"] = {
   "id": "2026-12-23_rise_u2l24",
   "category": "rise",
-  "version": "K3134 · U2",
-  "group": "RISE K3134 校内英语（最新倒序）",
+  "version": "RISE专项 · U2",
+  "group": "RISE 英语专项（最新倒序）",
   "date": "2026-12-23",
   "badge": "RISE 12/23 · U2 L2-4",
   "weekLabel": "2026-12-23 · Unit 2 Lesson 2-4",

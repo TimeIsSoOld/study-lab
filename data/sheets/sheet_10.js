@@ -4,12 +4,12 @@ window.LAB_SHEET_DATA["sheet_10"] = {
   "number": "10",
   "type": "biweekly",
   "badge": "全科第10张",
-  "date": "2026-12-28",
+  "date": "2027-01-03",
   "weekLabel": "2027-01/01-03",
   "status": "待复看",
   "title": "全科第10张 · 2027新年双周总闯关",
-  "subtitle": "2027新年双周总闯关 · 《元日》 · 赵氏单人旁回马枪 ｜ RISE K3134 四大 CVCe + One More Than + Writing Checklist 总验收",
-  "parentTip": "恭喜云书通关 10 张全科复合练习！把照片发给 Dot 后，回到电脑端就可以启动“第一轮三层深度蒸馏”并定制下阶段计划啦！",
+  "subtitle": "2027新年双周总闯关 · 《元日》 · 单人旁复习 ｜ RISE 英语 四大 CVCe + One More Than + Writing Checklist 总验收",
+  "parentTip": "恭喜小朋友完成 10 张全科复合练习！可以随时回到实验室挑喜欢的模块再玩一遍哦！",
   "pinyin": {
     "title": "双周总验收",
     "cards": [
@@ -476,7 +476,7 @@ window.LAB_SHEET_DATA["sheet_10"] = {
             "raw": "Emily",
             "word": "Emily",
             "ipa": "",
-            "zh": "艾米丽(云书)",
+            "zh": "艾米丽",
             "isBlank": false,
             "isHighlight": false
           },
@@ -614,7 +614,7 @@ window.LAB_SHEET_DATA["sheet_10"] = {
         "unit": "只"
       },
       {
-        "text": "2. 妈妈买了 16 本 【新】 【书】 ，【送】 给朋友 9 本，云书还 【剩】 几本？",
+        "text": "2. 妈妈买了 16 本 【新】 【书】 ，【送】 给朋友 9 本，小朋友还 【剩】 几本？",
         "hint": "",
         "unit": "本"
       }

@@ -8,8 +8,8 @@ window.LAB_SHEET_DATA["sheet_04"] = {
   "weekLabel": "第1周（12/21–12/27）",
   "status": "待做/预习",
   "title": "全科第04张 · b/p/m + o 滑梯",
-  "subtitle": "b/p/m + o 滑梯 · 《画》反义词 · 赵氏提手旁 ｜ RISE K3134 (i_e + Writing Checklist 三查) · 加减符号防看串",
-  "parentTip": "① 提手旁跟“手”动作有关；② 数学交替加减题，先让云书用铅笔把每题的“+”或“-”圈出来再算，防看串！",
+  "subtitle": "b/p/m + o 滑梯 · 《画》反义词 · 提手旁结构 ｜ RISE 英语 (i_e + Writing Checklist 三查) · 加减符号防看串",
+  "parentTip": "① 提手旁跟“手”动作有关；② 数学交替加减题，先让小朋友用铅笔把每题的“+”或“-”圈出来再算，防看串！",
   "pinyin": {
     "title": "b/p/m + o 两拼",
     "cards": [
@@ -364,7 +364,7 @@ window.LAB_SHEET_DATA["sheet_04"] = {
             "raw": "Emily",
             "word": "Emily",
             "ipa": "",
-            "zh": "艾米丽(云书)",
+            "zh": "艾米丽",
             "isBlank": false,
             "isHighlight": false
           },

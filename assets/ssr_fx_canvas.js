@@ -1,5 +1,5 @@
 /**
- * 虞云书 · SSR 专属独立爆炸特效引擎 (Canvas 2D · 60fps · 三幕式史诗剧场 · 零依赖)
+ * 星光思维实验室 · SSR 专属独立爆炸特效引擎 (Canvas 2D · 60fps · 三幕式史诗剧场 · 零依赖)
  * 覆盖全部 26 张 SSR 卡牌的完全独立定制三幕爆炸编舞 (~3.8s~4.4s) + R/SR 分级绽放特效
  *
  * 暴露全局 API: window.LabSSRFx
@@ -13,10 +13,16 @@
   'use strict';
 
   const TAU = Math.PI * 2;
-  const IS_MOBILE_TOUCH =
-    typeof window !== 'undefined' &&
-    ((window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
-      /iPad|iPhone|iPod|Android/i.test((navigator && navigator.userAgent) || ''));
+  const IS_MOBILE_TOUCH = (() => {
+    if (typeof window === 'undefined') return false;
+    const ua = (typeof navigator !== 'undefined' && navigator && navigator.userAgent) || '';
+    const maxTouch = (typeof navigator !== 'undefined' && navigator && navigator.maxTouchPoints) || 0;
+    return (
+      /iPad|iPhone|iPod|Android/i.test(ua) ||
+      (/Macintosh/i.test(ua) && maxTouch > 1) ||
+      Boolean(window.matchMedia && window.matchMedia('(any-pointer: coarse)').matches)
+    );
+  })();
   const MAX_ENTITIES = IS_MOBILE_TOUCH ? 280 : 560;
   const EXPLODE_CLASS_MS = 3800;
 
@@ -69,6 +75,126 @@
     } catch (_) {
       return false;
     }
+  }
+
+  /* ==================== 64x64 离屏粒子 Sprite LRU 缓存（替代每帧高频渐变分配） ==================== */
+  const SPRITE_SIZE = 64;
+  const SPRITE_CACHE_MAX = 64;
+  const spriteCache = new Map();
+
+  function getCachedSprite(key, painter) {
+    if (spriteCache.has(key)) {
+      const hit = spriteCache.get(key);
+      spriteCache.delete(key);
+      spriteCache.set(key, hit);
+      return hit;
+    }
+    if (typeof document === 'undefined' || typeof document.createElement !== 'function') return null;
+    const off = document.createElement('canvas');
+    off.width = SPRITE_SIZE;
+    off.height = SPRITE_SIZE;
+    const octx = off.getContext && off.getContext('2d');
+    if (!octx) return null;
+    painter(octx, SPRITE_SIZE);
+    if (spriteCache.size >= SPRITE_CACHE_MAX) {
+      const oldestKey = spriteCache.keys().next().value;
+      const oldestCanvas = spriteCache.get(oldestKey);
+      if (oldestCanvas) {
+        oldestCanvas.width = 0;
+        oldestCanvas.height = 0;
+      }
+      spriteCache.delete(oldestKey);
+    }
+    spriteCache.set(key, off);
+    return off;
+  }
+
+  function getBokehSprite(color) {
+    const col = color || '#ffffff';
+    return getCachedSprite(`bokeh:${col}`, (octx, size) => {
+      const half = size * 0.5;
+      const r = half - 2;
+      const g = octx.createRadialGradient(half, half, 0, half, half, r);
+      g.addColorStop(0, rgba('#ffffff', 0.85));
+      g.addColorStop(0.42, rgba(col, 0.55));
+      g.addColorStop(1, rgba(col, 0));
+      octx.fillStyle = g;
+      octx.beginPath();
+      octx.arc(half, half, r, 0, TAU);
+      octx.fill();
+    });
+  }
+
+  function getBubbleSprite(color, rimColor) {
+    const c = color || '#38bdf8';
+    const rc = rimColor || '#f472b6';
+    return getCachedSprite(`bubble:${c}:${rc}`, (octx, size) => {
+      const half = size * 0.5;
+      const r = half - 4;
+      const g = octx.createRadialGradient(half - r * 0.3, half - r * 0.3, r * 0.1, half, half, r);
+      g.addColorStop(0, 'rgba(255,255,255,0.55)');
+      g.addColorStop(0.55, rgba(c, 0.16));
+      g.addColorStop(0.84, rgba(rc, 0.52));
+      g.addColorStop(1, rgba('#fde047', 0.82));
+      octx.fillStyle = g;
+      octx.beginPath();
+      octx.arc(half, half, r, 0, TAU);
+      octx.fill();
+
+      octx.strokeStyle = 'rgba(255,255,255,0.85)';
+      octx.lineWidth = Math.max(1.5, r * 0.11);
+      octx.stroke();
+
+      octx.fillStyle = 'rgba(255,255,255,0.92)';
+      octx.beginPath();
+      octx.ellipse(half - r * 0.34, half - r * 0.34, r * 0.24, r * 0.12, -0.75, 0, TAU);
+      octx.fill();
+    });
+  }
+
+  function getEmberSprite(color) {
+    const col = color || '#fde047';
+    return getCachedSprite(`ember:${col}`, (octx, size) => {
+      const half = size * 0.5;
+      const g = octx.createLinearGradient(4, half, size - 6, half);
+      g.addColorStop(0, rgba(col, 0));
+      g.addColorStop(0.65, rgba(col, 0.9));
+      g.addColorStop(1, '#ffffff');
+      octx.strokeStyle = g;
+      octx.lineWidth = 10;
+      octx.lineCap = 'round';
+      octx.beginPath();
+      octx.moveTo(8, half);
+      octx.lineTo(size - 8, half);
+      octx.stroke();
+
+      const tg = octx.createRadialGradient(size - 8, half, 0, size - 8, half, 12);
+      tg.addColorStop(0, 'rgba(255,255,255,0.95)');
+      tg.addColorStop(0.45, rgba(col, 0.52));
+      tg.addColorStop(1, rgba(col, 0));
+      octx.fillStyle = tg;
+      octx.beginPath();
+      octx.arc(size - 8, half, 12, 0, TAU);
+      octx.fill();
+    });
+  }
+
+  function getGlowSprite(inner, mid, outer) {
+    const cIn = inner || '#ffffff';
+    const cMid = mid || '#38bdf8';
+    const cOut = outer || cMid;
+    return getCachedSprite(`glow:${cIn}:${cMid}:${cOut}`, (octx, size) => {
+      const half = size * 0.5;
+      const r = half - 2;
+      const g = octx.createRadialGradient(half, half, 0, half, half, r);
+      g.addColorStop(0, rgba(cIn, 0.98));
+      g.addColorStop(0.38, rgba(cMid, 0.62));
+      g.addColorStop(1, rgba(cOut, 0));
+      octx.fillStyle = g;
+      octx.beginPath();
+      octx.arc(half, half, r, 0, TAU);
+      octx.fill();
+    });
   }
 
   /* ==================== 路径绘制工具 ==================== */
@@ -229,6 +355,15 @@
 
     const r = lerp(e.r0 || 12, e.r1 || 260, easeOutExpo(p));
     if (r > 1) {
+      if (!e.eclipseCore) {
+        const sp = getGlowSprite(e.colorInner || '#ffffff', e.colorMid || '#38bdf8', e.colorOuter || e.colorMid || '#38bdf8');
+        if (sp) {
+          const d = r * 2 * (SPRITE_SIZE / (SPRITE_SIZE - 4));
+          ctx.drawImage(sp, e.x - d * 0.5, e.y - d * 0.5, d, d);
+          ctx.restore();
+          return;
+        }
+      }
       const grad = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, r);
       if (e.eclipseCore) {
         // 宇宙公主日食光冕效果
@@ -890,17 +1025,24 @@
       const speed = Math.hypot(pt.vx, pt.vy);
       const tailLen = clamp(speed * 0.045, s * 1.4, s * 6.5);
       ctx.rotate(ang);
-      const g = ctx.createLinearGradient(-tailLen, 0, s, 0);
-      g.addColorStop(0, rgba(pt.color, 0));
-      g.addColorStop(0.65, rgba(pt.color, 0.9));
-      g.addColorStop(1, '#ffffff');
-      ctx.strokeStyle = g;
-      ctx.lineWidth = Math.max(1.5, s * 0.62);
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(-tailLen, 0);
-      ctx.lineTo(s * 0.5, 0);
-      ctx.stroke();
+      const sp = getEmberSprite(pt.color);
+      if (sp) {
+        const drawW = tailLen + s * 1.2;
+        const drawH = Math.max(4, s * 2.1);
+        ctx.drawImage(sp, -tailLen - s * 0.25, -drawH * 0.5, drawW, drawH);
+      } else {
+        const g = ctx.createLinearGradient(-tailLen, 0, s, 0);
+        g.addColorStop(0, rgba(pt.color, 0));
+        g.addColorStop(0.65, rgba(pt.color, 0.9));
+        g.addColorStop(1, '#ffffff');
+        ctx.strokeStyle = g;
+        ctx.lineWidth = Math.max(1.5, s * 0.62);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-tailLen, 0);
+        ctx.lineTo(s * 0.5, 0);
+        ctx.stroke();
+      }
       ctx.restore();
       return;
     }
@@ -924,39 +1066,50 @@
     }
 
     if (shape === 'bubble') {
-      // 虹彩肥皂泡
-      const g = ctx.createRadialGradient(-s * 0.3, -s * 0.3, s * 0.1, 0, 0, s);
-      g.addColorStop(0, 'rgba(255,255,255,0.55)');
-      g.addColorStop(0.55, rgba(pt.color || '#38bdf8', 0.16));
-      g.addColorStop(0.84, rgba(pt.rimColor || '#f472b6', 0.52));
-      g.addColorStop(1, rgba('#fde047', 0.82));
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(0, 0, s, 0, TAU);
-      ctx.fill();
-
-      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
-      ctx.lineWidth = Math.max(1, s * 0.11);
-      ctx.stroke();
-
-      // 高光月牙
-      ctx.fillStyle = 'rgba(255,255,255,0.92)';
-      ctx.beginPath();
-      ctx.ellipse(-s * 0.34, -s * 0.34, s * 0.24, s * 0.12, -0.75, 0, TAU);
-      ctx.fill();
+      // 虹彩肥皂泡（64x64 离屏 Sprite 缓存加速）
+      const sp = getBubbleSprite(pt.color, pt.rimColor);
+      if (sp) {
+        const d = s * 2 * (SPRITE_SIZE / (SPRITE_SIZE - 8));
+        ctx.drawImage(sp, -d * 0.5, -d * 0.5, d, d);
+      } else {
+        const g = ctx.createRadialGradient(-s * 0.3, -s * 0.3, s * 0.1, 0, 0, s);
+        g.addColorStop(0, 'rgba(255,255,255,0.55)');
+        g.addColorStop(0.55, rgba(pt.color || '#38bdf8', 0.16));
+        g.addColorStop(0.84, rgba(pt.rimColor || '#f472b6', 0.52));
+        g.addColorStop(1, rgba('#fde047', 0.82));
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, s, 0, TAU);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+        ctx.lineWidth = Math.max(1, s * 0.11);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.beginPath();
+        ctx.ellipse(-s * 0.34, -s * 0.34, s * 0.24, s * 0.12, -0.75, 0, TAU);
+        ctx.fill();
+      }
       ctx.restore();
       return;
     }
 
-    if (shape === 'bokeh') {
-      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, s);
-      g.addColorStop(0, rgba('#ffffff', 0.85));
-      g.addColorStop(0.42, rgba(pt.color, 0.55));
-      g.addColorStop(1, rgba(pt.color, 0));
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(0, 0, s, 0, TAU);
-      ctx.fill();
+    if (shape === 'bokeh' || shape === 'glow') {
+      const sp = shape === 'glow'
+        ? getGlowSprite('#ffffff', pt.color, pt.color)
+        : getBokehSprite(pt.color);
+      if (sp) {
+        const d = s * 2 * (SPRITE_SIZE / (SPRITE_SIZE - 4));
+        ctx.drawImage(sp, -d * 0.5, -d * 0.5, d, d);
+      } else {
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, s);
+        g.addColorStop(0, rgba('#ffffff', 0.85));
+        g.addColorStop(0.42, rgba(pt.color, 0.55));
+        g.addColorStop(1, rgba(pt.color, 0));
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, s, 0, TAU);
+        ctx.fill();
+      }
       ctx.restore();
       return;
     }
@@ -1118,9 +1271,46 @@
     let lastTs = 0;
     let shakePower = 0;
     let shakeTime = 0;
+    let listenersBound = false;
     const isOverlay = !customCanvas;
     const entities = [];
     const scheduled = [];
+
+    function onViewportResize() {
+      if (isOverlay && (!canvas || canvas.style.display === 'none')) return;
+      resize();
+    }
+
+    function onVisibilityChange() {
+      if (typeof document !== 'undefined' && document.hidden) {
+        if (rafId) {
+          global.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        lastTs = 0;
+      } else if ((entities.length > 0 || scheduled.length > 0) && !rafId) {
+        if (isOverlay && canvas) {
+          canvas.style.display = 'block';
+          resize();
+        }
+        lastTs = 0;
+        rafId = global.requestAnimationFrame(tick);
+      }
+    }
+
+    function bindLifecycleListeners() {
+      if (listenersBound) return;
+      listenersBound = true;
+      if (typeof global.addEventListener === 'function') {
+        global.addEventListener('resize', onViewportResize, { passive: true });
+      }
+      if (global.visualViewport && typeof global.visualViewport.addEventListener === 'function') {
+        global.visualViewport.addEventListener('resize', onViewportResize, { passive: true });
+      }
+      if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+        document.addEventListener('visibilitychange', onVisibilityChange);
+      }
+    }
 
     function ensureCanvas() {
       if (typeof document === 'undefined') return false;
@@ -1129,13 +1319,13 @@
         canvas.className = 'lab-ssr-fx-canvas';
         canvas.setAttribute('aria-hidden', 'true');
         canvas.style.cssText =
-          'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none !important;z-index:9999;display:none;';
+          'position:fixed;inset:0;width:100%;height:100%;pointer-events:none !important;z-index:9999;display:none;';
         canvas.style.setProperty('pointer-events', 'none', 'important');
         document.body.appendChild(canvas);
-        global.addEventListener('resize', resize, { passive: true });
       } else if (canvas.style && typeof canvas.style.setProperty === 'function') {
         canvas.style.setProperty('pointer-events', 'none', 'important');
       }
+      bindLifecycleListeners();
       if (!ctx) ctx = canvas.getContext('2d');
       resize();
       return Boolean(ctx);
@@ -1143,19 +1333,23 @@
 
     function resize() {
       if (!canvas) return;
-      dpr = IS_MOBILE_TOUCH
-        ? Math.min(global.devicePixelRatio || 1, 1.5)
-        : Math.min(global.devicePixelRatio || 1, 2);
+      const rawDpr = Math.max(1, global.devicePixelRatio || 1);
       if (isOverlay) {
-        vw = global.innerWidth || document.documentElement.clientWidth || 1024;
-        vh = global.innerHeight || document.documentElement.clientHeight || 768;
+        vw = global.innerWidth || (document.documentElement && document.documentElement.clientWidth) || 1024;
+        vh = global.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 768;
       } else {
         const rect = canvas.getBoundingClientRect();
         vw = Math.max(1, rect.width || canvas.width || 600);
         vh = Math.max(1, rect.height || canvas.height || 600);
       }
-      const bw = Math.round(vw * dpr);
-      const bh = Math.round(vh * dpr);
+      // 像素面积封顶 DPR：移动端 ≤ 1.25 / 1.2M px，桌面端 ≤ 1.5 / 2.5M px，严控显存 ≤ 10–12 MB
+      const area = Math.max(1, vw * vh);
+      dpr = IS_MOBILE_TOUCH
+        ? Math.min(rawDpr, Math.sqrt(1200000 / area), 1.25)
+        : Math.min(rawDpr, Math.sqrt(2500000 / area), 1.5);
+      if (!Number.isFinite(dpr) || dpr <= 0) dpr = 1;
+      const bw = Math.max(1, Math.round(vw * dpr));
+      const bh = Math.max(1, Math.round(vh * dpr));
       if (canvas.width !== bw || canvas.height !== bh) {
         canvas.width = bw;
         canvas.height = bh;
@@ -1208,9 +1402,13 @@
     }
 
     function startLoop() {
-      if (isOverlay && canvas && canvas.style.display !== 'block') {
-        canvas.style.display = 'block';
+      if (isOverlay && canvas) {
+        if (canvas.style.display !== 'block') {
+          canvas.style.display = 'block';
+        }
+        resize();
       }
+      if (typeof document !== 'undefined' && document.hidden) return;
       if (!rafId) {
         lastTs = 0;
         rafId = global.requestAnimationFrame(tick);
@@ -1222,12 +1420,15 @@
         global.cancelAnimationFrame(rafId);
         rafId = 0;
       }
-      if (ctx) {
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, vw, vh);
+      if (ctx && canvas && canvas.width > 1 && canvas.height > 1) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
       if (isOverlay && canvas) {
         canvas.style.display = 'none';
+        // 立刻缩减 backing store 释放 GPU IOSurface 显存，下次启动时按需 resize()
+        canvas.width = 1;
+        canvas.height = 1;
       }
     }
 
@@ -1241,6 +1442,10 @@
 
     function tick(now) {
       rafId = 0;
+      if (typeof document !== 'undefined' && document.hidden) {
+        lastTs = 0;
+        return;
+      }
       const rawDt = lastTs ? (now - lastTs) / 1000 : 0.016;
       const dt = Number.isFinite(rawDt) && rawDt > 0 ? Math.min(Math.max(rawDt, 0.001), 0.05) : 0.016;
       lastTs = now;

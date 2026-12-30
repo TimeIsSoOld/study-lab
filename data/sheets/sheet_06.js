@@ -8,8 +8,8 @@ window.LAB_SHEET_DATA["sheet_06"] = {
   "weekLabel": "第2周（12/28–12/31）",
   "status": "待做/预习",
   "title": "全科第06张 · 舌根声母 g/k/h 两拼",
-  "subtitle": "舌根声母 g/k/h 两拼 · 《春晓》 · 赵氏言字旁 ｜ RISE K3134 Magic E (o_e 校内词 Homes have shapes) · 填未知数初阶",
-  "parentTip": "① 言字旁只有 2 笔（点、横折提），别拆成 3 笔；② 填未知数 □+7=15，问云书“7 再加上几凑成 15？”，卡住就用积木摆！",
+  "subtitle": "舌根声母 g/k/h 两拼 · 《春晓》 · 言字旁结构 ｜ RISE 英语 Magic E (o_e 核心词 Homes have shapes) · 填未知数初阶",
+  "parentTip": "① 言字旁只有 2 笔（点、横折提），别拆成 3 笔；② 填未知数 □+7=15，问小朋友“7 再加上几凑成 15？”，卡住就用积木摆！",
   "pinyin": {
     "title": "g/k/h + e/u 两拼",
     "cards": [

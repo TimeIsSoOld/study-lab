@@ -1,5 +1,5 @@
 /**
- * 虞云书 · 100% 离线零依赖 WebGL 实时 3D MAX 立体建模工坊 (window.LabMax3D)
+ * 星光思维实验室 · 100% 离线零依赖 WebGL 实时 3D MAX 立体建模工坊 (window.LabMax3D)
  * - 零外网 CDN（原生 WebGL1 + 自定义 6 套 GLSL 着色器 + 纯程序化 3D 网格构建器）
  * - 单例活跃 WebGL 上下文保障：切换/关闭瞬间释放 GPU Buffer/Texture/Program 与上下文，杜绝 iPhone/iPad Safari 显存溢出
  * - 真 3D 倒角流光实体卡砖 + 多层体积挤出浮雕 3D 角色立像（严守官方原图不畸变）+ 10 大主题专属程序化 3D 圣坛与浮雕雕塑 + 3D 星尘粒子云
@@ -10,10 +10,16 @@
 
   const TAU = Math.PI * 2;
   const DEG2RAD = Math.PI / 180;
-  const IS_COARSE_TOUCH =
-    typeof window !== 'undefined' &&
-    ((window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
-      /iPad|iPhone|iPod|Android/i.test((navigator && navigator.userAgent) || ''));
+  const IS_COARSE_TOUCH = (() => {
+    if (typeof window === 'undefined') return false;
+    const ua = (typeof navigator !== 'undefined' && navigator && navigator.userAgent) || '';
+    const maxTouch = (typeof navigator !== 'undefined' && navigator && navigator.maxTouchPoints) || 0;
+    return (
+      /iPad|iPhone|iPod|Android/i.test(ua) ||
+      (/Macintosh/i.test(ua) && maxTouch > 1) ||
+      Boolean(window.matchMedia && window.matchMedia('(any-pointer: coarse)').matches)
+    );
+  })();
 
   function prefersReducedMotion() {
     try {
@@ -1401,55 +1407,62 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.generateMipmap(gl.TEXTURE_2D);
+    // 立刻释放临时占位 2D 画布 backing store
+    c.width = 0;
+    c.height = 0;
     return tex;
   }
 
-  function loadPOTTexture(gl, tex, url, opts, isAliveFn) {
+  function loadPOTTexture(gl, tex, url, opts, isAliveFn, pendingImages) {
     if (!url) return;
     const img = new Image();
+    if (pendingImages) pendingImages.push(img);
     if (typeof location !== 'undefined' && /^https?:/.test(location.protocol)) {
       img.crossOrigin = 'anonymous';
     }
     img.decoding = 'async';
     img.onload = function () {
+      img.onload = null;
+      img.onerror = null;
       if (!isAliveFn()) return;
       const potSize = IS_COARSE_TOUCH ? 512 : 1024;
       const c = document.createElement('canvas');
       c.width = potSize;
       c.height = potSize;
       const ctx = c.getContext('2d');
-      ctx.clearRect(0, 0, potSize, potSize);
-
-      const nw = img.naturalWidth || 512;
-      const nh = img.naturalHeight || 512;
-
-      if (opts.mode === 'scene') {
-        // 按卡面宽高比精确 cover 裁切，绝不拉伸变形
-        const cardAspect = opts.aspect || (1.416 / 2.076);
-        const imgAspect = nw / Math.max(1, nh);
-        const [fx, fy] = parseCssPercentPair(opts.scenePosition);
-        let sx = 0, sy = 0, sw = nw, sh = nh;
-        if (imgAspect > cardAspect) {
-          sw = nh * cardAspect;
-          sx = (nw - sw) * fx;
-        } else {
-          sh = nw / cardAspect;
-          sy = (nh - sh) * fy;
-        }
-        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, potSize, potSize);
-      } else {
-        // 角色透明原图：严格等比缩放并留 4% 安全透明边，0 畸变 + 0 边缘溢色
-        const pad = potSize * 0.045;
-        const avail = potSize - pad * 2;
-        const s = Math.min(avail / nw, avail / nh);
-        const dw = nw * s;
-        const dh = nh * s;
-        const dx = (potSize - dw) * 0.5;
-        const dy = potSize - pad - dh;
-        ctx.drawImage(img, dx, dy, dw, dh);
-      }
-
       try {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, potSize, potSize);
+
+        const nw = img.naturalWidth || 512;
+        const nh = img.naturalHeight || 512;
+
+        if (opts.mode === 'scene') {
+          // 按卡面宽高比精确 cover 裁切，绝不拉伸变形
+          const cardAspect = opts.aspect || (1.416 / 2.076);
+          const imgAspect = nw / Math.max(1, nh);
+          const [fx, fy] = parseCssPercentPair(opts.scenePosition);
+          let sx = 0, sy = 0, sw = nw, sh = nh;
+          if (imgAspect > cardAspect) {
+            sw = nh * cardAspect;
+            sx = (nw - sw) * fx;
+          } else {
+            sh = nw / cardAspect;
+            sy = (nh - sh) * fy;
+          }
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, potSize, potSize);
+        } else {
+          // 角色透明原图：严格等比缩放并留 4% 安全透明边，0 畸变 + 0 边缘溢色
+          const pad = potSize * 0.045;
+          const avail = potSize - pad * 2;
+          const s = Math.min(avail / nw, avail / nh);
+          const dw = nw * s;
+          const dh = nh * s;
+          const dx = (potSize - dw) * 0.5;
+          const dy = potSize - pad - dh;
+          ctx.drawImage(img, dx, dy, dw, dh);
+        }
+
         gl.bindTexture(gl.TEXTURE_2D, tex);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
@@ -1461,7 +1474,14 @@
         if (typeof opts.onReady === 'function') opts.onReady();
       } catch (_) {
         // 离线 file:// 跨域污染时保持柔和占位纹理不崩溃
+      } finally {
+        c.width = 0;
+        c.height = 0;
       }
+    };
+    img.onerror = function () {
+      img.onload = null;
+      img.onerror = null;
     };
     img.src = url;
   }
@@ -2239,13 +2259,33 @@
     }
 
     function loop(now) {
-      if (!alive) return;
+      if (!alive || (typeof document !== 'undefined' && document.hidden)) {
+        rafId = null;
+        return;
+      }
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
       lastTime = now;
       applyTransform(dt);
       rafId = requestAnimationFrame(loop);
     }
-    rafId = requestAnimationFrame(loop);
+    const onFallbackVisibility = () => {
+      if (!alive) return;
+      if (typeof document !== 'undefined' && document.hidden) {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      } else if (rafId === null) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(loop);
+      }
+    };
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', onFallbackVisibility);
+    }
+    if (!(typeof document !== 'undefined' && document.hidden)) {
+      rafId = requestAnimationFrame(loop);
+    }
 
     const onDown = (e) => {
       dragging = true;
@@ -2288,7 +2328,13 @@
       unmount() {
         if (!alive) return;
         alive = false;
-        if (rafId !== null) cancelAnimationFrame(rafId);
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        if (typeof document !== 'undefined') {
+          document.removeEventListener('visibilitychange', onFallbackVisibility);
+        }
         stage.removeEventListener('pointerdown', onDown);
         stage.removeEventListener('pointermove', onMove);
         stage.removeEventListener('pointerup', onUp);
@@ -2467,6 +2513,7 @@
     const sceneTex = createPlaceholderTexture(gl, cfg, false);
     const charTex = createPlaceholderTexture(gl, cfg, true);
     trackedTextures.push(sceneTex, charTex);
+    const pendingImages = [];
     let charLoaded = false;
 
     if (card && card.scene) {
@@ -2477,7 +2524,8 @@
           aspect: 1.416 / 2.076,
           scenePosition: (card.visual && card.visual.scenePosition) || '50% 42%',
         },
-        isAlive
+        isAlive,
+        pendingImages
       );
     }
     if (card && (card.render || card.img)) {
@@ -2487,7 +2535,8 @@
           mode: 'char',
           onReady: () => { charLoaded = true; },
         },
-        isAlive
+        isAlive,
+        pendingImages
       );
     }
 
@@ -2531,9 +2580,10 @@
       const rect = host.getBoundingClientRect();
       viewW = Math.max(64, Math.round(rect.width || containerEl.clientWidth || 360));
       viewH = Math.max(64, Math.round(rect.height || containerEl.clientHeight || 360));
+      const rawDpr = Math.max(1, global.devicePixelRatio || 1);
       dpr = IS_COARSE_TOUCH
-        ? Math.min(global.devicePixelRatio || 1, 1.75)
-        : Math.min(global.devicePixelRatio || 1, 2.0);
+        ? Math.min(rawDpr, 1.35)
+        : Math.min(rawDpr, 1.75);
       const pw = Math.round(viewW * dpr);
       const ph = Math.round(viewH * dpr);
       if (canvas.width !== pw || canvas.height !== ph) {
@@ -2554,6 +2604,9 @@
     }
     const onWinResize = () => resize();
     global.addEventListener('resize', onWinResize, { passive: true });
+    if (global.visualViewport && typeof global.visualViewport.addEventListener === 'function') {
+      global.visualViewport.addEventListener('resize', onWinResize, { passive: true });
+    }
 
     // ---- 指针拖拽 + 惯性 + 滚轮 + 双指缩放 ----
     const activePointers = new Map();
@@ -2736,7 +2789,10 @@
     };
 
     function renderFrame(nowMs) {
-      if (!alive) return;
+      if (!alive || (typeof document !== 'undefined' && document.hidden)) {
+        rafId = null;
+        return;
+      }
       rafId = requestAnimationFrame(renderFrame);
       if (gl.isContextLost()) return;
 
@@ -2984,7 +3040,24 @@
       gl.depthMask(true);
     }
 
-    rafId = requestAnimationFrame(renderFrame);
+    const onVisibilityChange = () => {
+      if (!alive) return;
+      if (typeof document !== 'undefined' && document.hidden) {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      } else if (rafId === null) {
+        lastFrameMs = performance.now();
+        rafId = requestAnimationFrame(renderFrame);
+      }
+    };
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', onVisibilityChange);
+    }
+    if (!(typeof document !== 'undefined' && document.hidden)) {
+      rafId = requestAnimationFrame(renderFrame);
+    }
 
     const api = {
       isWebGL: true,
@@ -3044,6 +3117,12 @@
           resizeObserver = null;
         }
         global.removeEventListener('resize', onWinResize);
+        if (global.visualViewport && typeof global.visualViewport.removeEventListener === 'function') {
+          global.visualViewport.removeEventListener('resize', onWinResize);
+        }
+        if (typeof document !== 'undefined') {
+          document.removeEventListener('visibilitychange', onVisibilityChange);
+        }
         host.removeEventListener('pointerdown', onPointerDown);
         host.removeEventListener('pointermove', onPointerMove);
         host.removeEventListener('pointerup', onPointerUp);
@@ -3051,8 +3130,19 @@
         host.removeEventListener('wheel', onWheel);
         canvas.removeEventListener('webglcontextlost', onContextLost);
 
+        for (let i = 0; i < pendingImages.length; i++) {
+          pendingImages[i].onload = null;
+          pendingImages[i].onerror = null;
+        }
+        pendingImages.length = 0;
+
         try {
           if (gl && !gl.isContextLost()) {
+            gl.bindBuffer(gl.ARRAY_BUFFER, null);
+            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, null);
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, null);
+            gl.useProgram(null);
             for (let i = 0; i < trackedBuffers.length; i++) gl.deleteBuffer(trackedBuffers[i]);
             for (let i = 0; i < trackedTextures.length; i++) gl.deleteTexture(trackedTextures[i]);
             for (let i = 0; i < trackedPrograms.length; i++) gl.deleteProgram(trackedPrograms[i]);
@@ -3061,8 +3151,8 @@
           }
         } catch (_) {}
 
-        canvas.width = 0;
-        canvas.height = 0;
+        canvas.width = 1;
+        canvas.height = 1;
         containerEl.innerHTML = '';
         if (activeEngine === api) activeEngine = null;
       },
@@ -3082,6 +3172,7 @@
   let modalCfg = null;
   let modalAutoRotate = true;
   let modalExternalMode = false;
+  let modalResizeTimer = null;
   let prevFocusedEl = null;
   let keydownBound = false;
 
@@ -3127,7 +3218,7 @@
           <iframe class="max3d-sketchfab-frame" data-role="sketchfabFrame" title="外部 3D 模型预览" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
           <div class="max3d-sketchfab-bar">
             <span data-role="sketchfabMeta">外部原模 3D 视图（按需加载）</span>
-            <button type="button" class="max3d-sketchfab-toggle is-external" data-role="backToOfflineBtn" style="min-height:36px;padding:0 12px;">🧊 返回离线 MAX 工坊</button>
+            <button type="button" class="max3d-sketchfab-toggle is-external" data-role="backToOfflineBtn" style="min-height:44px;padding:0 12px;">🧊 返回离线 MAX 工坊</button>
           </div>
         </div>
       </main>
@@ -3394,7 +3485,9 @@
     }
 
     // 等弹窗过渡后刷新一次精确视口尺寸
-    setTimeout(() => {
+    if (modalResizeTimer) clearTimeout(modalResizeTimer);
+    modalResizeTimer = setTimeout(() => {
+      modalResizeTimer = null;
       if (modalOpen && activeEngine) activeEngine.resize();
     }, 80);
 
@@ -3410,6 +3503,10 @@
     if (!modalOpen) return;
     modalOpen = false;
     modalExternalMode = false;
+    if (modalResizeTimer) {
+      clearTimeout(modalResizeTimer);
+      modalResizeTimer = null;
+    }
 
     if (activeEngine) {
       try { activeEngine.unmount(); } catch (_) {}

@@ -7,10 +7,10 @@ window.LAB_SHEET_DATA["math30_day02"] = {
   "date": "2026-12-26",
   "badge": "数学专项 Day02",
   "weekLabel": "2026-12-26 · 9加几与符号/看图",
-  "status": "已完成 · 重点错题复测",
+  "status": "重点练习 · 算理推演",
   "title": "数学专项 Day02 · “9加几”规律、比大小与减法站位",
-  "subtitle": "实测 17/20 · 精准复测错题 8+7 / 9+2 / 7+4、鳄鱼比大小 > < =、以及 14-5=9 减法站位",
-  "parentTip": "云书 9+n 算理已很稳，本次重点通过动画复测：① 看到 9 想到 1 补满 10（防 9+2 误算）；② 鳄鱼大嘴 > < = 开口方向；③ 减法总数大队长站最前（14-5=9，不再写反成 5-14）。",
+  "subtitle": "重点练习 8+7 / 9+2 / 7+4、鳄鱼比大小 > < =、以及 14-5=9 减法站位",
+  "parentTip": "陪练重点：① 看到 9 想到 1 补满 10（巩固 9+2 等进位加）；② 鳄鱼大嘴 > < = 开口朝向大数；③ 减法总数大队长站最前（14-5=9，防止写反成 5-14）。",
   "pinyin": {
     "title": "",
     "cards": []
@@ -21,8 +21,8 @@ window.LAB_SHEET_DATA["math30_day02"] = {
   },
   "english": null,
   "math": {
-    "title": "Day02 错题靶向复测与思维推演",
-    "note": "点任意错题直接启动凑十 10 格阵 / 鳄鱼比大小 / 捉迷藏糖盒动画！",
+    "title": "Day02 核心算理与思维推演",
+    "note": "点任意算式直接启动凑十 10 格阵 / 鳄鱼比大小 / 捉迷藏糖盒动画！",
     "oral": [
       {
         "expr": "8 + 7 = ?",
@@ -31,7 +31,7 @@ window.LAB_SHEET_DATA["math30_day02"] = {
         "b": 7,
         "ans": 15,
         "labUrl": "games/02_box_croc_bridge.html?tab=bridge&a=8&b=7",
-        "tag": "错题复测·凑十桥"
+        "tag": "凑十能量桥"
       },
       {
         "expr": "9 + 2 = ?",
@@ -40,7 +40,7 @@ window.LAB_SHEET_DATA["math30_day02"] = {
         "b": 2,
         "ans": 11,
         "labUrl": "games/02_box_croc_bridge.html?tab=bridge&a=9&b=2",
-        "tag": "错题复测·凑十桥"
+        "tag": "凑十能量桥"
       },
       {
         "expr": "7 + 4 = ?",
@@ -49,7 +49,7 @@ window.LAB_SHEET_DATA["math30_day02"] = {
         "b": 4,
         "ans": 11,
         "labUrl": "games/02_box_croc_bridge.html?tab=bridge&a=7&b=4",
-        "tag": "错题复测·凑十桥"
+        "tag": "凑十能量桥"
       },
       {
         "expr": "15 - 9 = ?",
@@ -94,21 +94,21 @@ window.LAB_SHEET_DATA["math30_day02"] = {
     "highlights": [
       {
         "title": "鳄鱼大嘴比大小（原题 4 题复测）",
-        "desc": "专攻 Day02 全填 < 的卡点：建立 > < = 符号直觉",
+        "desc": "通过互动动画建立 > < = 比大小符号直觉",
         "url": "games/02_box_croc_bridge.html?tab=croc",
-        "badge": "Day02 错点"
+        "badge": "比大小"
       },
       {
         "title": "减法站队防写反（14 - 5 = 9）",
         "desc": "总数大队长 14 站最前，写反 5-14 会弹簧弹回提醒",
-        "url": "games/02_box_croc_bridge.html?tab=box",
-        "badge": "Day02 错点"
+        "url": "games/02_box_croc_bridge.html?tab=box&sub=order",
+        "badge": "减法站位"
       },
       {
         "title": "凑十能量桥（8+7 / 9+2 / 7+4）",
         "desc": "亲手补满 10 格盒，看清 9 凑 10 只需要 1 颗",
         "url": "games/02_box_croc_bridge.html?tab=bridge&a=9&b=2",
-        "badge": "凑十复测"
+        "badge": "进位加法"
       }
     ]
   }

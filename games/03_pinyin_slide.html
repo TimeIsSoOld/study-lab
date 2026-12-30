@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>拼音滑梯 &amp; 小耳朵寻宝</title>
-  <link rel="stylesheet" href="../assets/style.css?v=20261230c" />
-  <link rel="stylesheet" href="../assets/holo_cards.css?v=20261230c" />
-  <link rel="stylesheet" href="../assets/ssr_fx.css?v=20261230c" />
-  <link rel="stylesheet" href="../assets/max_fx.css?v=20261230c" />
-  <link rel="stylesheet" href="../assets/max_3d_studio.css?v=20261230c" />
-  <link rel="stylesheet" href="../assets/pack_opening.css?v=20261230c" />
+  <link rel="stylesheet" href="../assets/style.css?v=20261230d" />
+  <link rel="stylesheet" href="../assets/holo_cards.css?v=20261230d" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="../assets/ssr_fx.css?v=20261230d" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="../assets/max_fx.css?v=20261230d" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="../assets/max_3d_studio.css?v=20261230d" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="../assets/pack_opening.css?v=20261230d" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="../assets/holo_cards.css?v=20261230d" />
+    <link rel="stylesheet" href="../assets/ssr_fx.css?v=20261230d" />
+    <link rel="stylesheet" href="../assets/max_fx.css?v=20261230d" />
+    <link rel="stylesheet" href="../assets/max_3d_studio.css?v=20261230d" />
+    <link rel="stylesheet" href="../assets/pack_opening.css?v=20261230d" />
+  </noscript>
   <style>
     .slide-stage {
       background: linear-gradient(180deg, #EAF8F8 0%, #FFFFFF 100%);
@@ -125,21 +132,72 @@
     .wrong-shake {
       animation: wrongShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
     }
+
+    .narrator-bar {
+      justify-content: space-between;
+      cursor: pointer;
+      gap: 10px;
+    }
+    .narrator-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+    .narrator-replay-btn {
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 639px) {
+      .topbar {
+        padding: 8px 10px;
+        padding-top: max(8px, env(safe-area-inset-top));
+      }
+      .topbar-inner { gap: 6px; }
+      .topbar-left { gap: 6px; }
+      .topbar-tools { gap: 5px; }
+      .topbar-title { font-size: 15px; }
+      .back-btn { min-width: 38px; padding: 0 10px; }
+      .back-label, .seg-extra { display: none; }
+      select.icon-pill {
+        max-width: 78px;
+        padding: 0 22px 0 8px;
+        font-size: 16px;
+      }
+      #muteBtn.icon-pill { min-width: 38px; padding: 0 8px; }
+      .narrator-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 10px 12px;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      .narrator-replay-btn {
+        align-self: flex-end;
+      }
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">
-        <a class="back-btn" href="../index.html">← 大厅</a>
+        <a class="back-btn" href="../index.html" aria-label="返回大厅">← <span class="back-label">大厅</span></a>
         <div style="min-width:0;">
           <div class="topbar-title">🛝 拼音滑梯 &amp; 小耳朵寻宝</div>
           <div class="topbar-sub">前音轻短后音重，两音相连猛一碰 · 去图盲测</div>
         </div>
       </div>
       <div class="topbar-tools">
-        <select id="rateSelect" class="icon-pill" aria-label="选择播放倍速"></select>
-        <button id="muteBtn" class="icon-pill" type="button">🔊</button>
+        <select id="rateSelect" class="icon-pill" aria-label="选择播放倍速">
+          <option value="1" selected>1.0x 原速</option>
+          <option value="0.85">0.85x 慢</option>
+          <option value="0.75">0.75x 慢</option>
+          <option value="0.5">0.5x 慢</option>
+        </select>
+        <button id="muteBtn" class="icon-pill" type="button" aria-label="静音切换">🔊</button>
       </div>
     </div>
   </header>
@@ -147,19 +205,22 @@
   <main class="container">
     <div style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
       <div class="seg-track" role="tablist">
-        <button class="seg-btn active" data-mode="slide" type="button">🛝 滑梯碰撞演一遍</button>
-        <button class="seg-btn" data-mode="blind" type="button">👂 小耳朵寻宝（去图盲测）</button>
+        <button class="seg-btn active" data-mode="slide" type="button">🛝 拼音滑梯<span class="seg-extra">碰撞</span></button>
+        <button class="seg-btn" data-mode="blind" type="button">👂 听音盲测<span class="seg-extra">（去图）</span></button>
       </div>
       <div class="seg-track" id="packTrack">
-        <button class="seg-btn active" data-pack="exp" type="button">核心盲测 (b/m/d/p/f)</button>
-        <button class="seg-btn" data-pack="i" type="button">第03张 (i 两拼)</button>
-        <button class="seg-btn" data-pack="tnl" type="button">第02张 (t/n/l)</button>
+        <button class="seg-btn active" data-pack="exp" type="button">核心盲测<span class="seg-extra"> (b/m/d/p/f)</span></button>
+        <button class="seg-btn" data-pack="i" type="button">第03张<span class="seg-extra"> (i 两拼)</span></button>
+        <button class="seg-btn" data-pack="tnl" type="button">第02张<span class="seg-extra"> (t/n/l)</span></button>
       </div>
     </div>
 
-    <div id="narratorBar" class="narrator-bar">
-      <span class="narrator-dot" style="background:var(--pinyin);"></span>
-      <span id="narratorText">点「▶ 滑下去碰一碰」看声母撞向韵母！</span>
+    <div id="narratorBar" class="narrator-bar" data-no-speak="1" role="button" tabindex="0" aria-label="点击重听当前题目语音">
+      <div class="narrator-main">
+        <span class="narrator-dot" style="background:var(--pinyin);"></span>
+        <span id="narratorText">点「▶ 滑下去碰一碰」看声母撞向韵母！</span>
+      </div>
+      <button id="btnBarListen" class="btn btn-pinyin btn-sm narrator-replay-btn" type="button">🔊 听题目</button>
     </div>
 
     <div class="lab-layout">
@@ -168,26 +229,36 @@
     </div>
   </main>
 
-  <script src="../assets/ssr_fx_registry.js?v=20261230c"></script>
-  <script src="../assets/max_registry.js?v=20261230c"></script>
-  <script src="../assets/cards_data.js?v=20261230c"></script>
-  <script src="../assets/holo_engine.js?v=20261230c"></script>
-  <script src="../assets/ssr_fx_canvas.js?v=20261230c"></script>
-  <script src="../assets/max_fx_canvas.js?v=20261230c"></script>
-  <script src="../assets/max_3d_engine.js?v=20261230c"></script>
-  <script src="../assets/sound.js?v=20261230c"></script>
-  <script src="../data/narration_manifest.js?v=20261230c"></script>
-  <script src="../assets/tts_player.js?v=20261230c"></script>
-  <script src="../assets/pinyin_helper.js?v=20261230c"></script>
+  <script defer src="../assets/ssr_fx_registry.js?v=20261230d"></script>
+  <script defer src="../assets/max_registry.js?v=20261230d"></script>
+  <script defer src="../assets/cards_data.js?v=20261230d"></script>
+  <script defer src="../assets/holo_engine.js?v=20261230d"></script>
+  <script defer src="../assets/ssr_fx_canvas.js?v=20261230d"></script>
+  <script defer src="../assets/max_fx_canvas.js?v=20261230d"></script>
+  <script defer src="../assets/max_3d_engine.js?v=20261230d"></script>
+  <script src="../assets/game_common.js?v=20261230d"></script>
+  <script src="../assets/sound.js?v=20261230d"></script>
+  <script src="../data/narration_manifest.js?v=20261230d"></script>
+  <script src="../assets/tts_player.js?v=20261230d"></script>
+  <script src="../assets/pinyin_helper.js?v=20261230d"></script>
   <script>
     (function () {
+      const escapeHtml = (window.LabCommon && window.LabCommon.escapeHtml) || function (s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      };
+
       const PACKS = {
         exp: [
-          { sm: 'b', ym: 'ā', py: 'bā', char: '八', hint: '数字八', sheet: 'sheet_01', key: 'py_1' },
-          { sm: 'p', ym: 'á', py: 'pá', char: '爬', hint: '爬山', sheet: 'sheet_01', key: 'py_1' },
-          { sm: 'm', ym: 'ǎ', py: 'mǎ', char: '马', hint: '小马', sheet: 'sheet_01', key: 'py_2' },
-          { sm: 'f', ym: 'ā', py: 'fā', char: '发', hint: '出发', sheet: 'sheet_01', key: 'py_3' },
-          { sm: 'd', ym: 'à', py: 'dà', char: '大', hint: '大人', sheet: 'sheet_01', key: 'py_4' },
+          { sm: 'b', ym: 'ā', py: 'bā', char: '八', hint: '数字八', sheet: null, key: null },
+          { sm: 'p', ym: 'á', py: 'pá', char: '爬', hint: '爬山', sheet: null, key: null },
+          { sm: 'm', ym: 'ǎ', py: 'mǎ', char: '马', hint: '小马', sheet: null, key: null },
+          { sm: 'f', ym: 'ā', py: 'fā', char: '发', hint: '出发', sheet: null, key: null },
+          { sm: 'd', ym: 'à', py: 'dà', char: '大', hint: '大人', sheet: null, key: null },
         ],
         i: [
           { sm: 'b', ym: 'ǐ', py: 'bǐ', char: '笔', hint: '铅笔', sheet: 'sheet_03', key: 'py_1' },
@@ -204,8 +275,10 @@
       };
 
       const params = new URLSearchParams(location.search);
-      let packKey = params.get('sheet') === 'sheet_03' ? 'i' : (params.get('sheet') === 'sheet_02' ? 'tnl' : 'exp');
-      let mode = 'slide';
+      const rawSheet = params.get('sheet') || '';
+      const isDynamicSheet = /^sheet_(0[1-9]|10)$/.test(rawSheet) && rawSheet !== 'sheet_02' && rawSheet !== 'sheet_03';
+      let packKey = rawSheet === 'sheet_03' ? 'i' : (rawSheet === 'sheet_02' ? 'tnl' : 'exp');
+      let mode = params.get('mode') === 'blind' ? 'blind' : 'slide';
       let curIdx = 0;
       let merged = false;
       let quizTarget = null;
@@ -214,22 +287,72 @@
       let blindLocked = false;
       let quizScore = 0;
       let roundId = 0;
+      let blindUnlockTimer = null;
 
       const stagePanel = document.getElementById('stagePanel');
       const controlPanel = document.getElementById('controlPanel');
+      const narratorBar = document.getElementById('narratorBar');
       const narratorText = document.getElementById('narratorText');
+      const btnBarListen = document.getElementById('btnBarListen');
+      const packTrack = document.getElementById('packTrack');
       const muteBtn = document.getElementById('muteBtn');
-      window.LabTTS.bindRateControl(document.getElementById('rateSelect'));
+      const rateSelect = document.getElementById('rateSelect');
+
+      function bindSyncedRateControl(sel) {
+        if (!sel) return;
+        window.LabTTS.bindRateControl(sel);
+        const allowed = [1, 0.85, 0.75, 0.5];
+        const curRate = window.LabTTS.getRate();
+        if (!allowed.includes(curRate)) window.LabTTS.setRate(1);
+        let lastNarrow = null;
+        const renderOpts = () => {
+          const narrow = window.innerWidth <= 639;
+          if (narrow === lastNarrow) return;
+          lastNarrow = narrow;
+          const cur = window.LabTTS.getRate();
+          const active = allowed.includes(cur) ? cur : 1;
+          sel.innerHTML = allowed.map((r) => {
+            const numStr = r === 1 ? '1.0' : String(r);
+            const label = narrow ? `${numStr}x` : (r === 1 ? '1.0x 原速' : `${numStr}x 慢`);
+            return `<option value="${r}" ${r === active ? 'selected' : ''}>${label}</option>`;
+          }).join('');
+          sel.value = String(active);
+        };
+        renderOpts();
+        window.addEventListener('resize', renderOpts);
+      }
+      bindSyncedRateControl(rateSelect);
+
+      function clearBlindUnlockTimer() {
+        if (blindUnlockTimer !== null) {
+          clearTimeout(blindUnlockTimer);
+          blindUnlockTimer = null;
+        }
+      }
+
+      function cancelPendingFlow() {
+        roundId += 1;
+        clearBlindUnlockTimer();
+        blindLocked = false;
+        window.LabTTS.stop();
+        window.LabSound?.cancelPendingPack?.();
+      }
+
       function syncAudioUI() {
         const m = window.LabTTS.isMuted();
         muteBtn.textContent = m ? '🔇' : '🔊';
         muteBtn.classList.toggle('active', m);
       }
-      muteBtn.addEventListener('click', () => { const m = window.LabTTS.toggleMute(); window.LabSound.setMuted(m); syncAudioUI(); });
+      muteBtn.addEventListener('click', () => {
+        const m = window.LabTTS.toggleMute();
+        window.LabSound.setMuted(m);
+        syncAudioUI();
+      });
+      window.addEventListener('lab-audio-mute-change', syncAudioUI);
       syncAudioUI();
 
       function syllableAudioItem(item, pure) {
-        const src = packKey !== 'exp' && item.sheet
+        const src = item.sheet && item.key
           ? `../audio/${item.sheet}/${item.key}${pure ? '_pure' : ''}.mp3`
           : '';
         return {
@@ -265,10 +388,78 @@
         ]);
       }
 
-      function renderSlide(autoSpeak) {
-        const list = PACKS[packKey];
+      function handleBarListen(e) {
+        if (e) e.stopPropagation();
+        window.LabSound.pop();
+        if (mode === 'blind') {
+          if (quizTarget) playSyllable(quizTarget, true);
+        } else {
+          const list = PACKS[packKey] || PACKS.exp;
+          const item = list[curIdx % list.length];
+          if (item) speakSlideState(item);
+        }
+      }
+      narratorBar.addEventListener('click', handleBarListen);
+      narratorBar.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleBarListen(e);
+        }
+      });
+      btnBarListen.addEventListener('click', handleBarListen);
+
+      function updateSlideStageOnly() {
+        const list = PACKS[packKey] || PACKS.exp;
         const item = list[curIdx % list.length];
         const isLastInPack = (curIdx % list.length) === list.length - 1;
+        const lane = document.getElementById('lane');
+        const statusEl = document.getElementById('slideStatusText');
+        const nextWrap = document.getElementById('slideNextWrap');
+        if (lane) lane.classList.toggle('merged', merged);
+        if (statusEl) {
+          statusEl.textContent = merged
+            ? `✨ 拼出来啦：${item.py}（${item.char} · ${item.hint}）`
+            : `准备滑梯：${item.sm} 撞向 ${item.ym}`;
+        }
+        if (nextWrap) {
+          if (merged) {
+            nextWrap.innerHTML = `
+              <div class="next-step-box" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                <button id="btnNextSlide" class="btn btn-soft btn-sm" type="button">👉 试下一个音节</button>
+                ${isLastInPack ? `<button id="btnToBlind" class="btn btn-pinyin btn-sm" type="button">👂 去小耳朵寻宝闯关</button>` : ''}
+              </div>`;
+            const btnNextSlide = document.getElementById('btnNextSlide');
+            if (btnNextSlide) {
+              btnNextSlide.addEventListener('click', () => {
+                cancelPendingFlow();
+                curIdx = (curIdx + 1) % list.length;
+                merged = false;
+                window.LabSound.pop();
+                renderSlide(true);
+              });
+            }
+            const btnToBlind = document.getElementById('btnToBlind');
+            if (btnToBlind) {
+              btnToBlind.addEventListener('click', () => {
+                cancelPendingFlow();
+                mode = 'blind';
+                merged = false;
+                blindFirstPrompt = true;
+                quizTarget = null;
+                blindChoices = [];
+                window.LabSound.pop();
+                render();
+              });
+            }
+          } else {
+            nextWrap.innerHTML = '';
+          }
+        }
+      }
+
+      function renderSlide(autoSpeak) {
+        const list = PACKS[packKey] || PACKS.exp;
+        const item = list[curIdx % list.length];
 
         stagePanel.innerHTML = `
           <div class="slide-stage">
@@ -277,73 +468,48 @@
               <button id="btnSlideGuide" class="btn btn-soft btn-sm" type="button">🔊 听引导</button>
             </div>
             <div id="lane" class="track-lane ${merged ? 'merged' : ''}">
-              <div class="sm-car py">${item.sm}</div>
+              <div class="sm-car py">${escapeHtml(item.sm)}</div>
               <span style="font-size:24px;color:var(--ink-3);font-weight:900;">→</span>
-              <div class="ym-ball py">${item.ym}</div>
-              <div class="merged-badge py">${item.py}</div>
+              <div class="ym-ball py">${escapeHtml(item.ym)}</div>
+              <div class="merged-badge py">${escapeHtml(item.py)}</div>
             </div>
-            <div style="font-size:16px;font-weight:800;color:var(--ink-2);">
-              ${merged ? `✨ 拼出来啦：${item.py}（${item.char} · ${item.hint}）` : `准备滑梯：${item.sm} 撞向 ${item.ym}`}
-            </div>
-            ${merged ? `
-              <div class="next-step-box" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-                <button id="btnNextSlide" class="btn btn-soft btn-sm" type="button">👉 试下一个音节</button>
-                ${isLastInPack ? `<button id="btnToBlind" class="btn btn-pinyin btn-sm" type="button">👂 去小耳朵寻宝闯关</button>` : ''}
-              </div>
-            ` : ''}
+            <div id="slideStatusText" style="font-size:16px;font-weight:800;color:var(--ink-2);"></div>
+            <div id="slideNextWrap"></div>
           </div>`;
 
         controlPanel.innerHTML = `
           <div style="display:flex;flex-direction:column;gap:10px;">
             <button id="btnCollide" class="btn btn-pinyin" type="button" style="font-size:16px;">▶ 滑下去碰一碰！</button>
             <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px;">
-              ${list.map((it, i) => `<button class="btn ${i === curIdx ? 'btn-pinyin' : 'btn-soft'} btn-sm py pick-py" data-i="${i}" type="button">${it.py} (${it.char})</button>`).join('')}
+              ${list.map((it, i) => `<button class="btn ${i === curIdx ? 'btn-pinyin' : 'btn-soft'} btn-sm py pick-py" data-i="${i}" type="button">${escapeHtml(it.py)} (${escapeHtml(it.char)})</button>`).join('')}
             </div>
           </div>`;
+
+        updateSlideStageOnly();
 
         document.getElementById('btnSlideGuide').addEventListener('click', () => {
           speakSlideState(item);
         });
 
-        const btnNextSlide = document.getElementById('btnNextSlide');
-        if (btnNextSlide) {
-          btnNextSlide.addEventListener('click', () => {
-            curIdx = (curIdx + 1) % list.length;
-            merged = false;
-            window.LabSound.pop();
-            renderSlide(true);
-          });
-        }
-
-        const btnToBlind = document.getElementById('btnToBlind');
-        if (btnToBlind) {
-          btnToBlind.addEventListener('click', () => {
-            mode = 'blind';
-            merged = false;
-            blindFirstPrompt = true;
-            quizTarget = null;
-            window.LabSound.pop();
-            render();
-          });
-        }
-
         document.getElementById('btnCollide').addEventListener('click', () => {
           roundId += 1;
           const myRound = roundId;
           merged = false;
-          renderSlide(false);
+          updateSlideStageOnly();
+          const lane = document.getElementById('lane');
+          if (lane) void lane.offsetWidth;
           setTimeout(() => {
             if (mode !== 'slide' || myRound !== roundId) return;
             merged = true;
             window.LabSound.magic();
-            renderSlide(false);
+            updateSlideStageOnly();
             speakSlideState(item);
           }, 110);
         });
 
         controlPanel.querySelectorAll('.pick-py').forEach((btn) => {
           btn.addEventListener('click', () => {
-            roundId += 1;
+            cancelPendingFlow();
             curIdx = Number(btn.dataset.i);
             merged = false;
             window.LabSound.pop();
@@ -357,7 +523,7 @@
       }
 
       function prepareNewBlindRound() {
-        const fullList = PACKS[packKey];
+        const fullList = PACKS[packKey] || PACKS.exp;
         const candidates = fullList.filter((x) => !quizTarget || x.py !== quizTarget.py);
         quizTarget = candidates[Math.floor(Math.random() * candidates.length)] || fullList[0];
         const distractors = fullList
@@ -382,7 +548,7 @@
       }
 
       function renderBlind(autoSpeak) {
-        const fullList = PACKS[packKey];
+        const fullList = PACKS[packKey] || PACKS.exp;
         if (!quizTarget || !fullList.some((x) => x.py === quizTarget.py) || !blindChoices.length) {
           prepareNewBlindRound();
         }
@@ -392,7 +558,7 @@
             <p style="font-size:15px;font-weight:800;margin:2px 0;">听一听小喇叭读的是哪一张拼音卡片？</p>
             <button id="btnListen" class="btn btn-pinyin" type="button" style="min-width:210px;font-size:16px;">🔊 再听一遍目标音</button>
             <div class="blind-grid" style="width:100%;max-width:360px;">
-              ${blindChoices.map((it) => `<button class="blind-card py squircle" data-py="${it.py}" type="button">${it.py}</button>`).join('')}
+              ${blindChoices.map((it) => `<button class="blind-card py squircle" data-py="${escapeHtml(it.py)}" type="button">${escapeHtml(it.py)}</button>`).join('')}
             </div>
           </div>`;
         controlPanel.innerHTML = `
@@ -409,7 +575,7 @@
         });
 
         document.getElementById('btnNextBlind').addEventListener('click', () => {
-          roundId += 1;
+          cancelPendingFlow();
           window.LabSound.pop();
           prepareNewBlindRound();
           renderBlind(true);
@@ -423,6 +589,7 @@
 
             if (clicked.py === quizTarget.py) {
               blindLocked = true;
+              clearBlindUnlockTimer();
               roundId += 1;
               const myRound = roundId;
               btn.classList.remove('err', 'wrong-shake');
@@ -431,12 +598,26 @@
               const praiseText = `太棒了！就是 ${quizTarget.py}（${quizTarget.char}）！`;
               narratorText.textContent = praiseText;
 
+              let advanced = false;
               const goNext = () => {
+                if (advanced) return;
+                advanced = true;
+                clearBlindUnlockTimer();
+                blindLocked = false;
                 if (mode !== 'blind' || myRound !== roundId) return;
                 prepareNewBlindRound();
                 renderBlind(true);
               };
               const willPack = window.LabSound.win({ onClose: goNext });
+              blindUnlockTimer = setTimeout(() => {
+                blindUnlockTimer = null;
+                if (!advanced && mode === 'blind' && myRound === roundId) {
+                  if (window.LabGlassReward && typeof window.LabGlassReward.isOpen === 'function' && window.LabGlassReward.isOpen()) {
+                    return;
+                  }
+                  goNext();
+                }
+              }, 6000);
               window.LabTTS.play({ text: praiseText, lang: 'zh' }).then(() => {
                 if (!willPack && mode === 'blind' && myRound === roundId) {
                   setTimeout(goNext, 460);
@@ -468,9 +649,12 @@
       }
 
       function render() {
+        clearBlindUnlockTimer();
+        blindLocked = false;
         roundId += 1;
         document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
         document.querySelectorAll('[data-pack]').forEach((b) => b.classList.toggle('active', b.dataset.pack === packKey));
+        btnBarListen.textContent = mode === 'blind' ? '🔊 听目标音' : '🔊 听题目';
         if (mode === 'slide') {
           renderSlide(true);
         } else {
@@ -478,8 +662,27 @@
         }
       }
 
+      function bindPackButtons() {
+        packTrack.querySelectorAll('[data-pack]').forEach((b) => {
+          if (b.dataset.bound === '1') return;
+          b.dataset.bound = '1';
+          b.addEventListener('click', () => {
+            cancelPendingFlow();
+            packKey = b.dataset.pack;
+            curIdx = 0;
+            merged = false;
+            quizTarget = null;
+            blindChoices = [];
+            blindFirstPrompt = true;
+            window.LabSound.pop();
+            render();
+          });
+        });
+      }
+
       document.querySelectorAll('[data-mode]').forEach((b) => {
         b.addEventListener('click', () => {
+          cancelPendingFlow();
           mode = b.dataset.mode;
           merged = false;
           if (mode === 'blind') {
@@ -492,20 +695,42 @@
         });
       });
 
-      document.querySelectorAll('[data-pack]').forEach((b) => {
-        b.addEventListener('click', () => {
-          packKey = b.dataset.pack;
-          curIdx = 0;
-          merged = false;
-          quizTarget = null;
-          blindChoices = [];
-          blindFirstPrompt = true;
-          window.LabSound.pop();
-          render();
-        });
-      });
+      bindPackButtons();
 
-      render();
+      if (isDynamicSheet) {
+        const script = document.createElement('script');
+        script.src = `../data/sheets/${rawSheet}.js?v=20261230d`;
+        script.onload = () => {
+          const data = window.LAB_SHEET_DATA && window.LAB_SHEET_DATA[rawSheet];
+          const cards = data && data.pinyin && Array.isArray(data.pinyin.cards) ? data.pinyin.cards : [];
+          if (cards.length) {
+            PACKS[rawSheet] = cards.map((c) => ({
+              sm: c.sm || '',
+              ym: c.ym || '',
+              py: c.py || '',
+              char: c.char || '',
+              hint: c.hint || '',
+              sheet: rawSheet,
+              key: c.id || null,
+            }));
+            const sheetNum = rawSheet.replace('sheet_', '');
+            const smList = [...new Set(cards.map((c) => c.sm).filter(Boolean))].join('/');
+            const btn = document.createElement('button');
+            btn.className = 'seg-btn';
+            btn.type = 'button';
+            btn.dataset.pack = rawSheet;
+            btn.innerHTML = `第${escapeHtml(sheetNum)}张<span class="seg-extra"> (${escapeHtml(smList || '同步')})</span>`;
+            packTrack.insertBefore(btn, packTrack.firstChild);
+            bindPackButtons();
+            packKey = rawSheet;
+          }
+          render();
+        };
+        script.onerror = () => render();
+        document.body.appendChild(script);
+      } else {
+        render();
+      }
     })();
   </script>
 </body>

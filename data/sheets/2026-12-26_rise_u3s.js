@@ -2,8 +2,8 @@ window.LAB_SHEET_DATA = window.LAB_SHEET_DATA || {};
 window.LAB_SHEET_DATA["2026-12-26_rise_u3s"] = {
   "id": "2026-12-26_rise_u3s",
   "category": "rise",
-  "version": "K3134 · U3",
-  "group": "RISE K3134 校内英语（最新倒序）",
+  "version": "RISE专项 · U3",
+  "group": "RISE 英语专项（最新倒序）",
   "date": "2026-12-26",
   "badge": "RISE 12/26 · U3 Letter S",
   "weekLabel": "2026-12-26 · U2WS + U3 Letter S",
@@ -27,7 +27,7 @@ window.LAB_SHEET_DATA["2026-12-26_rise_u3s"] = {
         "word": "cold",
         "ipa": "",
         "zh": "冷的",
-        "note": "下次课默写词（4/4已填对）"
+        "note": "核心默写视觉词"
       },
       {
         "word": "give",
@@ -39,13 +39,13 @@ window.LAB_SHEET_DATA["2026-12-26_rise_u3s"] = {
         "word": "fly",
         "ipa": "",
         "zh": "飞",
-        "note": "下次课默写词（4/4已填对）"
+        "note": "核心默写视觉词"
       },
       {
         "word": "has",
         "ipa": "",
         "zh": "有",
-        "note": "下次课默写词（4/4已填对）"
+        "note": "核心默写视觉词"
       }
     ],
     "sWords": [

@@ -8,7 +8,7 @@ window.LAB_SHEET_DATA["sheet_02"] = {
   "weekLabel": "第1周（12/21–12/27）",
   "status": "已完成",
   "title": "全科第02张 · 声母 t/n/l 两拼滑梯",
-  "subtitle": "声母 t/n/l 两拼滑梯 · 《咏鹅》熟读 · 赵氏三点水 ｜ RISE K3134 (a_e 校内词 + One More Than 语序) · 退位减 9/8",
+  "subtitle": "声母 t/n/l 两拼滑梯 · 《咏鹅》熟读 · 三点水结构 ｜ RISE 英语 (a_e 核心词 + One More Than 语序) · 退位减 9/8",
   "parentTip": "① “左工右口”：吃饭时伸右手比个“口”；② 英文数学“A is one more than B”记住口诀：谁大谁站最前面！先摆积木再填数。",
   "pinyin": {
     "title": "t/n/l 两拼",

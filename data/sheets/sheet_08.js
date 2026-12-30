@@ -8,7 +8,7 @@ window.LAB_SHEET_DATA["sheet_08"] = {
   "weekLabel": "第2周（12/28–12/31）",
   "status": "待做/预习",
   "title": "全科第08张 · 舌面声母 j/q/x + i",
-  "subtitle": "舌面声母 j/q/x + i · 《风》 · 赵氏宝盖头 ｜ RISE K3134 Magic E (u_e) & Plant Needs 5 要素 · 两步算与排队",
+  "subtitle": "舌面声母 j/q/x + i · 《风》 · 宝盖头结构 ｜ RISE 英语 Magic E (u_e) & Plant Needs 5 要素 · 两步算与排队",
   "parentTip": "① “字”像屋顶下住着一个小孩（子）；② 两步运算提醒先算前面两个数，把小得数轻轻写在下面再算第二步（累了可减至 3~4 题）。",
   "pinyin": {
     "title": "j/q/x + i 两拼",
@@ -470,8 +470,8 @@ window.LAB_SHEET_DATA["sheet_08"] = {
         "op": "+",
         "b": 4,
         "ans": 10,
-        "labUrl": "",
-        "tag": ""
+        "labUrl": "games/02_box_croc_bridge.html?tab=bridge&a=6&b=4",
+        "tag": "凑十好朋友"
       },
       {
         "expr": "8 + 2 = ?",
@@ -479,8 +479,8 @@ window.LAB_SHEET_DATA["sheet_08"] = {
         "op": "+",
         "b": 2,
         "ans": 10,
-        "labUrl": "",
-        "tag": ""
+        "labUrl": "games/02_box_croc_bridge.html?tab=bridge&a=8&b=2",
+        "tag": "凑十好朋友"
       },
       {
         "expr": "15 - 5 = ?",
@@ -526,7 +526,7 @@ window.LAB_SHEET_DATA["sheet_08"] = {
         "unit": "朵"
       },
       {
-        "text": "2. 【排队画○】小朋友排队，云书前面有 5 人，后面有 7 人，这一排一 【共】 有几人？（别忘算自己哦！）",
+        "text": "2. 【排队画○】大家排队，小朋友前面有 5 人，后面有 7 人，这一排一 【共】 有几人？（别忘算自己哦！）",
         "hint": "",
         "unit": "人"
       }

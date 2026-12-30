@@ -11,7 +11,63 @@
   let ctx = null;
   let noiseBuffer = null;
   let lastTickTime = 0;
-  let muted = localStorage.getItem('lab_sfx_muted') === '1';
+
+  function safeGetStorage(key, fallback) {
+    if (window.LabCommon && typeof window.LabCommon.safeGetStorage === 'function') {
+      return window.LabCommon.safeGetStorage(key, fallback);
+    }
+    const def = fallback === undefined ? null : fallback;
+    try {
+      const val = window.localStorage.getItem(key);
+      return val === null ? def : val;
+    } catch (_) {
+      return def;
+    }
+  }
+
+  function safeSetStorage(key, value) {
+    if (window.LabCommon && typeof window.LabCommon.safeSetStorage === 'function') {
+      return window.LabCommon.safeSetStorage(key, value);
+    }
+    try {
+      window.localStorage.setItem(key, String(value));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  let muted = safeGetStorage('lab_sfx_muted', '0') === '1';
+  let pendingForceOpenTimer = null;
+  let pendingLuckyDelayTimer = null;
+  let pendingAfterVoiceTimer = null;
+  let luckyCancelToken = 0;
+
+  function clearPendingForceTimer() {
+    if (pendingForceOpenTimer !== null) {
+      clearTimeout(pendingForceOpenTimer);
+      pendingForceOpenTimer = null;
+    }
+  }
+
+  function cancelPendingPack() {
+    luckyCancelToken += 1;
+    clearPendingForceTimer();
+    if (pendingLuckyDelayTimer !== null) {
+      clearTimeout(pendingLuckyDelayTimer);
+      pendingLuckyDelayTimer = null;
+    }
+    if (pendingAfterVoiceTimer !== null) {
+      clearTimeout(pendingAfterVoiceTimer);
+      pendingAfterVoiceTimer = null;
+    }
+  }
+
+  function notifyAudioMuteChange() {
+    try {
+      window.dispatchEvent(new CustomEvent('lab-audio-mute-change', { detail: { muted } }));
+    } catch (_) {}
+  }
 
   const DROP_COUNTER_KEY = 'lab_win_since_pack_v1';
   const COLLECTION_KEY = 'lab_card_collection_v1';
@@ -370,10 +426,7 @@
 
   // 几率触发判定：10 次约触发 1~2 次（至少间隔 3 次防刷屏，第 9 次保底）
   function shouldTriggerLuckyPack() {
-    let count = 0;
-    try {
-      count = Number(localStorage.getItem(DROP_COUNTER_KEY) || 0) || 0;
-    } catch (_) {}
+    let count = Number(safeGetStorage(DROP_COUNTER_KEY, '0') || 0) || 0;
     count += 1;
 
     let hit = false;
@@ -383,9 +436,7 @@
       hit = Math.random() < 0.22;
     }
 
-    try {
-      localStorage.setItem(DROP_COUNTER_KEY, hit ? '0' : String(count));
-    } catch (_) {}
+    safeSetStorage(DROP_COUNTER_KEY, hit ? '0' : String(count));
     return hit;
   }
 
@@ -609,9 +660,7 @@
       if (LC && typeof LC.saveCollection === 'function') {
         LC.saveCollection(col);
       } else {
-        try {
-          localStorage.setItem(COLLECTION_KEY, JSON.stringify(col));
-        } catch (_) {}
+        safeSetStorage(COLLECTION_KEY, JSON.stringify(col));
       }
       if (LC && typeof LC.recordCardDrawReward === 'function') {
         const reward = LC.recordCardDrawReward(pickedCard.id);
@@ -695,9 +744,11 @@
     let frontNum = null;
     let frontRarLabel = null;
 
-    // 双层物理画布引擎状态（仅在弹窗打开时运行 rAF，零闲置功耗）
+    // 双层物理画布引擎状态（按需唤醒 rAF，静止零功耗）
     const IS_MOBILE_GPU = !!(
-      (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+      (window.LabCommon && typeof window.LabCommon.isAppleTouchOrMobile === 'function' && window.LabCommon.isAppleTouchOrMobile()) ||
+      (window.matchMedia && window.matchMedia('(any-pointer: coarse)').matches) ||
+      (/Macintosh/i.test(navigator.userAgent || '') && (navigator.maxTouchPoints || 0) > 1) ||
       /iPad|iPhone|iPod|Android/i.test(navigator.userAgent || '')
     );
     let bgCanvas = null, fgCanvas = null, bgCtx = null, fgCtx = null;
@@ -705,7 +756,8 @@
     let ribbons = [], sparks = [], confetti = [], dustMotes = [], beams = [], shockwaves = [];
     let fxRaf = null;
     let fxLastTime = 0;
-    let canvasHadParticles = false;
+    let bgDirty = false;
+    let fgDirty = false;
     let lastMobileHoloTs = 0;
 
     // 状态机：IDLE | PACK_IDLE | AUTO_TEAR | LIGHT_BURST | CASCADE_DEAL | PICK_ONE | EXTRACTING_ONE | CARD_BACK | FLIPPING | CARD_FRONT
@@ -725,6 +777,14 @@
     let hasRevealedOnce = false;
     let pendingTimers = [];
     let animRafIds = [];
+    let ssrExplodeTimer = null;
+    let maxExplodeTimer = null;
+    let playingLiveTimer = null;
+    let prevActiveEl = null;
+    let activeTearPointerId = null;
+    let activeCardPointerId = null;
+    let flipAnim = null;
+    let globalKeyBound = false;
 
     // 零重排丝滑拉链阻尼状态（pointerdown 一次性缓存几何，pointermove 与 rAF 绝不触发同步重排）
     let tearTarget = 0;
@@ -761,12 +821,122 @@
       pendingTimers = [];
       for (const id of animRafIds) cancelAnimationFrame(id);
       animRafIds = [];
+      if (ssrExplodeTimer !== null) {
+        clearTimeout(ssrExplodeTimer);
+        ssrExplodeTimer = null;
+      }
+      if (maxExplodeTimer !== null) {
+        clearTimeout(maxExplodeTimer);
+        maxExplodeTimer = null;
+      }
+      if (playingLiveTimer !== null) {
+        clearTimeout(playingLiveTimer);
+        playingLiveTimer = null;
+      }
+      flipAnim = null;
     }
 
     function later(fn, ms) {
       const id = setTimeout(fn, ms);
       pendingTimers.push(id);
       return id;
+    }
+
+    function getStageCenterPoint() {
+      const rect = stageCenter ? stageCenter.getBoundingClientRect() : null;
+      if (rect && rect.width > 10 && rect.height > 10) {
+        return { cx: rect.left + rect.width * 0.5, cy: rect.top + rect.height * 0.5 };
+      }
+      return { cx: window.innerWidth * 0.5, cy: window.innerHeight * 0.48 };
+    }
+
+    function enableIdleSwayIfDesktop() {
+      if (IS_MOBILE_GPU || isReducedMotion()) {
+        idleSwayEnabled = false;
+        return;
+      }
+      idleSwayEnabled = true;
+      swayStartAt = 0;
+      wakeRenderLoop();
+    }
+
+    function getFocusableElements(container) {
+      if (!container) return [];
+      const nodes = container.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      const list = [];
+      for (let i = 0; i < nodes.length; i++) {
+        const el = nodes[i];
+        if (el.getAttribute('aria-hidden') === 'true') continue;
+        const st = window.getComputedStyle(el);
+        if (st.display === 'none' || st.visibility === 'hidden' || st.pointerEvents === 'none') continue;
+        if (el.offsetParent === null && st.position !== 'fixed') continue;
+        list.push(el);
+      }
+      return list;
+    }
+
+    function focusInsideOverlay(preferredEl) {
+      if (!overlay || !overlay.classList.contains('open')) return;
+      const target = preferredEl || overlay.querySelector('#grCloseTop') || overlay;
+      if (target && typeof target.focus === 'function') {
+        try { target.focus({ preventScroll: true }); } catch (_) {}
+      }
+    }
+
+    function bindGlobalKeyHandler() {
+      if (globalKeyBound) return;
+      globalKeyBound = true;
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (upOverlay && upOverlay.classList.contains('open')) {
+            e.preventDefault();
+            closeUpgradeDialog();
+            return;
+          }
+          if (window.LabMax3D && typeof window.LabMax3D.isOpen === 'function' && window.LabMax3D.isOpen()) {
+            return;
+          }
+          if (overlay && overlay.classList.contains('open')) {
+            e.preventDefault();
+            close();
+          }
+          return;
+        }
+        if (e.key === 'Tab') {
+          let activeDialog = null;
+          if (upOverlay && upOverlay.classList.contains('open')) {
+            activeDialog = upOverlay;
+          } else if (window.LabMax3D && typeof window.LabMax3D.isOpen === 'function' && window.LabMax3D.isOpen()) {
+            return;
+          } else if (overlay && overlay.classList.contains('open')) {
+            activeDialog = overlay;
+          }
+          if (!activeDialog) return;
+          const focusables = getFocusableElements(activeDialog);
+          if (!focusables.length) {
+            e.preventDefault();
+            if (typeof activeDialog.focus === 'function') {
+              try { activeDialog.focus({ preventScroll: true }); } catch (_) {}
+            }
+            return;
+          }
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          const curr = document.activeElement;
+          if (!activeDialog.contains(curr)) {
+            e.preventDefault();
+            try { (e.shiftKey ? last : first).focus({ preventScroll: true }); } catch (_) {}
+          } else if (e.shiftKey && curr === first) {
+            e.preventDefault();
+            try { last.focus({ preventScroll: true }); } catch (_) {}
+          } else if (!e.shiftKey && curr === last) {
+            e.preventDefault();
+            try { first.focus({ preventScroll: true }); } catch (_) {}
+          }
+        }
+      });
     }
 
     function speakPackGuide(text) {
@@ -786,12 +956,13 @@
 
     function ensurePackCss() {
       const prefix = /\/games\//.test(location.pathname) ? '../' : '';
+      const ver = (typeof window !== 'undefined' && window.LAB_ASSET_VER) || '20261230d';
       const files = ['pack_opening.css', 'max_fx.css', 'max_3d_studio.css'];
       for (const file of files) {
         if (document.querySelector(`link[href*="${file}"]`)) continue;
         const link = document.createElement('link');
         link.rel = 'stylesheet';
-        link.href = `${prefix}assets/${file}?v=20261230c`;
+        link.href = `${prefix}assets/${file}?v=${ver}`;
         document.head.appendChild(link);
       }
     }
@@ -947,51 +1118,123 @@
       el.style.setProperty('--py', `${(cny * 8).toFixed(2)}px`);
     }
 
+    function getScreenOrientationAngle() {
+      if (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === 'number') {
+        return window.screen.orientation.angle;
+      }
+      if (typeof window.orientation === 'number') {
+        return window.orientation;
+      }
+      return 0;
+    }
+
+    function wrapDegDelta(curr, base) {
+      let d = curr - base;
+      while (d > 180) d -= 360;
+      while (d < -180) d += 360;
+      return d;
+    }
+
+    function handleOrientationReset() {
+      gyroBaseline = null;
+      gyroNx = 0;
+      gyroNy = 0;
+      if (overlay && overlay.classList.contains('open')) {
+        resizeCanvases();
+      }
+    }
+
     function handleDeviceOrientation(e) {
       if (!overlay || !overlay.classList.contains('open')) return;
       if (isReducedMotion() || pointerActive) return;
       if (phase !== 'CARD_FRONT' && phase !== 'CARD_BACK') return;
-      if (e.gamma == null || e.beta == null) return;
+      if (window.LabHolo && typeof window.LabHolo.isGyroActive === 'function' && !window.LabHolo.isGyroActive()) {
+        if (gyroActive) {
+          gyroActive = false;
+          gyroBaseline = null;
+          gyroNx = 0;
+          gyroNy = 0;
+        }
+        return;
+      }
+      if (e.gamma == null || e.beta == null || !Number.isFinite(e.gamma) || !Number.isFinite(e.beta)) return;
 
       if (!gyroBaseline) {
         gyroBaseline = { beta: e.beta, gamma: e.gamma };
+        return;
       }
-      const dGamma = Math.max(-28, Math.min(28, e.gamma - gyroBaseline.gamma));
-      const dBeta = Math.max(-28, Math.min(28, e.beta - gyroBaseline.beta));
-      gyroNx = dGamma / 28;
-      gyroNy = dBeta / 28;
-      gyroActive = true;
+      const dGamma = wrapDegDelta(e.gamma, gyroBaseline.gamma);
+      const dBeta = wrapDegDelta(e.beta, gyroBaseline.beta);
+      const angle = getScreenOrientationAngle();
+      let rawX;
+      let rawY;
+      if (angle === 90) {
+        rawX = dBeta / 28;
+        rawY = -dGamma / 28;
+      } else if (angle === -90 || angle === 270) {
+        rawX = -dBeta / 28;
+        rawY = dGamma / 28;
+      } else if (angle === 180) {
+        rawX = -dGamma / 28;
+        rawY = -dBeta / 28;
+      } else {
+        rawX = dGamma / 28;
+        rawY = dBeta / 28;
+      }
+      const nextNx = Math.max(-1, Math.min(1, rawX));
+      const nextNy = Math.max(-1, Math.min(1, rawY));
+      if (!gyroActive || Math.abs(nextNx - gyroNx) > 0.008 || Math.abs(nextNy - gyroNy) > 0.008) {
+        gyroNx = nextNx;
+        gyroNy = nextNy;
+        gyroActive = true;
+        wakeRenderLoop();
+      }
     }
 
-    // 一次性缓存撕口轨道几何宽度与起点（绝不在 pointermove / rAF 中读取 DOM 几何）
+    // 一次性缓存撕口轨道几何宽度与起点（offsetWidth 不受 .pack-enter 缩放影响，火花锚点取 stageCenter）
     function syncTearGeometry() {
       if (!tearZone || !packTilt) return;
-      const rect = tearZone.getBoundingClientRect();
-      if (rect.width > 40) {
-        tearTrackRect = {
-          left: rect.left,
-          top: rect.top,
-          width: rect.width,
-          height: rect.height,
-        };
-        tearUsableW = Math.max(150, rect.width - 28);
+      const unscaledW = tearZone.offsetWidth || (stageCenter ? stageCenter.offsetWidth + 28 : 0);
+      if (unscaledW > 40) {
+        tearUsableW = Math.max(150, unscaledW - 28);
         packTilt.style.setProperty('--tear-w', `${tearUsableW.toFixed(1)}px`);
+      }
+      if (stageCenter) {
+        const sr = stageCenter.getBoundingClientRect();
+        if (sr.width > 40) {
+          tearTrackRect = {
+            left: sr.left - 14,
+            top: sr.top - 16,
+            width: sr.width + 28,
+            height: 86,
+          };
+        }
       }
     }
 
     function resizeCanvases() {
       if (!bgCanvas || !fgCanvas) return;
-      DPR = IS_MOBILE_GPU ? 1 : Math.min(window.devicePixelRatio || 1, 2);
-      W = window.innerWidth;
-      H = window.innerHeight;
+      const rawW = (overlay && overlay.clientWidth) || (window.visualViewport && window.visualViewport.width) || window.innerWidth || 320;
+      const rawH = (overlay && overlay.clientHeight) || (window.visualViewport && window.visualViewport.height) || window.innerHeight || 568;
+      W = Math.max(1, Math.round(rawW));
+      H = Math.max(1, Math.round(rawH));
+      const maxDpr = IS_MOBILE_GPU ? 1.25 : 1.5;
+      const maxPixels = IS_MOBILE_GPU ? 1200000 : 2500000;
+      const rawDpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      const areaDpr = Math.sqrt(maxPixels / Math.max(1, W * H));
+      DPR = Math.max(0.75, Math.min(rawDpr, areaDpr));
+      const cw = Math.max(1, Math.floor(W * DPR));
+      const ch = Math.max(1, Math.floor(H * DPR));
       [bgCanvas, fgCanvas].forEach((c) => {
-        c.width = Math.round(W * DPR);
-        c.height = Math.round(H * DPR);
+        c.width = cw;
+        c.height = ch;
         c.style.width = W + 'px';
         c.style.height = H + 'px';
       });
-      bgCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      fgCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      bgCtx.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+      fgCtx.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+      bgDirty = false;
+      fgDirty = false;
 
       if (phase === 'PACK_IDLE' || phase === 'AUTO_TEAR') {
         syncTearGeometry();
@@ -1028,6 +1271,7 @@
           col: cols[Math.floor(Math.random() * cols.length)],
         });
       }
+      wakeRenderLoop();
     }
 
     function spawnRibbonFountain(mouthX, mouthY, mouthW, rarity) {
@@ -1119,6 +1363,7 @@
           col: i % 3 === 0 ? '#FFFFFF' : (isHigh ? '#FDE047' : RIBBON_PALETTES[i % RIBBON_PALETTES.length].front),
         });
       }
+      wakeRenderLoop();
     }
 
     // 第三幕专属：3选1锁定光环 + 星芒粒子束 + 向主舞台中央汇聚的上升流光拖尾
@@ -1189,6 +1434,7 @@
           });
         }
       }
+      wakeRenderLoop();
     }
 
     function spawnRevealCelebration(cx, cy, rarity, isMini) {
@@ -1259,6 +1505,7 @@
           });
         }
       }
+      wakeRenderLoop();
     }
 
     function drawSilkRibbon(c2d, rb) {
@@ -1371,15 +1618,25 @@
       fxLastTime = 0;
     }
 
+    function wakeRenderLoop() {
+      if (!overlay || !overlay.classList.contains('open')) return;
+      if (typeof document !== 'undefined' && document.hidden) return;
+      startRenderLoop();
+    }
+
     function startRenderLoop() {
       if (fxRaf !== null) return;
+      if (!overlay || !overlay.classList.contains('open')) return;
+      if (typeof document !== 'undefined' && document.hidden) return;
       fxLastTime = 0;
 
       function tick(now) {
-        if (!overlay || !overlay.classList.contains('open')) {
+        if (!overlay || !overlay.classList.contains('open') || (typeof document !== 'undefined' && document.hidden)) {
           fxRaf = null;
+          fxLastTime = 0;
           return;
         }
+        let needsNextFrame = false;
         try {
           const reducedMotion = isReducedMotion();
           if (!fxLastTime || !Number.isFinite(fxLastTime)) fxLastTime = now;
@@ -1416,6 +1673,7 @@
               } else {
                 applyTearVisualState(tearDisplay, Math.max(0, tearDisplay - prevTear));
                 packTilt.style.setProperty('--pry', `${(tearDisplay * 6.5).toFixed(2)}deg`);
+                needsNextFrame = true;
               }
             } else {
               const followAlpha = 1 - Math.pow(1 - 0.36, dt * 60);
@@ -1429,215 +1687,301 @@
                 if (tearDragging) {
                   packTilt.style.setProperty('--pry', `${(tearDisplay * 7.2).toFixed(2)}deg`);
                 }
-                if (tearDragging && tearDisplay >= 0.88) {
-                  tearDragging = false;
-                  packTilt.classList.remove('tracking');
-                  tearDisplay = 1;
-                  tearTarget = 1;
-                  applyTearVisualState(1, Math.max(0.01, delta));
-                  completeTearAndErupt();
+                if (Math.abs(tearTarget - tearDisplay) > 0.0003) {
+                  needsNextFrame = true;
                 }
               }
+              if (tearDragging) needsNextFrame = true;
             }
           }
 
-        // 1. 驱动双层物理特效画布（无活跃粒子时零清屏重绘）
-        const hasActiveFx =
-          beams.length > 0 ||
-          ribbons.length > 0 ||
-          shockwaves.length > 0 ||
-          sparks.length > 0 ||
-          confetti.length > 0 ||
-          (!reducedMotion && dustMotes.length > 0);
-        if (bgCtx && fgCtx && (hasActiveFx || canvasHadParticles)) {
-          bgCtx.clearRect(0, 0, W, H);
-          fgCtx.clearRect(0, 0, W, H);
-          canvasHadParticles = hasActiveFx;
+          // 1. 驱动双层物理特效画布（拆解 bgDirty / fgDirty：无前景粒子绝不清 fgCtx）
+          let hasBgRibbon = false;
+          let hasFgRibbon = false;
+          for (let i = 0; i < ribbons.length; i++) {
+            if (ribbons[i].layer === 'fg') hasFgRibbon = true;
+            else hasBgRibbon = true;
+          }
+          const hasDust = !reducedMotion && dustMotes.length > 0;
+          const hasBgFx = hasDust || beams.length > 0 || hasBgRibbon;
+          const hasFgFx = hasFgRibbon || shockwaves.length > 0 || sparks.length > 0 || confetti.length > 0;
 
-          if (!reducedMotion && dustMotes.length > 0) {
-            bgCtx.save();
-            for (const d of dustMotes) {
-              d.y += d.vy * dt;
-              d.x += (d.vx + Math.sin(now * 0.0008 + d.phase) * 6) * dt;
-              if (d.y < -10) {
-                d.y = H + 10;
-                d.x = W * (0.24 + Math.random() * 0.52);
+          if (bgCtx && (hasBgFx || bgDirty)) {
+            bgCtx.clearRect(0, 0, W, H);
+            bgDirty = hasBgFx;
+
+            if (hasDust) {
+              bgCtx.save();
+              for (const d of dustMotes) {
+                d.y += d.vy * dt;
+                d.x += (d.vx + Math.sin(now * 0.0008 + d.phase) * 6) * dt;
+                if (d.y < -10) {
+                  d.y = H + 10;
+                  d.x = W * (0.24 + Math.random() * 0.52);
+                }
+                bgCtx.globalAlpha = d.alpha * (0.65 + 0.35 * Math.sin(now * 0.002 + d.phase));
+                bgCtx.fillStyle = '#FFF5DC';
+                bgCtx.beginPath();
+                bgCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                bgCtx.fill();
               }
-              bgCtx.globalAlpha = d.alpha * (0.65 + 0.35 * Math.sin(now * 0.002 + d.phase));
-              bgCtx.fillStyle = '#FFF5DC';
+              bgCtx.restore();
+            }
+
+            for (let i = beams.length - 1; i >= 0; i--) {
+              const b = beams[i];
+              b.life += dt;
+              if (b.life < 0) continue;
+              if (b.life >= b.maxLife) { beams.splice(i, 1); continue; }
+              const p = b.life / b.maxLife;
+              const env = p < 0.2 ? (p / 0.2) : Math.pow(1 - (p - 0.2) / 0.8, 1.4);
+              bgCtx.save();
+              bgCtx.translate(b.x, b.y);
+              bgCtx.rotate(b.angle);
+              const grad = bgCtx.createLinearGradient(0, 0, b.len, 0);
+              grad.addColorStop(0, `rgba(${b.color}, ${(b.alphaMax * env).toFixed(3)})`);
+              grad.addColorStop(0.55, `rgba(${b.color}, ${(b.alphaMax * 0.38 * env).toFixed(3)})`);
+              grad.addColorStop(1, `rgba(${b.color}, 0)`);
+              bgCtx.fillStyle = grad;
               bgCtx.beginPath();
-              bgCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+              bgCtx.moveTo(0, -b.width * 0.16);
+              bgCtx.lineTo(b.len, -b.width * (1.1 + p * 0.4));
+              bgCtx.lineTo(b.len, b.width * (1.1 + p * 0.4));
+              bgCtx.lineTo(0, b.width * 0.16);
+              bgCtx.closePath();
               bgCtx.fill();
+              bgCtx.restore();
             }
-            bgCtx.restore();
           }
 
-          for (let i = beams.length - 1; i >= 0; i--) {
-            const b = beams[i];
-            b.life += dt;
-            if (b.life < 0) continue;
-            if (b.life >= b.maxLife) { beams.splice(i, 1); continue; }
-            const p = b.life / b.maxLife;
-            const env = p < 0.2 ? (p / 0.2) : Math.pow(1 - (p - 0.2) / 0.8, 1.4);
-            bgCtx.save();
-            bgCtx.translate(b.x, b.y);
-            bgCtx.rotate(b.angle);
-            const grad = bgCtx.createLinearGradient(0, 0, b.len, 0);
-            grad.addColorStop(0, `rgba(${b.color}, ${(b.alphaMax * env).toFixed(3)})`);
-            grad.addColorStop(0.55, `rgba(${b.color}, ${(b.alphaMax * 0.38 * env).toFixed(3)})`);
-            grad.addColorStop(1, `rgba(${b.color}, 0)`);
-            bgCtx.fillStyle = grad;
-            bgCtx.beginPath();
-            bgCtx.moveTo(0, -b.width * 0.16);
-            bgCtx.lineTo(b.len, -b.width * (1.1 + p * 0.4));
-            bgCtx.lineTo(b.len, b.width * (1.1 + p * 0.4));
-            bgCtx.lineTo(0, b.width * 0.16);
-            bgCtx.closePath();
-            bgCtx.fill();
-            bgCtx.restore();
+          if (fgCtx && (hasFgFx || fgDirty)) {
+            fgCtx.clearRect(0, 0, W, H);
+            fgDirty = hasFgFx;
           }
 
-          for (let i = ribbons.length - 1; i >= 0; i--) {
-            const rb = ribbons[i];
-            rb.age += dt;
-            if (rb.age < 0) continue;
-            if (rb.age >= rb.maxLife) { ribbons.splice(i, 1); continue; }
-            const damp = Math.pow(rb.drag, dt * 60);
-            rb.vx *= damp;
-            rb.vy = rb.vy * damp + rb.lift * dt;
-            rb.x += rb.vx * dt;
-            rb.y += rb.vy * dt;
+          if (ribbons.length > 0 && bgCtx && fgCtx) {
+            for (let i = ribbons.length - 1; i >= 0; i--) {
+              const rb = ribbons[i];
+              rb.age += dt;
+              if (rb.age < 0) continue;
+              if (rb.age >= rb.maxLife) { ribbons.splice(i, 1); continue; }
+              const damp = Math.pow(rb.drag, dt * 60);
+              rb.vx *= damp;
+              rb.vy = rb.vy * damp + rb.lift * dt;
+              rb.x += rb.vx * dt;
+              rb.y += rb.vy * dt;
 
-            const head = rb.pts[0];
-            if (!head || Math.hypot(rb.x - head.x, rb.y - head.y) > 5.5) {
-              rb.pts.unshift({ x: rb.x, y: rb.y });
-              if (rb.pts.length > rb.maxPts) rb.pts.pop();
+              const head = rb.pts[0];
+              if (!head || Math.hypot(rb.x - head.x, rb.y - head.y) > 5.5) {
+                rb.pts.unshift({ x: rb.x, y: rb.y });
+                if (rb.pts.length > rb.maxPts) rb.pts.pop();
+              } else {
+                head.x = rb.x;
+                head.y = rb.y;
+              }
+              for (let k = 1; k < rb.pts.length; k++) {
+                rb.pts[k].y += (rb.lift * 0.36) * dt;
+              }
+              drawSilkRibbon(rb.layer === 'fg' ? fgCtx : bgCtx, rb);
+            }
+          }
+
+          if (fgCtx && hasFgFx) {
+            for (let i = shockwaves.length - 1; i >= 0; i--) {
+              const sw = shockwaves[i];
+              sw.life += dt;
+              if (sw.life < 0) continue;
+              if (sw.life >= sw.maxLife) { shockwaves.splice(i, 1); continue; }
+              const p = sw.life / sw.maxLife;
+              const ease = 1 - Math.pow(1 - p, 3);
+              const r = sw.r + (sw.maxR - sw.r) * ease;
+              fgCtx.save();
+              fgCtx.strokeStyle = sw.color;
+              fgCtx.globalAlpha = (1 - p) * 0.82;
+              fgCtx.lineWidth = sw.lineW * (1 - p * 0.72);
+              fgCtx.beginPath();
+              fgCtx.arc(sw.x, sw.y, r, 0, Math.PI * 2);
+              fgCtx.stroke();
+              fgCtx.restore();
+            }
+
+            for (let i = sparks.length - 1; i >= 0; i--) {
+              const s = sparks[i];
+              s.life += dt;
+              if (s.life < 0) continue;
+              if (s.life >= s.maxLife) { sparks.splice(i, 1); continue; }
+              const p = s.life / s.maxLife;
+              s.vx *= Math.pow(0.95, dt * 60);
+              s.vy = s.vy * Math.pow(0.96, dt * 60) + 180 * dt;
+              s.x += s.vx * dt;
+              s.y += s.vy * dt;
+
+              fgCtx.save();
+              fgCtx.globalAlpha = 1 - p;
+              fgCtx.fillStyle = s.col;
+              fgCtx.translate(s.x, s.y);
+              const rad = s.r * (1 - p * 0.45);
+              fgCtx.beginPath();
+              fgCtx.moveTo(0, -rad * 1.9);
+              fgCtx.quadraticCurveTo(0, 0, rad * 1.9, 0);
+              fgCtx.quadraticCurveTo(0, 0, 0, rad * 1.9);
+              fgCtx.quadraticCurveTo(0, 0, -rad * 1.9, 0);
+              fgCtx.quadraticCurveTo(0, 0, 0, -rad * 1.9);
+              fgCtx.fill();
+              fgCtx.restore();
+            }
+
+            for (let i = confetti.length - 1; i >= 0; i--) {
+              const c = confetti[i];
+              c.life += dt;
+              if (c.life >= c.maxLife) { confetti.splice(i, 1); continue; }
+              const p = c.life / c.maxLife;
+              c.vx *= Math.pow(0.965, dt * 60);
+              c.vy = c.vy * Math.pow(0.975, dt * 60) + 320 * dt;
+              c.x += (c.vx + Math.sin(c.life * 6 + c.tilt) * 28) * dt;
+              c.y += c.vy * dt;
+              c.rot += c.vrot * dt;
+              c.tilt += c.vtilt * dt;
+
+              fgCtx.save();
+              fgCtx.translate(c.x, c.y);
+              fgCtx.rotate(c.rot);
+              const flipScale = Math.cos(c.tilt);
+              fgCtx.scale(1, Math.max(0.18, Math.abs(flipScale)));
+              fgCtx.globalAlpha = p > 0.72 ? (1 - (p - 0.72) / 0.28) : 1;
+              fgCtx.fillStyle = flipScale >= 0 ? c.front : c.back;
+              fgCtx.fillRect(-c.w * 0.5, -c.h * 0.5, c.w, c.h);
+              fgCtx.restore();
+            }
+          }
+
+          if (hasBgFx || hasFgFx || bgDirty || fgDirty) {
+            needsNextFrame = true;
+          }
+
+          // 1.5 与主渲染循环同帧推进 3D 翻面动画（杜绝双 rAF 错拍）
+          if (phase === 'FLIPPING' && flipAnim && !flipAnim.finished) {
+            if (!flipAnim.t0) flipAnim.t0 = now;
+            const elapsed = Math.max(0, now - flipAnim.t0);
+            if (elapsed < flipAnim.windupMs) {
+              const p = elapsed / Math.max(1, flipAnim.windupMs);
+              const ease = Math.sin(p * Math.PI * 0.5);
+              flipAngle = flipAnim.startAngle - flipAnim.dir * 16 * ease;
+              tiltCurr.sc = 1 - 0.03 * ease;
+              needsNextFrame = true;
             } else {
-              head.x = rb.x;
-              head.y = rb.y;
-            }
-            for (let k = 1; k < rb.pts.length; k++) {
-              rb.pts[k].y += (rb.lift * 0.36) * dt;
-            }
-            drawSilkRibbon(rb.layer === 'fg' ? fgCtx : bgCtx, rb);
-          }
+              const sp = Math.max(0, Math.min(1, (elapsed - flipAnim.windupMs) / Math.max(1, flipAnim.spinMs)));
+              const c1 = 1.38;
+              const c3 = c1 + 1;
+              const eased = 1 + c3 * Math.pow(sp - 1, 3) + c1 * Math.pow(sp - 1, 2);
+              const windStart = flipAnim.startAngle - flipAnim.dir * 16;
+              flipAngle = windStart + (flipAnim.endAngle - windStart) * eased;
+              tiltCurr.sc = 1 + Math.sin(sp * Math.PI) * 0.095;
 
-          for (let i = shockwaves.length - 1; i >= 0; i--) {
-            const sw = shockwaves[i];
-            sw.life += dt;
-            if (sw.life < 0) continue;
-            if (sw.life >= sw.maxLife) { shockwaves.splice(i, 1); continue; }
-            const p = sw.life / sw.maxLife;
-            const ease = 1 - Math.pow(1 - p, 3);
-            const r = sw.r + (sw.maxR - sw.r) * ease;
-            fgCtx.save();
-            fgCtx.strokeStyle = sw.color;
-            fgCtx.globalAlpha = (1 - p) * 0.82;
-            fgCtx.lineWidth = sw.lineW * (1 - p * 0.72);
-            fgCtx.beginPath();
-            fgCtx.arc(sw.x, sw.y, r, 0, Math.PI * 2);
-            fgCtx.stroke();
-            fgCtx.restore();
-          }
+              const distTo90 = Math.abs(flipAngle - 90);
+              if (distTo90 < 26) {
+                cardEdgeFlash.style.opacity = Math.pow(1 - distTo90 / 26, 1.55).toFixed(3);
+              } else {
+                cardEdgeFlash.style.opacity = '0';
+              }
 
-          for (let i = sparks.length - 1; i >= 0; i--) {
-            const s = sparks[i];
-            s.life += dt;
-            if (s.life < 0) continue;
-            if (s.life >= s.maxLife) { sparks.splice(i, 1); continue; }
-            const p = s.life / s.maxLife;
-            s.vx *= Math.pow(0.95, dt * 60);
-            s.vy = s.vy * Math.pow(0.96, dt * 60) + 180 * dt;
-            s.x += s.vx * dt;
-            s.y += s.vy * dt;
+              if (!flipAnim.swapped && ((flipAnim.toFront && flipAngle >= 90) || (!flipAnim.toFront && flipAngle <= 90))) {
+                flipAnim.swapped = true;
+                showingFront = flipAnim.toFront;
+                faceBack.style.display = flipAnim.toFront ? 'none' : 'flex';
+                faceFront.style.display = flipAnim.toFront ? 'flex' : 'none';
+                if (flipAnim.toFront && flipAnim.withCelebration) {
+                  hasRevealedOnce = true;
+                  isFinalClimaxPending = false;
+                  triggerRarityRevealEffects(flipAnim.item, flipAnim.effRarity);
+                  dispatchPackCollectedOnce();
+                }
+              }
 
-            fgCtx.save();
-            fgCtx.globalAlpha = 1 - p;
-            fgCtx.fillStyle = s.col;
-            fgCtx.translate(s.x, s.y);
-            const rad = s.r * (1 - p * 0.45);
-            fgCtx.beginPath();
-            fgCtx.moveTo(0, -rad * 1.9);
-            fgCtx.quadraticCurveTo(0, 0, rad * 1.9, 0);
-            fgCtx.quadraticCurveTo(0, 0, 0, rad * 1.9);
-            fgCtx.quadraticCurveTo(0, 0, -rad * 1.9, 0);
-            fgCtx.quadraticCurveTo(0, 0, 0, -rad * 1.9);
-            fgCtx.fill();
-            fgCtx.restore();
-          }
-
-          for (let i = confetti.length - 1; i >= 0; i--) {
-            const c = confetti[i];
-            c.life += dt;
-            if (c.life >= c.maxLife) { confetti.splice(i, 1); continue; }
-            const p = c.life / c.maxLife;
-            c.vx *= Math.pow(0.965, dt * 60);
-            c.vy = c.vy * Math.pow(0.975, dt * 60) + 320 * dt;
-            c.x += (c.vx + Math.sin(c.life * 6 + c.tilt) * 28) * dt;
-            c.y += c.vy * dt;
-            c.rot += c.vrot * dt;
-            c.tilt += c.vtilt * dt;
-
-            fgCtx.save();
-            fgCtx.translate(c.x, c.y);
-            fgCtx.rotate(c.rot);
-            const flipScale = Math.cos(c.tilt);
-            fgCtx.scale(1, Math.max(0.18, Math.abs(flipScale)));
-            fgCtx.globalAlpha = p > 0.72 ? (1 - (p - 0.72) / 0.28) : 1;
-            fgCtx.fillStyle = flipScale >= 0 ? c.front : c.back;
-            fgCtx.fillRect(-c.w * 0.5, -c.h * 0.5, c.w, c.h);
-            fgCtx.restore();
-          }
-        }
-
-        // 2. 驱动 3D 主舞台卡片姿态、±14deg 阻尼旋转、LabHolo 全息变量与移动端陀螺仪
-        if (
-          card3DBody &&
-          !card3DBody.classList.contains('ssr-charging') &&
-          (phase === 'CARD_BACK' || phase === 'CARD_FRONT' || phase === 'FLIPPING')
-        ) {
-          if (!pointerActive && phase !== 'FLIPPING' && !reducedMotion) {
-            if (gyroActive) {
-              tiltTarget.nx = gyroNx;
-              tiltTarget.ny = gyroNy;
-              tiltTarget.sc = 1;
-            } else if (idleSwayEnabled) {
-              if (!swayStartAt) swayStartAt = now;
-              const elapsed = Math.max(0, (now - swayStartAt) * 0.001);
-              const ramp = Math.min(1, elapsed / 0.7);
-              const ampX = phase === 'CARD_FRONT' ? 0.54 : 0.34;
-              const ampY = phase === 'CARD_FRONT' ? 0.26 : 0.18;
-              tiltTarget.nx = Math.sin(elapsed * 1.25) * ampX * ramp;
-              tiltTarget.ny = Math.sin(elapsed * 0.85 + 0.8) * ampY * ramp;
-              tiltTarget.sc = 1;
+              if (sp >= 1) {
+                completeFlipAnim();
+              } else {
+                needsNextFrame = true;
+              }
             }
           }
 
-          const ease = pointerActive ? 0.24 : 0.12;
-          tiltCurr.nx += (tiltTarget.nx - tiltCurr.nx) * ease;
-          tiltCurr.ny += (tiltTarget.ny - tiltCurr.ny) * ease;
-          tiltCurr.sc += (tiltTarget.sc - tiltCurr.sc) * ease;
+          // 2. 驱动 3D 主舞台卡片姿态、±14deg 阻尼旋转、LabHolo 全息变量与移动端陀螺仪
+          if (
+            card3DBody &&
+            !card3DBody.classList.contains('ssr-charging') &&
+            (phase === 'CARD_BACK' || phase === 'CARD_FRONT' || phase === 'FLIPPING')
+          ) {
+            const gyroAllowed = gyroActive && !(window.LabHolo && typeof window.LabHolo.isGyroActive === 'function' && !window.LabHolo.isGyroActive());
+            if (!gyroAllowed && gyroActive) {
+              gyroActive = false;
+              gyroBaseline = null;
+            }
+            if (!pointerActive && phase !== 'FLIPPING' && !reducedMotion) {
+              if (gyroAllowed) {
+                tiltTarget.nx = gyroNx;
+                tiltTarget.ny = gyroNy;
+                tiltTarget.sc = 1;
+              } else if (idleSwayEnabled && !IS_MOBILE_GPU) {
+                if (!swayStartAt) swayStartAt = now;
+                const elapsed = Math.max(0, (now - swayStartAt) * 0.001);
+                const ramp = Math.min(1, elapsed / 0.7);
+                const ampX = phase === 'CARD_FRONT' ? 0.54 : 0.34;
+                const ampY = phase === 'CARD_FRONT' ? 0.26 : 0.18;
+                tiltTarget.nx = Math.sin(elapsed * 1.25) * ampX * ramp;
+                tiltTarget.ny = Math.sin(elapsed * 0.85 + 0.8) * ampY * ramp;
+                tiltTarget.sc = 1;
+              }
+            }
 
-          const shouldWriteHolo = !IS_MOBILE_GPU || pointerActive || phase === 'FLIPPING' || (now - lastMobileHoloTs >= 48);
-          if (shouldWriteHolo) {
-            lastMobileHoloTs = now;
-            applyHoloToElement(card3DBody, tiltCurr.nx, tiltCurr.ny, tiltCurr.sc);
+            const ease = pointerActive ? 0.24 : 0.12;
+            tiltCurr.nx += (tiltTarget.nx - tiltCurr.nx) * ease;
+            tiltCurr.ny += (tiltTarget.ny - tiltCurr.ny) * ease;
+            if (phase !== 'FLIPPING') {
+              tiltCurr.sc += (tiltTarget.sc - tiltCurr.sc) * ease;
+            }
+
+            const settled =
+              Math.abs(tiltTarget.nx - tiltCurr.nx) <= 0.002 &&
+              Math.abs(tiltTarget.ny - tiltCurr.ny) <= 0.002 &&
+              Math.abs(tiltTarget.sc - tiltCurr.sc) <= 0.0015;
+            if (settled && !pointerActive && phase !== 'FLIPPING') {
+              tiltCurr.nx = tiltTarget.nx;
+              tiltCurr.ny = tiltTarget.ny;
+              tiltCurr.sc = tiltTarget.sc;
+            }
+
+            const shouldWriteHolo = !IS_MOBILE_GPU || pointerActive || phase === 'FLIPPING' || settled || (now - lastMobileHoloTs >= 48);
+            if (shouldWriteHolo) {
+              lastMobileHoloTs = now;
+              applyHoloToElement(card3DBody, tiltCurr.nx, tiltCurr.ny, tiltCurr.sc);
+            }
+
+            const ry = Math.max(-14, Math.min(14, tiltCurr.nx * 14));
+            const rx = Math.max(-14, Math.min(14, -tiltCurr.ny * 14));
+            const totalY = flipAngle + ry;
+            const visualAngle = showingFront ? (totalY - 180) : totalY;
+            card3DBody.style.transform = `scale(${tiltCurr.sc.toFixed(4)}) rotateX(${rx.toFixed(2)}deg) rotateY(${visualAngle.toFixed(2)}deg)`;
+
+            if (
+              phase === 'FLIPPING' ||
+              pointerActive ||
+              gyroAllowed ||
+              (!reducedMotion && idleSwayEnabled && !IS_MOBILE_GPU) ||
+              !settled
+            ) {
+              needsNextFrame = true;
+            }
           }
-
-          const ry = Math.max(-14, Math.min(14, tiltCurr.nx * 14));
-          const rx = Math.max(-14, Math.min(14, -tiltCurr.ny * 14));
-          const totalY = flipAngle + ry;
-          const visualAngle = showingFront ? (totalY - 180) : totalY;
-          card3DBody.style.transform = `scale(${tiltCurr.sc.toFixed(4)}) rotateX(${rx.toFixed(2)}deg) rotateY(${visualAngle.toFixed(2)}deg)`;
-        }
         } catch (err) {
           console.error('[LabGlassReward tick]', err);
         }
 
-        if (overlay && overlay.classList.contains('open')) {
+        if (overlay && overlay.classList.contains('open') && !(typeof document !== 'undefined' && document.hidden) && needsNextFrame) {
           fxRaf = requestAnimationFrame(tick);
         } else {
           fxRaf = null;
+          fxLastTime = 0;
         }
       }
       fxRaf = requestAnimationFrame(tick);
@@ -1736,6 +2080,7 @@
       overlay.setAttribute('role', 'dialog');
       overlay.setAttribute('aria-modal', 'true');
       overlay.setAttribute('aria-hidden', 'true');
+      overlay.setAttribute('tabindex', '-1');
       overlay.setAttribute('aria-label', '暗房聚光 3D 镭射卡包');
       overlay.innerHTML = `
         <div class="gr-ambient" id="grAmbient"></div>
@@ -1767,7 +2112,7 @@
             </div>
           </div>
           <div class="gr-studio-brand">
-            <strong>云书卡包<em>.</em></strong>
+            <strong>星光卡包<em>.</em></strong>
             <span>HOLOGRAPHIC / COLLECTION</span>
           </div>
           <div class="gr-head-tools">
@@ -1795,14 +2140,14 @@
                     </div>
                     <div class="gr-pack-center-tag">MYSTERY FOIL PACK</div>
                     <div class="gr-pack-foot-meta">
-                      <span>YUNSHU // HOLO</span>
+                      <span>STARLAB // HOLO</span>
                       <span class="gr-pack-count-pill" id="grPackFootCount">内含 3 张神秘候选卡 · 凭运气抽出 1 张</span>
                     </div>
                   </div>
                 </div>
                 <div class="gr-pack-bottom-crimp"></div>
               </div>
-              <div class="gr-tear-zone" id="grTearZone" role="slider" aria-label="向右拖动拉开卡包封口" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="gr-tear-zone" id="grTearZone" role="slider" tabindex="0" aria-label="向右拖动或按回车拉开卡包封口" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                 <div class="gr-flap-intact">
                   <div class="gr-flap-intact-inner">
                     <span class="gr-flap-guide-text">按住封口向右拉开 ▸▸</span>
@@ -1939,6 +2284,23 @@
       window.addEventListener('resize', () => {
         if (overlay && overlay.classList.contains('open')) resizeCanvases();
       });
+      if (window.visualViewport && typeof window.visualViewport.addEventListener === 'function') {
+        window.visualViewport.addEventListener('resize', () => {
+          if (overlay && overlay.classList.contains('open')) resizeCanvases();
+        });
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopRenderLoop();
+        } else if (overlay && overlay.classList.contains('open')) {
+          resizeCanvases();
+          wakeRenderLoop();
+        }
+      });
+      window.addEventListener('orientationchange', handleOrientationReset);
+      if (window.screen && window.screen.orientation && typeof window.screen.orientation.addEventListener === 'function') {
+        window.screen.orientation.addEventListener('change', handleOrientationReset);
+      }
       window.addEventListener('deviceorientation', handleDeviceOrientation, { passive: true });
 
       overlay.querySelector('#grCloseTop').addEventListener('click', close);
@@ -1955,30 +2317,44 @@
         if (e.target === overlay) close();
       });
 
-      // A. 顶部撕口：pointerdown 一次性缓存几何，pointermove 零 DOM 读取，rAF 柔顺阻尼跟手
+      // A. 顶部撕口：非被动 touchstart 阻断 iOS Safari 左滑返回；pointerdown 一次性缓存几何，rAF 柔顺阻尼跟手
+      tearZone.addEventListener('touchstart', (e) => {
+        if (phase === 'PACK_IDLE') {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
       tearZone.addEventListener('pointerdown', (e) => {
         if (phase !== 'PACK_IDLE') return;
         e.stopPropagation();
         ensureCtx();
         syncTearGeometry();
         tearDragging = true;
+        activeTearPointerId = e.pointerId;
         tearStartX = e.clientX;
         tearLastX = e.clientX;
         tearDownAt = performance.now();
         tearOriginVal = tearDisplay;
         packTilt.classList.add('tracking');
         try { tearZone.setPointerCapture(e.pointerId); } catch (_) {}
+        wakeRenderLoop();
       });
 
       tearZone.addEventListener('pointermove', (e) => {
         if (!tearDragging || phase !== 'PACK_IDLE') return;
+        if (activeTearPointerId !== null && e.pointerId !== activeTearPointerId) return;
         const dx = e.clientX - tearStartX;
         tearLastX = e.clientX;
         const nextVal = Math.max(0, Math.min(1, tearOriginVal + dx / (tearUsableW * 0.86)));
         tearTarget = nextVal;
+        wakeRenderLoop();
 
         if (nextVal >= 0.92) {
           tearDragging = false;
+          if (activeTearPointerId !== null) {
+            try { tearZone.releasePointerCapture(activeTearPointerId); } catch (_) {}
+            activeTearPointerId = null;
+          }
           packTilt.classList.remove('tracking');
           tearDisplay = 1;
           tearTarget = 1;
@@ -1986,6 +2362,10 @@
           completeTearAndErupt();
         } else if (nextVal >= 0.80) {
           tearDragging = false;
+          if (activeTearPointerId !== null) {
+            try { tearZone.releasePointerCapture(activeTearPointerId); } catch (_) {}
+            activeTearPointerId = null;
+          }
           packTilt.classList.remove('tracking');
           runAutoTear();
         }
@@ -1993,7 +2373,12 @@
 
       function endTearDrag(e) {
         if (!tearDragging) return;
+        if (activeTearPointerId !== null && e && e.pointerId != null && e.pointerId !== activeTearPointerId) return;
         tearDragging = false;
+        if (activeTearPointerId !== null) {
+          try { tearZone.releasePointerCapture(activeTearPointerId); } catch (_) {}
+          activeTearPointerId = null;
+        }
         packTilt.classList.remove('tracking');
         packTilt.style.setProperty('--pry', '0deg');
         if (phase !== 'PACK_IDLE') return;
@@ -2012,6 +2397,7 @@
           tearTarget = 0;
           tearZone.setAttribute('aria-valuenow', '0');
           captionEl.textContent = '按住剪刀拉链头，向右慢慢拉到底就能打开卡包啦！';
+          wakeRenderLoop();
         } else {
           // 真实铝箔撕口驻留手感：撕开一半可停住接着向右拉，不会像橡皮筋一样缩回去
           tearTarget = tearDisplay;
@@ -2019,8 +2405,31 @@
           captionEl.textContent = '已经撕开一道口子啦！继续向右拉到底吧！';
         }
       }
+
+      function cancelTearDrag(e) {
+        if (!tearDragging) return;
+        if (activeTearPointerId !== null && e && e.pointerId != null && e.pointerId !== activeTearPointerId) return;
+        tearDragging = false;
+        if (activeTearPointerId !== null) {
+          try { tearZone.releasePointerCapture(activeTearPointerId); } catch (_) {}
+          activeTearPointerId = null;
+        }
+        packTilt.classList.remove('tracking');
+        packTilt.style.setProperty('--pry', '0deg');
+        tearTarget = tearDisplay;
+        if (tearZone) tearZone.setAttribute('aria-valuenow', String(Math.round(tearTarget * 100)));
+      }
+
       tearZone.addEventListener('pointerup', endTearDrag);
-      tearZone.addEventListener('pointercancel', endTearDrag);
+      tearZone.addEventListener('pointercancel', cancelTearDrag);
+      tearZone.addEventListener('keydown', (e) => {
+        if (phase !== 'PACK_IDLE') return;
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          e.stopPropagation();
+          runAutoTear();
+        }
+      });
 
       // B. 盲袋主体悬停倾斜 + 点击袋身摇包验包
       packRig.addEventListener('pointermove', (e) => {
@@ -2047,6 +2456,7 @@
         if (phase !== 'CARD_BACK' && phase !== 'CARD_FRONT') return;
         ensureCtx();
         pointerActive = true;
+        activeCardPointerId = e.pointerId;
         idleSwayEnabled = false;
         cardDownX = e.clientX;
         cardDownY = e.clientY;
@@ -2055,6 +2465,7 @@
           try { card3DBody.setPointerCapture(e.pointerId); } catch (_) {}
         }
         updateCardTiltFromPointer(e.clientX, e.clientY, 1.035);
+        wakeRenderLoop();
       });
 
       faceBack.addEventListener('click', (e) => {
@@ -2064,19 +2475,36 @@
         }
       });
 
+      faceBack.addEventListener('keydown', (e) => {
+        if (phase !== 'CARD_BACK') return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          e.stopPropagation();
+          triggerHeroFlip(true, !hasRevealedOnce || isFinalClimaxPending);
+        }
+      });
+
       card3DBody.addEventListener('pointermove', (e) => {
         if (phase !== 'CARD_BACK' && phase !== 'CARD_FRONT') return;
         if (pointerActive) {
+          if (activeCardPointerId !== null && e.pointerId !== activeCardPointerId) return;
           updateCardTiltFromPointer(e.clientX, e.clientY, 1.035);
+          wakeRenderLoop();
         } else if (e.pointerType === 'mouse') {
           idleSwayEnabled = false;
           updateCardTiltFromPointer(e.clientX, e.clientY, 1.02);
+          wakeRenderLoop();
         }
       });
 
       function handleCardPointerUp(e) {
         if (!pointerActive) return;
+        if (activeCardPointerId !== null && e && e.pointerId != null && e.pointerId !== activeCardPointerId) return;
         pointerActive = false;
+        if (activeCardPointerId !== null) {
+          try { card3DBody.releasePointerCapture(activeCardPointerId); } catch (_) {}
+          activeCardPointerId = null;
+        }
         const dx = e.clientX - cardDownX;
         const dy = e.clientY - cardDownY;
         const dist = Math.hypot(dx, dy);
@@ -2087,37 +2515,42 @@
           return;
         }
         tiltTarget = { nx: 0, ny: 0, sc: 1 };
+        wakeRenderLoop();
         later(() => {
           if (!pointerActive && (phase === 'CARD_BACK' || phase === 'CARD_FRONT')) {
-            idleSwayEnabled = true;
-            swayStartAt = 0;
+            enableIdleSwayIfDesktop();
           }
         }, 780);
       }
+
+      function handleCardPointerCancel(e) {
+        if (!pointerActive) return;
+        if (activeCardPointerId !== null && e && e.pointerId != null && e.pointerId !== activeCardPointerId) return;
+        pointerActive = false;
+        if (activeCardPointerId !== null) {
+          try { card3DBody.releasePointerCapture(activeCardPointerId); } catch (_) {}
+          activeCardPointerId = null;
+        }
+        tiltTarget = { nx: 0, ny: 0, sc: 1 };
+        wakeRenderLoop();
+        later(() => {
+          if (!pointerActive && (phase === 'CARD_BACK' || phase === 'CARD_FRONT')) {
+            enableIdleSwayIfDesktop();
+          }
+        }, 780);
+      }
+
       card3DBody.addEventListener('pointerup', handleCardPointerUp);
-      card3DBody.addEventListener('pointercancel', handleCardPointerUp);
+      card3DBody.addEventListener('pointercancel', handleCardPointerCancel);
       card3DBody.addEventListener('pointerleave', () => {
         if (!pointerActive && (phase === 'CARD_BACK' || phase === 'CARD_FRONT')) {
           tiltTarget = { nx: 0, ny: 0, sc: 1 };
-          idleSwayEnabled = true;
-          swayStartAt = 0;
+          wakeRenderLoop();
+          enableIdleSwayIfDesktop();
         }
       });
 
-      window.addEventListener('keydown', (e) => {
-        if (e.key !== 'Escape') return;
-        if (upOverlay && upOverlay.classList.contains('open')) {
-          e.preventDefault();
-          closeUpgradeDialog();
-          return;
-        }
-        if (window.LabMax3D && typeof window.LabMax3D.isOpen === 'function' && window.LabMax3D.isOpen()) {
-          return;
-        }
-        if (!overlay || !overlay.classList.contains('open')) return;
-        e.preventDefault();
-        close();
-      });
+      bindGlobalKeyHandler();
     }
 
     function buildLeftBadgeHtml(drawResult) {
@@ -2287,12 +2720,41 @@
       }));
     }
 
-    function resetStageVisuals() {
+    function clearStageEffectsAndCanvases() {
       ribbons = [];
       beams = [];
       shockwaves = [];
       confetti = [];
       sparks = [];
+      if (ssrExplodeTimer !== null) {
+        clearTimeout(ssrExplodeTimer);
+        ssrExplodeTimer = null;
+      }
+      if (maxExplodeTimer !== null) {
+        clearTimeout(maxExplodeTimer);
+        maxExplodeTimer = null;
+      }
+      if (playingLiveTimer !== null) {
+        clearTimeout(playingLiveTimer);
+        playingLiveTimer = null;
+      }
+      if (window.LabSSRFx && typeof window.LabSSRFx.clear === 'function') {
+        try { window.LabSSRFx.clear(); } catch (_) {}
+      }
+      if (window.LabMaxFx && typeof window.LabMaxFx.clear === 'function') {
+        try { window.LabMaxFx.clear(); } catch (_) {}
+      }
+      if (bgCtx) bgCtx.clearRect(0, 0, W, H);
+      if (fgCtx) fgCtx.clearRect(0, 0, W, H);
+      bgDirty = false;
+      fgDirty = false;
+      if (faceFront) faceFront.classList.remove('playing-live', 'ssr-exploding', 'max-exploding');
+      if (card3DBody) card3DBody.classList.remove('ssr-exploding', 'max-exploding');
+    }
+
+    function resetStageVisuals() {
+      clearStageEffectsAndCanvases();
+      flipAnim = null;
 
       showingFront = false;
       hasRevealedOnce = false;
@@ -2302,7 +2764,6 @@
       gyroActive = false;
       currentDraw = null;
 
-      if (faceFront) faceFront.classList.remove('playing-live', 'ssr-exploding', 'max-exploding');
       if (faceBack) faceBack.classList.remove('is-max-back');
       if (card3DBody) {
         card3DBody.classList.remove('extracting-flight', 'final-anticipation', 'ssr-charging', 'ssr-exploding', 'max-exploding');
@@ -2388,6 +2849,8 @@
       `;
       dockEl.querySelector('#grShakeBtn').addEventListener('click', doShakePack);
       dockEl.querySelector('#grTearBtn').addEventListener('click', runAutoTear);
+      focusInsideOverlay(tearZone);
+      wakeRenderLoop();
 
       later(() => {
         if (phase === 'PACK_IDLE') {
@@ -2474,6 +2937,7 @@
       autoTearStartAt = 0;
       const remaining = Math.max(0.08, 1 - autoTearFromVal);
       autoTearDurationMs = isReducedMotion() ? 160 : Math.round(180 + remaining * 640);
+      wakeRenderLoop();
 
       // 硬兜底保护：即便 iOS 低电量/后台节流暂停了 rAF，到时也 100% 强制完成撕口进入光爆出卡，绝不卡死在“正在拉开封口...”！
       later(() => {
@@ -2561,9 +3025,22 @@
         handlePickCandidate(slotIdx);
       });
       slot.addEventListener('keydown', (e) => {
+        if (phase !== 'PICK_ONE') return;
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
+          e.stopPropagation();
           handlePickCandidate(slotIdx);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          e.stopPropagation();
+          const len = fanSlotEls.length;
+          if (!len) return;
+          const dir = e.key === 'ArrowRight' ? 1 : -1;
+          const nextIdx = (slotIdx + dir + len) % len;
+          const nextEl = fanSlotEls[nextIdx];
+          if (nextEl && typeof nextEl.focus === 'function') {
+            try { nextEl.focus({ preventScroll: true }); } catch (_) {}
+          }
         }
       });
 
@@ -2641,6 +3118,7 @@
         const randIdx = Math.floor(Math.random() * fanSlotEls.length);
         handlePickCandidate(randIdx);
       });
+      focusInsideOverlay(fanSlotEls[1] || fanSlotEls[0]);
 
       speakPackGuide('哇，飞出来三张神秘闪卡！快点选一张你最喜欢的抽出来吧！');
     }
@@ -2648,12 +3126,11 @@
     // 第三幕：锁定并抽出被选中的那 1 张卡（专属聚能爆发 + 未选卡沉降消散 + 选中卡 3D 弧线拉升至主舞台中央）
     function handlePickCandidate(slotIdx) {
       if (phase !== 'PICK_ONE' || !currentPackSession) return;
-      ensureCtx();
-      phase = 'EXTRACTING_ONE';
-
-      // 此时真正决定并收录被选中的这 1 张卡（试拆模式 save:false 不入库）
+      // 先校验并落库选中卡，再切换 phase 防止异常导致状态机死锁
       const pickedDraw = commitCandidatePick(currentPackSession, slotIdx);
       if (!pickedDraw || !pickedDraw.card) return;
+      ensureCtx();
+      phase = 'EXTRACTING_ONE';
 
       const pickedCard = pickedDraw.card;
       const effRarity = resolveDrawRarity(pickedDraw);
@@ -2766,8 +3243,7 @@
       phase = 'CARD_BACK';
       showingFront = false;
       flipAngle = 0;
-      idleSwayEnabled = true;
-      swayStartAt = 0;
+      enableIdleSwayIfDesktop();
 
       cardRig.classList.add('elevated');
       faceBack.style.display = 'flex';
@@ -2789,6 +3265,8 @@
         <button class="gr-hud-btn ${effRarity === 'MAX' ? 'max-gold' : 'gold'}" id="grFlipNowBtn" type="button">${effRarity === 'MAX' ? '👑 觉醒 MAX 至臻闪卡' : '✨ 打开这张闪卡'}</button>
       `;
       dockEl.querySelector('#grFlipNowBtn').addEventListener('click', () => triggerHeroFlip(true, true));
+      focusInsideOverlay(faceBack);
+      wakeRenderLoop();
 
       speakPackGuide('抽出来啦！快点一下卡片把它打开吧！');
     }
@@ -2797,9 +3275,15 @@
     function triggerMAXClimax(item, isReplay, opts) {
       if (!item) return;
       ensureCtx();
-      const rect = card3DBody ? card3DBody.getBoundingClientRect() : null;
-      const cx = (rect && rect.width > 10) ? (rect.left + rect.width * 0.5) : (window.innerWidth * 0.5);
-      const cy = (rect && rect.height > 10) ? (rect.top + rect.height * 0.5) : (window.innerHeight * 0.48);
+      const { cx, cy } = getStageCenterPoint();
+
+      if (maxExplodeTimer !== null) {
+        clearTimeout(maxExplodeTimer);
+        maxExplodeTimer = null;
+      }
+      if (isReplay && window.LabMaxFx && typeof window.LabMaxFx.clear === 'function') {
+        try { window.LabMaxFx.clear(); } catch (_) {}
+      }
 
       if (card3DBody) {
         card3DBody.setAttribute('data-max-fx', item.id);
@@ -2830,7 +3314,8 @@
         playMAXClimax();
       }
 
-      later(() => {
+      maxExplodeTimer = setTimeout(() => {
+        maxExplodeTimer = null;
         if (card3DBody) card3DBody.classList.remove('max-exploding');
         if (faceFront) faceFront.classList.remove('max-exploding');
       }, 4600);
@@ -2840,9 +3325,15 @@
     function triggerSSRClimax(item, isReplay) {
       if (!item) return;
       ensureCtx();
-      const rect = card3DBody.getBoundingClientRect();
-      const cx = (rect && rect.width > 10) ? (rect.left + rect.width * 0.5) : (window.innerWidth * 0.5);
-      const cy = (rect && rect.height > 10) ? (rect.top + rect.height * 0.5) : (window.innerHeight * 0.48);
+      const { cx, cy } = getStageCenterPoint();
+
+      if (ssrExplodeTimer !== null) {
+        clearTimeout(ssrExplodeTimer);
+        ssrExplodeTimer = null;
+      }
+      if (isReplay && window.LabSSRFx && typeof window.LabSSRFx.clear === 'function') {
+        try { window.LabSSRFx.clear(); } catch (_) {}
+      }
 
       card3DBody.setAttribute('data-ssr-fx', item.id);
       faceFront.setAttribute('data-ssr-fx', item.id);
@@ -2867,17 +3358,16 @@
         playRevealFanfare('SSR');
       }
 
-      later(() => {
+      ssrExplodeTimer = setTimeout(() => {
+        ssrExplodeTimer = null;
         if (card3DBody) card3DBody.classList.remove('ssr-exploding');
         if (faceFront) faceFront.classList.remove('ssr-exploding');
-      }, 3200);
+      }, 3800);
     }
 
     function triggerRarityRevealEffects(item, effRarity) {
       const tier = effRarity || resolveDrawRarity(currentDraw);
-      const rect = card3DBody.getBoundingClientRect();
-      const cx = (rect && rect.width > 10) ? (rect.left + rect.width * 0.5) : (window.innerWidth * 0.5);
-      const cy = (rect && rect.height > 10) ? (rect.top + rect.height * 0.5) : (window.innerHeight * 0.48);
+      const { cx, cy } = getStageCenterPoint();
 
       if (currentDraw && !currentDraw.isPreview && currentDraw.starsEarned > 0) {
         later(() => {
@@ -2957,8 +3447,8 @@
         setSunburstMode(isMax ? 'MAX' : 'SSR', true);
         playSSRChargeUp(isMax);
 
-        const rect = card3DBody.getBoundingClientRect();
-        emitTearSparks(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, IS_MOBILE_GPU ? 14 : 26);
+        const { cx, cy } = getStageCenterPoint();
+        emitTearSparks(cx, cy, IS_MOBILE_GPU ? 14 : 26);
         captionEl.textContent = isMax
           ? '👑 创世黑金光柱蓄力中… MAX 至臻四幕终极技即将引爆！'
           : '✨ 史诗金光蓄力中… SSR 专属大招即将引爆！';
@@ -2977,6 +3467,40 @@
       executeFlipAnimation(toFront, withCelebration);
     }
 
+    function completeFlipAnim() {
+      const anim = flipAnim;
+      if (!anim || anim.finished || phase !== 'FLIPPING') return;
+      anim.finished = true;
+      flipAnim = null;
+      if (!anim.swapped) {
+        anim.swapped = true;
+        showingFront = anim.toFront;
+        faceBack.style.display = anim.toFront ? 'none' : 'flex';
+        faceFront.style.display = anim.toFront ? 'flex' : 'none';
+        if (anim.toFront && anim.withCelebration) {
+          hasRevealedOnce = true;
+          isFinalClimaxPending = false;
+          triggerRarityRevealEffects(anim.item, anim.effRarity);
+          dispatchPackCollectedOnce();
+        }
+      }
+      flipAngle = anim.endAngle;
+      tiltCurr.sc = 1;
+      cardEdgeFlash.style.opacity = '0';
+      if (anim.toFront) {
+        enterCardFrontPhase(anim.withCelebration);
+      } else {
+        phase = 'CARD_BACK';
+        clearStageEffectsAndCanvases();
+        enableIdleSwayIfDesktop();
+        backTapCta.style.display = 'none';
+        hideSSRBanner();
+        setStepIndicator(3, '卡背细节对照 · 与正面同框同材质');
+        updateRevealedHUD(false);
+        wakeRenderLoop();
+      }
+    }
+
     function executeFlipAnimation(toFront, withCelebration) {
       if (!currentDraw) return;
       phase = 'FLIPPING';
@@ -2986,6 +3510,12 @@
 
       const item = currentDraw.card;
       const effRarity = resolveDrawRarity(currentDraw);
+
+      // 翻回卡背时立即清理正面的 SSR/MAX 爆发残留与双画布粒子
+      if (!toFront) {
+        clearStageEffectsAndCanvases();
+        hideSSRBanner();
+      }
 
       if (isReducedMotion()) {
         showingFront = toFront;
@@ -3002,105 +3532,40 @@
         else {
           phase = 'CARD_BACK';
           backTapCta.style.display = 'none';
+          hideSSRBanner();
           updateRevealedHUD(false);
         }
+        wakeRenderLoop();
         return;
       }
 
       const startAngle = showingFront ? 180 : 0;
       const endAngle = toFront ? 180 : 0;
       const dir = toFront ? 1 : -1;
-      let swapped = false;
 
       playFlipWhoosh();
 
-      // SSR/MAX 采用蓄势反拉 + 厚重史诗翻转（同源 rAF 时钟 + 硬兜底防睡眠时钟偏移卡死）
+      // SSR/MAX 采用蓄势反拉 + 厚重史诗翻转（合入主渲染 tick 同帧推进 + 硬兜底防睡眠卡死）
       const windupMs = withCelebration && (effRarity === 'SSR' || effRarity === 'MAX') ? 145 : 120;
       const spinMs = withCelebration ? (effRarity === 'MAX' ? 780 : effRarity === 'SSR' ? 720 : 620) : 520;
-      let t0 = 0;
-      let flipFinished = false;
-
-      function finishFlipNow() {
-        if (flipFinished || phase !== 'FLIPPING') return;
-        flipFinished = true;
-        if (!swapped) {
-          swapped = true;
-          showingFront = toFront;
-          faceBack.style.display = toFront ? 'none' : 'flex';
-          faceFront.style.display = toFront ? 'flex' : 'none';
-          if (toFront && withCelebration) {
-            hasRevealedOnce = true;
-            isFinalClimaxPending = false;
-            triggerRarityRevealEffects(item, effRarity);
-            dispatchPackCollectedOnce();
-          }
-        }
-        flipAngle = endAngle;
-        tiltCurr.sc = 1;
-        cardEdgeFlash.style.opacity = '0';
-        if (toFront) {
-          enterCardFrontPhase(withCelebration);
-        } else {
-          phase = 'CARD_BACK';
-          idleSwayEnabled = true;
-          swayStartAt = 0;
-          backTapCta.style.display = 'none';
-          hideSSRBanner();
-          setStepIndicator(3, '卡背细节对照 · 与正面同框同材质');
-          updateRevealedHUD(false);
-        }
-      }
-
-      later(finishFlipNow, windupMs + spinMs + 220);
-
-      function animateFlip(now) {
-        if (phase !== 'FLIPPING' || flipFinished) return;
-        if (!t0) t0 = now;
-        const elapsed = Math.max(0, now - t0);
-        if (elapsed < windupMs) {
-          const p = elapsed / windupMs;
-          const ease = Math.sin(p * Math.PI * 0.5);
-          flipAngle = startAngle - dir * 16 * ease;
-          tiltCurr.sc = 1 - 0.03 * ease;
-          animRafIds.push(requestAnimationFrame(animateFlip));
-          return;
-        }
-
-        const sp = Math.max(0, Math.min(1, (elapsed - windupMs) / spinMs));
-        const c1 = 1.38;
-        const c3 = c1 + 1;
-        const eased = 1 + c3 * Math.pow(sp - 1, 3) + c1 * Math.pow(sp - 1, 2);
-        const windStart = startAngle - dir * 16;
-        flipAngle = windStart + (endAngle - windStart) * eased;
-        tiltCurr.sc = 1 + Math.sin(sp * Math.PI) * 0.095;
-
-        const distTo90 = Math.abs(flipAngle - 90);
-        if (distTo90 < 26) {
-          cardEdgeFlash.style.opacity = Math.pow(1 - distTo90 / 26, 1.55).toFixed(3);
-        } else {
-          cardEdgeFlash.style.opacity = '0';
-        }
-
-        if (!swapped && ((toFront && flipAngle >= 90) || (!toFront && flipAngle <= 90))) {
-          swapped = true;
-          showingFront = toFront;
-          faceBack.style.display = toFront ? 'none' : 'flex';
-          faceFront.style.display = toFront ? 'flex' : 'none';
-          if (toFront && withCelebration) {
-            hasRevealedOnce = true;
-            isFinalClimaxPending = false;
-            triggerRarityRevealEffects(item, effRarity);
-            dispatchPackCollectedOnce();
-          }
-        }
-
-        if (sp < 1) {
-          animRafIds.push(requestAnimationFrame(animateFlip));
-        } else {
-          finishFlipNow();
-        }
-      }
-      animRafIds.push(requestAnimationFrame(animateFlip));
+      flipAnim = {
+        toFront,
+        withCelebration,
+        startAngle,
+        endAngle,
+        dir,
+        windupMs,
+        spinMs,
+        t0: 0,
+        swapped: false,
+        finished: false,
+        item,
+        effRarity,
+      };
+      later(() => {
+        if (flipAnim && !flipAnim.finished) completeFlipAnim();
+      }, windupMs + spinMs + 220);
+      wakeRenderLoop();
     }
 
     function enterCardFrontPhase() {
@@ -3108,20 +3573,26 @@
       phase = 'CARD_FRONT';
       showingFront = true;
       flipAngle = 180;
-      idleSwayEnabled = true;
-      swayStartAt = 0;
       gyroBaseline = null;
+      enableIdleSwayIfDesktop();
 
       const LC = window.LabCards;
       const { card: item, pack, isPreview, starsEarned, justAscended } = currentDraw;
       const effRarity = resolveDrawRarity(currentDraw);
       const isMax = effRarity === 'MAX';
 
+      if (playingLiveTimer !== null) {
+        clearTimeout(playingLiveTimer);
+        playingLiveTimer = null;
+      }
       if (faceFront) {
         faceFront.classList.remove('playing-live');
         void faceFront.offsetWidth;
         faceFront.classList.add('playing-live');
-        later(() => faceFront && faceFront.classList.remove('playing-live'), 2150);
+        playingLiveTimer = setTimeout(() => {
+          playingLiveTimer = null;
+          if (faceFront) faceFront.classList.remove('playing-live');
+        }, 2150);
       }
 
       if (isMax) {
@@ -3210,6 +3681,9 @@
         `;
         dockEl.querySelector('#grToggleSideBtn').addEventListener('click', () => triggerHeroFlip(!showingFront, false));
         dockEl.querySelector('#grRetryPreviewBtn').addEventListener('click', () => {
+          if (window.LabTTS && typeof window.LabTTS.stop === 'function') {
+            try { window.LabTTS.stop(); } catch (_) {}
+          }
           const nextSession = prepareCandidateSession({
             packId: lastShowOpts && lastShowOpts.packId,
             save: false,
@@ -3293,6 +3767,7 @@
       upOverlay.setAttribute('role', 'dialog');
       upOverlay.setAttribute('aria-modal', 'true');
       upOverlay.setAttribute('aria-hidden', 'true');
+      upOverlay.setAttribute('tabindex', '-1');
       upOverlay.setAttribute('aria-label', '卡片升阶与集星中心');
       upOverlay.innerHTML = `<div class="gr-up-sheet" id="grUpSheet"></div>`;
       document.body.appendChild(upOverlay);
@@ -3302,12 +3777,7 @@
         if (e.target === upOverlay) closeUpgradeDialog();
       });
 
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && upOverlay && upOverlay.classList.contains('open')) {
-          e.preventDefault();
-          closeUpgradeDialog();
-        }
-      });
+      bindGlobalKeyHandler();
     }
 
     function openUpgradeOverlayBox() {
@@ -3364,14 +3834,16 @@
       const card = LC.CARD_MAP && LC.CARD_MAP[cardId];
       if (!card) return false;
       const pack = (LC.PACK_MAP && LC.PACK_MAP[card.packId]) || { id: card.packId, name: '典藏主题' };
-      const up = LC.getUpgradeStatus(card.id);
+      const up = typeof LC.getUpgradeStatus === 'function' ? LC.getUpgradeStatus(card.id) : null;
+      if (!up) return false;
       const maxMeta = (window.LabMaxRegistry && typeof window.LabMaxRegistry.getMeta === 'function')
         ? window.LabMaxRegistry.getMeta(card.id)
         : null;
       const imgUrl = LC.resolveImg(card.render || card.img);
 
-      ensureUpgradeDom();
-      upBusy = false;
+      try {
+        ensureUpgradeDom();
+        upBusy = false;
 
       if (!up.unlocked) {
         upSheet.innerHTML = `
@@ -3543,20 +4015,19 @@
 
         const delayMs = isReducedMotion() ? 160 : 720;
         setTimeout(() => {
-          inspectCard({
+          const opened = inspectCard({
             card: res.card,
             pack: res.pack,
             count: res.remainingCount,
             justAscended: { fromTier: res.fromTier, toTier: res.toTier },
           });
+          if (!opened) return;
           if (res.toTier === 'MAX') {
             triggerMAXClimax(res.card, false, { skipSound: true });
           } else if (res.toTier === 'SSR') {
             triggerSSRClimax(res.card, true);
           } else {
-            const rect = card3DBody ? card3DBody.getBoundingClientRect() : null;
-            const rcx = (rect && rect.width > 10) ? (rect.left + rect.width * 0.5) : (window.innerWidth * 0.5);
-            const rcy = (rect && rect.height > 10) ? (rect.top + rect.height * 0.5) : (window.innerHeight * 0.48);
+            const { cx: rcx, cy: rcy } = getStageCenterPoint();
             spawnRevealCelebration(rcx, rcy, res.toTier, false);
           }
           later(() => {
@@ -3576,15 +4047,21 @@
         starBtn.addEventListener('click', () => performUpgrade('stars'));
       }
 
-      openUpgradeOverlayBox();
-      return true;
+        openUpgradeOverlayBox();
+        return true;
+      } catch (err) {
+        console.error('[LabGlassReward.openUpgradeDialog]', err);
+        closeUpgradeDialog();
+        return false;
+      }
     }
 
     function openStarCenter() {
       const LC = window.LabCards;
-      if (!LC) return false;
-      ensureUpgradeDom();
-      upBusy = false;
+      if (!LC || typeof LC.getStats !== 'function') return false;
+      try {
+        ensureUpgradeDom();
+        upBusy = false;
 
       const stats = LC.getStats();
       const upgradable = [];
@@ -3681,8 +4158,13 @@
         });
       });
 
-      openUpgradeOverlayBox();
-      return true;
+        openUpgradeOverlayBox();
+        return true;
+      } catch (err) {
+        console.error('[LabGlassReward.openStarCenter]', err);
+        closeUpgradeDialog();
+        return false;
+      }
     }
 
     function openOverlayDisplay() {
@@ -3690,11 +4172,18 @@
         clearTimeout(closeHideTimer);
         closeHideTimer = null;
       }
+      if (!isOpen()) {
+        const active = document.activeElement;
+        if (active && active !== document.body && (!overlay || !overlay.contains(active))) {
+          prevActiveEl = active;
+        }
+      }
       if (document.body) document.body.classList.add('gr-modal-active');
       overlay.style.display = 'flex';
       overlay.setAttribute('aria-hidden', 'false');
       void overlay.offsetWidth;
       overlay.classList.add('open');
+      focusInsideOverlay();
     }
 
     function close() {
@@ -3703,18 +4192,32 @@
       dispatchPackCollectedOnce();
       clearPending();
       stopRenderLoop();
+      if (activeTearPointerId !== null && tearZone) {
+        try { tearZone.releasePointerCapture(activeTearPointerId); } catch (_) {}
+        activeTearPointerId = null;
+      }
+      if (activeCardPointerId !== null && card3DBody) {
+        try { card3DBody.releasePointerCapture(activeCardPointerId); } catch (_) {}
+        activeCardPointerId = null;
+      }
       phase = 'IDLE';
       gyroBaseline = null;
       gyroActive = false;
       tearDragging = false;
       pointerActive = false;
+      idleSwayEnabled = false;
       hideSSRBanner();
-      if (ambientEl) ambientEl.classList.remove('is-max-stage');
-      if (card3DBody) card3DBody.classList.remove('max-exploding', 'ssr-exploding');
-      if (faceFront) faceFront.classList.remove('max-exploding', 'ssr-exploding');
+      setSunburstMode(null, false);
+      if (lightBurstEl) lightBurstEl.classList.remove('fire', 'gold-burst', 'sr-burst', 'max-burst');
+      if (ambientEl) ambientEl.classList.remove('is-max-stage', 'surge');
+      if (ringsEl) ringsEl.classList.remove('pulse');
+      if (card3DBody) card3DBody.classList.remove('extracting-flight', 'final-anticipation', 'ssr-charging', 'max-exploding', 'ssr-exploding');
+      if (faceFront) faceFront.classList.remove('playing-live', 'max-exploding', 'ssr-exploding');
+      if (faceBack) faceBack.classList.remove('is-max-back');
 
-      if (packSpokeVoice && window.LabTTS && typeof window.LabTTS.stop === 'function') {
-        packSpokeVoice = false;
+      // 无论是否经由 .zh-speak-btn 或拆包引导发声，关闭弹窗时一律停止朗读
+      packSpokeVoice = false;
+      if (window.LabTTS && typeof window.LabTTS.stop === 'function') {
         try { window.LabTTS.stop(); } catch (_) {}
       }
 
@@ -3724,35 +4227,53 @@
       if (window.LabMaxFx && typeof window.LabMaxFx.clear === 'function') {
         try { window.LabMaxFx.clear(); } catch (_) {}
       }
-      if (bgCtx && fgCtx) {
-        bgCtx.clearRect(0, 0, W, H);
-        fgCtx.clearRect(0, 0, W, H);
+
+      ribbons = [];
+      beams = [];
+      shockwaves = [];
+      confetti = [];
+      sparks = [];
+      if (bgCanvas) {
+        bgCanvas.width = 1;
+        bgCanvas.height = 1;
       }
-      canvasHadParticles = false;
-
-      if (!overlay) return;
-      overlay.classList.remove('open', 'has-showcase');
-      overlay.setAttribute('aria-hidden', 'true');
-
-      // 立即彻底剥离所有子层交互态，杜绝任何透明子元素拦截底层页面点击！
-      if (cardRig) cardRig.classList.remove('elevated');
-      if (fanStage) {
-        fanStage.classList.remove('active');
-        fanStage.innerHTML = '';
-        fanStage.style.display = 'none';
-        fanStage.style.pointerEvents = 'none';
+      if (fgCanvas) {
+        fgCanvas.width = 1;
+        fgCanvas.height = 1;
       }
-      fanSlotEls = [];
-      if (packRig) packRig.classList.add('inactive');
-      if (tearZone) tearZone.classList.add('locked');
+      bgDirty = false;
+      fgDirty = false;
 
-      if (closeHideTimer) clearTimeout(closeHideTimer);
-      closeHideTimer = setTimeout(() => {
-        closeHideTimer = null;
-        if (overlay && !overlay.classList.contains('open')) {
-          overlay.style.display = 'none';
+      if (overlay) {
+        overlay.classList.remove('open', 'has-showcase');
+        overlay.setAttribute('aria-hidden', 'true');
+
+        // 立即彻底剥离所有子层交互态，杜绝任何透明子元素拦截底层页面点击！
+        if (cardRig) cardRig.classList.remove('elevated');
+        if (fanStage) {
+          fanStage.classList.remove('active');
+          fanStage.innerHTML = '';
+          fanStage.style.display = 'none';
+          fanStage.style.pointerEvents = 'none';
         }
-      }, 280);
+        fanSlotEls = [];
+        if (packRig) packRig.classList.add('inactive');
+        if (tearZone) tearZone.classList.add('locked');
+
+        if (closeHideTimer) clearTimeout(closeHideTimer);
+        closeHideTimer = setTimeout(() => {
+          closeHideTimer = null;
+          if (overlay && !overlay.classList.contains('open')) {
+            overlay.style.display = 'none';
+          }
+        }, 280);
+      }
+
+      const restoreEl = prevActiveEl;
+      prevActiveEl = null;
+      if (restoreEl && restoreEl.isConnected && typeof restoreEl.focus === 'function') {
+        try { restoreEl.focus({ preventScroll: true }); } catch (_) {}
+      }
 
       const cb = currentOnClose;
       currentOnClose = null;
@@ -3769,58 +4290,90 @@
 
     function show(custom) {
       const now = Date.now();
-      if (!custom?.force && now - lastShowAt < 1200) return false;
-      if (!custom?.force && (isOpen() || document.querySelector('.modal-backdrop.open'))) return false;
+      const opts = custom || {};
+      if (!opts.force && now - lastShowAt < 1200) return false;
+      if (!opts.force && (isOpen() || document.querySelector('.modal-backdrop.open'))) return false;
+      if (!window.LabCards) return false;
+
+      const session = prepareCandidateSession({
+        packId: opts.packId,
+        save: !opts.preview,
+        guaranteeSSR: !!opts.guaranteeSSR,
+        forceTier: opts.forceTier,
+        forceCardId: opts.forceCardId,
+      });
+      if (!session || !session.pack || !Array.isArray(session.candidates) || session.candidates.length === 0) {
+        return false;
+      }
+
+      if (opts.force) {
+        clearPendingForceTimer();
+      }
+      const prevOnClose = currentOnClose;
+      currentOnClose = null;
+      if (typeof prevOnClose === 'function' && prevOnClose !== opts.onClose) {
+        try { prevOnClose(); } catch (_) {}
+      }
+
       clearPending();
       lastShowAt = now;
-      lastShowOpts = custom || {};
-      currentOnClose = custom?.onClose || null;
+      lastShowOpts = opts;
+      currentOnClose = typeof opts.onClose === 'function' ? opts.onClose : null;
 
-      ensureDom();
-      openOverlayDisplay();
-      resizeCanvases();
-      startRenderLoop();
-
-      if (window.LabCards) {
-        const session = prepareCandidateSession({
-          packId: custom && custom.packId,
-          save: !(custom && custom.preview),
-          guaranteeSSR: !!(custom && custom.guaranteeSSR),
-          forceTier: custom && custom.forceTier,
-          forceCardId: custom && custom.forceCardId,
-        });
-        if (session && session.candidates.length > 0) {
-          startBoosterSequence(session);
-        }
+      try {
+        ensureDom();
+        openOverlayDisplay();
+        resizeCanvases();
+        startBoosterSequence(session);
+        wakeRenderLoop();
+        return true;
+      } catch (err) {
+        console.error('[LabGlassReward.show]', err);
+        currentOnClose = null;
+        close();
+        return false;
       }
-      return true;
     }
 
-    function inspectCard({ card: item, pack, count, rarityOverride, justAscended }) {
-      if (!item) return;
+    function inspectCard({ card: item, pack, count, rarityOverride, justAscended } = {}) {
       const LC = window.LabCards;
+      if (!item || !LC) return false;
       const resolvedPack = pack
-        || (LC && LC.PACK_MAP && LC.PACK_MAP[item.packId])
+        || (LC.PACK_MAP && LC.PACK_MAP[item.packId])
         || { id: item.packId || 'disney', name: '典藏主题', cards: [item] };
+      if (!resolvedPack) return false;
       const resolvedCount = count != null
         ? count
-        : ((LC && typeof LC.getCount === 'function') ? LC.getCount(item.id) : 1);
-      clearPending();
-      ensureDom();
+        : ((typeof LC.getCount === 'function') ? LC.getCount(item.id) : 1);
+
+      const prevOnClose = currentOnClose;
       currentOnClose = null;
-      openOverlayDisplay();
-      resizeCanvases();
-      startRenderLoop();
-      startDirectInspect({
-        card: item,
-        pack: resolvedPack,
-        count: resolvedCount,
-        rarityOverride: rarityOverride || null,
-        justAscended: justAscended || null,
-        isNew: false,
-        inspectOnly: true,
-        isPreview: false,
-      });
+      if (typeof prevOnClose === 'function') {
+        try { prevOnClose(); } catch (_) {}
+      }
+
+      clearPending();
+      try {
+        ensureDom();
+        openOverlayDisplay();
+        resizeCanvases();
+        startDirectInspect({
+          card: item,
+          pack: resolvedPack,
+          count: resolvedCount,
+          rarityOverride: rarityOverride || null,
+          justAscended: justAscended || null,
+          isNew: false,
+          inspectOnly: true,
+          isPreview: false,
+        });
+        wakeRenderLoop();
+        return true;
+      } catch (err) {
+        console.error('[LabGlassReward.inspectCard]', err);
+        close();
+        return false;
+      }
     }
 
     return {
@@ -3839,14 +4392,17 @@
 
   window.LabSound = {
     unlock,
+    cancelPendingPack,
     isMuted: () => muted,
     setMuted: (val) => {
       muted = !!val;
-      localStorage.setItem('lab_sfx_muted', muted ? '1' : '0');
+      safeSetStorage('lab_sfx_muted', muted ? '1' : '0');
+      notifyAudioMuteChange();
     },
     toggleMute: () => {
       muted = !muted;
-      localStorage.setItem('lab_sfx_muted', muted ? '1' : '0');
+      safeSetStorage('lab_sfx_muted', muted ? '1' : '0');
+      notifyAudioMuteChange();
       return muted;
     },
     pop: () => {
@@ -3869,9 +4425,18 @@
       if (opts && opts.showCard === false) return false;
       if (!window.LabCards) return false;
 
-      // 主动试拆一包（force: true）：100% 立即弹出
+      // 主动试拆一包（force: true）：100% 立即弹出，打开失败时仍保障 onClose 不丢失
       if (opts && opts.force) {
-        setTimeout(() => GlassReward.show(opts), 180);
+        cancelPendingPack();
+        const myToken = luckyCancelToken;
+        pendingForceOpenTimer = setTimeout(() => {
+          pendingForceOpenTimer = null;
+          if (myToken !== luckyCancelToken) return;
+          const opened = GlassReward.show(opts);
+          if (!opened && opts && typeof opts.onClose === 'function') {
+            opts.onClose();
+          }
+        }, 180);
         return true;
       }
 
@@ -3879,12 +4444,22 @@
       if (GlassReward.isOpen() || document.querySelector('.modal-backdrop.open')) return false;
       if (!shouldTriggerLuckyPack()) return false;
 
+      cancelPendingPack();
+      const myToken = luckyCancelToken;
+
       const openAfterVoice = () => {
+        pendingLuckyDelayTimer = null;
+        if (myToken !== luckyCancelToken) return;
         const trigger = () => {
-          setTimeout(() => {
+          if (myToken !== luckyCancelToken) return;
+          pendingAfterVoiceTimer = setTimeout(() => {
+            pendingAfterVoiceTimer = null;
+            if (myToken !== luckyCancelToken) return;
+            let opened = false;
             if (!GlassReward.isOpen() && !document.querySelector('.modal-backdrop.open')) {
-              GlassReward.show(opts);
-            } else if (opts && typeof opts.onClose === 'function') {
+              opened = !!GlassReward.show(opts);
+            }
+            if (!opened && opts && typeof opts.onClose === 'function') {
               opts.onClose();
             }
           }, 480);
@@ -3897,7 +4472,7 @@
       };
 
       // 先让出 360ms，确保同一事件中紧接着调用的 say()/LabTTS.play() 已进入播报态
-      setTimeout(openAfterVoice, 360);
+      pendingLuckyDelayTimer = setTimeout(openAfterVoice, 360);
       return true;
     },
     bounce: () => {

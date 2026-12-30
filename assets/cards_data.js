@@ -1,5 +1,5 @@
 /**
- * 虞云书 · 10 大主题互动收藏卡包数据、5 阶成长（N → R → SR → SSR → MAX）与集星升阶引擎
+ * 星光思维实验室 · 10 大主题互动收藏卡包数据、5 阶成长（N → R → SR → SSR → MAX）与集星升阶引擎
  * 10 × 10 = 100 张专属动画实景 + 5 层立体 Live 镭射卡 + 10 主题独立配音元数据
  * 主题：1.安全警长啦咘啦哆(10)  2.爱心萌可(10)  3.汪汪队(10)  4.迪士尼角色(10)  5.三丽鸥角色(10)  6.小马宝莉(10)  7.小猪佩奇(10)  8.布鲁伊(10)  9.超级飞侠(10)  10.奥特曼(10)
  */
@@ -108,9 +108,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
-        "img": "assets/characters/labrador/sheriff_labrador/renders/render.png",
-        "render": "assets/characters/labrador/sheriff_labrador/renders/render.png",
-        "scene": "assets/characters/labrador/sheriff_labrador/screenshots/scene.jpg",
+        "img": "assets/characters/labrador/sheriff_labrador/renders/render.webp",
+        "render": "assets/characters/labrador/sheriff_labrador/renders/render.webp",
+        "scene": "assets/characters/labrador/sheriff_labrador/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/lab_01.webp",
         "sceneName": "安全警长巡逻警局",
         "line": "安全第一条，动脑又勇敢，森林小镇由我守护！",
         "voiceAudio": "audio/cards/labrador/lab_01.mp3",
@@ -133,8 +134,7 @@
             "🔍"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "lab_02",
@@ -147,9 +147,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
-        "img": "assets/characters/labrador/officer_doberman/renders/render.png",
-        "render": "assets/characters/labrador/officer_doberman/renders/render.png",
-        "scene": "assets/characters/labrador/officer_doberman/screenshots/scene.jpg",
+        "img": "assets/characters/labrador/officer_doberman/renders/render.webp",
+        "render": "assets/characters/labrador/officer_doberman/renders/render.webp",
+        "scene": "assets/characters/labrador/officer_doberman/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/lab_02.webp",
         "sceneName": "水城警局巡逻前院",
         "line": "没有人能从我的手里逃跑！杜兵警员为你点赞！",
         "voiceAudio": "audio/cards/labrador/lab_02.mp3",
@@ -172,8 +173,7 @@
             "✨"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "lab_03",
@@ -186,9 +186,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
-        "img": "assets/characters/labrador/papillon/renders/render.png",
-        "render": "assets/characters/labrador/papillon/renders/render.png",
-        "scene": "assets/characters/labrador/papillon/screenshots/scene.jpg",
+        "img": "assets/characters/labrador/papillon/renders/render.webp",
+        "render": "assets/characters/labrador/papillon/renders/render.webp",
+        "scene": "assets/characters/labrador/papillon/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/lab_03.webp",
         "sceneName": "水城星光科技中心",
         "line": "小蝶警员出动无人机！这道题你解得又聪明又漂亮！",
         "voiceAudio": "audio/cards/labrador/lab_03.mp3",
@@ -211,8 +212,7 @@
             "💖"
           ],
           "liveMotion": "magic-hover"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "lab_04",
@@ -225,9 +225,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
-        "img": "assets/characters/labrador/dr_antel/renders/render.png",
-        "render": "assets/characters/labrador/dr_antel/renders/render.png",
-        "scene": "assets/characters/labrador/dr_antel/screenshots/scene.jpg",
+        "img": "assets/characters/labrador/dr_antel/renders/render.webp",
+        "render": "assets/characters/labrador/dr_antel/renders/render.webp",
+        "scene": "assets/characters/labrador/dr_antel/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/lab_04.webp",
         "sceneName": "水城智慧发明馆",
         "line": "羚羚羊为你鼓掌！安全小卫士，越学越厉害！",
         "voiceAudio": "audio/cards/labrador/lab_04.mp3",
@@ -250,14 +251,6 @@
             "✨"
           ],
           "liveMotion": "regal-glide"
-        },
-        "sketchfab": {
-          "uid": "565f1b83a9b74d1cb12b98973123497a",
-          "title": "Dr. Antel [Safety Sheriff Labrador]",
-          "author": "User 37564",
-          "animationCount": 1,
-          "embedUrl": "https://sketchfab.com/models/565f1b83a9b74d1cb12b98973123497a/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/dr-antel-safety-sheriff-labrador-565f1b83a9b74d1cb12b98973123497a"
         }
       },
       {
@@ -271,9 +264,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
-        "img": "assets/characters/labrador/kiki/renders/render.png",
-        "render": "assets/characters/labrador/kiki/renders/render.png",
-        "scene": "assets/characters/labrador/kiki/screenshots/scene.jpg",
+        "img": "assets/characters/labrador/kiki/renders/render.webp",
+        "render": "assets/characters/labrador/kiki/renders/render.webp",
+        "scene": "assets/characters/labrador/kiki/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/lab_05.webp",
         "sceneName": "宝宝巴士蔚蓝水城",
         "line": "奇奇来为你欢呼啦！爱动脑筋的小朋友最棒！",
         "voiceAudio": "audio/cards/labrador/lab_05.mp3",
@@ -296,14 +290,6 @@
             "✨"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": {
-          "uid": "c8126925f6c74d21b7a41f3d349a8076",
-          "title": "Kiki (Talking Kiki)",
-          "author": "raresun2008",
-          "animationCount": 15,
-          "embedUrl": "https://sketchfab.com/models/c8126925f6c74d21b7a41f3d349a8076/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/kiki-talking-kiki-c8126925f6c74d21b7a41f3d349a8076"
         }
       },
       {
@@ -317,9 +303,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
-        "img": "assets/characters/labrador/miumiu/renders/render.png",
-        "render": "assets/characters/labrador/miumiu/renders/render.png",
-        "scene": "assets/characters/labrador/miumiu/screenshots/scene.jpg",
+        "img": "assets/characters/labrador/miumiu/renders/render.webp",
+        "render": "assets/characters/labrador/miumiu/renders/render.webp",
+        "scene": "assets/characters/labrador/miumiu/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/lab_06.webp",
         "sceneName": "阳光港湾甜心岛",
         "line": "妙妙送你一颗小红星！认真思考的样子闪闪发光！",
         "voiceAudio": "audio/cards/labrador/lab_06.mp3",
@@ -342,8 +329,7 @@
             "💗"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "lab_07",
@@ -356,9 +342,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
-        "img": "assets/characters/labrador/dodo/renders/render.png",
-        "render": "assets/characters/labrador/dodo/renders/render.png",
-        "scene": "assets/characters/labrador/dodo/screenshots/scene.jpg",
+        "img": "assets/characters/labrador/dodo/renders/render.webp",
+        "render": "assets/characters/labrador/dodo/renders/render.webp",
+        "scene": "assets/characters/labrador/dodo/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/lab_07.webp",
         "sceneName": "水城阳光海湾镇",
         "line": "舅舅说勇敢细心就能破案！我也向你学习！",
         "voiceAudio": "audio/cards/labrador/lab_07.mp3",
@@ -381,8 +368,7 @@
             "✨"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "lab_08",
@@ -395,9 +381,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
-        "img": "assets/characters/labrador/hank/renders/render.png",
-        "render": "assets/characters/labrador/hank/renders/render.png",
-        "scene": "assets/characters/labrador/hank/screenshots/scene.jpg",
+        "img": "assets/characters/labrador/hank/renders/render.webp",
+        "render": "assets/characters/labrador/hank/renders/render.webp",
+        "scene": "assets/characters/labrador/hank/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/lab_08.webp",
         "sceneName": "水城泡泡运动场",
         "line": "太酷啦！动脑和运动一样，越练越强壮！",
         "voiceAudio": "audio/cards/labrador/lab_08.mp3",
@@ -420,8 +407,7 @@
             "🏆"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "lab_09",
@@ -434,9 +420,10 @@
         "rarity": "N",
         "baseRarity": "N",
         "rarityLabel": "NORMAL · 实景典藏普通卡",
-        "img": "assets/characters/labrador/momo/renders/render.png",
-        "render": "assets/characters/labrador/momo/renders/render.png",
-        "scene": "assets/characters/labrador/momo/screenshots/scene.jpg",
+        "img": "assets/characters/labrador/momo/renders/render.webp",
+        "render": "assets/characters/labrador/momo/renders/render.webp",
+        "scene": "assets/characters/labrador/momo/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/lab_09.webp",
         "sceneName": "蔚蓝海湾向阳坡",
         "line": "哇，答对啦！奖励你一根脆脆大胡萝卜！",
         "voiceAudio": "audio/cards/labrador/lab_09.mp3",
@@ -459,8 +446,7 @@
             "✨"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "lab_10",
@@ -473,9 +459,10 @@
         "rarity": "N",
         "baseRarity": "N",
         "rarityLabel": "NORMAL · 实景典藏普通卡",
-        "img": "assets/characters/labrador/mimi/renders/render.png",
-        "render": "assets/characters/labrador/mimi/renders/render.png",
-        "scene": "assets/characters/labrador/mimi/screenshots/scene.jpg",
+        "img": "assets/characters/labrador/mimi/renders/render.webp",
+        "render": "assets/characters/labrador/mimi/renders/render.webp",
+        "scene": "assets/characters/labrador/mimi/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/lab_10.webp",
         "sceneName": "梦幻泡泡嘉年华",
         "line": "喵呜～你观察得好仔细，真是个细心小侦探！",
         "voiceAudio": "audio/cards/labrador/lab_10.mp3",
@@ -498,8 +485,7 @@
             "✨"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": null
+        }
       }
     ]
   },
@@ -528,9 +514,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
-        "img": "assets/characters/teenieping/heartsping/renders/render.png",
-        "render": "assets/characters/teenieping/heartsping/renders/render.png",
-        "scene": "assets/characters/teenieping/heartsping/screenshots/scene.jpg",
+        "img": "assets/characters/teenieping/heartsping/renders/render.webp",
+        "render": "assets/characters/teenieping/heartsping/renders/render.webp",
+        "scene": "assets/characters/teenieping/heartsping/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/tnp_01.webp",
         "sceneName": "爱心玫瑰甜品屋 · Heartrose Bakery",
         "line": "甜心魔法闪耀时刻，今天也要元气满满哟！",
         "voiceAudio": "audio/cards/teenieping/tnp_01.mp3",
@@ -553,14 +540,6 @@
             "⭐"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": {
-          "uid": "c8412a5aced44d298959e2e7aede0cfb",
-          "title": "Heartsping Animtion Rig But Great",
-          "author": "mux",
-          "animationCount": 2,
-          "embedUrl": "https://sketchfab.com/models/c8412a5aced44d298959e2e7aede0cfb/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/heartsping-animtion-rig-but-great-c8412a5aced44d298959e2e7aede0cfb"
         }
       },
       {
@@ -574,9 +553,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
-        "img": "assets/characters/teenieping/romi/renders/render.png",
-        "render": "assets/characters/teenieping/romi/renders/render.png",
-        "scene": "assets/characters/teenieping/romi/screenshots/scene.jpg",
+        "img": "assets/characters/teenieping/romi/renders/render.webp",
+        "render": "assets/characters/teenieping/romi/renders/render.webp",
+        "scene": "assets/characters/teenieping/romi/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/tnp_02.webp",
         "sceneName": "情感王国城堡 · Emotions Kingdom Castle",
         "line": "乐美公主为你鼓掌！勇敢思考的样子闪闪发光！",
         "voiceAudio": "audio/cards/teenieping/tnp_02.mp3",
@@ -599,14 +579,6 @@
             "🌹"
           ],
           "liveMotion": "regal-glide"
-        },
-        "sketchfab": {
-          "uid": "cc0105e1892d44d5a5b8fcf1e3491aca",
-          "title": "Catch Ping AR - Romi",
-          "author": "Ironside73",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/cc0105e1892d44d5a5b8fcf1e3491aca/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/catch-ping-ar-romi-cc0105e1892d44d5a5b8fcf1e3491aca"
         }
       },
       {
@@ -620,9 +592,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
-        "img": "assets/characters/teenieping/balletping/renders/render.png",
-        "render": "assets/characters/teenieping/balletping/renders/render.png",
-        "scene": "assets/characters/teenieping/balletping/screenshots/scene.jpg",
+        "img": "assets/characters/teenieping/balletping/renders/render.webp",
+        "render": "assets/characters/teenieping/balletping/renders/render.webp",
+        "scene": "assets/characters/teenieping/balletping/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/tnp_03.webp",
         "sceneName": "璀璨粉金宫殿 · Cake Palace",
         "line": "芭蕾萌可为你跳一支旋转舞，你的思路真优雅！",
         "voiceAudio": "audio/cards/teenieping/tnp_03.mp3",
@@ -645,8 +618,7 @@
             "🎀"
           ],
           "liveMotion": "regal-glide"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "tnp_04",
@@ -659,9 +631,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
-        "img": "assets/characters/teenieping/candyping/renders/render.png",
-        "render": "assets/characters/teenieping/candyping/renders/render.png",
-        "scene": "assets/characters/teenieping/candyping/screenshots/scene.jpg",
+        "img": "assets/characters/teenieping/candyping/renders/render.webp",
+        "render": "assets/characters/teenieping/candyping/renders/render.webp",
+        "scene": "assets/characters/teenieping/candyping/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/tnp_04.webp",
         "sceneName": "甜蜜甜品镇 · Dessert Town",
         "line": "送你一颗甜甜的彩虹糖果，答对题目心情美美哒！",
         "voiceAudio": "audio/cards/teenieping/tnp_04.mp3",
@@ -684,14 +657,6 @@
             "✨"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": {
-          "uid": "9d119d22154642b09fea1c56167b188b",
-          "title": "Candyping",
-          "author": "mitsumallow",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/9d119d22154642b09fea1c56167b188b/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/candyping-9d119d22154642b09fea1c56167b188b"
         }
       },
       {
@@ -705,9 +670,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
-        "img": "assets/characters/teenieping/twinkleping/renders/render.png",
-        "render": "assets/characters/teenieping/twinkleping/renders/render.png",
-        "scene": "assets/characters/teenieping/twinkleping/screenshots/scene.jpg",
+        "img": "assets/characters/teenieping/twinkleping/renders/render.webp",
+        "render": "assets/characters/teenieping/twinkleping/renders/render.webp",
+        "scene": "assets/characters/teenieping/twinkleping/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/tnp_05.webp",
         "sceneName": "星辰闪耀村 · Space Star Village",
         "line": "一闪一闪亮晶晶，闪亮萌可把最亮的星章送给你！",
         "voiceAudio": "audio/cards/teenieping/tnp_05.mp3",
@@ -730,8 +696,7 @@
             "💫"
           ],
           "liveMotion": "magic-hover"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "tnp_06",
@@ -744,9 +709,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
-        "img": "assets/characters/teenieping/dadaping/renders/render.png",
-        "render": "assets/characters/teenieping/dadaping/renders/render.png",
-        "scene": "assets/characters/teenieping/dadaping/screenshots/scene.jpg",
+        "img": "assets/characters/teenieping/dadaping/renders/render.webp",
+        "render": "assets/characters/teenieping/dadaping/renders/render.webp",
+        "scene": "assets/characters/teenieping/dadaping/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/tnp_06.webp",
         "sceneName": "和谐小镇学院 · Harmony Town School",
         "line": "正正萌可检查完毕：步骤清晰完全正确，满分！",
         "voiceAudio": "audio/cards/teenieping/tnp_06.mp3",
@@ -769,14 +735,6 @@
             "💎"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": {
-          "uid": "0e42417c6e0144cb8d01f9dfdf3b3d9b",
-          "title": "Mobile - Catch Ping AR - Dadaping (1)",
-          "author": "Ironside73",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/0e42417c6e0144cb8d01f9dfdf3b3d9b/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/mobile-catch-ping-ar-dadaping-1-0e42417c6e0144cb8d01f9dfdf3b3d9b"
         }
       },
       {
@@ -790,9 +748,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
-        "img": "assets/characters/teenieping/gogoping/renders/render.png",
-        "render": "assets/characters/teenieping/gogoping/renders/render.png",
-        "scene": "assets/characters/teenieping/gogoping/screenshots/scene.jpg",
+        "img": "assets/characters/teenieping/gogoping/renders/render.webp",
+        "render": "assets/characters/teenieping/gogoping/renders/render.webp",
+        "scene": "assets/characters/teenieping/gogoping/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/tnp_07.webp",
         "sceneName": "和谐小镇广场 · Harmony Town",
         "line": "冲呀！勇勇萌可最佩服你遇到难题不退缩的样子！",
         "voiceAudio": "audio/cards/teenieping/tnp_07.mp3",
@@ -815,14 +774,6 @@
             "✨"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": {
-          "uid": "f49ac6af8e944565aabb5d8345572eeb",
-          "title": "Gogoping Animate Rig",
-          "author": "mux",
-          "animationCount": 3,
-          "embedUrl": "https://sketchfab.com/models/f49ac6af8e944565aabb5d8345572eeb/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/gogoping-animate-rig-f49ac6af8e944565aabb5d8345572eeb"
         }
       },
       {
@@ -836,9 +787,10 @@
         "rarity": "N",
         "baseRarity": "N",
         "rarityLabel": "NORMAL · 实景典藏普通卡",
-        "img": "assets/characters/teenieping/chachaping/renders/render.png",
-        "render": "assets/characters/teenieping/chachaping/renders/render.png",
-        "scene": "assets/characters/teenieping/chachaping/screenshots/scene.jpg",
+        "img": "assets/characters/teenieping/chachaping/renders/render.webp",
+        "render": "assets/characters/teenieping/chachaping/renders/render.webp",
+        "scene": "assets/characters/teenieping/chachaping/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/tnp_08.webp",
         "sceneName": "和谐小镇花房 · Harmony Town Flower Shop",
         "line": "希望萌可为你浇灌快乐小花，笑眯眯答对真棒！",
         "voiceAudio": "audio/cards/teenieping/tnp_08.mp3",
@@ -861,14 +813,6 @@
             "✨"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": {
-          "uid": "39a43fc235f7410aab085daa83add986",
-          "title": "Chachaping (Winking - Happy)",
-          "author": "mux",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/39a43fc235f7410aab085daa83add986/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/chachaping-winking-happy-39a43fc235f7410aab085daa83add986"
         }
       },
       {
@@ -882,9 +826,10 @@
         "rarity": "N",
         "baseRarity": "N",
         "rarityLabel": "NORMAL · 实景典藏普通卡",
-        "img": "assets/characters/teenieping/lalaping/renders/render.png",
-        "render": "assets/characters/teenieping/lalaping/renders/render.png",
-        "scene": "assets/characters/teenieping/lalaping/screenshots/scene.jpg",
+        "img": "assets/characters/teenieping/lalaping/renders/render.webp",
+        "render": "assets/characters/teenieping/lalaping/renders/render.webp",
+        "scene": "assets/characters/teenieping/lalaping/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/tnp_09.webp",
         "sceneName": "星光梦幻舞台 · Jewel Star Stage",
         "line": "拉拉拉！乐乐萌可拿起麦克风，为你唱一首胜利之歌！",
         "voiceAudio": "audio/cards/teenieping/tnp_09.mp3",
@@ -907,8 +852,7 @@
             "✨"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "tnp_10",
@@ -921,9 +865,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
-        "img": "assets/characters/teenieping/happying/renders/render.png",
-        "render": "assets/characters/teenieping/happying/renders/render.png",
-        "scene": "assets/characters/teenieping/happying/screenshots/scene.jpg",
+        "img": "assets/characters/teenieping/happying/renders/render.webp",
+        "render": "assets/characters/teenieping/happying/renders/render.webp",
+        "scene": "assets/characters/teenieping/happying/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/tnp_10.webp",
         "sceneName": "光之梦幻湖 · Lake of Light",
         "line": "幸福魔法降临！幸福萌可说爱思考的孩子最开心！",
         "voiceAudio": "audio/cards/teenieping/tnp_10.mp3",
@@ -946,14 +891,6 @@
             "✨"
           ],
           "liveMotion": "magic-hover"
-        },
-        "sketchfab": {
-          "uid": "4785ab6696a640f9bc02a460abfdbeac",
-          "title": "Mobile - Catch! Ping AR - Teeniepings - Happying",
-          "author": "anjr0132",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/4785ab6696a640f9bc02a460abfdbeac/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/mobile-catch-ping-ar-teeniepings-happying-4785ab6696a640f9bc02a460abfdbeac"
         }
       }
     ]
@@ -983,9 +920,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
-        "img": "assets/characters/pawpatrol/chase/renders/render.png",
-        "render": "assets/characters/pawpatrol/chase/renders/render.png",
-        "scene": "assets/characters/pawpatrol/chase/screenshots/scene.jpg",
+        "img": "assets/characters/pawpatrol/chase/renders/render.webp",
+        "render": "assets/characters/pawpatrol/chase/renders/render.webp",
+        "scene": "assets/characters/pawpatrol/chase/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/paw_01.webp",
         "sceneName": "冒险湾总部瞭望塔 · The Lookout",
         "line": "包在我身上！阿奇随时准备出发救援！",
         "voiceAudio": "audio/cards/pawpatrol/paw_01.mp3",
@@ -1008,14 +946,6 @@
             "⭐"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": {
-          "uid": "6c29272daa83410db803fc22ce07f715",
-          "title": "Chase Paw Patrol Movie (Animation)",
-          "author": "Guilherme Navarro",
-          "animationCount": 16,
-          "embedUrl": "https://sketchfab.com/models/6c29272daa83410db803fc22ce07f715/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/chase-paw-patrol-movie-animation-6c29272daa83410db803fc22ce07f715"
         }
       },
       {
@@ -1029,9 +959,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
-        "img": "assets/characters/pawpatrol/marshall/renders/render.png",
-        "render": "assets/characters/pawpatrol/marshall/renders/render.png",
-        "scene": "assets/characters/pawpatrol/marshall/screenshots/scene.jpg",
+        "img": "assets/characters/pawpatrol/marshall/renders/render.webp",
+        "render": "assets/characters/pawpatrol/marshall/renders/render.webp",
+        "scene": "assets/characters/pawpatrol/marshall/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/paw_02.webp",
         "sceneName": "冒险湾消防救援站 · Fire Rescue Station",
         "line": "我火力全开啦！毛毛为你送上最热情的消防掌声！",
         "voiceAudio": "audio/cards/pawpatrol/paw_02.mp3",
@@ -1054,14 +985,6 @@
             "⭐"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": {
-          "uid": "b35263db7fff491a955a2072868495df",
-          "title": "Marshall Paw Patrol Movie",
-          "author": "Guilherme Navarro",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/b35263db7fff491a955a2072868495df/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/marshall-paw-patrol-movie-b35263db7fff491a955a2072868495df"
         }
       },
       {
@@ -1075,9 +998,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
-        "img": "assets/characters/pawpatrol/skye/renders/render.png",
-        "render": "assets/characters/pawpatrol/skye/renders/render.png",
-        "scene": "assets/characters/pawpatrol/skye/screenshots/scene.jpg",
+        "img": "assets/characters/pawpatrol/skye/renders/render.webp",
+        "render": "assets/characters/pawpatrol/skye/renders/render.webp",
+        "scene": "assets/characters/pawpatrol/skye/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/paw_03.webp",
         "sceneName": "冒险湾云端机场 · Adventure Bay Airport",
         "line": "让我们飞上天空吧！天天觉得你答得又轻巧又漂亮！",
         "voiceAudio": "audio/cards/pawpatrol/paw_03.mp3",
@@ -1100,14 +1024,6 @@
             "✨"
           ],
           "liveMotion": "magic-hover"
-        },
-        "sketchfab": {
-          "uid": "599187130fab4f579481dafba2b05c3a",
-          "title": "Skye Paw Patrol Movie",
-          "author": "Guilherme Navarro",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/599187130fab4f579481dafba2b05c3a/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/skye-paw-patrol-movie-599187130fab4f579481dafba2b05c3a"
         }
       },
       {
@@ -1121,9 +1037,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
-        "img": "assets/characters/pawpatrol/rubble/renders/render.png",
-        "render": "assets/characters/pawpatrol/rubble/renders/render.png",
-        "scene": "assets/characters/pawpatrol/rubble/screenshots/scene.jpg",
+        "img": "assets/characters/pawpatrol/rubble/renders/render.webp",
+        "render": "assets/characters/pawpatrol/rubble/renders/render.webp",
+        "scene": "assets/characters/pawpatrol/rubble/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/paw_04.webp",
         "sceneName": "冒险湾跨海大桥 · Adventure Bay Bridge",
         "line": "小砾已经准备好了！难题通通推平，你真棒！",
         "voiceAudio": "audio/cards/pawpatrol/paw_04.mp3",
@@ -1146,14 +1063,6 @@
             "✨"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": {
-          "uid": "73e3994b46c64fa18422168013ed3d3e",
-          "title": "Rubble Paw Patrol Movie",
-          "author": "Guilherme Navarro",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/73e3994b46c64fa18422168013ed3d3e/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/rubble-paw-patrol-movie-73e3994b46c64fa18422168013ed3d3e"
         }
       },
       {
@@ -1167,9 +1076,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
-        "img": "assets/characters/pawpatrol/rocky/renders/render.png",
-        "render": "assets/characters/pawpatrol/rocky/renders/render.png",
-        "scene": "assets/characters/pawpatrol/rocky/screenshots/scene.jpg",
+        "img": "assets/characters/pawpatrol/rocky/renders/render.webp",
+        "render": "assets/characters/pawpatrol/rocky/renders/render.webp",
+        "scene": "assets/characters/pawpatrol/rocky/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/paw_05.webp",
         "sceneName": "冒险湾市政公园 · Adventure Bay Park",
         "line": "绿色代表出发！灰灰最喜欢你爱动脑筋的样子！",
         "voiceAudio": "audio/cards/pawpatrol/paw_05.mp3",
@@ -1192,14 +1102,6 @@
             "✨"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": {
-          "uid": "5166be58bc6748a493020cf5df2e6b7d",
-          "title": "Rocky Paw Patrol Movie",
-          "author": "Guilherme Navarro",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/5166be58bc6748a493020cf5df2e6b7d/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/rocky-paw-patrol-movie-5166be58bc6748a493020cf5df2e6b7d"
         }
       },
       {
@@ -1213,9 +1115,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
-        "img": "assets/characters/pawpatrol/zuma/renders/render.png",
-        "render": "assets/characters/pawpatrol/zuma/renders/render.png",
-        "scene": "assets/characters/pawpatrol/zuma/screenshots/scene.jpg",
+        "img": "assets/characters/pawpatrol/zuma/renders/render.webp",
+        "render": "assets/characters/pawpatrol/zuma/renders/render.webp",
+        "scene": "assets/characters/pawpatrol/zuma/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/paw_06.webp",
         "sceneName": "冒险湾阳光海滩 · Adventure Beach",
         "line": "让我们潜入水中吧！路马踏着浪花来为你欢呼！",
         "voiceAudio": "audio/cards/pawpatrol/paw_06.mp3",
@@ -1238,14 +1141,6 @@
             "✨"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": {
-          "uid": "30d9eedbf45d41358b67222b83096ce7",
-          "title": "Zuma Paw Patrol Movie",
-          "author": "Guilherme Navarro",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/30d9eedbf45d41358b67222b83096ce7/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/zuma-paw-patrol-movie-30d9eedbf45d41358b67222b83096ce7"
         }
       },
       {
@@ -1259,9 +1154,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
-        "img": "assets/characters/pawpatrol/everest/renders/render.png",
-        "render": "assets/characters/pawpatrol/everest/renders/render.png",
-        "scene": "assets/characters/pawpatrol/everest/screenshots/scene.jpg",
+        "img": "assets/characters/pawpatrol/everest/renders/render.webp",
+        "render": "assets/characters/pawpatrol/everest/renders/render.webp",
+        "scene": "assets/characters/pawpatrol/everest/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/paw_07.webp",
         "sceneName": "杰克雪山滑雪场 · Jake's Mountain",
         "line": "冰雪或雪地，我随时准备就绪！珠珠为你点大大的赞！",
         "voiceAudio": "audio/cards/pawpatrol/paw_07.mp3",
@@ -1284,14 +1180,6 @@
             "✨"
           ],
           "liveMotion": "regal-glide"
-        },
-        "sketchfab": {
-          "uid": "4698129fdbd04eb7b5e5a75fdf0becf7",
-          "title": "Everest (Paw Patrol) Rig",
-          "author": "Guilherme Navarro",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/4698129fdbd04eb7b5e5a75fdf0becf7/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/everest-paw-patrol-rig-4698129fdbd04eb7b5e5a75fdf0becf7"
         }
       },
       {
@@ -1305,9 +1193,10 @@
         "rarity": "N",
         "baseRarity": "N",
         "rarityLabel": "NORMAL · 实景典藏普通卡",
-        "img": "assets/characters/pawpatrol/tracker/renders/render.png",
-        "render": "assets/characters/pawpatrol/tracker/renders/render.png",
-        "scene": "assets/characters/pawpatrol/tracker/screenshots/scene.jpg",
+        "img": "assets/characters/pawpatrol/tracker/renders/render.webp",
+        "render": "assets/characters/pawpatrol/tracker/renders/render.webp",
+        "scene": "assets/characters/pawpatrol/tracker/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/paw_08.webp",
         "sceneName": "神秘热带丛林 · The Jungle Oasis",
         "line": "我的大耳朵听见啦，你这道题答得又准又响亮！",
         "voiceAudio": "audio/cards/pawpatrol/paw_08.mp3",
@@ -1330,14 +1219,6 @@
             "✨"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": {
-          "uid": "fc0021fcab7a42a6b626df33f5804aa0",
-          "title": "Tracker (Paw Patrol)",
-          "author": "Guilherme Navarro",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/fc0021fcab7a42a6b626df33f5804aa0/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/tracker-paw-patrol-fc0021fcab7a42a6b626df33f5804aa0"
         }
       },
       {
@@ -1351,9 +1232,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
-        "img": "assets/characters/pawpatrol/ryder/renders/render.png",
-        "render": "assets/characters/pawpatrol/ryder/renders/render.png",
-        "scene": "assets/characters/pawpatrol/ryder/screenshots/scene.jpg",
+        "img": "assets/characters/pawpatrol/ryder/renders/render.webp",
+        "render": "assets/characters/pawpatrol/ryder/renders/render.webp",
+        "scene": "assets/characters/pawpatrol/ryder/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/paw_09.webp",
         "sceneName": "汪汪队总部瞭望塔 · Lookout HQ",
         "line": "没有困难的工作，只有勇敢的狗狗和聪明的你！任务完成！",
         "voiceAudio": "audio/cards/pawpatrol/paw_09.mp3",
@@ -1376,14 +1258,6 @@
             "✨"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": {
-          "uid": "58bf3334d150461183e972c79c5d5abe",
-          "title": "Ryder (Paw Patrol Movie)",
-          "author": "Guilherme Navarro",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/58bf3334d150461183e972c79c5d5abe/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/ryder-paw-patrol-movie-58bf3334d150461183e972c79c5d5abe"
         }
       },
       {
@@ -1397,9 +1271,10 @@
         "rarity": "N",
         "baseRarity": "N",
         "rarityLabel": "NORMAL · 实景典藏普通卡",
-        "img": "assets/characters/pawpatrol/liberty/renders/render.png",
-        "render": "assets/characters/pawpatrol/liberty/renders/render.png",
-        "scene": "assets/characters/pawpatrol/liberty/screenshots/scene.jpg",
+        "img": "assets/characters/pawpatrol/liberty/renders/render.webp",
+        "render": "assets/characters/pawpatrol/liberty/renders/render.webp",
+        "scene": "assets/characters/pawpatrol/liberty/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/paw_10.webp",
         "sceneName": "冒险城霓虹天际线 · Adventure City",
         "line": "贝贝开着酷炫小摩托赶来啦，这座城市的聪明冠军就是你！",
         "voiceAudio": "audio/cards/pawpatrol/paw_10.mp3",
@@ -1422,14 +1297,6 @@
             "✨"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": {
-          "uid": "bd6294c62829424da3cbe403738d546f",
-          "title": "Liberty Paw Patrol Movie",
-          "author": "Guilherme Navarro",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/bd6294c62829424da3cbe403738d546f/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/liberty-paw-patrol-movie-bd6294c62829424da3cbe403738d546f"
         }
       }
     ]
@@ -1459,9 +1326,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
-        "img": "assets/characters/disney/elsa/renders/render_cutout.png",
-        "render": "assets/characters/disney/elsa/renders/render_cutout.png",
-        "scene": "assets/characters/disney/elsa/screenshots/scene.jpg",
+        "img": "assets/characters/disney/elsa/renders/render_cutout.webp",
+        "render": "assets/characters/disney/elsa/renders/render_cutout.webp",
+        "scene": "assets/characters/disney/elsa/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/dis_01.webp",
         "sceneName": "北山冰雪宫殿 · Elsa's Ice Palace",
         "line": "冰雪魔法随心绽放，勇敢做闪耀的自己！",
         "voiceAudio": "audio/cards/disney/dis_01.mp3",
@@ -1484,14 +1352,6 @@
             "⭐"
           ],
           "liveMotion": "regal-glide"
-        },
-        "sketchfab": {
-          "uid": "9ea3f3fcbf7d404d8f2306af6973077d",
-          "title": "Elsa (Frozen Adventures)",
-          "author": "Guilherme Navarro",
-          "animationCount": 20,
-          "embedUrl": "https://sketchfab.com/models/9ea3f3fcbf7d404d8f2306af6973077d/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/elsa-frozen-adventures-9ea3f3fcbf7d404d8f2306af6973077d"
         }
       },
       {
@@ -1505,9 +1365,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
-        "img": "assets/characters/disney/anna/renders/render_cutout.png",
-        "render": "assets/characters/disney/anna/renders/render_cutout.png",
-        "scene": "assets/characters/disney/anna/screenshots/scene.jpg",
+        "img": "assets/characters/disney/anna/renders/render_cutout.webp",
+        "render": "assets/characters/disney/anna/renders/render_cutout.webp",
+        "scene": "assets/characters/disney/anna/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/dis_02.webp",
         "sceneName": "阿伦戴尔城堡峡湾 · Arendelle Castle",
         "line": "安娜公主给你一个温暖大拥抱！勇敢又善良的你太棒啦！",
         "voiceAudio": "audio/cards/disney/dis_02.mp3",
@@ -1530,14 +1391,6 @@
             "❄️"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": {
-          "uid": "9590ef898b364f408da7182cb18a7cd8",
-          "title": "KH3 Anna (Frozen)",
-          "author": "Guilherme Navarro",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/9590ef898b364f408da7182cb18a7cd8/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/kh3-anna-frozen-9590ef898b364f408da7182cb18a7cd8"
         }
       },
       {
@@ -1551,9 +1404,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
-        "img": "assets/characters/disney/olaf/renders/render_cutout.png",
-        "render": "assets/characters/disney/olaf/renders/render_cutout.png",
-        "scene": "assets/characters/disney/olaf/screenshots/scene.jpg",
+        "img": "assets/characters/disney/olaf/renders/render_cutout.webp",
+        "render": "assets/characters/disney/olaf/renders/render_cutout.webp",
+        "scene": "assets/characters/disney/olaf/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/dis_03.webp",
         "sceneName": "北山冬日雪林 · North Mountain",
         "line": "你好我是雪宝，我喜欢温暖的抱抱！这道题答得太赞啦！",
         "voiceAudio": "audio/cards/disney/dis_03.mp3",
@@ -1576,14 +1430,6 @@
             "✨"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": {
-          "uid": "1d59bf02df5044a88780e163fc90f7f8",
-          "title": "Olaf (Disney's Frozen)",
-          "author": "elvinguhl",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/1d59bf02df5044a88780e163fc90f7f8/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/olaf-disneys-frozen-1d59bf02df5044a88780e163fc90f7f8"
         }
       },
       {
@@ -1597,9 +1443,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
-        "img": "assets/characters/disney/judy_hopps/renders/render_cutout.png",
-        "render": "assets/characters/disney/judy_hopps/renders/render_cutout.png",
-        "scene": "assets/characters/disney/judy_hopps/screenshots/scene.jpg",
+        "img": "assets/characters/disney/judy_hopps/renders/render_cutout.webp",
+        "render": "assets/characters/disney/judy_hopps/renders/render_cutout.webp",
+        "scene": "assets/characters/disney/judy_hopps/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/dis_04.webp",
         "sceneName": "动物城中心广场 · Savanna Central",
         "line": "在这里任何人都能成就任何梦想！朱迪警官向勇敢的你敬礼！",
         "voiceAudio": "audio/cards/disney/dis_04.mp3",
@@ -1622,14 +1469,6 @@
             "💙"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": {
-          "uid": "8655d22f526a44b59db9f48917ab3635",
-          "title": "Judy Hopps (Zootopia)",
-          "author": "Guilherme Navarro",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/8655d22f526a44b59db9f48917ab3635/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/judy-hopps-zootopia-8655d22f526a44b59db9f48917ab3635"
         }
       },
       {
@@ -1643,9 +1482,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
-        "img": "assets/characters/disney/nick_wilde/renders/render_cutout.png",
-        "render": "assets/characters/disney/nick_wilde/renders/render_cutout.png",
-        "scene": "assets/characters/disney/nick_wilde/screenshots/scene.jpg",
+        "img": "assets/characters/disney/nick_wilde/renders/render_cutout.webp",
+        "render": "assets/characters/disney/nick_wilde/renders/render_cutout.webp",
+        "scene": "assets/characters/disney/nick_wilde/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/dis_05.webp",
         "sceneName": "撒哈拉广场阳光街区 · Sahara Square",
         "line": "嘿，小天才！尼克冲你眨眨眼：这题解得比我还机智！",
         "voiceAudio": "audio/cards/disney/dis_05.mp3",
@@ -1668,14 +1508,6 @@
             "⭐"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": {
-          "uid": "7ba78d917c67474eb863e54e04aeffcc",
-          "title": "Nick Wilde (Zootopia)",
-          "author": "Guilherme Navarro",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/7ba78d917c67474eb863e54e04aeffcc/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/nick-wilde-zootopia-7ba78d917c67474eb863e54e04aeffcc"
         }
       },
       {
@@ -1689,9 +1521,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
-        "img": "assets/characters/disney/snow_white/renders/render_cutout.png",
-        "render": "assets/characters/disney/snow_white/renders/render_cutout.png",
-        "scene": "assets/characters/disney/snow_white/screenshots/scene.jpg",
+        "img": "assets/characters/disney/snow_white/renders/render_cutout.webp",
+        "render": "assets/characters/disney/snow_white/renders/render_cutout.webp",
+        "scene": "assets/characters/disney/snow_white/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/dis_06.webp",
         "sceneName": "七个小矮人森林木屋 · Dwarfs' Cottage",
         "line": "白雪公主和森林小鸟一起唱歌祝贺你答对啦！",
         "voiceAudio": "audio/cards/disney/dis_06.mp3",
@@ -1714,8 +1547,7 @@
             "✨"
           ],
           "liveMotion": "regal-glide"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "dis_07",
@@ -1728,9 +1560,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
-        "img": "assets/characters/disney/cinderella/renders/render_cutout.png",
-        "render": "assets/characters/disney/cinderella/renders/render_cutout.png",
-        "scene": "assets/characters/disney/cinderella/screenshots/scene.jpg",
+        "img": "assets/characters/disney/cinderella/renders/render_cutout.webp",
+        "render": "assets/characters/disney/cinderella/renders/render_cutout.webp",
+        "scene": "assets/characters/disney/cinderella/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/dis_07.webp",
         "sceneName": "童话皇家城堡 · The King's Castle",
         "line": "只要心怀梦想，魔法就会发生！灰姑娘为你点亮水晶星光！",
         "voiceAudio": "audio/cards/disney/dis_07.mp3",
@@ -1753,8 +1586,7 @@
             "👑"
           ],
           "liveMotion": "magic-hover"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "dis_08",
@@ -1767,9 +1599,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
-        "img": "assets/characters/disney/ariel/renders/render_cutout.png",
-        "render": "assets/characters/disney/ariel/renders/render_cutout.png",
-        "scene": "assets/characters/disney/ariel/screenshots/scene.jpg",
+        "img": "assets/characters/disney/ariel/renders/render_cutout.webp",
+        "render": "assets/characters/disney/ariel/renders/render_cutout.webp",
+        "scene": "assets/characters/disney/ariel/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/dis_08.webp",
         "sceneName": "亚特兰蒂卡海底王宫 · Atlantica Palace",
         "line": "爱丽儿公主唱起海洋之歌，夸你像珍珠一样闪亮！",
         "voiceAudio": "audio/cards/disney/dis_08.mp3",
@@ -1792,8 +1625,7 @@
             "✨"
           ],
           "liveMotion": "magic-hover"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "dis_09",
@@ -1806,9 +1638,10 @@
         "rarity": "N",
         "baseRarity": "N",
         "rarityLabel": "NORMAL · 实景典藏普通卡",
-        "img": "assets/characters/disney/belle/renders/render_cutout.png",
-        "render": "assets/characters/disney/belle/renders/render_cutout.png",
-        "scene": "assets/characters/disney/belle/screenshots/scene.jpg",
+        "img": "assets/characters/disney/belle/renders/render_cutout.webp",
+        "render": "assets/characters/disney/belle/renders/render_cutout.webp",
+        "scene": "assets/characters/disney/belle/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/dis_09.webp",
         "sceneName": "野兽城堡金色舞厅 · The Grand Ballroom",
         "line": "爱读书爱思考最美啦！贝儿公主把魔法玫瑰送给你！",
         "voiceAudio": "audio/cards/disney/dis_09.mp3",
@@ -1831,8 +1664,7 @@
             "💛"
           ],
           "liveMotion": "regal-glide"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "dis_10",
@@ -1845,9 +1677,10 @@
         "rarity": "N",
         "baseRarity": "N",
         "rarityLabel": "NORMAL · 实景典藏普通卡",
-        "img": "assets/characters/disney/rapunzel/renders/render_cutout.png",
-        "render": "assets/characters/disney/rapunzel/renders/render_cutout.png",
-        "scene": "assets/characters/disney/rapunzel/screenshots/scene.jpg",
+        "img": "assets/characters/disney/rapunzel/renders/render_cutout.webp",
+        "render": "assets/characters/disney/rapunzel/renders/render_cutout.webp",
+        "scene": "assets/characters/disney/rapunzel/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/dis_10.webp",
         "sceneName": "科罗纳王国天灯夜空 · Corona Lanterns",
         "line": "满天金色天灯为你升起！乐佩公主夸你充满好奇心！",
         "voiceAudio": "audio/cards/disney/dis_10.mp3",
@@ -1870,8 +1703,7 @@
             "🌟"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": null
+        }
       }
     ]
   },
@@ -1900,9 +1732,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
-        "img": "assets/characters/sanrio/cinnamoroll/renders/render.png",
-        "render": "assets/characters/sanrio/cinnamoroll/renders/render.png",
-        "scene": "assets/characters/sanrio/cinnamoroll/screenshots/scene.jpg",
+        "img": "assets/characters/sanrio/cinnamoroll/renders/render.webp",
+        "render": "assets/characters/sanrio/cinnamoroll/renders/render.webp",
+        "scene": "assets/characters/sanrio/cinnamoroll/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/san_01.webp",
         "sceneName": "云端茶杯城堡王国 · Cinnamoroll's Cloud Kingdom",
         "line": "乘着软绵绵的云朵，飘向甜甜的桂皮卷小店！",
         "voiceAudio": "audio/cards/sanrio/san_01.mp3",
@@ -1925,14 +1758,6 @@
             "⭐"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": {
-          "uid": "b688fe0758d7477eade4bcafc61d0eb7",
-          "title": "Cinnamoroll",
-          "author": "jiayingc",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/b688fe0758d7477eade4bcafc61d0eb7/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.32",
-          "modelUrl": "https://sketchfab.com/3d-models/cinnamoroll-b688fe0758d7477eade4bcafc61d0eb7"
         }
       },
       {
@@ -1946,9 +1771,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
-        "img": "assets/characters/sanrio/kuromi/renders/render.png",
-        "render": "assets/characters/sanrio/kuromi/renders/render.png",
-        "scene": "assets/characters/sanrio/kuromi/screenshots/scene.jpg",
+        "img": "assets/characters/sanrio/kuromi/renders/render.webp",
+        "render": "assets/characters/sanrio/kuromi/renders/render.webp",
+        "scene": "assets/characters/sanrio/kuromi/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/san_02.webp",
         "sceneName": "月夜星光城堡 · Moonlit Starry Castle",
         "line": "哼哼，库洛米宣布这道题你答得超酷，给你一张闪卡！",
         "voiceAudio": "audio/cards/sanrio/san_02.mp3",
@@ -1971,14 +1797,6 @@
             "⭐"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": {
-          "uid": "a9a4883cbc2a40e89722001aa6288ba8",
-          "title": "Kuromi",
-          "author": "jiayingc",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/a9a4883cbc2a40e89722001aa6288ba8/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.3",
-          "modelUrl": "https://sketchfab.com/3d-models/kuromi-a9a4883cbc2a40e89722001aa6288ba8"
         }
       },
       {
@@ -1992,9 +1810,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
-        "img": "assets/characters/sanrio/my_melody/renders/render.png",
-        "render": "assets/characters/sanrio/my_melody/renders/render.png",
-        "scene": "assets/characters/sanrio/my_melody/screenshots/scene.jpg",
+        "img": "assets/characters/sanrio/my_melody/renders/render.webp",
+        "render": "assets/characters/sanrio/my_melody/renders/render.webp",
+        "scene": "assets/characters/sanrio/my_melody/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/san_03.webp",
         "sceneName": "草莓花林甜品屋 · Strawberry Blossom Cottage",
         "line": "美乐蒂为你折了一朵粉色小花，慢慢想就能答对哦！",
         "voiceAudio": "audio/cards/sanrio/san_03.mp3",
@@ -2017,14 +1836,6 @@
             "🎀"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": {
-          "uid": "5da54a9f55e4460990585b37050a5624",
-          "title": "Sanrio My Melody 3D Model 🌼",
-          "author": "YukiTori",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/5da54a9f55e4460990585b37050a5624/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.3",
-          "modelUrl": "https://sketchfab.com/3d-models/sanrio-my-melody-3d-model-5da54a9f55e4460990585b37050a5624"
         }
       },
       {
@@ -2038,9 +1849,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "SPARKLE RARE · 实景动态闪卡",
-        "img": "assets/characters/sanrio/hello_kitty/renders/render.png",
-        "render": "assets/characters/sanrio/hello_kitty/renders/render.png",
-        "scene": "assets/characters/sanrio/hello_kitty/screenshots/scene.jpg",
+        "img": "assets/characters/sanrio/hello_kitty/renders/render.webp",
+        "render": "assets/characters/sanrio/hello_kitty/renders/render.webp",
+        "scene": "assets/characters/sanrio/hello_kitty/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/san_04.webp",
         "sceneName": "凯蒂红蝴蝶结小屋 · Hello Kitty's Bow Cottage",
         "line": "凯蒂猫摇摇蝴蝶结，祝贺你又收获一颗智慧星星！",
         "voiceAudio": "audio/cards/sanrio/san_04.mp3",
@@ -2063,14 +1875,6 @@
             "⭐"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": {
-          "uid": "206076bf9fc14bdc914a6560953ae3ec",
-          "title": "Hello Kitty sanrio new version (3D Rigged)",
-          "author": "RIK Cyprus 12",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/206076bf9fc14bdc914a6560953ae3ec/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.3",
-          "modelUrl": "https://sketchfab.com/3d-models/hello-kitty-sanrio-new-version-3d-rigged-206076bf9fc14bdc914a6560953ae3ec"
         }
       },
       {
@@ -2084,9 +1888,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "SPARKLE RARE · 实景动态闪卡",
-        "img": "assets/characters/sanrio/pompompurin/renders/render.png",
-        "render": "assets/characters/sanrio/pompompurin/renders/render.png",
-        "scene": "assets/characters/sanrio/pompompurin/screenshots/scene.jpg",
+        "img": "assets/characters/sanrio/pompompurin/renders/render.webp",
+        "render": "assets/characters/sanrio/pompompurin/renders/render.webp",
+        "scene": "assets/characters/sanrio/pompompurin/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/san_05.webp",
         "sceneName": "甜点云朵王国 · Sweet Cupcake Kingdom",
         "line": "布丁狗摇着小尾巴为你开心，软萌又聪明的你最棒！",
         "voiceAudio": "audio/cards/sanrio/san_05.mp3",
@@ -2109,14 +1914,6 @@
             "⭐"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": {
-          "uid": "7bcb3db40d2b47ffb135509fa5b395de",
-          "title": "Pom Pom Purin 3",
-          "author": "MarisolPerez",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/7bcb3db40d2b47ffb135509fa5b395de/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.3",
-          "modelUrl": "https://sketchfab.com/3d-models/pom-pom-purin-3-7bcb3db40d2b47ffb135509fa5b395de"
         }
       },
       {
@@ -2130,9 +1927,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
-        "img": "assets/characters/sanrio/pochacco/renders/render.png",
-        "render": "assets/characters/sanrio/pochacco/renders/render.png",
-        "scene": "assets/characters/sanrio/pochacco/screenshots/scene.jpg",
+        "img": "assets/characters/sanrio/pochacco/renders/render.webp",
+        "render": "assets/characters/sanrio/pochacco/renders/render.webp",
+        "scene": "assets/characters/sanrio/pochacco/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/san_06.webp",
         "sceneName": "樱桃镇阳光绿坡 · Cherry Town Sunny Hill",
         "line": "帕恰狗颠起小足球为你欢呼！你今天解题又快又稳！",
         "voiceAudio": "audio/cards/sanrio/san_06.mp3",
@@ -2155,14 +1953,6 @@
             "⭐"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": {
-          "uid": "4739a4130ed742bfa9884f35db553d2f",
-          "title": "Pochacco (Sanrio) 3D",
-          "author": "kyriacougiorgos21",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/4739a4130ed742bfa9884f35db553d2f/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.3",
-          "modelUrl": "https://sketchfab.com/3d-models/pochacco-sanrio-3d-4739a4130ed742bfa9884f35db553d2f"
         }
       },
       {
@@ -2176,9 +1966,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
-        "img": "assets/characters/sanrio/little_twin_stars/renders/render.png",
-        "render": "assets/characters/sanrio/little_twin_stars/renders/render.png",
-        "scene": "assets/characters/sanrio/little_twin_stars/screenshots/scene.jpg",
+        "img": "assets/characters/sanrio/little_twin_stars/renders/render.webp",
+        "render": "assets/characters/sanrio/little_twin_stars/renders/render.webp",
+        "scene": "assets/characters/sanrio/little_twin_stars/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/san_07.webp",
         "sceneName": "云端星光童话城堡 · Starry Cloud Castle",
         "line": "双子星挥动星光魔杖，把夜空最亮的智慧星送给你！",
         "voiceAudio": "audio/cards/sanrio/san_07.mp3",
@@ -2201,8 +1992,7 @@
             "💫"
           ],
           "liveMotion": "magic-hover"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "san_08",
@@ -2215,9 +2005,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
-        "img": "assets/characters/sanrio/keroppi/renders/render.png",
-        "render": "assets/characters/sanrio/keroppi/renders/render.png",
-        "scene": "assets/characters/sanrio/keroppi/screenshots/scene.jpg",
+        "img": "assets/characters/sanrio/keroppi/renders/render.webp",
+        "render": "assets/characters/sanrio/keroppi/renders/render.webp",
+        "scene": "assets/characters/sanrio/keroppi/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/san_08.webp",
         "sceneName": "翠绿湖畔花林 · Emerald Lakeside Meadow",
         "line": "呱呱！大眼蛙在荷叶上跳起胜利舞，夸你真机灵！",
         "voiceAudio": "audio/cards/sanrio/san_08.mp3",
@@ -2240,8 +2031,7 @@
             "🎵"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "san_09",
@@ -2254,9 +2044,10 @@
         "rarity": "N",
         "baseRarity": "N",
         "rarityLabel": "NORMAL · 实景典藏普通卡",
-        "img": "assets/characters/sanrio/badtz_maru/renders/render.png",
-        "render": "assets/characters/sanrio/badtz_maru/renders/render.png",
-        "scene": "assets/characters/sanrio/badtz_maru/screenshots/scene.jpg",
+        "img": "assets/characters/sanrio/badtz_maru/renders/render.webp",
+        "render": "assets/characters/sanrio/badtz_maru/renders/render.webp",
+        "scene": "assets/characters/sanrio/badtz_maru/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/san_09.webp",
         "sceneName": "星夜恐龙广场 · Starry Night Dino Plaza",
         "line": "酷企鹅抱起胳膊点点头：不错嘛，这题答得相当帅气！",
         "voiceAudio": "audio/cards/sanrio/san_09.mp3",
@@ -2279,8 +2070,7 @@
             "😎"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "san_10",
@@ -2293,9 +2083,10 @@
         "rarity": "N",
         "baseRarity": "N",
         "rarityLabel": "NORMAL · 实景典藏普通卡",
-        "img": "assets/characters/sanrio/hangyodon/renders/render.png",
-        "render": "assets/characters/sanrio/hangyodon/renders/render.png",
-        "scene": "assets/characters/sanrio/hangyodon/screenshots/scene.jpg",
+        "img": "assets/characters/sanrio/hangyodon/renders/render.webp",
+        "render": "assets/characters/sanrio/hangyodon/renders/render.webp",
+        "scene": "assets/characters/sanrio/hangyodon/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/san_10.webp",
         "sceneName": "珊瑚海滨棕榈屋 · Coral Seaside Villa",
         "line": "汉顿和头顶小章鱼一起冒泡祝贺你，越学越厉害啦！",
         "voiceAudio": "audio/cards/sanrio/san_10.mp3",
@@ -2318,8 +2109,7 @@
             "🌊"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": null
+        }
       }
     ]
   },
@@ -2348,9 +2138,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
-        "img": "assets/characters/mylittlepony/twilight_sparkle/renders/render_cutout.png",
-        "render": "assets/characters/mylittlepony/twilight_sparkle/renders/render_cutout.png",
-        "scene": "assets/characters/mylittlepony/twilight_sparkle/screenshots/scene.jpg",
+        "img": "assets/characters/mylittlepony/twilight_sparkle/renders/render_cutout.webp",
+        "render": "assets/characters/mylittlepony/twilight_sparkle/renders/render_cutout.webp",
+        "scene": "assets/characters/mylittlepony/twilight_sparkle/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/mlp_01.webp",
         "sceneName": "小马谷 · 友谊城堡",
         "line": "友谊就是最强大的魔法，一起去探索知识吧！",
         "voiceAudio": "audio/cards/mylittlepony/mlp_01.mp3",
@@ -2373,14 +2164,6 @@
             "⭐"
           ],
           "liveMotion": "magic-hover"
-        },
-        "sketchfab": {
-          "uid": "5f56454bf21446939962cb5a3de55fc5",
-          "title": "Twilight Sparkle",
-          "author": "royalroyaltymodel112",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/5f56454bf21446939962cb5a3de55fc5/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.30",
-          "modelUrl": "https://sketchfab.com/3d-models/twilight-sparkle-5f56454bf21446939962cb5a3de55fc5"
         }
       },
       {
@@ -2394,9 +2177,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
-        "img": "assets/characters/mylittlepony/pinkie_pie/renders/render_cutout.png",
-        "render": "assets/characters/mylittlepony/pinkie_pie/renders/render_cutout.png",
-        "scene": "assets/characters/mylittlepony/pinkie_pie/screenshots/scene.jpg",
+        "img": "assets/characters/mylittlepony/pinkie_pie/renders/render_cutout.webp",
+        "render": "assets/characters/mylittlepony/pinkie_pie/renders/render_cutout.webp",
+        "scene": "assets/characters/mylittlepony/pinkie_pie/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/mlp_02.webp",
         "sceneName": "小马谷 · 方糖角落甜品屋",
         "line": "砰砰彩带飞起来！碧琪要为你举办一场答对庆祝派对！",
         "voiceAudio": "audio/cards/mylittlepony/mlp_02.mp3",
@@ -2419,14 +2203,6 @@
             "✨"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": {
-          "uid": "04c68b7f14ca4ff0b6b3688c14ba52a0",
-          "title": "Pinkie Pie",
-          "author": "royalroyaltymodel112",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/04c68b7f14ca4ff0b6b3688c14ba52a0/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.30",
-          "modelUrl": "https://sketchfab.com/3d-models/pinkie-pie-04c68b7f14ca4ff0b6b3688c14ba52a0"
         }
       },
       {
@@ -2440,9 +2216,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
-        "img": "assets/characters/mylittlepony/rainbow_dash/renders/render_cutout.png",
-        "render": "assets/characters/mylittlepony/rainbow_dash/renders/render_cutout.png",
-        "scene": "assets/characters/mylittlepony/rainbow_dash/screenshots/scene.jpg",
+        "img": "assets/characters/mylittlepony/rainbow_dash/renders/render_cutout.webp",
+        "render": "assets/characters/mylittlepony/rainbow_dash/renders/render_cutout.webp",
+        "scene": "assets/characters/mylittlepony/rainbow_dash/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/mlp_03.webp",
         "sceneName": "云中城 · 天马彩虹之都",
         "line": "酷毙了！你解题的速度像云宝的彩虹音爆一样精彩！",
         "voiceAudio": "audio/cards/mylittlepony/mlp_03.mp3",
@@ -2465,14 +2242,6 @@
             "✨"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": {
-          "uid": "ff9edb048bda425eb154fce4f30ed1e6",
-          "title": "Rainbowdash",
-          "author": "royalroyaltymodel112",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/ff9edb048bda425eb154fce4f30ed1e6/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.30",
-          "modelUrl": "https://sketchfab.com/3d-models/rainbowdash-ff9edb048bda425eb154fce4f30ed1e6"
         }
       },
       {
@@ -2486,9 +2255,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
-        "img": "assets/characters/mylittlepony/fluttershy/renders/render_cutout.png",
-        "render": "assets/characters/mylittlepony/fluttershy/renders/render_cutout.png",
-        "scene": "assets/characters/mylittlepony/fluttershy/screenshots/scene.jpg",
+        "img": "assets/characters/mylittlepony/fluttershy/renders/render_cutout.webp",
+        "render": "assets/characters/mylittlepony/fluttershy/renders/render_cutout.webp",
+        "scene": "assets/characters/mylittlepony/fluttershy/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/mlp_04.webp",
         "sceneName": "小马谷 · 柔柔林间小屋",
         "line": "柔柔和蝴蝶小伙伴们轻声说：你做得真的太好了！",
         "voiceAudio": "audio/cards/mylittlepony/mlp_04.mp3",
@@ -2511,14 +2281,6 @@
             "✨"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": {
-          "uid": "a8272dbdcfa44439a97e1885836545fd",
-          "title": "Fluttershy",
-          "author": "royalroyaltymodel112",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/a8272dbdcfa44439a97e1885836545fd/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.30",
-          "modelUrl": "https://sketchfab.com/3d-models/fluttershy-a8272dbdcfa44439a97e1885836545fd"
         }
       },
       {
@@ -2532,9 +2294,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
-        "img": "assets/characters/mylittlepony/rarity/renders/render_cutout.png",
-        "render": "assets/characters/mylittlepony/rarity/renders/render_cutout.png",
-        "scene": "assets/characters/mylittlepony/rarity/screenshots/scene.jpg",
+        "img": "assets/characters/mylittlepony/rarity/renders/render_cutout.webp",
+        "render": "assets/characters/mylittlepony/rarity/renders/render_cutout.webp",
+        "scene": "assets/characters/mylittlepony/rarity/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/mlp_05.webp",
         "sceneName": "小马谷 · 旋转木马精品屋",
         "line": "太优雅了亲爱的！珍奇把最闪耀的宝石奖章送给你！",
         "voiceAudio": "audio/cards/mylittlepony/mlp_05.mp3",
@@ -2557,14 +2320,6 @@
             "⭐"
           ],
           "liveMotion": "regal-glide"
-        },
-        "sketchfab": {
-          "uid": "243600fe8ad04ff382162b54640a323b",
-          "title": "Rarity",
-          "author": "royalroyaltymodel112",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/243600fe8ad04ff382162b54640a323b/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.30",
-          "modelUrl": "https://sketchfab.com/3d-models/rarity-243600fe8ad04ff382162b54640a323b"
         }
       },
       {
@@ -2578,9 +2333,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
-        "img": "assets/characters/mylittlepony/applejack/renders/render_cutout.png",
-        "render": "assets/characters/mylittlepony/applejack/renders/render_cutout.png",
-        "scene": "assets/characters/mylittlepony/applejack/screenshots/scene.jpg",
+        "img": "assets/characters/mylittlepony/applejack/renders/render_cutout.webp",
+        "render": "assets/characters/mylittlepony/applejack/renders/render_cutout.webp",
+        "scene": "assets/characters/mylittlepony/applejack/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/mlp_06.webp",
         "sceneName": "小马谷 · 甜苹果园",
         "line": "干得漂亮！苹果嘉儿摘了最甜的大红苹果奖励你！",
         "voiceAudio": "audio/cards/mylittlepony/mlp_06.mp3",
@@ -2603,14 +2359,6 @@
             "⭐"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": {
-          "uid": "9ca45b45ddd440bf8a7afbd6077d60b0",
-          "title": "Applejack",
-          "author": "royalroyaltymodel112",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/9ca45b45ddd440bf8a7afbd6077d60b0/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.30",
-          "modelUrl": "https://sketchfab.com/3d-models/applejack-9ca45b45ddd440bf8a7afbd6077d60b0"
         }
       },
       {
@@ -2624,9 +2372,10 @@
         "rarity": "N",
         "baseRarity": "N",
         "rarityLabel": "NORMAL · 实景典藏普通卡",
-        "img": "assets/characters/mylittlepony/spike/renders/render_cutout.png",
-        "render": "assets/characters/mylittlepony/spike/renders/render_cutout.png",
-        "scene": "assets/characters/mylittlepony/spike/screenshots/scene.jpg",
+        "img": "assets/characters/mylittlepony/spike/renders/render_cutout.webp",
+        "render": "assets/characters/mylittlepony/spike/renders/render_cutout.webp",
+        "scene": "assets/characters/mylittlepony/spike/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/mlp_07.webp",
         "sceneName": "小马谷 · 金橡树图书馆",
         "line": "穗龙喷出绿色魔法信件，把你的好成绩传遍小马谷！",
         "voiceAudio": "audio/cards/mylittlepony/mlp_07.mp3",
@@ -2649,8 +2398,7 @@
             "✨"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "mlp_08",
@@ -2663,9 +2411,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
-        "img": "assets/characters/mylittlepony/princess_celestia/renders/render_cutout.png",
-        "render": "assets/characters/mylittlepony/princess_celestia/renders/render_cutout.png",
-        "scene": "assets/characters/mylittlepony/princess_celestia/screenshots/scene.jpg",
+        "img": "assets/characters/mylittlepony/princess_celestia/renders/render_cutout.webp",
+        "render": "assets/characters/mylittlepony/princess_celestia/renders/render_cutout.webp",
+        "scene": "assets/characters/mylittlepony/princess_celestia/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/mlp_08.webp",
         "sceneName": "坎特洛特 · 晨光皇家城堡",
         "line": "阳光洒满大地！宇宙公主称赞你智慧与勇气并存！",
         "voiceAudio": "audio/cards/mylittlepony/mlp_08.mp3",
@@ -2688,8 +2437,7 @@
             "🌟"
           ],
           "liveMotion": "regal-glide"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "mlp_09",
@@ -2702,9 +2450,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
-        "img": "assets/characters/mylittlepony/princess_luna/renders/render_cutout.png",
-        "render": "assets/characters/mylittlepony/princess_luna/renders/render_cutout.png",
-        "scene": "assets/characters/mylittlepony/princess_luna/screenshots/scene.jpg",
+        "img": "assets/characters/mylittlepony/princess_luna/renders/render_cutout.webp",
+        "render": "assets/characters/mylittlepony/princess_luna/renders/render_cutout.webp",
+        "scene": "assets/characters/mylittlepony/princess_luna/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/mlp_09.webp",
         "sceneName": "坎特洛特 · 月夜星空城堡",
         "line": "夜空星辰为你闪耀！月亮公主嘉奖专注思考的你！",
         "voiceAudio": "audio/cards/mylittlepony/mlp_09.mp3",
@@ -2727,8 +2476,7 @@
             "✨"
           ],
           "liveMotion": "magic-hover"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "mlp_10",
@@ -2741,9 +2489,10 @@
         "rarity": "N",
         "baseRarity": "N",
         "rarityLabel": "NORMAL · 实景典藏普通卡",
-        "img": "assets/characters/mylittlepony/princess_cadance/renders/render_cutout.png",
-        "render": "assets/characters/mylittlepony/princess_cadance/renders/render_cutout.png",
-        "scene": "assets/characters/mylittlepony/princess_cadance/screenshots/scene.jpg",
+        "img": "assets/characters/mylittlepony/princess_cadance/renders/render_cutout.webp",
+        "render": "assets/characters/mylittlepony/princess_cadance/renders/render_cutout.webp",
+        "scene": "assets/characters/mylittlepony/princess_cadance/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/mlp_10.webp",
         "sceneName": "水晶帝国 · 闪耀水晶城堡",
         "line": "音韵公主展开水晶爱心翅膀，祝福你越学越开心！",
         "voiceAudio": "audio/cards/mylittlepony/mlp_10.mp3",
@@ -2766,8 +2515,7 @@
             "🌸"
           ],
           "liveMotion": "regal-glide"
-        },
-        "sketchfab": null
+        }
       }
     ]
   },
@@ -2796,9 +2544,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
-        "img": "assets/characters/peppapig/peppa_pig/renders/render.png",
-        "render": "assets/characters/peppapig/peppa_pig/renders/render.png",
-        "scene": "assets/characters/peppapig/peppa_pig/screenshots/scene.jpg",
+        "img": "assets/characters/peppapig/peppa_pig/renders/render.webp",
+        "render": "assets/characters/peppapig/peppa_pig/renders/render.webp",
+        "scene": "assets/characters/peppapig/peppa_pig/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/pep_01.webp",
         "sceneName": "山坡上的佩奇黄房子 · Peppa's House",
         "line": "穿上小雨靴，一起去快乐跳泥坑吧！",
         "voiceAudio": "audio/cards/peppapig/pep_01.mp3",
@@ -2821,14 +2570,6 @@
             "🫧"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": {
-          "uid": "f4a3f6c2763441d1ac874455f7a9f519",
-          "title": "Peppa Pig model rigged mixamo for unity",
-          "author": "Spongebobloversketchfab",
-          "animationCount": 1,
-          "embedUrl": "https://sketchfab.com/models/f4a3f6c2763441d1ac874455f7a9f519/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.28",
-          "modelUrl": "https://sketchfab.com/3d-models/peppa-pig-model-rigged-mixamo-for-unity-f4a3f6c2763441d1ac874455f7a9f519"
         }
       },
       {
@@ -2842,9 +2583,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 实景动态闪卡",
-        "img": "assets/characters/peppapig/george_pig/renders/render.png",
-        "render": "assets/characters/peppapig/george_pig/renders/render.png",
-        "scene": "assets/characters/peppapig/george_pig/screenshots/scene.jpg",
+        "img": "assets/characters/peppapig/george_pig/renders/render.webp",
+        "render": "assets/characters/peppapig/george_pig/renders/render.webp",
+        "scene": "assets/characters/peppapig/george_pig/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/pep_02.webp",
         "sceneName": "自然历史博物馆 · The Museum",
         "line": "恐龙！吼呜！乔治抱着小恐龙为你开心鼓掌！",
         "voiceAudio": "audio/cards/peppapig/pep_02.mp3",
@@ -2867,14 +2609,6 @@
             "🫧"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": {
-          "uid": "70a70b38a2f74e08b926c4ef5c5f53ca",
-          "title": "rig do george pig versao CGI",
-          "author": "sapo estudio de animaçao",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/70a70b38a2f74e08b926c4ef5c5f53ca/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.28",
-          "modelUrl": "https://sketchfab.com/3d-models/rig-do-george-pig-versao-cgi-70a70b38a2f74e08b926c4ef5c5f53ca"
         }
       },
       {
@@ -2888,9 +2622,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
-        "img": "assets/characters/peppapig/mummy_pig/renders/render.png",
-        "render": "assets/characters/peppapig/mummy_pig/renders/render.png",
-        "scene": "assets/characters/peppapig/mummy_pig/screenshots/scene.jpg",
+        "img": "assets/characters/peppapig/mummy_pig/renders/render.webp",
+        "render": "assets/characters/peppapig/mummy_pig/renders/render.webp",
+        "scene": "assets/characters/peppapig/mummy_pig/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/pep_03.webp",
         "sceneName": "佩奇小镇玻璃商城 · Peppatown Mall",
         "line": "猪妈妈笑眯眯地夸你：真是个爱动脑筋的好孩子！",
         "voiceAudio": "audio/cards/peppapig/pep_03.mp3",
@@ -2913,8 +2648,7 @@
             "🦆"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "pep_04",
@@ -2927,9 +2661,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
-        "img": "assets/characters/peppapig/daddy_pig/renders/render.png",
-        "render": "assets/characters/peppapig/daddy_pig/renders/render.png",
-        "scene": "assets/characters/peppapig/daddy_pig/screenshots/scene.jpg",
+        "img": "assets/characters/peppapig/daddy_pig/renders/render.webp",
+        "render": "assets/characters/peppapig/daddy_pig/renders/render.webp",
+        "scene": "assets/characters/peppapig/daddy_pig/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/pep_04.webp",
         "sceneName": "风吹城堡山顶 · Windy Castle",
         "line": "哈哈！猪爸爸说这方面你可真是小专家，完全答对啦！",
         "voiceAudio": "audio/cards/peppapig/pep_04.mp3",
@@ -2952,8 +2687,7 @@
             "🌤️"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "pep_05",
@@ -2966,9 +2700,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
-        "img": "assets/characters/peppapig/suzy_sheep/renders/render.png",
-        "render": "assets/characters/peppapig/suzy_sheep/renders/render.png",
-        "scene": "assets/characters/peppapig/suzy_sheep/screenshots/scene.jpg",
+        "img": "assets/characters/peppapig/suzy_sheep/renders/render.webp",
+        "render": "assets/characters/peppapig/suzy_sheep/renders/render.webp",
+        "scene": "assets/characters/peppapig/suzy_sheep/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/pep_05.webp",
         "sceneName": "小羊苏西绿山坡 · Suzy's House",
         "line": "咩咩！小羊苏西为你贴上一枚闪亮小贴纸！",
         "voiceAudio": "audio/cards/peppapig/pep_05.mp3",
@@ -2991,8 +2726,7 @@
             "☁️"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "pep_06",
@@ -3005,9 +2739,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
-        "img": "assets/characters/peppapig/rebecca_rabbit/renders/render.png",
-        "render": "assets/characters/peppapig/rebecca_rabbit/renders/render.png",
-        "scene": "assets/characters/peppapig/rebecca_rabbit/screenshots/scene.jpg",
+        "img": "assets/characters/peppapig/rebecca_rabbit/renders/render.webp",
+        "render": "assets/characters/peppapig/rebecca_rabbit/renders/render.webp",
+        "scene": "assets/characters/peppapig/rebecca_rabbit/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/pep_06.webp",
         "sceneName": "山坡上的兔兔洞屋 · Rebecca Rabbit's House",
         "line": "瑞贝卡竖起长耳朵为你欢呼，你答得又快又准！",
         "voiceAudio": "audio/cards/peppapig/pep_06.mp3",
@@ -3030,8 +2765,7 @@
             "🌿"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "pep_07",
@@ -3044,9 +2778,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
-        "img": "assets/characters/peppapig/danny_dog/renders/render.png",
-        "render": "assets/characters/peppapig/danny_dog/renders/render.png",
-        "scene": "assets/characters/peppapig/danny_dog/screenshots/scene.jpg",
+        "img": "assets/characters/peppapig/danny_dog/renders/render.webp",
+        "render": "assets/characters/peppapig/danny_dog/renders/render.webp",
+        "scene": "assets/characters/peppapig/danny_dog/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/pep_07.webp",
         "sceneName": "小狗丹尼海盗旗小屋 · Danny's House",
         "line": "汪汪！丹尼举起望远镜发现了一位答题小冠军！",
         "voiceAudio": "audio/cards/peppapig/pep_07.mp3",
@@ -3069,8 +2804,7 @@
             "🌊"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "pep_08",
@@ -3083,9 +2817,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "HOLO RARE · 实景动态闪卡",
-        "img": "assets/characters/peppapig/emily_elephant/renders/render.png",
-        "render": "assets/characters/peppapig/emily_elephant/renders/render.png",
-        "scene": "assets/characters/peppapig/emily_elephant/screenshots/scene.jpg",
+        "img": "assets/characters/peppapig/emily_elephant/renders/render.webp",
+        "render": "assets/characters/peppapig/emily_elephant/renders/render.webp",
+        "scene": "assets/characters/peppapig/emily_elephant/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/pep_08.webp",
         "sceneName": "佩奇小镇绿山坡 · Peppatown",
         "line": "嘟嘟！艾米丽吹响长鼻子小喇叭为你喝彩！",
         "voiceAudio": "audio/cards/peppapig/pep_08.mp3",
@@ -3108,8 +2843,7 @@
             "🌼"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "pep_09",
@@ -3122,9 +2856,10 @@
         "rarity": "N",
         "baseRarity": "N",
         "rarityLabel": "NORMAL · 实景典藏普通卡",
-        "img": "assets/characters/peppapig/pedro_pony/renders/render.png",
-        "render": "assets/characters/peppapig/pedro_pony/renders/render.png",
-        "scene": "assets/characters/peppapig/pedro_pony/screenshots/scene.jpg",
+        "img": "assets/characters/peppapig/pedro_pony/renders/render.webp",
+        "render": "assets/characters/peppapig/pedro_pony/renders/render.webp",
+        "scene": "assets/characters/peppapig/pedro_pony/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/pep_09.webp",
         "sceneName": "小马佩德罗的家 · Pedro's House",
         "line": "小马佩德罗推推眼镜说：这题可难不倒聪明的你！",
         "voiceAudio": "audio/cards/peppapig/pep_09.mp3",
@@ -3147,8 +2882,7 @@
             "🌈"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "pep_10",
@@ -3161,9 +2895,10 @@
         "rarity": "N",
         "baseRarity": "N",
         "rarityLabel": "NORMAL · 实景典藏普通卡",
-        "img": "assets/characters/peppapig/grandpa_pig/renders/render.png",
-        "render": "assets/characters/peppapig/grandpa_pig/renders/render.png",
-        "scene": "assets/characters/peppapig/grandpa_pig/screenshots/scene.jpg",
+        "img": "assets/characters/peppapig/grandpa_pig/renders/render.webp",
+        "render": "assets/characters/peppapig/grandpa_pig/renders/render.webp",
+        "scene": "assets/characters/peppapig/grandpa_pig/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/pep_10.webp",
         "sceneName": "猪爷爷花园山坡屋 · Grandpa Pig's House",
         "line": "猪爷爷在花园里为你点赞，你就像向日葵一样天天向上！",
         "voiceAudio": "audio/cards/peppapig/pep_10.mp3",
@@ -3186,8 +2921,7 @@
             "🌱"
           ],
           "liveMotion": "regal-glide"
-        },
-        "sketchfab": null
+        }
       }
     ]
   },
@@ -3216,9 +2950,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
-        "img": "assets/characters/bluey/bluey/renders/render.png",
-        "render": "assets/characters/bluey/bluey/renders/render.png",
-        "scene": "assets/characters/bluey/bluey/screenshots/scene.jpg",
+        "img": "assets/characters/bluey/bluey/renders/render.webp",
+        "render": "assets/characters/bluey/bluey/renders/render.webp",
+        "scene": "assets/characters/bluey/bluey/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/blu_01.webp",
         "sceneName": "希勒家阳光小红屋 · Heeler House",
         "line": "太棒啦！布鲁伊要和你玩一局最开心的新游戏！",
         "voiceAudio": "audio/cards/bluey/blu_01.mp3",
@@ -3241,14 +2976,6 @@
             "✨"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": {
-          "uid": "04656d2587dc405281eadd1a410ed90b",
-          "title": "Bluey - Bluey",
-          "author": "Jacob Quintana",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/04656d2587dc405281eadd1a410ed90b/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/bluey-bluey-04656d2587dc405281eadd1a410ed90b"
         }
       },
       {
@@ -3262,9 +2989,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
-        "img": "assets/characters/bluey/bingo/renders/render.png",
-        "render": "assets/characters/bluey/bingo/renders/render.png",
-        "scene": "assets/characters/bluey/bingo/screenshots/scene.jpg",
+        "img": "assets/characters/bluey/bingo/renders/render.webp",
+        "render": "assets/characters/bluey/bingo/renders/render.webp",
+        "scene": "assets/characters/bluey/bingo/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/blu_02.webp",
         "sceneName": "希勒家彩色游戏室 · Heeler Playroom",
         "line": "哇哦！宾果为你轻轻鼓掌，你思考的样子真认真！",
         "voiceAudio": "audio/cards/bluey/blu_02.mp3",
@@ -3287,14 +3015,6 @@
             "✨"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": {
-          "uid": "28d6c79f6d0643b39d80de8f9c8f9f0b",
-          "title": "Bingo (bluey)",
-          "author": "you407857",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/28d6c79f6d0643b39d80de8f9c8f9f0b/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/bingo-bluey-28d6c79f6d0643b39d80de8f9c8f9f0b"
         }
       },
       {
@@ -3308,9 +3028,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
-        "img": "assets/characters/bluey/bandit/renders/render.png",
-        "render": "assets/characters/bluey/bandit/renders/render.png",
-        "scene": "assets/characters/bluey/bandit/screenshots/scene.jpg",
+        "img": "assets/characters/bluey/bandit/renders/render.webp",
+        "render": "assets/characters/bluey/bandit/renders/render.webp",
+        "scene": "assets/characters/bluey/bandit/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/blu_03.webp",
         "sceneName": "希勒家凤凰木后院 · Heeler Backyard",
         "line": "干得漂亮小家伙！爸爸为你上演一段搞怪庆祝舞！",
         "voiceAudio": "audio/cards/bluey/blu_03.mp3",
@@ -3333,8 +3054,7 @@
             "✨"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "blu_04",
@@ -3347,9 +3067,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
-        "img": "assets/characters/bluey/chilli/renders/render.png",
-        "render": "assets/characters/bluey/chilli/renders/render.png",
-        "scene": "assets/characters/bluey/chilli/screenshots/scene.jpg",
+        "img": "assets/characters/bluey/chilli/renders/render.webp",
+        "render": "assets/characters/bluey/chilli/renders/render.webp",
+        "scene": "assets/characters/bluey/chilli/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/blu_04.webp",
         "sceneName": "布里斯班阳光露台 · Brisbane Veranda",
         "line": "妈妈为你骄傲！一步一步慢慢来，你做得太棒啦！",
         "voiceAudio": "audio/cards/bluey/blu_04.mp3",
@@ -3372,8 +3093,7 @@
             "✨"
           ],
           "liveMotion": "regal-glide"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "blu_05",
@@ -3386,9 +3106,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
-        "img": "assets/characters/bluey/muffin/renders/render.png",
-        "render": "assets/characters/bluey/muffin/renders/render.png",
-        "scene": "assets/characters/bluey/muffin/screenshots/scene.jpg",
+        "img": "assets/characters/bluey/muffin/renders/render.webp",
+        "render": "assets/characters/bluey/muffin/renders/render.webp",
+        "scene": "assets/characters/bluey/muffin/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/blu_05.webp",
         "sceneName": "玛芬家阳光小院 · Stripe's House",
         "line": "我是火烈鸟女王！玛芬宣布你今天答得超级厉害！",
         "voiceAudio": "audio/cards/bluey/blu_05.mp3",
@@ -3411,8 +3132,7 @@
             "✨"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "blu_06",
@@ -3425,9 +3145,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
-        "img": "assets/characters/bluey/socks/renders/render.png",
-        "render": "assets/characters/bluey/socks/renders/render.png",
-        "scene": "assets/characters/bluey/socks/screenshots/scene.jpg",
+        "img": "assets/characters/bluey/socks/renders/render.webp",
+        "render": "assets/characters/bluey/socks/renders/render.webp",
+        "scene": "assets/characters/bluey/socks/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/blu_06.webp",
         "sceneName": "温暖奇趣儿童房 · Heeler Kids' Room",
         "line": "汪呜！小袜子摇着尾巴跑过来给你点个大大的赞！",
         "voiceAudio": "audio/cards/bluey/blu_06.mp3",
@@ -3450,8 +3171,7 @@
             "✨"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "blu_07",
@@ -3464,9 +3184,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
-        "img": "assets/characters/bluey/chloe/renders/render.png",
-        "render": "assets/characters/bluey/chloe/renders/render.png",
-        "scene": "assets/characters/bluey/chloe/screenshots/scene.jpg",
+        "img": "assets/characters/bluey/chloe/renders/render.webp",
+        "render": "assets/characters/bluey/chloe/renders/render.webp",
+        "scene": "assets/characters/bluey/chloe/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/blu_07.webp",
         "sceneName": "玻璃屋森林小学 · Glasshouse Primary School",
         "line": "克洛伊最喜欢和你一起动脑筋了，这题解得真巧妙！",
         "voiceAudio": "audio/cards/bluey/blu_07.mp3",
@@ -3489,8 +3210,7 @@
             "✨"
           ],
           "liveMotion": "magic-hover"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "blu_08",
@@ -3503,9 +3223,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
-        "img": "assets/characters/bluey/mackenzie/renders/render.png",
-        "render": "assets/characters/bluey/mackenzie/renders/render.png",
-        "scene": "assets/characters/bluey/mackenzie/screenshots/scene.jpg",
+        "img": "assets/characters/bluey/mackenzie/renders/render.webp",
+        "render": "assets/characters/bluey/mackenzie/renders/render.webp",
+        "scene": "assets/characters/bluey/mackenzie/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/blu_08.webp",
         "sceneName": "布里斯班星空山坡 · Brisbane Starry Night",
         "line": "边境牧羊犬冲呀！麦肯齐夸你思路清晰又勇敢！",
         "voiceAudio": "audio/cards/bluey/blu_08.mp3",
@@ -3528,8 +3249,7 @@
             "✨"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "blu_09",
@@ -3542,9 +3262,10 @@
         "rarity": "N",
         "baseRarity": "N",
         "rarityLabel": "NORMAL · 实景典藏普通卡",
-        "img": "assets/characters/bluey/rusty/renders/render.png",
-        "render": "assets/characters/bluey/rusty/renders/render.png",
-        "scene": "assets/characters/bluey/rusty/screenshots/scene.jpg",
+        "img": "assets/characters/bluey/rusty/renders/render.webp",
+        "render": "assets/characters/bluey/rusty/renders/render.webp",
+        "scene": "assets/characters/bluey/rusty/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/blu_09.webp",
         "sceneName": "布里斯班欢乐大卖场 · Hammerbarn",
         "line": "好球！罗斯蒂向你敬礼，小小勇敢家表现满分！",
         "voiceAudio": "audio/cards/bluey/blu_09.mp3",
@@ -3567,8 +3288,7 @@
             "✨"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "blu_10",
@@ -3581,9 +3301,10 @@
         "rarity": "N",
         "baseRarity": "N",
         "rarityLabel": "NORMAL · 实景典藏普通卡",
-        "img": "assets/characters/bluey/coco/renders/render.png",
-        "render": "assets/characters/bluey/coco/renders/render.png",
-        "scene": "assets/characters/bluey/coco/screenshots/scene.jpg",
+        "img": "assets/characters/bluey/coco/renders/render.webp",
+        "render": "assets/characters/bluey/coco/renders/render.webp",
+        "scene": "assets/characters/bluey/coco/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/blu_10.webp",
         "sceneName": "希勒家温馨大客厅 · Heeler Living Room",
         "line": "可可转个圈为你欢呼！你真是又细心又聪明！",
         "voiceAudio": "audio/cards/bluey/blu_10.mp3",
@@ -3606,8 +3327,7 @@
             "✨"
           ],
           "liveMotion": "regal-glide"
-        },
-        "sketchfab": null
+        }
       }
     ]
   },
@@ -3636,9 +3356,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
-        "img": "assets/characters/superwings/jett/renders/render.png",
-        "render": "assets/characters/superwings/jett/renders/render.png",
-        "scene": "assets/characters/superwings/jett/screenshots/scene.jpg",
+        "img": "assets/characters/superwings/jett/renders/render.webp",
+        "render": "assets/characters/superwings/jett/renders/render.webp",
+        "scene": "assets/characters/superwings/jett/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/swg_01.webp",
         "sceneName": "世界机场总部 · World Airport",
         "line": "我是乐迪，每时每刻准时送达！你的聪明答案满分到达！",
         "voiceAudio": "audio/cards/superwings/swg_01.mp3",
@@ -3661,8 +3382,7 @@
             "✨"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "swg_02",
@@ -3675,9 +3395,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "ULTRA RARE · 实景动态闪卡",
-        "img": "assets/characters/superwings/dizzy/renders/render.png",
-        "render": "assets/characters/superwings/dizzy/renders/render.png",
-        "scene": "assets/characters/superwings/dizzy/screenshots/scene.jpg",
+        "img": "assets/characters/superwings/dizzy/renders/render.webp",
+        "render": "assets/characters/superwings/dizzy/renders/render.webp",
+        "scene": "assets/characters/superwings/dizzy/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/swg_02.webp",
         "sceneName": "小爱粉色救援基地 · Dizzy's Rescue Base",
         "line": "我是小爱，我就是救援飞侠！给你送上温暖的胜利欢呼！",
         "voiceAudio": "audio/cards/superwings/swg_02.mp3",
@@ -3700,8 +3421,7 @@
             "✨"
           ],
           "liveMotion": "magic-hover"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "swg_03",
@@ -3714,9 +3434,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
-        "img": "assets/characters/superwings/donnie/renders/render.png",
-        "render": "assets/characters/superwings/donnie/renders/render.png",
-        "scene": "assets/characters/superwings/donnie/screenshots/scene.jpg",
+        "img": "assets/characters/superwings/donnie/renders/render.webp",
+        "render": "assets/characters/superwings/donnie/renders/render.webp",
+        "scene": "assets/characters/superwings/donnie/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/swg_03.webp",
         "sceneName": "多多黄金工程基地 · Donnie's Engineering Base",
         "line": "我是多多，没有什么修不好！你的解题工具箱太厉害啦！",
         "voiceAudio": "audio/cards/superwings/swg_03.mp3",
@@ -3739,8 +3460,7 @@
             "✨"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "swg_04",
@@ -3753,9 +3473,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
-        "img": "assets/characters/superwings/jerome/renders/render.png",
-        "render": "assets/characters/superwings/jerome/renders/render.png",
-        "scene": "assets/characters/superwings/jerome/screenshots/scene.jpg",
+        "img": "assets/characters/superwings/jerome/renders/render.webp",
+        "render": "assets/characters/superwings/jerome/renders/render.webp",
+        "scene": "assets/characters/superwings/jerome/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/swg_04.webp",
         "sceneName": "酷飞特技云端塔 · Jerome's Stunt Tower",
         "line": "酷飞时间到！跳一段空中特技舞庆祝你答对啦！",
         "voiceAudio": "audio/cards/superwings/swg_04.mp3",
@@ -3778,8 +3499,7 @@
             "⭐"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "swg_05",
@@ -3792,9 +3512,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
-        "img": "assets/characters/superwings/paul/renders/render.png",
-        "render": "assets/characters/superwings/paul/renders/render.png",
-        "scene": "assets/characters/superwings/paul/screenshots/scene.jpg",
+        "img": "assets/characters/superwings/paul/renders/render.webp",
+        "render": "assets/characters/superwings/paul/renders/render.webp",
+        "scene": "assets/characters/superwings/paul/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/swg_05.webp",
         "sceneName": "包警长守护警局 · Paul's Police Station",
         "line": "包警长来执勤啦！细致认真又守规则，给你颁发金星勋章！",
         "voiceAudio": "audio/cards/superwings/swg_05.mp3",
@@ -3817,8 +3538,7 @@
             "✨"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "swg_06",
@@ -3831,9 +3551,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
-        "img": "assets/characters/superwings/mira/renders/render.png",
-        "render": "assets/characters/superwings/mira/renders/render.png",
-        "scene": "assets/characters/superwings/mira/screenshots/scene.jpg",
+        "img": "assets/characters/superwings/mira/renders/render.webp",
+        "render": "assets/characters/superwings/mira/renders/render.webp",
+        "scene": "assets/characters/superwings/mira/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/swg_06.webp",
         "sceneName": "小青深海珊瑚基地 · Mira's Underwater Base",
         "line": "我是小青，水下世界任我游！你的思考像海浪一样灵动！",
         "voiceAudio": "audio/cards/superwings/swg_06.mp3",
@@ -3856,8 +3577,7 @@
             "✨"
           ],
           "liveMotion": "regal-glide"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "swg_07",
@@ -3870,9 +3590,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
-        "img": "assets/characters/superwings/bello/renders/render.png",
-        "render": "assets/characters/superwings/bello/renders/render.png",
-        "scene": "assets/characters/superwings/bello/screenshots/scene.jpg",
+        "img": "assets/characters/superwings/bello/renders/render.webp",
+        "render": "assets/characters/superwings/bello/renders/render.webp",
+        "scene": "assets/characters/superwings/bello/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/swg_07.webp",
         "sceneName": "肯尼亚草原自然村 · Kenya Safari Village",
         "line": "卡文和森林小动物一起为你鼓掌，你真是个观察小天才！",
         "voiceAudio": "audio/cards/superwings/swg_07.mp3",
@@ -3895,8 +3616,7 @@
             "✨"
           ],
           "liveMotion": "playful-hop"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "swg_08",
@@ -3909,9 +3629,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
-        "img": "assets/characters/superwings/grand_albert/renders/render.png",
-        "render": "assets/characters/superwings/grand_albert/renders/render.png",
-        "scene": "assets/characters/superwings/grand_albert/screenshots/scene.jpg",
+        "img": "assets/characters/superwings/grand_albert/renders/render.webp",
+        "render": "assets/characters/superwings/grand_albert/renders/render.webp",
+        "scene": "assets/characters/superwings/grand_albert/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/swg_08.webp",
         "sceneName": "云端世界超级飞艇 · World Aircraft",
         "line": "哈哈，胡须爷爷走遍全世界，最佩服爱动脑筋的你！",
         "voiceAudio": "audio/cards/superwings/swg_08.mp3",
@@ -3934,8 +3655,7 @@
             "⭐"
           ],
           "liveMotion": "regal-glide"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "swg_09",
@@ -3948,9 +3668,10 @@
         "rarity": "N",
         "baseRarity": "N",
         "rarityLabel": "NORMAL · 实景典藏普通卡",
-        "img": "assets/characters/superwings/astra/renders/render.png",
-        "render": "assets/characters/superwings/astra/renders/render.png",
-        "scene": "assets/characters/superwings/astra/screenshots/scene.jpg",
+        "img": "assets/characters/superwings/astra/renders/render.webp",
+        "render": "assets/characters/superwings/astra/renders/render.webp",
+        "scene": "assets/characters/superwings/astra/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/swg_09.webp",
         "sceneName": "银河世界太空站 · World Spaceport",
         "line": "我是米莉，银河系都在为你闪烁，这一题回答太耀眼了！",
         "voiceAudio": "audio/cards/superwings/swg_09.mp3",
@@ -3973,8 +3694,7 @@
             "✨"
           ],
           "liveMotion": "magic-hover"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "swg_10",
@@ -3987,9 +3707,10 @@
         "rarity": "N",
         "baseRarity": "N",
         "rarityLabel": "NORMAL · 实景典藏普通卡",
-        "img": "assets/characters/superwings/todd/renders/render.png",
-        "render": "assets/characters/superwings/todd/renders/render.png",
-        "scene": "assets/characters/superwings/todd/screenshots/scene.jpg",
+        "img": "assets/characters/superwings/todd/renders/render.webp",
+        "render": "assets/characters/superwings/todd/renders/render.webp",
+        "scene": "assets/characters/superwings/todd/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/swg_10.webp",
         "sceneName": "苏格兰岩石山谷 · Scottish Highlands",
         "line": "钻进难题深处挖出宝藏！淘淘为你送上超级大拇指！",
         "voiceAudio": "audio/cards/superwings/swg_10.mp3",
@@ -4012,8 +3733,7 @@
             "✨"
           ],
           "liveMotion": "float-bounce"
-        },
-        "sketchfab": null
+        }
       }
     ]
   },
@@ -4042,9 +3762,10 @@
         "rarity": "SSR",
         "baseRarity": "SSR",
         "rarityLabel": "SECRET RARE · 光之巨人实景闪卡",
-        "img": "assets/characters/ultraman/ultraman_tiga/renders/render.png",
-        "render": "assets/characters/ultraman/ultraman_tiga/renders/render.png",
-        "scene": "assets/characters/ultraman/ultraman_tiga/screenshots/scene.jpg",
+        "img": "assets/characters/ultraman/ultraman_tiga/renders/render.webp",
+        "render": "assets/characters/ultraman/ultraman_tiga/renders/render.webp",
+        "scene": "assets/characters/ultraman/ultraman_tiga/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/ult_01.webp",
         "sceneName": "迪迦金字塔圣地 · Tiga's Pyramid",
         "line": "你也可以变成光！迪迦奥特曼为你点亮最耀眼的希望之光！",
         "voiceAudio": "audio/cards/ultraman/ult_01.mp3",
@@ -4067,14 +3788,6 @@
             "💫"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": {
-          "uid": "2d62138f99684ab783d1c212b6b6ad42",
-          "title": "Ultraman Tiga",
-          "author": "aquanort",
-          "animationCount": 1,
-          "embedUrl": "https://sketchfab.com/models/2d62138f99684ab783d1c212b6b6ad42/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/ultraman-tiga-2d62138f99684ab783d1c212b6b6ad42"
         }
       },
       {
@@ -4088,9 +3801,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
-        "img": "assets/characters/ultraman/ultraman_zero/renders/render.png",
-        "render": "assets/characters/ultraman/ultraman_zero/renders/render.png",
-        "scene": "assets/characters/ultraman/ultraman_zero/screenshots/scene.jpg",
+        "img": "assets/characters/ultraman/ultraman_zero/renders/render.webp",
+        "render": "assets/characters/ultraman/ultraman_zero/renders/render.webp",
+        "scene": "assets/characters/ultraman/ultraman_zero/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/ult_02.webp",
         "sceneName": "宇宙警备队总部 · Space Garrison HQ",
         "line": "你还早两万年呢！不过这道题你答得太帅了，赛罗给你点赞！",
         "voiceAudio": "audio/cards/ultraman/ult_02.mp3",
@@ -4113,14 +3827,6 @@
             "🌟"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": {
-          "uid": "946279d05b3c40c6b4492bee8596f588",
-          "title": "Zero Shining",
-          "author": "Ultraman Dyna",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/946279d05b3c40c6b4492bee8596f588/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/zero-shining-946279d05b3c40c6b4492bee8596f588"
         }
       },
       {
@@ -4134,9 +3840,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
-        "img": "assets/characters/ultraman/ultraman_dyna/renders/render.png",
-        "render": "assets/characters/ultraman/ultraman_dyna/renders/render.png",
-        "scene": "assets/characters/ultraman/ultraman_dyna/screenshots/scene.jpg",
+        "img": "assets/characters/ultraman/ultraman_dyna/renders/render.webp",
+        "render": "assets/characters/ultraman/ultraman_dyna/renders/render.webp",
+        "scene": "assets/characters/ultraman/ultraman_dyna/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/ult_03.webp",
         "sceneName": "TPC 海上基地 · TPC Dive Hangar",
         "line": "真正的战斗现在才开始！戴拿奥特曼为你闪耀勇敢之星！",
         "voiceAudio": "audio/cards/ultraman/ult_03.mp3",
@@ -4159,14 +3866,6 @@
             "💫"
           ],
           "liveMotion": "regal-glide"
-        },
-        "sketchfab": {
-          "uid": "dc0873dbe26244fa967e53c4267557ac",
-          "title": "Ultraman Dyna",
-          "author": "aquanort",
-          "animationCount": 1,
-          "embedUrl": "https://sketchfab.com/models/dc0873dbe26244fa967e53c4267557ac/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/ultraman-dyna-dc0873dbe26244fa967e53c4267557ac"
         }
       },
       {
@@ -4180,9 +3879,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
-        "img": "assets/characters/ultraman/ultraman_gaia/renders/render.png",
-        "render": "assets/characters/ultraman/ultraman_gaia/renders/render.png",
-        "scene": "assets/characters/ultraman/ultraman_gaia/screenshots/scene.jpg",
+        "img": "assets/characters/ultraman/ultraman_gaia/renders/render.webp",
+        "render": "assets/characters/ultraman/ultraman_gaia/renders/render.webp",
+        "scene": "assets/characters/ultraman/ultraman_gaia/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/ult_04.webp",
         "sceneName": "大地蔚蓝行星 · Planet Earth (Gaia)",
         "line": "汇聚大地的力量！盖亚奥特曼称赞你沉着又聪明！",
         "voiceAudio": "audio/cards/ultraman/ult_04.mp3",
@@ -4205,14 +3905,6 @@
             "✨"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": {
-          "uid": "9300eb3ffa924c55a0d25c8311946ffd",
-          "title": "Ultraman Gaia",
-          "author": "aquanort",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/9300eb3ffa924c55a0d25c8311946ffd/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/ultraman-gaia-9300eb3ffa924c55a0d25c8311946ffd"
         }
       },
       {
@@ -4226,9 +3918,10 @@
         "rarity": "SR",
         "baseRarity": "SR",
         "rarityLabel": "SUPER RARE · 实景动态闪卡",
-        "img": "assets/characters/ultraman/ultraman_z/renders/render.png",
-        "render": "assets/characters/ultraman/ultraman_z/renders/render.png",
-        "scene": "assets/characters/ultraman/ultraman_z/screenshots/scene.jpg",
+        "img": "assets/characters/ultraman/ultraman_z/renders/render.webp",
+        "render": "assets/characters/ultraman/ultraman_z/renders/render.webp",
+        "scene": "assets/characters/ultraman/ultraman_z/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/ult_05.webp",
         "sceneName": "璀璨地球轨道 · Earth Space Orbit",
         "line": "请大声喊出我的名字！泽塔奥特曼觉得你简直是超级学霸！",
         "voiceAudio": "audio/cards/ultraman/ult_05.mp3",
@@ -4251,8 +3944,7 @@
             "🌟"
           ],
           "liveMotion": "magic-hover"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "ult_06",
@@ -4265,9 +3957,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
-        "img": "assets/characters/ultraman/ultraman/renders/render.png",
-        "render": "assets/characters/ultraman/ultraman/renders/render.png",
-        "scene": "assets/characters/ultraman/ultraman/screenshots/scene.jpg",
+        "img": "assets/characters/ultraman/ultraman/renders/render.webp",
+        "render": "assets/characters/ultraman/ultraman/renders/render.webp",
+        "scene": "assets/characters/ultraman/ultraman/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/ult_06.webp",
         "sceneName": "M78 光之国水晶都市 · Land of Light",
         "line": "来自 M78 星云的赞美！初代奥特曼为你发射胜利光线！",
         "voiceAudio": "audio/cards/ultraman/ult_06.mp3",
@@ -4290,14 +3983,6 @@
             "🌟"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": {
-          "uid": "394da5473c9f414f8e71f599b90d5dc1",
-          "title": "Ultraman (Override 2 Ultraman Deluxe Edition)",
-          "author": "Zeztz777",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/394da5473c9f414f8e71f599b90d5dc1/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/ultraman-override-2-ultraman-deluxe-edition-394da5473c9f414f8e71f599b90d5dc1"
         }
       },
       {
@@ -4311,9 +3996,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
-        "img": "assets/characters/ultraman/ultraseven/renders/render.png",
-        "render": "assets/characters/ultraman/ultraseven/renders/render.png",
-        "scene": "assets/characters/ultraman/ultraseven/screenshots/scene.jpg",
+        "img": "assets/characters/ultraman/ultraseven/renders/render.webp",
+        "render": "assets/characters/ultraman/ultraseven/renders/render.webp",
+        "scene": "assets/characters/ultraman/ultraseven/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/ult_07.webp",
         "sceneName": "等离子火花塔 · Plasma Spark Tower",
         "line": "冷静观察才能克敌制胜！赛文奥特曼为你送上满分肯定！",
         "voiceAudio": "audio/cards/ultraman/ult_07.mp3",
@@ -4336,14 +4022,6 @@
             "💫"
           ],
           "liveMotion": "regal-glide"
-        },
-        "sketchfab": {
-          "uid": "ebfaf719cdc14d78be0f2cbc7bf735a0",
-          "title": "Ultraman seven",
-          "author": "Craft Tama",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/ebfaf719cdc14d78be0f2cbc7bf735a0/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/ultraman-seven-ebfaf719cdc14d78be0f2cbc7bf735a0"
         }
       },
       {
@@ -4357,9 +4035,10 @@
         "rarity": "R",
         "baseRarity": "R",
         "rarityLabel": "RARE · 实景动态闪卡",
-        "img": "assets/characters/ultraman/ultraman_mebius/renders/render.png",
-        "render": "assets/characters/ultraman/ultraman_mebius/renders/render.png",
-        "scene": "assets/characters/ultraman/ultraman_mebius/screenshots/scene.jpg",
+        "img": "assets/characters/ultraman/ultraman_mebius/renders/render.webp",
+        "render": "assets/characters/ultraman/ultraman_mebius/renders/render.webp",
+        "scene": "assets/characters/ultraman/ultraman_mebius/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/ult_08.webp",
         "sceneName": "GUYS 凤凰巢基地 · Phoenix Nest",
         "line": "牵绊就是无限力量！梦比优斯为你点燃灿烂的勇气火花！",
         "voiceAudio": "audio/cards/ultraman/ult_08.mp3",
@@ -4382,14 +4061,6 @@
             "💫"
           ],
           "liveMotion": "magic-hover"
-        },
-        "sketchfab": {
-          "uid": "eba229bcb1b74442bbf1578ec85d66fd",
-          "title": "Ultraman Mebius Phoenix Brave",
-          "author": "streak",
-          "animationCount": 0,
-          "embedUrl": "https://sketchfab.com/models/eba229bcb1b74442bbf1578ec85d66fd/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/ultraman-mebius-phoenix-brave-eba229bcb1b74442bbf1578ec85d66fd"
         }
       },
       {
@@ -4403,9 +4074,10 @@
         "rarity": "N",
         "baseRarity": "N",
         "rarityLabel": "NORMAL · 实景典藏普通卡",
-        "img": "assets/characters/ultraman/ultraman_orb/renders/render.png",
-        "render": "assets/characters/ultraman/ultraman_orb/renders/render.png",
-        "scene": "assets/characters/ultraman/ultraman_orb/screenshots/scene.jpg",
+        "img": "assets/characters/ultraman/ultraman_orb/renders/render.webp",
+        "render": "assets/characters/ultraman/ultraman_orb/renders/render.webp",
+        "scene": "assets/characters/ultraman/ultraman_orb/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/ult_09.webp",
         "sceneName": "行星 O-50 战士之巅 · Planet O-50",
         "line": "借用智慧的光芒吧！欧布奥特曼为你吹响胜利的旋律！",
         "voiceAudio": "audio/cards/ultraman/ult_09.mp3",
@@ -4428,8 +4100,7 @@
             "🌟"
           ],
           "liveMotion": "regal-glide"
-        },
-        "sketchfab": null
+        }
       },
       {
         "id": "ult_10",
@@ -4442,9 +4113,10 @@
         "rarity": "N",
         "baseRarity": "N",
         "rarityLabel": "NORMAL · 实景典藏普通卡",
-        "img": "assets/characters/ultraman/ultraman_geed/renders/render.png",
-        "render": "assets/characters/ultraman/ultraman_geed/renders/render.png",
-        "scene": "assets/characters/ultraman/ultraman_geed/screenshots/scene.jpg",
+        "img": "assets/characters/ultraman/ultraman_geed/renders/render.webp",
+        "render": "assets/characters/ultraman/ultraman_geed/renders/render.webp",
+        "scene": "assets/characters/ultraman/ultraman_geed/screenshots/scene.webp",
+        "thumb": "assets/characters/_thumbs/ult_10.webp",
         "sceneName": "宇宙极光怪兽墓场 · Monster Graveyard",
         "line": "遇到困难绝不放弃！捷德奥特曼为你欢呼，你真是小英雄！",
         "voiceAudio": "audio/cards/ultraman/ult_10.mp3",
@@ -4467,14 +4139,6 @@
             "⭐"
           ],
           "liveMotion": "hero-breath"
-        },
-        "sketchfab": {
-          "uid": "af003083fc5f443c880cb3974a39a969",
-          "title": "Ultraman Geed",
-          "author": "See ya next time..",
-          "animationCount": 1,
-          "embedUrl": "https://sketchfab.com/models/af003083fc5f443c880cb3974a39a969/embed?autostart=1&transparent=1&ui_infos=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_vr=0&ui_help=0&ui_settings=0&ui_fullscreen=0&ui_annotations=0&autospin=0.25",
-          "modelUrl": "https://sketchfab.com/3d-models/ultraman-geed-af003083fc5f443c880cb3974a39a969"
         }
       }
     ]
@@ -4498,7 +4162,16 @@
     if (!rel) return '';
     const pathname = (typeof location !== 'undefined' && location && location.pathname) ? location.pathname : '';
     const inSubdir = /\/games\//.test(pathname);
-    return (inSubdir ? '../' : '') + rel;
+    const ver = (typeof window !== 'undefined' && window.LAB_ASSET_VER) ? window.LAB_ASSET_VER : '20261230d';
+    const suffix = rel.indexOf('?') >= 0 ? '' : `?v=${ver}`;
+    return (inSubdir ? '../' : '') + rel + suffix;
+  }
+
+  function resolveThumb(cardOrId) {
+    const card = resolveCard(cardOrId);
+    if (!card) return '';
+    const rel = card.thumb || card.render || card.img || '';
+    return resolveImg(rel);
   }
 
   function resolveCard(cardOrId) {
@@ -5323,6 +4996,7 @@
     buildLiveVisualStyle,
     buildLiveLayersHTML,
     resolveImg,
+    resolveThumb,
     loadCollection,
     saveCollection,
     loadProgression,

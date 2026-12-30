@@ -1,5 +1,5 @@
 /* ============================================================================
- * 虞云书思维实验室 · 物理级 3 层全息镭射闪卡核心样式 (holo_cards.css)
+ * 星光思维实验室 · 物理级 3 层全息镭射闪卡核心样式 (holo_cards.css)
  * 架构：
  *   1. Character / Scene Layer (.layer-scene + .layer-subject，保留 5 层 --px/--py 景深)
  *   2. Shine Diffraction Layer (.layer-holo-foil，color-dodge + 280%~340% 高色散彩虹衍射)
@@ -122,6 +122,7 @@
   position: absolute;
   inset: -6%;
   z-index: 3;
+  overflow: hidden;
   pointer-events: none;
   transform: translate3d(calc(var(--px, 0px) * 0.38), calc(var(--py, 0px) * 0.32), 0);
   background-image:
@@ -438,11 +439,13 @@
 }
 
 /* --- SSR 级：棱镜蚀刻 + 星空闪 + 动态扫光 + 多层虹光边框 ---
- * 预留 6 个独立变量接口供 ssr_fx.css 为全部 21 张 SSR 逐张定制：
- *   --ssr-foil-grad      主彩虹衍射渐变
+ * 预留独立变量接口供 ssr_fx.css 为全部 26 张 SSR 逐张定制：
+ *   --ssr-foil-grad      主彩虹衍射渐变（单层）
+ *   --ssr-foil-accent    副彩虹衍射附加层（可选）
  *   --ssr-etch-pattern   蚀刻微纹图案
  *   --ssr-sparkle-color  星空微闪主色调
- *   --ssr-sweep-grad     动态斜向扫光光束渐变
+ *   --ssr-sweep-grad     宽色带全息斜向折射渐变（专供 .layer-holo-foil）
+ *   --ssr-blade-grad     独立纤细斜向扫光光刃（专供 .layer-holo-etched::after，不被宽色带劫持）
  *   --ssr-aura-primary   主光环色
  *   --ssr-aura-secondary 副光环色
  */
@@ -480,17 +483,18 @@
       rgba(255, 255, 255, 0.06) 7.5px
     );
   --ssr-sparkle-color: rgba(254, 249, 195, 0.96);
-  --ssr-sweep-grad: linear-gradient(
+  --ssr-blade-grad: linear-gradient(
     114deg,
     transparent 0%,
-    transparent 37%,
-    rgba(255, 255, 255, 0.12) 43%,
+    transparent 42%,
+    rgba(255, 255, 255, 0.12) 46%,
     rgba(255, 255, 255, 0.86) 49.5%,
-    rgba(254, 240, 138, 0.46) 53.5%,
-    rgba(167, 139, 250, 0.24) 57%,
-    transparent 63%,
+    rgba(254, 240, 138, 0.46) 52.5%,
+    rgba(167, 139, 250, 0.24) 55.5%,
+    transparent 59%,
     transparent 100%
   );
+  --ssr-sweep-grad: var(--ssr-blade-grad);
   --ssr-aura-primary: rgba(250, 204, 21, 0.60);
   --ssr-aura-secondary: rgba(168, 85, 247, 0.48);
 }
@@ -570,17 +574,19 @@
   mix-blend-mode: color-dodge;
 }
 
-/* SSR 动态斜向扫光层（纤细锐利光刃，不发白） */
+/* SSR 动态斜向扫光层（独立窄光刃 --ssr-blade-grad + 纯 GPU translate3d 合成，绝不被宽色带劫持） */
 [data-rarity="SSR"] .layer-holo-etched::after {
+  inset: -20%;
   opacity: 0.46;
-  background-image: var(--ssr-sweep-grad);
-  background-size: 260% 260%;
-  background-position: -120% -120%;
+  background-image: var(--ssr-blade-grad);
+  background-size: 100% 100%;
+  background-position: center;
   mix-blend-mode: overlay;
+  transform: translate3d(-110%, -48%, 0);
   animation: holoLightSweep 4.6s cubic-bezier(0.36, 0.08, 0.24, 1) infinite;
 }
 
-/* SSR 多层虹光边框光环（静态多层柔光，避免 21 卡同时 box-shadow 动画引发主线程重绘频闪） */
+/* SSR 多层虹光边框光环（静态多层柔光，避免 26 卡同时 box-shadow 动画引发主线程重绘频闪） */
 .live-card[data-rarity="SSR"],
 .cf-front[data-rarity="SSR"],
 .gr-collector-front[data-rarity="SSR"],
@@ -727,13 +733,15 @@
   mix-blend-mode: color-dodge;
 }
 
-/* MAX 双刃钻石斜掠光（锐利清透，零白雾） */
+/* MAX 双刃钻石斜掠光（纯 GPU translate3d 合成，锐利清透零白雾） */
 [data-rarity="MAX"] .layer-holo-etched::after {
+  inset: -20%;
   opacity: 0.54;
   background-image: var(--max-sweep-grad);
-  background-size: 260% 260%;
-  background-position: -120% -120%;
+  background-size: 100% 100%;
+  background-position: center;
   mix-blend-mode: overlay;
+  transform: translate3d(-110%, -48%, 0);
   animation: holoLightSweep 3.8s cubic-bezier(0.32, 0.08, 0.22, 1) infinite;
 }
 
@@ -906,9 +914,10 @@
   filter: none;
 }
 
-/* 极细锐利斜向掠光（仅在扫过瞬间闪过一缕细光丝，平时全透明，彻底消除白雾玻璃感） */
+/* 极细锐利斜向掠光（纯 GPU translate3d 合成，平时全透明，彻底消除白雾玻璃感） */
 [data-foil-type="full-art"] .card-outer-foil::after,
 [data-foil-type="etched"] .card-outer-foil::after {
+  inset: -20%;
   background-image: linear-gradient(
     114deg,
     transparent 0%,
@@ -918,10 +927,11 @@
     transparent 54.5%,
     transparent 100%
   );
-  background-size: 280% 280%;
-  background-position: -120% -120%;
+  background-size: 100% 100%;
+  background-position: center;
   mix-blend-mode: overlay;
   opacity: clamp(0.22, calc(0.24 + var(--pointer-from-center, 0) * 0.34), 0.54);
+  transform: translate3d(-110%, -48%, 0);
   animation: holoLightSweep 5.2s cubic-bezier(0.36, 0.08, 0.24, 1) infinite;
 }
 
@@ -964,6 +974,7 @@
 }
 
 [data-foil-type="max-prism"] .card-outer-foil::after {
+  inset: -20%;
   background-image: linear-gradient(
     114deg,
     transparent 0%,
@@ -974,42 +985,36 @@
     transparent 56%,
     transparent 100%
   );
-  background-size: 280% 280%;
-  background-position: -120% -120%;
+  background-size: 100% 100%;
+  background-position: center;
   mix-blend-mode: overlay;
   opacity: clamp(0.24, calc(0.26 + var(--pointer-from-center, 0) * 0.32), 0.56);
+  transform: translate3d(-110%, -48%, 0);
   animation: holoLightSweep 4.2s cubic-bezier(0.32, 0.08, 0.22, 1) infinite;
 }
 
+/* SSR / MAX 专属特效卡已由 ssr_fx.css / max_fx.css 提供独立棱镜外框与扫光，停用重复的 .card-outer-foil::before/after（每张立减 2 个 mask-composite:xor / overlay 合成表面） */
+[data-ssr-fx] .card-outer-foil,
+[data-max-fx] .card-outer-foil {
+  display: none;
+}
+[data-ssr-fx] .card-outer-foil::before,
+[data-ssr-fx] .card-outer-foil::after,
+[data-max-fx] .card-outer-foil::before,
+[data-max-fx] .card-outer-foil::after {
+  content: none;
+  animation: none;
+}
+
 /* ============================================================================
- * 8. 动画关键帧
+ * 8. 动画关键帧（纯 GPU 合成 transform，零每帧软件重绘）
  * ========================================================================== */
 @keyframes holoLightSweep {
   0%, 18% {
-    background-position: -120% -120%, center;
+    transform: translate3d(-110%, -48%, 0);
   }
-  58% {
-    background-position: 170% 170%, center;
-  }
-  100% {
-    background-position: 170% 170%, center;
-  }
-}
-
-@keyframes holoSsrAuraPulse {
-  0%, 100% {
-    box-shadow:
-      calc(var(--shx, 0px)) calc(22px + var(--shy, 0px)) 46px rgba(0, 0, 0, 0.68),
-      0 0 20px var(--ssr-aura-primary, rgba(250, 204, 21, 0.56)),
-      0 0 40px var(--ssr-aura-secondary, rgba(168, 85, 247, 0.42)),
-      inset 0 0 0 1.5px rgba(255, 255, 255, 0.68);
-  }
-  50% {
-    box-shadow:
-      calc(var(--shx, 0px)) calc(22px + var(--shy, 0px)) 48px rgba(0, 0, 0, 0.72),
-      0 0 30px var(--ssr-aura-primary, rgba(250, 204, 21, 0.78)),
-      0 0 58px var(--ssr-aura-secondary, rgba(168, 85, 247, 0.62)),
-      inset 0 0 0 1.5px rgba(255, 255, 255, 0.88);
+  58%, 100% {
+    transform: translate3d(110%, 48%, 0);
   }
 }
 
@@ -1079,7 +1084,7 @@
   [data-foil-type="full-art"] .card-outer-foil::after,
   [data-foil-type="etched"] .card-outer-foil::after,
   [data-foil-type="max-prism"] .card-outer-foil::after {
-    background-position: 42% 42%, center;
+    transform: translate3d(0, 0, 0);
     opacity: 0.42;
   }
 }
@@ -1103,13 +1108,11 @@ body.static-capture .gr-collector-front[data-rarity="MAX"] {
  *   - 仅对轮播侧面背景卡与触屏多卡静置列表卡自动暂停后台扫光动画。
  * ========================================================================== */
 .cf-slot:not(.is-active):not(.ssr-exploding):not(.max-exploding) .cf-front:not(.ssr-exploding):not(.max-exploding) .layer-holo-etched::after,
-.cf-slot:not(.is-active):not(.ssr-exploding):not(.max-exploding) .cf-front:not(.ssr-exploding):not(.max-exploding) .card-outer-foil::after,
-.gr-fan-slot:not(.flipped) .layer-holo-etched::after,
-.gr-fan-slot:not(.flipped) .card-outer-foil::after {
+.cf-slot:not(.is-active):not(.ssr-exploding):not(.max-exploding) .cf-front:not(.ssr-exploding):not(.max-exploding) .card-outer-foil::after {
   animation-play-state: paused;
 }
 
-@media (pointer: coarse), (max-width: 1024px) {
+@media (any-pointer: coarse), (max-width: 1024px) {
   /* 触屏多卡同屏网格中，仅静置且未交互的卡片暂停后台扫光，点击/拖动/爆发时立即 100% 唤醒 */
   .live-card:not(.ssr-exploding):not(.max-exploding):not(.playing-live):not(.hovering):not(.dragging) .layer-holo-etched::after,
   .live-card:not(.ssr-exploding):not(.max-exploding):not(.playing-live):not(.hovering):not(.dragging) .card-outer-foil::after {

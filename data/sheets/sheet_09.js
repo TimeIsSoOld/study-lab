@@ -8,7 +8,7 @@ window.LAB_SHEET_DATA["sheet_09"] = {
   "weekLabel": "第2周（12/28–12/31）",
   "status": "待做/预习",
   "title": "全科第09张 · j/q/x + ü 去两点秘诀",
-  "subtitle": "j/q/x + ü 去两点秘诀 · 《古朗月行》 · 赵氏女字旁 ｜ RISE K3134 Weather Machine + CVC/CVCe 混辨 · 等式小天平",
+  "subtitle": "j/q/x + ü 去两点秘诀 · 《古朗月行》 · 女字旁结构 ｜ RISE 英语 Weather Machine + CVC/CVCe 混辨 · 等式小天平",
   "parentTip": "① 念三遍“小 ü 见了 j q x 摘下墨镜（两点），读音还是 ü”；② 等式天平题卡住时，用积木左右两边摆成一样多立刻就懂！",
   "pinyin": {
     "title": "j/q/x+ü 去两点",

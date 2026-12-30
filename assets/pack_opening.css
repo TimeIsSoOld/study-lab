@@ -26,14 +26,32 @@
 /* 保证 MAX 全屏 Canvas 特效与升阶工坊弹窗在暗房拆包态下永不被 gr-modal-active 隐藏 */
 html body.gr-modal-active > .lab-max-fx-canvas {
   visibility: visible !important;
+  content-visibility: visible !important;
   pointer-events: none !important;
 }
 html body.gr-modal-active > .gr-up-overlay.open {
   visibility: visible !important;
+  content-visibility: visible !important;
   pointer-events: auto !important;
 }
 html body.gr-modal-active > .gr-up-overlay.open * {
   animation-play-state: running !important;
+}
+
+/* ----------------------------------------------------------------------------
+ * 0.5 视口高度自适应护栏（100dvh 上限防短屏/横屏裁切） & 解除外扩冲击波裁切
+ * -------------------------------------------------------------------------- */
+.gr-overlay {
+  --gr-card-h: min(412px, calc(100vh - 210px));
+  --gr-card-h: min(412px, calc(100dvh - 210px));
+  --gr-card-w: calc(var(--gr-card-h) / 1.43);
+}
+.gr-stage-center {
+  flex-shrink: 0;
+}
+/* 解除 .gr-collector-front 的 overflow: hidden，使 SSR / MAX 爆发外扩冲击波 ::after 不被边框裁切 */
+.gr-overlay .gr-collector-front {
+  overflow: visible;
 }
 
 /* ----------------------------------------------------------------------------
@@ -235,15 +253,6 @@ html body.gr-modal-active > .gr-up-overlay.open * {
   transition: opacity 0.52s ease, transform 0.72s cubic-bezier(0.18, 0.92, 0.28, 1);
 }
 
-@media (max-width: 768px) {
-  .gr-sunburst-rays {
-    width: 480px;
-    height: 480px;
-    margin-left: -240px;
-    margin-top: -240px;
-  }
-}
-
 .gr-sunburst-rays::before,
 .gr-sunburst-rays::after {
   content: "";
@@ -350,10 +359,13 @@ html body.gr-modal-active > .gr-up-overlay.open * {
     transform 0.6s cubic-bezier(0.2, 1.06, 0.3, 1),
     opacity 0.34s ease,
     filter 0.32s ease;
-  will-change: transform, opacity;
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+}
+.gr-fan-slot.picked-lock,
+.gr-fan-slot.unpicked-recede {
+  will-change: transform, opacity;
 }
 
 .gr-fan-slot.dealt {
@@ -398,11 +410,11 @@ html body.gr-modal-active > .gr-up-overlay.open * {
   position: relative;
   width: 100%;
   height: 100%;
-  will-change: transform;
   transition: transform 0.22s cubic-bezier(0.22, 1.04, 0.36, 1);
 }
 
 .gr-fan-slot.pickable .gr-fan-card-3d {
+  will-change: transform;
   animation: grMysteryFloat 2.8s ease-in-out infinite;
 }
 .gr-fan-slot[data-slot="1"].pickable .gr-fan-card-3d {
@@ -559,13 +571,28 @@ html body.gr-modal-active > .gr-up-overlay.open * {
   font-weight: 900;
   letter-spacing: 0.04em;
   white-space: nowrap;
-  box-shadow: 0 0 14px rgba(250, 204, 21, 0.36);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.3);
+  animation: grPickPillScale 1.9s ease-in-out infinite;
+}
+.gr-fan-back-pill::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 20px rgba(253, 224, 71, 0.68);
+  opacity: 0.2;
   animation: grPickPillPulse 1.9s ease-in-out infinite;
 }
 
+@keyframes grPickPillScale {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
 @keyframes grPickPillPulse {
-  0%, 100% { box-shadow: 0 0 10px rgba(250, 204, 21, 0.28); transform: scale(1); }
-  50% { box-shadow: 0 0 20px rgba(253, 224, 71, 0.65); transform: scale(1.04); }
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
 }
 
 /* ----------------------------------------------------------------------------
@@ -701,9 +728,9 @@ html body.gr-modal-active > .gr-up-overlay.open * {
 }
 
 /* ----------------------------------------------------------------------------
- * 6. 响应式与 iPhone / iPad / 窄屏适配（保留双层旋转圣光 & 大尺寸主卡）
+ * 6. 响应式与 iPhone / iPad / 中屏 / 短屏 / 极窄屏适配
  * -------------------------------------------------------------------------- */
-@media (pointer: coarse), (max-width: 1024px) {
+@media (any-pointer: coarse), (max-width: 1024px) {
   .gr-sunburst-rays {
     width: min(136vmax, 760px);
     height: min(136vmax, 760px);
@@ -712,10 +739,37 @@ html body.gr-modal-active > .gr-up-overlay.open * {
   }
 }
 
+/* 放在 coarse/1024px 规则之后，确保手机与小平板真正命中 480px 省显存光轮 */
+@media (max-width: 768px) {
+  .gr-sunburst-rays {
+    width: 480px;
+    height: 480px;
+    margin-left: -240px;
+    margin-top: -240px;
+  }
+}
+
+@media (max-width: 820px) {
+  .gr-fan-stage {
+    --fan-w: clamp(104px, 24vw, 172px);
+    --fan-h: calc(var(--fan-w) * 1.43);
+    --fan-dx: clamp(92px, 24vw, 170px);
+    --fan-dy: 14px;
+    --fan-rot: 10deg;
+  }
+}
+
 @media (max-width: 639px) {
   .gr-overlay {
-    --gr-card-w: min(272px, 74vw);
+    --gr-card-w: min(264px, 72vw, calc((100vh - 220px) / 1.43));
+    --gr-card-w: min(264px, 72vw, calc((100dvh - 220px) / 1.43));
     --gr-card-h: calc(var(--gr-card-w) * 1.43);
+  }
+  /* 窄屏下将撕口拉链头向卡包内缘微收，与屏左边缘保持安全距离防误触返回 */
+  .gr-overlay .gr-tear-knob {
+    left: 12px;
+    margin-left: -22px;
+    transform: translate3d(calc(var(--tear, 0) * (var(--tear-w, var(--gr-card-w, 264px)) - 24px)), -50%, 0);
   }
   .gr-fan-stage {
     --fan-w: clamp(104px, 28.5vw, 134px);
@@ -738,6 +792,41 @@ html body.gr-modal-active > .gr-up-overlay.open * {
   .gr-ssr-banner { padding: 6px 14px; top: max(54px, calc(env(safe-area-inset-top) + 46px)); }
   .gr-ssr-banner-title { font-size: 11.5px; }
   .gr-ssr-banner-sub { font-size: 10px; }
+}
+
+@media (max-width: 350px) {
+  .gr-fan-stage {
+    --fan-w: 92px;
+    --fan-h: 132px;
+    --fan-dx: 84px;
+    --fan-dy: 10px;
+    --fan-rot: 8deg;
+  }
+  .gr-fan-back-emblem { width: 48px; height: 48px; }
+  .gr-fan-back-pill { font-size: 8.5px; padding: 3px 6px; }
+}
+
+/* 短屏/横屏护栏：收紧 SSR/MAX 横幅为紧凑贴顶胶囊并压缩卡片高度，杜绝遮挡卡顶 */
+@media (max-height: 760px) {
+  .gr-overlay {
+    --gr-card-h: min(356px, max(168px, calc(100vh - 220px)), calc(72vw * 1.43));
+    --gr-card-h: min(356px, max(168px, calc(100dvh - 220px)), calc(72vw * 1.43));
+    --gr-card-w: calc(var(--gr-card-h) / 1.43);
+  }
+  .gr-ssr-banner,
+  .gr-ssr-banner.gr-max-banner {
+    top: max(48px, calc(env(safe-area-inset-top) + 42px));
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+  }
+  .gr-ssr-banner-title {
+    font-size: 11px;
+  }
+  .gr-ssr-banner-sub {
+    display: none;
+  }
 }
 
 /* ----------------------------------------------------------------------------
@@ -954,10 +1043,20 @@ html body.gr-modal-active > .gr-up-overlay.open * {
   background: linear-gradient(135deg, #32224B 0%, #B46A0D 44%, #FBBF24 100%);
 }
 .gr-hud-btn.ascend-glow {
+  position: relative;
   background: linear-gradient(135deg, #059669 0%, #0EA5E9 100%);
   border-color: rgba(167, 243, 208, 0.85);
   color: #FFFFFF;
-  box-shadow: 0 0 18px rgba(16, 185, 129, 0.54), 0 4px 14px rgba(14, 165, 233, 0.36);
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.36);
+}
+.gr-hud-btn.ascend-glow::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 24px rgba(110, 231, 183, 0.82), 0 6px 18px rgba(56, 189, 248, 0.46);
+  opacity: 0.3;
   animation: grAscendBtnPulse 2.1s ease-in-out infinite;
 }
 .gr-hud-btn.voice-btn {
@@ -969,8 +1068,8 @@ html body.gr-modal-active > .gr-up-overlay.open * {
   background: rgba(56, 189, 248, 0.26);
 }
 @keyframes grAscendBtnPulse {
-  0%, 100% { box-shadow: 0 0 14px rgba(16, 185, 129, 0.48), 0 4px 12px rgba(14, 165, 233, 0.32); }
-  50% { box-shadow: 0 0 24px rgba(110, 231, 183, 0.82), 0 6px 18px rgba(56, 189, 248, 0.46); }
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
 }
 
 /* ----------------------------------------------------------------------------
@@ -1010,8 +1109,8 @@ html body.gr-modal-active > .gr-up-overlay.open * {
   pointer-events: auto;
 }
 
-/* 移动端粗指针彻底禁用 backdrop-filter，杜绝滚动与弹层卡顿 */
-@media (pointer: coarse) {
+/* 移动端/触屏粗指针彻底禁用 backdrop-filter，杜绝滚动与弹层卡顿 */
+@media (any-pointer: coarse) {
   .gr-up-overlay {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -1538,9 +1637,10 @@ html body.gr-modal-active > .gr-up-overlay.open * {
   .gr-fan-slot.pickable .gr-fan-card-3d,
   .gr-fan-back-sheen,
   .gr-fan-back-pill,
+  .gr-fan-back-pill::after,
   .gr-card-3d-body.final-anticipation::after,
   .gr-card-3d-body.ssr-charging,
-  .gr-hud-btn.ascend-glow {
+  .gr-hud-btn.ascend-glow::after {
     animation: none !important;
   }
   .gr-fan-slot,

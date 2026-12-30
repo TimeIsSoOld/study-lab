@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>捉迷藏糖盒 · 鳄鱼嘴 · 凑十桥</title>
-  <link rel="stylesheet" href="../assets/style.css?v=20261230c" />
-  <link rel="stylesheet" href="../assets/holo_cards.css?v=20261230c" />
-  <link rel="stylesheet" href="../assets/ssr_fx.css?v=20261230c" />
-  <link rel="stylesheet" href="../assets/max_fx.css?v=20261230c" />
-  <link rel="stylesheet" href="../assets/max_3d_studio.css?v=20261230c" />
-  <link rel="stylesheet" href="../assets/pack_opening.css?v=20261230c" />
+  <link rel="stylesheet" href="../assets/style.css?v=20261230d" />
+  <link rel="stylesheet" href="../assets/holo_cards.css?v=20261230d" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="../assets/ssr_fx.css?v=20261230d" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="../assets/max_fx.css?v=20261230d" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="../assets/max_3d_studio.css?v=20261230d" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="../assets/pack_opening.css?v=20261230d" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="../assets/holo_cards.css?v=20261230d" />
+    <link rel="stylesheet" href="../assets/ssr_fx.css?v=20261230d" />
+    <link rel="stylesheet" href="../assets/max_fx.css?v=20261230d" />
+    <link rel="stylesheet" href="../assets/max_3d_studio.css?v=20261230d" />
+    <link rel="stylesheet" href="../assets/pack_opening.css?v=20261230d" />
+  </noscript>
   <style>
     .visual-box {
       background: var(--surface-warm);
@@ -453,13 +460,135 @@
     .stage-clickable:active {
       transform: scale(0.96);
     }
+    .ctrl-footer-row {
+      margin-top: 12px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .mobile-round-row {
+      display: none;
+    }
+
+    @media (max-width: 639px) {
+      .topbar {
+        padding: 8px 10px;
+        padding-top: max(8px, env(safe-area-inset-top));
+      }
+      .topbar-inner {
+        gap: 6px;
+      }
+      .topbar-left {
+        gap: 6px;
+      }
+      .topbar-tools {
+        gap: 5px;
+      }
+      .topbar-title {
+        font-size: 15px;
+      }
+      .back-btn {
+        min-width: 38px;
+        padding: 0 10px;
+      }
+      .back-label {
+        display: none;
+      }
+      #roundBadge {
+        display: none;
+      }
+      .mobile-round-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+      }
+      select.icon-pill {
+        max-width: 78px;
+        padding: 0 22px 0 8px;
+        font-size: 16px;
+      }
+      #muteBtn.icon-pill {
+        min-width: 38px;
+        padding: 0 8px;
+      }
+      .narrator-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 10px 12px;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      .speak-prompt-btn {
+        align-self: flex-end;
+        min-height: 38px;
+        padding: 0 13px;
+        font-size: 13px;
+      }
+      .step-track.cols-3 {
+        gap: 4px;
+      }
+      .step-track.cols-3 .step-node {
+        padding: 6px 4px;
+        font-size: 11px;
+        letter-spacing: -0.02em;
+      }
+      .num-opt-btn {
+        padding: 0 6px;
+        font-size: 21px;
+      }
+      .ten-frame {
+        max-width: 100%;
+        grid-template-columns: repeat(5, minmax(0, 34px));
+        gap: 5px;
+        padding: 8px;
+      }
+      .tf-cell {
+        width: 34px;
+        height: 34px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .visual-box {
+        padding: 14px 10px;
+      }
+      .croc-stage {
+        flex-wrap: nowrap;
+        gap: 6px;
+      }
+      .croc-side {
+        min-width: 0;
+        padding: 10px 6px;
+      }
+      .croc-expr {
+        font-size: 20px;
+      }
+      .croc-val-pill {
+        font-size: 12px;
+        padding: 2px 7px;
+      }
+      .croc-mid {
+        width: 52px;
+        height: 52px;
+        font-size: 26px;
+      }
+      .mini-dots {
+        grid-template-columns: repeat(5, 10px);
+        gap: 3px;
+      }
+      .mini-dot {
+        width: 9px;
+        height: 9px;
+      }
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">
-        <a class="back-btn" href="../index.html">← 大厅</a>
+        <a class="back-btn" href="../index.html" aria-label="返回大厅">← <span class="back-label">大厅</span></a>
         <div style="min-width:0;">
           <div class="topbar-title">🐊 捉迷藏糖盒 · 鳄鱼嘴 · 凑十桥</div>
           <div class="topbar-sub">逆向求原来 · 减法总数站最前 · 先算再比 · 凑十 10 格阵</div>
@@ -467,7 +596,12 @@
       </div>
       <div class="topbar-tools">
         <span id="roundBadge" class="badge badge-gold">第 1 / 4 关</span>
-        <select id="rateSelect" class="icon-pill" aria-label="选择播放倍速"></select>
+        <select id="rateSelect" class="icon-pill" aria-label="选择播放倍速">
+          <option value="1" selected>1.0x 原速</option>
+          <option value="0.85">0.85x 慢</option>
+          <option value="0.75">0.75x 慢</option>
+          <option value="0.5">0.5x 慢</option>
+        </select>
         <button id="muteBtn" class="icon-pill" type="button" aria-label="静音切换">🔊</button>
       </div>
     </div>
@@ -480,6 +614,9 @@
         <button class="seg-btn" data-tab="croc" type="button">🐊 鳄鱼比大小</button>
         <button class="seg-btn" data-tab="bridge" type="button">🌉 凑十能量桥</button>
       </div>
+    </div>
+    <div class="mobile-round-row">
+      <span id="roundBadgeMobile" class="badge badge-gold">第 1 / 4 关</span>
     </div>
 
     <div id="narratorBar" class="narrator-bar" role="button" tabindex="0" aria-label="点击重听当前题目语音">
@@ -499,26 +636,69 @@
     </div>
   </main>
 
-  <script src="../assets/ssr_fx_registry.js?v=20261230c"></script>
-  <script src="../assets/max_registry.js?v=20261230c"></script>
-  <script src="../assets/cards_data.js?v=20261230c"></script>
-  <script src="../assets/holo_engine.js?v=20261230c"></script>
-  <script src="../assets/ssr_fx_canvas.js?v=20261230c"></script>
-  <script src="../assets/max_fx_canvas.js?v=20261230c"></script>
-  <script src="../assets/max_3d_engine.js?v=20261230c"></script>
-  <script src="../assets/sound.js?v=20261230c"></script>
-  <script src="../data/narration_manifest.js?v=20261230c"></script>
-  <script src="../assets/tts_player.js?v=20261230c"></script>
-  <script src="../assets/pinyin_helper.js?v=20261230c"></script>
+  <script defer src="../assets/ssr_fx_registry.js?v=20261230d"></script>
+  <script defer src="../assets/max_registry.js?v=20261230d"></script>
+  <script defer src="../assets/cards_data.js?v=20261230d"></script>
+  <script defer src="../assets/holo_engine.js?v=20261230d"></script>
+  <script defer src="../assets/ssr_fx_canvas.js?v=20261230d"></script>
+  <script defer src="../assets/max_fx_canvas.js?v=20261230d"></script>
+  <script defer src="../assets/max_3d_engine.js?v=20261230d"></script>
+  <script src="../assets/game_common.js?v=20261230d"></script>
+  <script src="../assets/sound.js?v=20261230d"></script>
+  <script src="../data/narration_manifest.js?v=20261230d"></script>
+  <script src="../assets/tts_player.js?v=20261230d"></script>
+  <script src="../assets/pinyin_helper.js?v=20261230d"></script>
   <script>
     (function () {
+      const escapeHtml = (window.LabCommon && window.LabCommon.escapeHtml) || function (s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      };
+
+      function parseIntClamped(raw, fallback, min, max) {
+        if (raw === null || raw === undefined || String(raw).trim() === '') return fallback;
+        const n = Number(raw);
+        if (!Number.isFinite(n)) return fallback;
+        return Math.max(min, Math.min(max, Math.trunc(n)));
+      }
+
       const params = new URLSearchParams(location.search);
       const validTabs = ['box', 'croc', 'bridge'];
       let tab = validTabs.includes(params.get('tab')) ? params.get('tab') : 'box';
 
       const muteBtn = document.getElementById('muteBtn');
-      window.LabTTS.bindRateControl(document.getElementById('rateSelect'));
+      const rateSelect = document.getElementById('rateSelect');
+      function bindSyncedRateControl(sel) {
+        if (!sel) return;
+        window.LabTTS.bindRateControl(sel);
+        const allowed = [1, 0.85, 0.75, 0.5];
+        const curRate = window.LabTTS.getRate();
+        if (!allowed.includes(curRate)) window.LabTTS.setRate(1);
+        let lastNarrow = null;
+        const renderOpts = () => {
+          const narrow = window.innerWidth <= 639;
+          if (narrow === lastNarrow) return;
+          lastNarrow = narrow;
+          const cur = window.LabTTS.getRate();
+          const active = allowed.includes(cur) ? cur : 1;
+          sel.innerHTML = allowed.map((r) => {
+            const numStr = r === 1 ? '1.0' : String(r);
+            const label = narrow ? `${numStr}x` : (r === 1 ? '1.0x 原速' : `${numStr}x 慢`);
+            return `<option value="${r}" ${r === active ? 'selected' : ''}>${label}</option>`;
+          }).join('');
+          sel.value = String(active);
+        };
+        renderOpts();
+        window.addEventListener('resize', renderOpts);
+      }
+      bindSyncedRateControl(rateSelect);
+
       const roundBadge = document.getElementById('roundBadge');
+      const roundBadgeMobile = document.getElementById('roundBadgeMobile');
       const narratorBar = document.getElementById('narratorBar');
       const narratorText = document.getElementById('narratorText');
       const btnTopListen = document.getElementById('btnTopListen');
@@ -526,9 +706,44 @@
       const controlPanel = document.getElementById('controlPanel');
 
       let currentPromptText = '';
+      let roundEpoch = 0;
       let speechEpoch = 0;
       let busyLock = false;
-      let gestureUnlocked = false;
+      let unlockTimer = null;
+
+      function setRoundBadgeText(text) {
+        roundBadge.textContent = text;
+        if (roundBadgeMobile) roundBadgeMobile.textContent = text;
+      }
+
+      function clearSpeechVisuals() {
+        narratorBar.classList.remove('speaking');
+        document.body.classList.remove('tts-speaking');
+        clearEarPlaying();
+      }
+
+      function clearUnlockTimer() {
+        if (unlockTimer !== null) {
+          clearTimeout(unlockTimer);
+          unlockTimer = null;
+        }
+      }
+
+      function resetAllStepsAndCancel() {
+        roundEpoch += 1;
+        speechEpoch += 1;
+        clearUnlockTimer();
+        busyLock = false;
+        revStep = 0;
+        ordStep = 0;
+        crocStep = 0;
+        brStep = 0;
+        orderSlots = [null, null, null];
+        crocPicked = '🐊';
+        window.LabTTS.stop();
+        window.LabSound?.cancelPendingPack?.();
+        clearSpeechVisuals();
+      }
 
       function syncMute() {
         const m = window.LabTTS.isMuted();
@@ -538,8 +753,10 @@
       muteBtn.addEventListener('click', () => {
         const m = window.LabTTS.toggleMute();
         window.LabSound.setMuted(m);
+        if (m) clearSpeechVisuals();
         syncMute();
       });
+      window.addEventListener('lab-audio-mute-change', syncMute);
       syncMute();
 
       function clearEarPlaying() {
@@ -556,14 +773,16 @@
         narratorText.textContent = text;
         narratorBar.classList.add('speaking');
         document.body.classList.add('tts-speaking');
+        const cleanupSpeech = () => {
+          narratorBar.classList.remove('speaking');
+          document.body.classList.remove('tts-speaking');
+          if (o.earBtn) o.earBtn.classList.remove('ear-playing');
+        };
         return window.LabTTS.play({
           text,
           lang: 'zh',
-          onEnd: () => {
-            narratorBar.classList.remove('speaking');
-            document.body.classList.remove('tts-speaking');
-            if (o.earBtn) o.earBtn.classList.remove('ear-playing');
-          },
+          onEnd: cleanupSpeech,
+          onCleanup: cleanupSpeech,
         });
       }
 
@@ -576,33 +795,29 @@
 
       async function praiseThenPrompt(praiseText, nextPromptText) {
         speechEpoch += 1;
-        const myEpoch = speechEpoch;
+        const mySpeech = speechEpoch;
+        const myRound = roundEpoch;
         currentPromptText = nextPromptText;
         await say(praiseText, { keepPrompt: true });
-        if (myEpoch !== speechEpoch) return;
+        if (mySpeech !== speechEpoch || myRound !== roundEpoch) return;
         await new Promise((r) => setTimeout(r, 160));
-        if (myEpoch !== speechEpoch) return;
+        if (mySpeech !== speechEpoch || myRound !== roundEpoch) return;
         await say(nextPromptText);
       }
 
       function replayCurrentPrompt(e) {
         if (e) e.stopPropagation();
-        gestureUnlocked = true;
         window.LabSound.pop();
         speakPrompt();
       }
       narratorBar.addEventListener('click', replayCurrentPrompt);
-      btnTopListen.addEventListener('click', replayCurrentPrompt);
-
-      document.addEventListener('pointerdown', (e) => {
-        if (gestureUnlocked) return;
-        gestureUnlocked = true;
-        if (!e.target.closest('button, a, input, select, .stage-clickable, #narratorBar')) {
-          if (currentPromptText && !window.LabTTS.isSpeaking()) {
-            speakPrompt();
-          }
+      narratorBar.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          replayCurrentPrompt(e);
         }
-      }, { passive: true });
+      });
+      btnTopListen.addEventListener('click', replayCurrentPrompt);
 
       function makeCardListenBtnHtml() {
         return `
@@ -613,10 +828,28 @@
         `;
       }
 
-      function bindCardListenBtns(container) {
+      function makeNextQuestionRowHtml() {
+        return `
+          <div class="ctrl-footer-row">
+            <button class="btn btn-soft btn-sm btn-skip-round" type="button">换一题 →</button>
+          </div>
+        `;
+      }
+
+      function bindCardListenBtns(container, onNextQuestion) {
         container.querySelectorAll('.card-listen-trigger').forEach((btn) => {
           btn.addEventListener('click', replayCurrentPrompt);
         });
+        const nextBtn = container.querySelector('.btn-skip-round');
+        if (nextBtn && typeof onNextQuestion === 'function') {
+          nextBtn.addEventListener('click', () => {
+            resetAllStepsAndCancel();
+            onNextQuestion();
+            window.LabSound.pop();
+            render();
+            speakPrompt(getActivePrompt());
+          });
+        }
       }
 
       function triggerShake(el) {
@@ -664,8 +897,10 @@
       }
 
       function winAndAdvance(winSpeech, advanceFn) {
+        roundEpoch += 1;
+        const myRound = roundEpoch;
         speechEpoch += 1;
-        const myEpoch = speechEpoch;
+        clearUnlockTimer();
         const ctxKey = getContextKey();
         busyLock = true;
         let done = false;
@@ -673,18 +908,29 @@
         const finish = () => {
           if (done) return;
           done = true;
+          clearUnlockTimer();
           busyLock = false;
-          if (getContextKey() !== ctxKey) return;
+          if (myRound !== roundEpoch || getContextKey() !== ctxKey) return;
           advanceFn();
           render();
           speakPrompt(getActivePrompt());
         };
 
         const willPack = window.LabSound.win({ onClose: finish });
+        unlockTimer = setTimeout(() => {
+          unlockTimer = null;
+          if (!done && myRound === roundEpoch) {
+            if (window.LabGlassReward && typeof window.LabGlassReward.isOpen === 'function' && window.LabGlassReward.isOpen()) {
+              return;
+            }
+            finish();
+          }
+        }, 6000);
+
         say(winSpeech, { keepPrompt: true }).then(() => {
-          if (!willPack && myEpoch === speechEpoch) {
+          if (!willPack && myRound === roundEpoch) {
             setTimeout(() => {
-              if (myEpoch === speechEpoch) finish();
+              if (myRound === roundEpoch) finish();
             }, 650);
           }
         });
@@ -704,8 +950,8 @@
         { p1: 7, p2: 6 },
       ];
       if (params.has('part1') || params.has('part2')) {
-        const up1 = Math.max(1, Math.min(9, Number(params.get('part1')) || 6));
-        const up2 = Math.max(1, Math.min(9, Number(params.get('part2')) || 7));
+        const up1 = parseIntClamped(params.get('part1'), 6, 1, 9);
+        const up2 = parseIntClamped(params.get('part2'), 7, 1, 9);
         REV_POOL[0] = { p1: up1, p2: up2 };
       }
       let revIdx = 0;
@@ -724,7 +970,7 @@
       function getReversePrompt() {
         const q = REV_POOL[revIdx];
         if (revStep === 0) {
-          return `第 ${revIdx + 1} 关：盘子里拿走了 ${q.p1} 个果子，还剩 ${q.p2} 个。想知道原来一共有几个，先点一下大按钮，把拿走的果子倒回盘子里看看吧！`;
+          return `盘子里拿走了 ${q.p1} 个果子，还剩 ${q.p2} 个。想知道原来一共有几个，先点一下大按钮，把拿走的果子倒回盘子里看看吧！`;
         }
         return `看，拿走的 ${q.p1} 个和剩下的 ${q.p2} 个合在一起啦！求原来有多少个，应该选加法还是减法算式呢？点一点选出来吧！`;
       }
@@ -752,21 +998,16 @@
       function bindBoxSubTabs() {
         document.getElementById('bSubRev').addEventListener('click', () => {
           if (boxSub === 'reverse') return;
-          busyLock = false;
-          window.LabTTS.stop();
+          resetAllStepsAndCancel();
           boxSub = 'reverse';
-          revStep = 0;
           window.LabSound.pop();
           render();
           speakPrompt(getActivePrompt());
         });
         document.getElementById('bSubOrd').addEventListener('click', () => {
           if (boxSub === 'order') return;
-          busyLock = false;
-          window.LabTTS.stop();
+          resetAllStepsAndCancel();
           boxSub = 'order';
-          ordStep = 0;
-          orderSlots = [null, null, null];
           window.LabSound.pop();
           render();
           speakPrompt(getActivePrompt());
@@ -775,12 +1016,15 @@
 
       function renderBox() {
         if (boxSub === 'reverse') {
-          roundBadge.textContent = `第 ${revIdx + 1} / ${REV_POOL.length} 关`;
+          setRoundBadgeText(`第 ${revIdx + 1} / ${REV_POOL.length} 关`);
           const q = REV_POOL[revIdx];
           const sum = q.p1 + q.p2;
           const big = Math.max(q.p1, q.p2);
           const small = Math.min(q.p1, q.p2);
-          const diff = big - small;
+          const isEqParts = q.p1 === q.p2;
+          const subLeft = isEqParts ? Math.max(2, sum) : big;
+          const subRight = isEqParts ? (sum > 2 ? 2 : 1) : small;
+          const subAns = subLeft - subRight;
           const merged = revStep >= 1;
 
           stagePanel.innerHTML = `
@@ -791,7 +1035,7 @@
               </div>
               ${!merged ? `
                 <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;">
-                  <div id="revTakenTray" class="stage-clickable" style="background:#FFF;padding:12px 14px;border-radius:16px;border:2.5px dashed var(--math);">
+                  <div id="revTakenTray" class="stage-clickable" role="button" tabindex="0" aria-label="把拿走的 ${q.p1} 个果子倒回盘子里" style="background:#FFF;padding:12px 14px;border-radius:16px;border:2.5px dashed var(--math);">
                     <div style="font-size:12.5px;font-weight:800;color:var(--math);margin-bottom:6px;">拿走的 ${q.p1} 个（点我倒回）</div>
                     <div class="dots-wrap">${'<div class="dot-ball"></div>'.repeat(q.p1)}</div>
                   </div>
@@ -823,7 +1067,15 @@
           };
 
           const takenTray = document.getElementById('revTakenTray');
-          if (takenTray) takenTray.addEventListener('click', handlePourBack);
+          if (takenTray) {
+            takenTray.addEventListener('click', handlePourBack);
+            takenTray.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handlePourBack();
+              }
+            });
+          }
 
           if (revStep === 0) {
             controlPanel.innerHTML = `
@@ -842,9 +1094,10 @@
                 <button id="btnPourBack" class="btn btn-primary" style="width:100%;min-height:56px;font-size:16px;" type="button">
                   ↩️ 把拿走的 ${q.p1} 个果子倒回盘子里
                 </button>
+                ${makeNextQuestionRowHtml()}
               </div>
             `;
-            bindCardListenBtns(controlPanel);
+            bindCardListenBtns(controlPanel, () => { revIdx = (revIdx + 1) % REV_POOL.length; });
             document.getElementById('btnPourBack').addEventListener('click', handlePourBack);
           } else {
             const addChoice = {
@@ -855,9 +1108,9 @@
             };
             const subChoice = {
               type: 'sub',
-              label: `➖ ${big} - ${small} = ${diff}`,
+              label: `➖ ${subLeft} - ${subRight} = ${subAns}`,
               tag: '拿走',
-              ear: `减法算式：${big} 减 ${small} 等于 ${diff}。`,
+              ear: `减法算式：${subLeft} 减 ${subRight} 等于 ${subAns}。`,
             };
             const choices = (revIdx % 2 === 0) ? [addChoice, subChoice] : [subChoice, addChoice];
 
@@ -877,17 +1130,18 @@
                 <div class="listen-choice-list">
                   ${choices.map((c) => `
                     <div class="listen-choice-wrap">
-                      <button class="opt-ear-btn rev-ear" data-ear="${c.ear}" type="button" aria-label="听算式">🔊<span>听</span></button>
+                      <button class="opt-ear-btn rev-ear" data-ear="${escapeHtml(c.ear)}" type="button" aria-label="听算式">🔊<span>听</span></button>
                       <button class="btn ${revStep === 2 && c.type === 'add' ? 'btn-hanzi' : 'btn-soft'} listen-choice-btn rev-opt" data-type="${c.type}" type="button">
-                        <span>${c.label}</span>
-                        <span class="badge ${c.type === 'add' ? 'badge-hanzi' : 'badge-math'}">${c.tag}</span>
+                        <span>${escapeHtml(c.label)}</span>
+                        <span class="badge ${c.type === 'add' ? 'badge-hanzi' : 'badge-math'}">${escapeHtml(c.tag)}</span>
                       </button>
                     </div>
                   `).join('')}
                 </div>
+                ${makeNextQuestionRowHtml()}
               </div>
             `;
-            bindCardListenBtns(controlPanel);
+            bindCardListenBtns(controlPanel, () => { revIdx = (revIdx + 1) % REV_POOL.length; });
             controlPanel.querySelectorAll('.rev-ear').forEach((ear) => {
               ear.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -921,7 +1175,7 @@
           }
         } else {
           // 子模式 B：减法站队（防写反）4 关连贯三步闯关
-          roundBadge.textContent = `第 ${ordIdx + 1} / ${ORD_POOL.length} 关`;
+          setRoundBadgeText(`第 ${ordIdx + 1} / ${ORD_POOL.length} 关`);
           const q = ORD_POOL[ordIdx];
           const ans = q.total - q.seen;
 
@@ -979,7 +1233,7 @@
                 </p>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
                   ${pairCards.map((n) => `
-                    <button class="btn ${ordStep === 1 && n === q.total ? 'btn-soft' : 'btn-primary'} num-opt-btn ord-pick" data-n="${n}" type="button">
+                    <button class="btn btn-soft num-opt-btn ord-pick" data-n="${n}" type="button">
                       ${n}
                     </button>
                   `).join('')}
@@ -994,9 +1248,10 @@
                   `).join('')}
                 </div>
               `}
+              ${makeNextQuestionRowHtml()}
             </div>
           `;
-          bindCardListenBtns(controlPanel);
+          bindCardListenBtns(controlPanel, () => { ordIdx = (ordIdx + 1) % ORD_POOL.length; });
 
           controlPanel.querySelectorAll('.ord-pick').forEach((btn) => {
             btn.addEventListener('click', () => {
@@ -1097,7 +1352,7 @@
       }
 
       function renderCroc() {
-        roundBadge.textContent = `第 ${crocIdx + 1} / ${CROC_Q.length} 关`;
+        setRoundBadgeText(`第 ${crocIdx + 1} / ${CROC_Q.length} 关`);
         const q = CROC_Q[crocIdx];
         const expected = q.lv > q.rv ? '>' : (q.lv < q.rv ? '<' : '=');
 
@@ -1116,7 +1371,7 @@
               <div id="crocRightCard" class="croc-side ${crocStep >= 1 ? 'solved-calc' : ''}">
                 <div class="croc-expr">${q.rv}</div>
                 <div class="croc-val-pill">= ${q.rv}</div>
-                ${makeMiniDotsHtml(10, q.rv - 10)}
+                ${makeMiniDotsHtml(Math.min(10, q.rv), Math.max(0, q.rv - 10))}
               </div>
             </div>
           </div>
@@ -1141,9 +1396,10 @@
               <div class="num-opt-grid">
                 ${opts.map((v) => `<button class="btn btn-soft num-opt-btn croc-sum-btn" data-v="${v}" type="button">${v}</button>`).join('')}
               </div>
+              ${makeNextQuestionRowHtml()}
             </div>
           `;
-          bindCardListenBtns(controlPanel);
+          bindCardListenBtns(controlPanel, () => { crocIdx = (crocIdx + 1) % CROC_Q.length; });
           controlPanel.querySelectorAll('.croc-sum-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
               if (busyLock) return;
@@ -1157,8 +1413,8 @@
                 triggerShake(btn);
                 flashEl(document.getElementById('crocLeftCard'));
                 speechEpoch += 1;
-                const need = 10 - q.a;
-                const rem = q.b - need;
+                const need = Math.max(0, 10 - q.a);
+                const rem = Math.max(0, q.b - need);
                 say(`想想凑十法哦！${q.a} 加 ${need} 凑成 10，把 ${q.b} 分出 ${need} 还剩 ${rem}，10 加 ${rem} 等于几呢？我们再算一次吧！`, { keepPrompt: true });
               }
             });
@@ -1191,9 +1447,10 @@
                   <span style="font-size:11.5px;opacity:0.92;">吃右边大</span>
                 </button>
               </div>
+              ${makeNextQuestionRowHtml()}
             </div>
           `;
-          bindCardListenBtns(controlPanel);
+          bindCardListenBtns(controlPanel, () => { crocIdx = (crocIdx + 1) % CROC_Q.length; });
           controlPanel.querySelectorAll('.croc-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
               if (busyLock || crocStep === 2) return;
@@ -1243,8 +1500,8 @@
         { a: 6, b: 8 },
       ];
       if (params.has('a') && params.has('b')) {
-        const ua = Math.max(1, Math.min(9, Number(params.get('a')) || 8));
-        const ub = Math.max(1, Math.min(9, Number(params.get('b')) || 7));
+        const ua = parseIntClamped(params.get('a'), 8, 1, 9);
+        const ub = parseIntClamped(params.get('b'), 7, 1, 9);
         if (ua + ub > 10) {
           BRIDGE_Q[0] = { a: ua, b: ub };
         }
@@ -1275,7 +1532,7 @@
       }
 
       function renderBridge() {
-        roundBadge.textContent = `第 ${brIdx + 1} / ${BRIDGE_Q.length} 关`;
+        setRoundBadgeText(`第 ${brIdx + 1} / ${BRIDGE_Q.length} 关`);
         const q = BRIDGE_Q[brIdx];
         const big = Math.max(q.a, q.b);
         const small = Math.min(q.a, q.b);
@@ -1341,9 +1598,10 @@
               <div class="num-opt-grid">
                 ${opts.map((v) => `<button class="btn btn-soft num-opt-btn br-step1-btn" data-v="${v}" type="button">${v} 颗</button>`).join('')}
               </div>
+              ${makeNextQuestionRowHtml()}
             </div>
           `;
-          bindCardListenBtns(controlPanel);
+          bindCardListenBtns(controlPanel, () => { brIdx = (brIdx + 1) % BRIDGE_Q.length; });
           controlPanel.querySelectorAll('.br-step1-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
               if (busyLock) return;
@@ -1382,9 +1640,10 @@
               <div class="num-opt-grid">
                 ${opts.map((v) => `<button class="btn ${brStep === 2 && v === sum ? 'btn-hanzi' : 'btn-soft'} num-opt-btn br-step2-btn" data-v="${v}" type="button">${v}</button>`).join('')}
               </div>
+              ${makeNextQuestionRowHtml()}
             </div>
           `;
-          bindCardListenBtns(controlPanel);
+          bindCardListenBtns(controlPanel, () => { brIdx = (brIdx + 1) % BRIDGE_Q.length; });
           controlPanel.querySelectorAll('.br-step2-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
               if (busyLock || brStep === 2) return;
@@ -1392,7 +1651,7 @@
                 brStep = 2;
                 render();
                 winAndAdvance(
-                  `完全正确！看到 ${big} 想到 ${need}，凑成 10 加 ${rem} 等于 ${sum}！云书真棒！`,
+                  `完全正确！看到 ${big} 想到 ${need}，凑成 10 加 ${rem} 等于 ${sum}！小朋友真棒！`,
                   () => {
                     brIdx = (brIdx + 1) % BRIDGE_Q.length;
                     brStep = 0;
@@ -1429,8 +1688,7 @@
       document.querySelectorAll('.seg-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           if (tab === btn.dataset.tab) return;
-          busyLock = false;
-          window.LabTTS.stop();
+          resetAllStepsAndCancel();
           tab = btn.dataset.tab;
           window.LabSound.pop();
           render();

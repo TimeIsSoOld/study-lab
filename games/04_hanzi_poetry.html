@@ -4,13 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>字理小剧场 &amp; 去注音短句寻宝</title>
-  <link rel="stylesheet" href="../assets/style.css?v=20261230c" />
-  <link rel="stylesheet" href="../assets/holo_cards.css?v=20261230c" />
-  <link rel="stylesheet" href="../assets/ssr_fx.css?v=20261230c" />
-  <link rel="stylesheet" href="../assets/max_fx.css?v=20261230c" />
-  <link rel="stylesheet" href="../assets/max_3d_studio.css?v=20261230c" />
-  <link rel="stylesheet" href="../assets/pack_opening.css?v=20261230c" />
+  <title>字理小剧场 · 古诗伴读 · 去注音短句寻宝</title>
+  <link rel="stylesheet" href="../assets/style.css?v=20261230d" />
+  <link rel="stylesheet" href="../assets/holo_cards.css?v=20261230d" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="../assets/ssr_fx.css?v=20261230d" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="../assets/max_fx.css?v=20261230d" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="../assets/max_3d_studio.css?v=20261230d" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="../assets/pack_opening.css?v=20261230d" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="../assets/holo_cards.css?v=20261230d" />
+    <link rel="stylesheet" href="../assets/ssr_fx.css?v=20261230d" />
+    <link rel="stylesheet" href="../assets/max_fx.css?v=20261230d" />
+    <link rel="stylesheet" href="../assets/max_3d_studio.css?v=20261230d" />
+    <link rel="stylesheet" href="../assets/pack_opening.css?v=20261230d" />
+  </noscript>
   <style>
     .hanzi-stage {
       background: linear-gradient(180deg, #EFF7F2 0%, #FFFFFF 100%);
@@ -100,21 +107,171 @@
     .wrong-shake {
       animation: wrongShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
     }
+
+    .narrator-bar {
+      justify-content: space-between;
+      cursor: pointer;
+      gap: 10px;
+    }
+    .narrator-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+    .narrator-replay-btn {
+      flex-shrink: 0;
+    }
+
+    /* 古诗伴读与生字展示 */
+    .poem-stage-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+    .poem-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 10px;
+      border-radius: 16px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.16s var(--ease);
+    }
+    .poem-line:hover { background: rgba(255, 255, 255, 0.85); }
+    .poem-line.active-line {
+      background: var(--hanzi-soft);
+      box-shadow: 0 0 0 2px rgba(57, 129, 87, 0.25);
+    }
+    .poem-ch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 34px;
+      padding: 2px 3px;
+      border-radius: 8px;
+      transition: background 0.12s, transform 0.12s;
+    }
+    .poem-ch.lit {
+      background: #CBEBD8;
+      transform: scale(1.12);
+    }
+    .poem-ch-py {
+      font-size: 12px;
+      color: var(--ink-3);
+      font-weight: 700;
+      height: 16px;
+    }
+    .poem-ch-txt {
+      font-size: 25px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .hide-poem-py .poem-ch-py {
+      opacity: 0;
+    }
+    .poem-task-box {
+      width: 100%;
+      background: var(--hanzi-soft);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: #214E36;
+      font-weight: 700;
+      text-align: left;
+      line-height: 1.55;
+    }
+    .sheet-char-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .sheet-char-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1.5px solid var(--hanzi-border);
+      background: var(--surface);
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      transition: transform 0.14s var(--ease), border-color 0.14s, background 0.14s;
+    }
+    .sheet-char-btn:active { transform: scale(0.98); }
+    .sheet-char-btn.playing {
+      border-color: var(--hanzi);
+      background: var(--hanzi-soft);
+    }
+    .sheet-char-badge {
+      width: 52px;
+      height: 56px;
+      border-radius: 13px;
+      background: var(--surface-warm);
+      border: 1.5px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 639px) {
+      .topbar {
+        padding: 8px 10px;
+        padding-top: max(8px, env(safe-area-inset-top));
+      }
+      .topbar-inner { gap: 6px; }
+      .topbar-left { gap: 6px; }
+      .topbar-tools { gap: 5px; }
+      .topbar-title { font-size: 15px; }
+      .back-btn { min-width: 38px; padding: 0 10px; }
+      .back-label { display: none; }
+      select.icon-pill {
+        max-width: 78px;
+        padding: 0 22px 0 8px;
+        font-size: 16px;
+      }
+      #muteBtn.icon-pill { min-width: 38px; padding: 0 8px; }
+      .narrator-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 10px 12px;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      .narrator-replay-btn {
+        align-self: flex-end;
+      }
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">
-        <a class="back-btn" href="../index.html">← 大厅</a>
+        <a class="back-btn" href="../index.html" aria-label="返回大厅">← <span class="back-label">大厅</span></a>
         <div style="min-width:0;">
-          <div class="topbar-title">🌿 字理小剧场 &amp; 短句寻宝</div>
-          <div class="topbar-sub">只认不抄写 · 专验「木/共/多/少/来/去/合」去注音认读</div>
+          <div class="topbar-title">🌿 字理小剧场 &amp; 古诗伴读</div>
+          <div class="topbar-sub">只认不抄写 · 字理动画 · 古诗逐字高亮伴读 · 去注音短句寻宝</div>
         </div>
       </div>
       <div class="topbar-tools">
-        <select id="rateSelect" class="icon-pill" aria-label="选择播放倍速"></select>
-        <button id="muteBtn" class="icon-pill" type="button">🔊</button>
+        <select id="rateSelect" class="icon-pill" aria-label="选择播放倍速">
+          <option value="1" selected>1.0x 原速</option>
+          <option value="0.85">0.85x 慢</option>
+          <option value="0.75">0.75x 慢</option>
+          <option value="0.5">0.5x 慢</option>
+        </select>
+        <button id="muteBtn" class="icon-pill" type="button" aria-label="静音切换">🔊</button>
       </div>
     </div>
   </header>
@@ -122,14 +279,18 @@
   <main class="container">
     <div style="margin-bottom:14px;">
       <div class="seg-track" role="tablist">
-        <button class="seg-btn active" data-mode="etym" type="button">🎬 字理小剧场</button>
-        <button class="seg-btn" data-mode="hunt" type="button">🔍 去注音短句寻宝</button>
+        <button class="seg-btn active" data-mode="etym" type="button">🎬 字理剧场</button>
+        <button class="seg-btn" data-mode="hunt" type="button">🔍 短句寻宝</button>
+        <button class="seg-btn" data-mode="poem" type="button">📜 古诗伴读</button>
       </div>
     </div>
 
-    <div id="narratorBar" class="narrator-bar">
-      <span class="narrator-dot" style="background:var(--hanzi);"></span>
-      <span id="narratorText">看看汉字是怎么变出来的，再进短句里捉迷藏！</span>
+    <div id="narratorBar" class="narrator-bar" data-no-speak="1" role="button" tabindex="0" aria-label="点击重听当前语音">
+      <div class="narrator-main">
+        <span class="narrator-dot" style="background:var(--hanzi);"></span>
+        <span id="narratorText">看看汉字是怎么变出来的，再进短句里捉迷藏！</span>
+      </div>
+      <button id="btnBarListen" class="btn btn-hanzi btn-sm narrator-replay-btn" type="button">🔊 重听</button>
     </div>
 
     <div class="lab-layout">
@@ -138,19 +299,29 @@
     </div>
   </main>
 
-  <script src="../assets/ssr_fx_registry.js?v=20261230c"></script>
-  <script src="../assets/max_registry.js?v=20261230c"></script>
-  <script src="../assets/cards_data.js?v=20261230c"></script>
-  <script src="../assets/holo_engine.js?v=20261230c"></script>
-  <script src="../assets/ssr_fx_canvas.js?v=20261230c"></script>
-  <script src="../assets/max_fx_canvas.js?v=20261230c"></script>
-  <script src="../assets/max_3d_engine.js?v=20261230c"></script>
-  <script src="../assets/sound.js?v=20261230c"></script>
-  <script src="../data/narration_manifest.js?v=20261230c"></script>
-  <script src="../assets/tts_player.js?v=20261230c"></script>
-  <script src="../assets/pinyin_helper.js?v=20261230c"></script>
+  <script defer src="../assets/ssr_fx_registry.js?v=20261230d"></script>
+  <script defer src="../assets/max_registry.js?v=20261230d"></script>
+  <script defer src="../assets/cards_data.js?v=20261230d"></script>
+  <script defer src="../assets/holo_engine.js?v=20261230d"></script>
+  <script defer src="../assets/ssr_fx_canvas.js?v=20261230d"></script>
+  <script defer src="../assets/max_fx_canvas.js?v=20261230d"></script>
+  <script defer src="../assets/max_3d_engine.js?v=20261230d"></script>
+  <script src="../assets/game_common.js?v=20261230d"></script>
+  <script src="../assets/sound.js?v=20261230d"></script>
+  <script src="../data/narration_manifest.js?v=20261230d"></script>
+  <script src="../assets/tts_player.js?v=20261230d"></script>
+  <script src="../assets/pinyin_helper.js?v=20261230d"></script>
   <script>
     (function () {
+      const escapeHtml = (window.LabCommon && window.LabCommon.escapeHtml) || function (s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      };
+
       const ETYM = [
         { ch: '林', py: 'lín', emoji: '🌲 + 🌲 → 🌲🌲', story: '两棵“木”靠在一起就是树林的“林”！左边小树收起胳膊（捺变点），才不会撞到右边好朋友！' },
         { ch: '少', py: 'shǎo', emoji: '小 + 丿', story: '“小”字加一撇就是“少”，和“多”是一对反义词。' },
@@ -198,24 +369,110 @@
         },
       ];
 
-      let mode = 'etym';
+      const DEFAULT_POEM_PACK = {
+        sheetId: 'sheet_01',
+        badge: '默认古诗 · 全科第01张',
+        poem: {
+          title: '《咏鹅》[唐·骆宾王]',
+          task: '跟读 2 遍，圈出刚认的【天】和熟字【水】，数数一共有几个“鹅”字！',
+          lines: [
+            { id: 'poem_1', text: '鹅，鹅，鹅，', chars: [{ ch: '鹅', py: 'é' }, { ch: '，', py: '' }, { ch: '鹅', py: 'é' }, { ch: '，', py: '' }, { ch: '鹅', py: 'é' }, { ch: '，', py: '' }] },
+            { id: 'poem_2', text: '曲项向天歌。', chars: [{ ch: '曲', py: 'qǔ' }, { ch: '项', py: 'xiàng' }, { ch: '向', py: 'xiàng' }, { ch: '天', py: 'tiān' }, { ch: '歌', py: 'gē' }, { ch: '。', py: '' }] },
+            { id: 'poem_3', text: '白毛浮绿水，', chars: [{ ch: '白', py: 'bái' }, { ch: '毛', py: 'máo' }, { ch: '浮', py: 'fú' }, { ch: '绿', py: 'lǜ' }, { ch: '水', py: 'shuǐ' }, { ch: '，', py: '' }] },
+            { id: 'poem_4', text: '红掌拨清波。', chars: [{ ch: '红', py: 'hóng' }, { ch: '掌', py: 'zhǎng' }, { ch: '拨', py: 'bō' }, { ch: '清', py: 'qīng' }, { ch: '波', py: 'bō' }, { ch: '。', py: '' }] },
+          ],
+        },
+        chars: [
+          { id: 'hz_1', ch: '少', py: 'shǎo', word: '多少 · 少几个', desc: '“小”加一撇，与“多”是一对反义词' },
+          { id: 'hz_2', ch: '天', py: 'tiān', word: '蓝天 · 白天', desc: '“大”字头上一横，人头顶上就是天' },
+          { id: 'hz_3', ch: '地', py: 'dì', word: '土地 · 草地', desc: '左“土”右“也”，脚下踩的大地' },
+        ],
+      };
+
+      const params = new URLSearchParams(location.search);
+      const rawSheet = params.get('sheet') || '';
+      const validSheetId = /^sheet_(0[1-9]|10)$/.test(rawSheet) ? rawSheet : '';
+      const rawMode = params.get('mode') || params.get('tab') || '';
+      const VALID_MODES = ['etym', 'hunt', 'poem'];
+
+      let activePoemPack = DEFAULT_POEM_PACK;
+      let mode = VALID_MODES.includes(rawMode) ? rawMode : (validSheetId ? 'poem' : 'etym');
       let etymIdx = 0;
       let huntIdx = 0;
       let huntLocked = false;
+      let hidePoemPy = false;
       let roundId = 0;
+      let poemEpoch = 0;
+      let huntUnlockTimer = null;
 
       const stagePanel = document.getElementById('stagePanel');
       const controlPanel = document.getElementById('controlPanel');
+      const narratorBar = document.getElementById('narratorBar');
       const narratorText = document.getElementById('narratorText');
+      const btnBarListen = document.getElementById('btnBarListen');
       const muteBtn = document.getElementById('muteBtn');
-      window.LabTTS.bindRateControl(document.getElementById('rateSelect'));
+      const rateSelect = document.getElementById('rateSelect');
+
+      function bindSyncedRateControl(sel) {
+        if (!sel) return;
+        window.LabTTS.bindRateControl(sel);
+        const allowed = [1, 0.85, 0.75, 0.5];
+        const curRate = window.LabTTS.getRate();
+        if (!allowed.includes(curRate)) window.LabTTS.setRate(1);
+        let lastNarrow = null;
+        const renderOpts = () => {
+          const narrow = window.innerWidth <= 639;
+          if (narrow === lastNarrow) return;
+          lastNarrow = narrow;
+          const cur = window.LabTTS.getRate();
+          const active = allowed.includes(cur) ? cur : 1;
+          sel.innerHTML = allowed.map((r) => {
+            const numStr = r === 1 ? '1.0' : String(r);
+            const label = narrow ? `${numStr}x` : (r === 1 ? '1.0x 原速' : `${numStr}x 慢`);
+            return `<option value="${r}" ${r === active ? 'selected' : ''}>${label}</option>`;
+          }).join('');
+          sel.value = String(active);
+        };
+        renderOpts();
+        window.addEventListener('resize', renderOpts);
+      }
+      bindSyncedRateControl(rateSelect);
+
+      function clearHuntUnlockTimer() {
+        if (huntUnlockTimer !== null) {
+          clearTimeout(huntUnlockTimer);
+          huntUnlockTimer = null;
+        }
+      }
+
+      function clearPoemHighlights() {
+        stagePanel.querySelectorAll('.poem-line.active-line').forEach((el) => el.classList.remove('active-line'));
+        stagePanel.querySelectorAll('.poem-ch.lit').forEach((el) => el.classList.remove('lit'));
+        controlPanel.querySelectorAll('.sheet-char-btn.playing').forEach((el) => el.classList.remove('playing'));
+      }
+
+      function cancelAllFlows() {
+        roundId += 1;
+        poemEpoch += 1;
+        clearHuntUnlockTimer();
+        huntLocked = false;
+        window.LabTTS.stop();
+        window.LabSound?.cancelPendingPack?.();
+        clearPoemHighlights();
+      }
 
       function syncMute() {
         const m = window.LabTTS.isMuted();
         muteBtn.textContent = m ? '🔇' : '🔊';
         muteBtn.classList.toggle('active', m);
       }
-      muteBtn.addEventListener('click', () => { const m = window.LabTTS.toggleMute(); window.LabSound.setMuted(m); syncMute(); });
+      muteBtn.addEventListener('click', () => {
+        const m = window.LabTTS.toggleMute();
+        window.LabSound.setMuted(m);
+        if (m) clearPoemHighlights();
+        syncMute();
+      });
+      window.addEventListener('lab-audio-mute-change', syncMute);
       syncMute();
 
       function say(text) {
@@ -223,15 +480,37 @@
         return window.LabTTS.play({ text, lang: 'zh' });
       }
 
+      function handleBarListen(e) {
+        if (e) e.stopPropagation();
+        window.LabSound.pop();
+        if (mode === 'etym') {
+          const cur = ETYM[etymIdx];
+          say(`${cur.ch}。${cur.story}`);
+        } else if (mode === 'hunt') {
+          say(huntPromptText(huntIdx));
+        } else {
+          const btnRead = document.getElementById('btnReadFullPoem');
+          if (btnRead) btnRead.click();
+        }
+      }
+      narratorBar.addEventListener('click', handleBarListen);
+      narratorBar.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleBarListen(e);
+        }
+      });
+      btnBarListen.addEventListener('click', handleBarListen);
+
       function renderEtym(autoSpeak) {
         const cur = ETYM[etymIdx];
         stagePanel.innerHTML = `
           <div class="hanzi-stage">
             <span class="badge badge-hanzi">字理动画小故事（${etymIdx + 1}/${ETYM.length}）</span>
-            <div style="font-size:26px;">${cur.emoji}</div>
-            <div class="py" style="font-size:20px;color:var(--hanzi);font-weight:700;">${cur.py}</div>
-            <div class="big-char-card">${cur.ch}</div>
-            <p style="font-size:15px;font-weight:700;color:var(--ink-2);max-width:420px;margin:4px 0 0;">${cur.story}</p>
+            <div style="font-size:26px;">${escapeHtml(cur.emoji)}</div>
+            <div class="py" style="font-size:20px;color:var(--hanzi);font-weight:700;">${escapeHtml(cur.py)}</div>
+            <div class="big-char-card">${escapeHtml(cur.ch)}</div>
+            <p style="font-size:15px;font-weight:700;color:var(--ink-2);max-width:420px;margin:4px 0 0;">${escapeHtml(cur.story)}</p>
             <div class="etym-flow-row">
               <button id="btnNextEtym" class="btn btn-soft btn-sm" type="button">👉 看下一个字</button>
               <button id="btnGoHunt" class="btn btn-hanzi btn-sm" type="button">🔍 去短句里找一找</button>
@@ -241,18 +520,20 @@
           <div style="display:flex;flex-direction:column;gap:10px;">
             <button id="btnSpeakStory" class="btn btn-hanzi" type="button">🔊 听字理小故事</button>
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px;">
-              ${ETYM.map((e, i) => `<button class="btn ${i === etymIdx ? 'btn-hanzi' : 'btn-soft'} btn-sm pick-et" data-i="${i}" type="button" style="font-size:20px;">${e.ch}</button>`).join('')}
+              ${ETYM.map((e, i) => `<button class="btn ${i === etymIdx ? 'btn-hanzi' : 'btn-soft'} btn-sm pick-et" data-i="${i}" type="button" style="font-size:20px;">${escapeHtml(e.ch)}</button>`).join('')}
             </div>
           </div>`;
 
         const storyLine = `${cur.ch}。${cur.story}`;
         document.getElementById('btnSpeakStory').addEventListener('click', () => say(storyLine));
         document.getElementById('btnNextEtym').addEventListener('click', () => {
+          cancelAllFlows();
           etymIdx = (etymIdx + 1) % ETYM.length;
           window.LabSound.pop();
           renderEtym(true);
         });
         document.getElementById('btnGoHunt').addEventListener('click', () => {
+          cancelAllFlows();
           const matched = HUNTS.findIndex((h) => h.target === cur.ch);
           if (matched >= 0) huntIdx = matched;
           mode = 'hunt';
@@ -261,6 +542,7 @@
         });
         controlPanel.querySelectorAll('.pick-et').forEach((btn) => {
           btn.addEventListener('click', () => {
+            cancelAllFlows();
             etymIdx = Number(btn.dataset.i);
             window.LabSound.pop();
             renderEtym(true);
@@ -281,21 +563,22 @@
         const cur = HUNTS[huntIdx];
         const chars = [...cur.sentence];
         const promptLine = huntPromptText(huntIdx);
+        clearHuntUnlockTimer();
         huntLocked = false;
 
         stagePanel.innerHTML = `
           <div class="hanzi-stage">
             <span class="badge badge-hanzi">去注音陌生短句寻宝（第 ${huntIdx + 1}/${HUNTS.length} 关）</span>
             <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;">
-              <div style="font-size:17px;font-weight:900;color:var(--ink);">${cur.tip}</div>
+              <div style="font-size:17px;font-weight:900;color:var(--ink);">${escapeHtml(cur.tip)}</div>
               <button id="btnStageAsk" class="btn btn-hanzi btn-sm" type="button">🔊 再听一遍题目</button>
             </div>
             <div class="sentence-hunt">
               ${chars.map((ch) => {
-                if (/[。，、！？：；,.!?]/.test(ch)) {
-                  return `<span class="hunt-punct" aria-hidden="true">${ch}</span>`;
+                if (!/[\u4e00-\u9fff]/.test(ch)) {
+                  return `<span class="hunt-punct" aria-hidden="true">${escapeHtml(ch)}</span>`;
                 }
-                return `<button class="hunt-ch squircle" data-ch="${ch}" type="button">${ch}</button>`;
+                return `<button class="hunt-ch squircle" data-ch="${escapeHtml(ch)}" type="button">${escapeHtml(ch)}</button>`;
               }).join('')}
             </div>
           </div>`;
@@ -310,7 +593,7 @@
         document.getElementById('btnStageAsk').addEventListener('click', () => say(promptLine));
         document.getElementById('btnSayTarget').addEventListener('click', () => say(promptLine));
         document.getElementById('btnNextHunt').addEventListener('click', () => {
-          roundId += 1;
+          cancelAllFlows();
           huntIdx = (huntIdx + 1) % HUNTS.length;
           window.LabSound.pop();
           renderHunt(true);
@@ -322,17 +605,37 @@
 
             if (btn.dataset.ch === cur.target) {
               huntLocked = true;
+              clearHuntUnlockTimer();
               roundId += 1;
               const myRound = roundId;
-              btn.classList.remove('wrong', 'wrong-shake');
-              btn.classList.add('found');
+              // 同步高亮句子中所有相同的目标字
+              stagePanel.querySelectorAll('.hunt-ch').forEach((b) => {
+                if (b.dataset.ch === cur.target) {
+                  b.classList.remove('wrong', 'wrong-shake');
+                  b.classList.add('found');
+                }
+              });
 
+              let advanced = false;
               const goNext = () => {
+                if (advanced) return;
+                advanced = true;
+                clearHuntUnlockTimer();
+                huntLocked = false;
                 if (mode !== 'hunt' || myRound !== roundId) return;
                 huntIdx = (huntIdx + 1) % HUNTS.length;
                 renderHunt(true);
               };
               const willPack = window.LabSound.win({ onClose: goNext });
+              huntUnlockTimer = setTimeout(() => {
+                huntUnlockTimer = null;
+                if (!advanced && mode === 'hunt' && myRound === roundId) {
+                  if (window.LabGlassReward && typeof window.LabGlassReward.isOpen === 'function' && window.LabGlassReward.isOpen()) {
+                    return;
+                  }
+                  goNext();
+                }
+              }, 6000);
               say(`找对啦！这就是${cur.target}！整句话读作：${cur.sentence}`).then(() => {
                 if (!willPack && mode === 'hunt' && myRound === roundId) {
                   setTimeout(goNext, 550);
@@ -357,11 +660,192 @@
         }
       }
 
+      function renderPoem() {
+        const pack = activePoemPack || DEFAULT_POEM_PACK;
+        const poem = pack.poem || DEFAULT_POEM_PACK.poem;
+        const sid = pack.sheetId || 'sheet_01';
+        const chars = pack.chars || [];
+
+        narratorText.textContent = `📜 ${poem.title} — 点任意诗句逐字伴读，或点「▶ 全诗伴读」！`;
+
+        stagePanel.innerHTML = `
+          <div class="hanzi-stage">
+            <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;">
+              <span class="badge badge-hanzi">${escapeHtml(pack.badge || '古诗逐字高亮伴读')}</span>
+              <button id="btnTogglePoemPy" class="btn btn-soft btn-sm" type="button">${hidePoemPy ? '👀 显示拼音' : '🙈 遮拼音'}</button>
+            </div>
+            <div style="font-size:20px;font-weight:900;color:var(--ink);">${escapeHtml(poem.title)}</div>
+            <div id="poemLinesWrap" class="poem-stage-wrap ${hidePoemPy ? 'hide-poem-py' : ''}">
+              ${(poem.lines || []).map((line, lIdx) => `
+                <div class="poem-line" data-lidx="${lIdx}" role="button" tabindex="0" aria-label="朗读：${escapeHtml(line.text)}">
+                  ${(line.chars || []).map((ch, cIdx) => `
+                    <div class="poem-ch" data-cidx="${cIdx}">
+                      <span class="poem-ch-py py">${escapeHtml(ch.py || '')}</span>
+                      <span class="poem-ch-txt">${escapeHtml(ch.ch || '')}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              `).join('')}
+            </div>
+            ${poem.task ? `<div class="poem-task-box">🔍 寻宝任务：${escapeHtml(poem.task)}</div>` : ''}
+          </div>`;
+
+        controlPanel.innerHTML = `
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <button id="btnReadFullPoem" class="btn btn-hanzi" type="button" style="width:100%;font-size:16px;">▶ 全诗标准伴读</button>
+            ${chars.length ? `
+              <div>
+                <span class="badge badge-gold">本课同步生字（点字听读音）</span>
+                <div class="sheet-char-list">
+                  ${chars.map((c, idx) => `
+                    <button class="sheet-char-btn" data-idx="${idx}" type="button">
+                      <div class="sheet-char-badge">
+                        <span class="py" style="font-size:12px;color:var(--hanzi);font-weight:700;">${escapeHtml(c.py || '')}</span>
+                        <span style="font-size:28px;font-weight:900;line-height:1.1;">${escapeHtml(c.ch || '')}</span>
+                      </div>
+                      <div style="min-width:0;flex:1;">
+                        <div style="font-size:14.5px;font-weight:800;color:var(--ink);">${escapeHtml(c.word || '')}</div>
+                        <div style="font-size:12.5px;color:var(--ink-2);margin-top:2px;line-height:1.4;">${escapeHtml(c.desc || '')}</div>
+                      </div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : `
+              <p style="font-size:13.5px;color:var(--ink-2);margin:4px 0;">点左边任意一句诗可以单独跟读，也可以切换倍速慢慢读！</p>
+            `}
+          </div>`;
+
+        const linesWrap = document.getElementById('poemLinesWrap');
+        const btnTogglePy = document.getElementById('btnTogglePoemPy');
+        btnTogglePy.addEventListener('click', () => {
+          hidePoemPy = !hidePoemPy;
+          window.LabSound.pop();
+          linesWrap.classList.toggle('hide-poem-py', hidePoemPy);
+          btnTogglePy.textContent = hidePoemPy ? '👀 显示拼音' : '🙈 遮拼音';
+        });
+
+        function playPoemLine(lIdx, lineObj, myEpoch, doneCb) {
+          if (myEpoch !== poemEpoch || mode !== 'poem') return;
+          clearPoemHighlights();
+          const row = linesWrap.querySelector(`.poem-line[data-lidx="${lIdx}"]`);
+          if (!row) return;
+          row.classList.add('active-line');
+          narratorText.textContent = lineObj.text;
+
+          const chEls = [...row.querySelectorAll('.poem-ch')];
+          const spokenEls = chEls.filter((_, idx) => {
+            const ch = (lineObj.chars && lineObj.chars[idx] && lineObj.chars[idx].ch) || '';
+            return /[\u4e00-\u9fff]/.test(ch);
+          });
+          let lastLit = -1;
+          const lightIdx = (idx) => {
+            if (idx === lastLit) return;
+            lastLit = idx;
+            chEls.forEach((el) => el.classList.remove('lit'));
+            if (idx >= 0 && idx < spokenEls.length) {
+              spokenEls[idx].classList.add('lit');
+            }
+          };
+
+          const cleanupLine = () => {
+            chEls.forEach((el) => el.classList.remove('lit'));
+            row.classList.remove('active-line');
+          };
+
+          window.LabTTS.play({
+            src: lineObj.id ? `../audio/${sid}/${lineObj.id}.mp3` : '',
+            text: lineObj.text,
+            lang: 'zh',
+            onStart: () => lightIdx(0),
+            onProgress: (cur, dur) => {
+              if (!spokenEls.length || !dur) return;
+              const lead = Math.min(0.08, dur * 0.05);
+              const trail = Math.min(0.18, dur * 0.12);
+              const activeDur = Math.max(0.1, dur - lead - trail);
+              const ratio = Math.max(0, Math.min(0.9999, (cur - lead) / activeDur));
+              lightIdx(Math.floor(ratio * spokenEls.length));
+            },
+            onBoundary: (charIndex) => {
+              let spokenCount = 0;
+              const arr = lineObj.chars || [];
+              for (let k = 0; k < Math.min(charIndex, arr.length); k++) {
+                const ch = (arr[k] && arr[k].ch) || '';
+                if (/[\u4e00-\u9fff]/.test(ch)) spokenCount += 1;
+              }
+              lightIdx(Math.min(spokenCount, spokenEls.length - 1));
+            },
+            onEnd: () => {
+              chEls.forEach((el) => el.classList.remove('lit'));
+              if (myEpoch === poemEpoch && mode === 'poem' && typeof doneCb === 'function') {
+                doneCb();
+              }
+            },
+            onCleanup: cleanupLine,
+          });
+        }
+
+        linesWrap.querySelectorAll('.poem-line').forEach((row) => {
+          const lIdx = Number(row.dataset.lidx);
+          const trigger = () => {
+            poemEpoch += 1;
+            const myEpoch = poemEpoch;
+            playPoemLine(lIdx, poem.lines[lIdx], myEpoch);
+          };
+          row.addEventListener('click', trigger);
+          row.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              trigger();
+            }
+          });
+        });
+
+        document.getElementById('btnReadFullPoem').addEventListener('click', () => {
+          poemEpoch += 1;
+          const myEpoch = poemEpoch;
+          let idx = 0;
+          const lines = poem.lines || [];
+          function next() {
+            if (myEpoch !== poemEpoch || mode !== 'poem') return;
+            if (idx >= lines.length) {
+              clearPoemHighlights();
+              window.LabSound.chime();
+              return;
+            }
+            const cur = idx++;
+            playPoemLine(cur, lines[cur], myEpoch, next);
+          }
+          next();
+        });
+
+        controlPanel.querySelectorAll('.sheet-char-btn').forEach((btn) => {
+          const c = chars[Number(btn.dataset.idx)];
+          if (!c) return;
+          btn.addEventListener('click', () => {
+            poemEpoch += 1;
+            clearPoemHighlights();
+            btn.classList.add('playing');
+            const text = `${c.ch}，${String(c.word || '').replace(/·/g, '，')}`;
+            narratorText.textContent = text;
+            window.LabTTS.play({
+              src: c.id ? `../audio/${sid}/${c.id}.mp3` : '',
+              text,
+              lang: 'zh',
+              onEnd: () => btn.classList.remove('playing'),
+              onCleanup: clearPoemHighlights,
+            });
+          });
+        });
+      }
+
       function render() {
-        roundId += 1;
+        cancelAllFlows();
         document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+        btnBarListen.textContent = mode === 'poem' ? '▶ 伴读全诗' : '🔊 重听';
         if (mode === 'etym') renderEtym(true);
-        else renderHunt(true);
+        else if (mode === 'hunt') renderHunt(true);
+        else renderPoem();
       }
 
       document.querySelectorAll('[data-mode]').forEach((b) => {
@@ -372,7 +856,33 @@
         });
       });
 
-      render();
+      if (validSheetId) {
+        const s = document.createElement('script');
+        s.src = `../data/sheets/${validSheetId}.js?v=20261230d`;
+        s.onload = () => {
+          const data = window.LAB_SHEET_DATA && window.LAB_SHEET_DATA[validSheetId];
+          if (data && data.hanzi && data.hanzi.poem) {
+            activePoemPack = {
+              sheetId: validSheetId,
+              badge: `${data.badge || validSheetId} · 同步古诗伴读`,
+              poem: data.hanzi.poem,
+              chars: Array.isArray(data.hanzi.chars) ? data.hanzi.chars : [],
+            };
+          } else if (data && data.hanzi && Array.isArray(data.hanzi.chars) && data.hanzi.chars.length) {
+            activePoemPack = {
+              sheetId: DEFAULT_POEM_PACK.sheetId,
+              badge: DEFAULT_POEM_PACK.badge,
+              poem: DEFAULT_POEM_PACK.poem,
+              chars: DEFAULT_POEM_PACK.chars,
+            };
+          }
+          render();
+        };
+        s.onerror = () => render();
+        document.body.appendChild(s);
+      } else {
+        render();
+      }
     })();
   </script>
 </body>

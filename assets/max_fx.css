@@ -1,10 +1,10 @@
 /* ============================================================================
- * 虞云书思维实验室 · MAX 至尊黑金钻石棱镜特效样式系统 (max_fx.css)
+ * 星光思维实验室 · MAX 至尊黑金钻石棱镜特效样式系统 (max_fx.css)
  * 视觉层级：N（清雅珠光）→ R（银蓝拉丝）→ SR（香槟金紫）→ SSR（虹光蚀刻）→ MAX（黑金钻石至尊殿堂）
- * 覆盖容器：.live-card / .cf-slot / .cf-front / .cf-back / .gr-collector-front / .gr-collector-back / .gr-fan-front / .holo-card
+ * 覆盖容器：.live-card / .cf-slot / .cf-front / .cf-back / .gr-collector-front / .gr-collector-back / .holo-card
  * GPU & iPad 60fps 铁律：
  *   - .layer-max-fx 严格位于 z-index: 3（角色 .layer-subject z-index: 4 后方，0 白雾遮挡）
- *   - 严禁 backdrop-filter 或每帧 filter: hue-rotate 动画；仅动画 transform / opacity / background-position
+ *   - 严禁 backdrop-filter 或每帧 filter: hue-rotate / background-position 软件重绘动画；仅动画 transform / opacity
  *   - 完整支持非焦点卡/离屏暂停、prefers-reduced-motion 与 body.static-capture
  * ========================================================================== */
 
@@ -45,8 +45,6 @@
 .cf-front[data-max-fx],
 .gr-collector-front[data-rarity="MAX"],
 .gr-collector-front[data-max-fx],
-.gr-fan-front[data-rarity="MAX"],
-.gr-fan-front[data-max-fx],
 .holo-card[data-rarity="MAX"],
 .holo-card[data-max-fx] {
   --frame-grad: var(--max-border-grad);
@@ -60,8 +58,6 @@
 .cf-front[data-max-fx],
 .gr-collector-front[data-rarity="MAX"],
 .gr-collector-front[data-max-fx],
-.gr-fan-front[data-rarity="MAX"],
-.gr-fan-front[data-max-fx],
 .holo-card[data-rarity="MAX"],
 .holo-card[data-max-fx] {
   background:
@@ -166,8 +162,6 @@
 .cf-front[data-max-fx]::before,
 .gr-collector-front[data-rarity="MAX"]::before,
 .gr-collector-front[data-max-fx]::before,
-.gr-fan-front[data-rarity="MAX"]::before,
-.gr-fan-front[data-max-fx]::before,
 .holo-card[data-rarity="MAX"]::before,
 .holo-card[data-max-fx]::before {
   content: "";
@@ -175,15 +169,15 @@
   inset: 0;
   border-radius: inherit;
   padding: 3.5px;
-  /* 四角金冠钻石高光 + 动态液态棱镜流光 */
+  /* 四角金冠钻石高光 + 液态棱镜边框（纯 GPU opacity 呼吸零软件重绘） */
   background-image:
     radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.96) 0%, rgba(253, 224, 71, 0.85) 14px, transparent 34px),
     radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.96) 0%, rgba(253, 224, 71, 0.85) 14px, transparent 34px),
     radial-gradient(circle at 0% 100%, rgba(255, 255, 255, 0.92) 0%, rgba(253, 224, 71, 0.80) 14px, transparent 34px),
     radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.92) 0%, rgba(253, 224, 71, 0.80) 14px, transparent 34px),
     var(--max-border-grad);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 300% 300%;
-  background-position: 0 0, 0 0, 0 0, 0 0, 0% 50%;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-position: 0 0, 0 0, 0 0, 0 0, center;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -192,9 +186,10 @@
   z-index: 12;
   opacity: 0.98;
   contain: paint;
+  transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  animation: maxPrismBorderFlow 3.4s linear infinite;
+  animation: maxPrismBorderFlow 3.4s ease-in-out infinite;
 }
 
 /* 爆发冲击波光晕层（静默态隐藏，.max-exploding 时 4 幕史诗爆裂） */
@@ -204,8 +199,6 @@
 .cf-front[data-max-fx]::after,
 .gr-collector-front[data-rarity="MAX"]::after,
 .gr-collector-front[data-max-fx]::after,
-.gr-fan-front[data-rarity="MAX"]::after,
-.gr-fan-front[data-max-fx]::after,
 .holo-card[data-rarity="MAX"]::after,
 .holo-card[data-max-fx]::after {
   content: "";
@@ -444,7 +437,7 @@
     #2E1647 74%,
     #141021 100%
   );
-  background-size: 240% 240%;
+  background-size: 100% 100%;
   color: #FEF08A;
   border: 1px solid rgba(253, 224, 71, 0.94);
   letter-spacing: 0.05em;
@@ -453,7 +446,7 @@
     0 3px 12px rgba(0, 0, 0, 0.52),
     0 0 14px var(--max-glow, rgba(253, 224, 71, 0.62)),
     inset 0 1px 1px rgba(255, 255, 255, 0.45);
-  animation: maxPillShimmer 3.2s linear infinite;
+  animation: maxPillShimmer 3.2s ease-in-out infinite;
 }
 
 /* 矢量精绘钻石星芒微标（与文本内 👑 MAX 至臻 浑然天成不重复皇冠，单写 MAX 时亦显钻奢） */
@@ -756,7 +749,6 @@
 .cf-slot.max-exploding,
 .cf-front.max-exploding,
 .gr-collector-front.max-exploding,
-.gr-fan-front.max-exploding,
 .holo-card.max-exploding {
   animation: maxFlatCardBurst 4.6s cubic-bezier(0.18, 0.94, 0.28, 1) both;
 }
@@ -767,8 +759,6 @@
 .cf-front[data-max-fx].max-exploding::before,
 .gr-collector-front[data-rarity="MAX"].max-exploding::before,
 .gr-collector-front[data-max-fx].max-exploding::before,
-.gr-fan-front[data-rarity="MAX"].max-exploding::before,
-.gr-fan-front[data-max-fx].max-exploding::before,
 .holo-card[data-rarity="MAX"].max-exploding::before,
 .holo-card[data-max-fx].max-exploding::before {
   animation: maxBorderOverdrive 4.6s ease-out both;
@@ -780,8 +770,6 @@
 .cf-front[data-max-fx].max-exploding::after,
 .gr-collector-front[data-rarity="MAX"].max-exploding::after,
 .gr-collector-front[data-max-fx].max-exploding::after,
-.gr-fan-front[data-rarity="MAX"].max-exploding::after,
-.gr-fan-front[data-max-fx].max-exploding::after,
 .holo-card[data-rarity="MAX"].max-exploding::after,
 .holo-card[data-max-fx].max-exploding::after {
   animation: maxShockwaveBurst 4.55s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -816,11 +804,10 @@
   animation: maxCrownCoronation 4.6s cubic-bezier(0.2, 1.06, 0.32, 1) both;
 }
 
-/* ---------- 10. 动画关键帧（100% 仅驱动 transform / opacity / background-position） ---------- */
+/* ---------- 10. 动画关键帧（100% 仅驱动 GPU 合成属性 transform / opacity，零软件重绘） ---------- */
 @keyframes maxPrismBorderFlow {
-  0% { background-position: 0 0, 0 0, 0 0, 0 0, 0% 50%; opacity: 0.92; }
-  50% { background-position: 0 0, 0 0, 0 0, 0 0, 100% 50%; opacity: 1; }
-  100% { background-position: 0 0, 0 0, 0 0, 0 0, 0% 50%; opacity: 0.92; }
+  0%, 100% { opacity: 0.78; transform: translate3d(0, 0, 0); }
+  50% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @keyframes maxSpinCW {
@@ -870,9 +857,8 @@
 }
 
 @keyframes maxPillShimmer {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  0%, 100% { opacity: 0.92; }
+  50% { opacity: 1; }
 }
 
 @keyframes maxBadgeSheen {
@@ -907,22 +893,22 @@
 }
 
 @keyframes maxFlatCardBurst {
-  0% { transform: scale(0.97); }
-  11% { transform: scale(0.915); }
-  18% { transform: scale(1.095); }
-  34% { transform: scale(1.046); }
-  50% { transform: scale(1.068); }
-  70% { transform: scale(1.032); }
-  100% { transform: scale(1); }
+  0% { transform: translateZ(1px) scale(0.97); }
+  11% { transform: translateZ(1px) scale(0.915); }
+  18% { transform: translateZ(1px) scale(1.095); }
+  34% { transform: translateZ(1px) scale(1.046); }
+  50% { transform: translateZ(1px) scale(1.068); }
+  70% { transform: translateZ(1px) scale(1.032); }
+  100% { transform: translateZ(1px) scale(1); }
 }
 
 @keyframes maxBorderOverdrive {
-  0% { background-position: 0 0, 0 0, 0 0, 0 0, 0% 50%; opacity: 1; }
-  14% { background-position: 0 0, 0 0, 0 0, 0 0, 100% 50%; opacity: 1; }
-  34% { background-position: 0 0, 0 0, 0 0, 0 0, 0% 50%; opacity: 1; }
-  56% { background-position: 0 0, 0 0, 0 0, 0 0, 100% 50%; opacity: 1; }
-  78% { background-position: 0 0, 0 0, 0 0, 0 0, 20% 50%; opacity: 0.99; }
-  100% { background-position: 0 0, 0 0, 0 0, 0 0, 50% 50%; opacity: 0.98; }
+  0% { opacity: 0.86; transform: translate3d(0, 0, 0); }
+  14% { opacity: 1; transform: translate3d(0, 0, 0); }
+  34% { opacity: 0.82; transform: translate3d(0, 0, 0); }
+  56% { opacity: 1; transform: translate3d(0, 0, 0); }
+  78% { opacity: 0.99; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0.98; transform: translate3d(0, 0, 0); }
 }
 
 @keyframes maxShockwaveBurst {
@@ -961,24 +947,30 @@
   .cf-front[data-max-fx],
   .gr-collector-front[data-rarity="MAX"],
   .gr-collector-front[data-max-fx],
-  .gr-fan-front[data-rarity="MAX"],
   .holo-card[data-rarity="MAX"],
+  .holo-card[data-max-fx],
   .live-card[data-rarity="MAX"]::before,
   .live-card[data-max-fx]::before,
   .cf-front[data-rarity="MAX"]::before,
   .cf-front[data-max-fx]::before,
   .gr-collector-front[data-rarity="MAX"]::before,
   .gr-collector-front[data-max-fx]::before,
-  .gr-fan-front[data-rarity="MAX"]::before,
   .holo-card[data-rarity="MAX"]::before,
+  .holo-card[data-max-fx]::before,
   .live-card[data-rarity="MAX"]::after,
+  .live-card[data-max-fx]::after,
   .cf-front[data-rarity="MAX"]::after,
+  .cf-front[data-max-fx]::after,
   .gr-collector-front[data-rarity="MAX"]::after,
+  .gr-collector-front[data-max-fx]::after,
+  .holo-card[data-rarity="MAX"]::after,
+  .holo-card[data-max-fx]::after,
   .layer-max-fx,
   .layer-max-fx::before,
   .layer-max-fx::after,
   .layer-max-fx *,
   [data-rarity="MAX"] .layer-subject::before,
+  [data-max-fx] .layer-subject::before,
   .rarity-foil-pill.MAX,
   .rarity-foil-pill.MAX::after,
   .cf-back.is-max-back .cf-back-inner::before,
@@ -996,12 +988,16 @@
 }
 
 body.static-capture .live-card[data-rarity="MAX"]::before,
+body.static-capture .live-card[data-max-fx]::before,
 body.static-capture .cf-front[data-rarity="MAX"]::before,
+body.static-capture .cf-front[data-max-fx]::before,
 body.static-capture .gr-collector-front[data-rarity="MAX"]::before,
+body.static-capture .gr-collector-front[data-max-fx]::before,
 body.static-capture .layer-max-fx::before,
 body.static-capture .layer-max-fx::after,
 body.static-capture .layer-max-fx *,
 body.static-capture [data-rarity="MAX"] .layer-subject::before,
+body.static-capture [data-max-fx] .layer-subject::before,
 body.static-capture .rarity-foil-pill.MAX,
 body.static-capture .rarity-foil-pill.MAX::after,
 body.static-capture .cf-back.is-max-back .cf-back-inner::before,
@@ -1021,11 +1017,7 @@ body.static-capture .star-pips-badge.can-ascend {
 .cf-slot:not(.is-active):not(.max-exploding) .cf-front:not(.max-exploding) .layer-subject::before,
 .cf-slot:not(.is-active):not(.max-exploding) .cf-front:not(.max-exploding) .rarity-foil-pill.MAX,
 .cf-slot:not(.is-active):not(.max-exploding) .cf-front:not(.max-exploding) .rarity-foil-pill.MAX::after,
-.cf-slot:not(.is-active):not(.max-exploding) .cf-front:not(.max-exploding) .max-crown-crest,
-.gr-fan-slot:not(.flipped) .gr-fan-front[data-rarity="MAX"]:not(.max-exploding)::before,
-.gr-fan-slot:not(.flipped) .layer-max-fx::before,
-.gr-fan-slot:not(.flipped) .layer-max-fx::after,
-.gr-fan-slot:not(.flipped) .layer-max-fx * {
+.cf-slot:not(.is-active):not(.max-exploding) .cf-front:not(.max-exploding) .max-crown-crest {
   animation-play-state: paused !important;
 }
 
@@ -1044,7 +1036,7 @@ body.static-capture .star-pips-badge.can-ascend {
   animation-play-state: paused !important;
 }
 
-@media (pointer: coarse), (max-width: 1024px) {
+@media (any-pointer: coarse), (max-width: 1024px) {
   .live-card:not(.max-exploding):not(.playing-live):not(.hovering):not(.dragging)[data-rarity="MAX"]::before,
   .live-card:not(.max-exploding):not(.playing-live):not(.hovering):not(.dragging)[data-max-fx]::before,
   .live-card:not(.max-exploding):not(.playing-live):not(.hovering):not(.dragging) .layer-max-fx::before,
