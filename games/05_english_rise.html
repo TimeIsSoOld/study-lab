@@ -217,7 +217,7 @@
         <a class="back-btn" href="../index.html" aria-label="返回大厅">← <span class="back-label">大厅</span></a>
         <div style="min-width:0;">
           <div class="topbar-title">🪄 Magic E 魔法棒 &amp; 积木塔</div>
-          <div class="topbar-sub">CVC→CVCe 对比（含 give 失灵徽章）· 听音辨词 · One More Than</div>
+          <div class="topbar-sub">CVC→CVCe 对比（含 give 失灵徽章）· 听音辨词 · One More / Fewer Than &amp; Zero</div>
         </div>
       </div>
       <div class="topbar-tools">
@@ -237,7 +237,7 @@
       <div class="seg-track" role="tablist">
         <button class="seg-btn active" data-tab="magice" type="button">🪄 Magic E<span class="seg-extra"> 魔法棒</span></button>
         <button class="seg-btn" data-tab="ear" type="button">👂 听<span class="seg-extra">美</span>音辨词</button>
-        <button class="seg-btn" data-tab="tower" type="button">🧱 <span class="seg-extra">One More Than </span>积木塔</button>
+        <button class="seg-btn" data-tab="tower" type="button">🧱 <span class="seg-extra">One More/Fewer </span>积木塔</button>
       </div>
     </div>
 
@@ -279,10 +279,19 @@
       };
 
       const MAGIC_PAIRS = [
-        { short: 'kit', long: 'kite', vowelIdx: 1, sIpa: '/kɪt/', lIpa: '/kaɪt/', sMean: '工具包', lMean: '风筝', broken: false },
         { short: 'cap', long: 'cape', vowelIdx: 1, sIpa: '/kæp/', lIpa: '/keɪp/', sMean: '帽子', lMean: '斗篷', broken: false },
+        { short: 'tap', long: 'tape', vowelIdx: 1, sIpa: '/tæp/', lIpa: '/teɪp/', sMean: '轻拍', lMean: '胶带', broken: false },
+        { short: 'can', long: 'cane', vowelIdx: 1, sIpa: '/kæn/', lIpa: '/keɪn/', sMean: '罐头', lMean: '拐杖', broken: false },
+        { short: 'mad', long: 'made', vowelIdx: 1, sIpa: '/mæd/', lIpa: '/meɪd/', sMean: '生气的', lMean: '制作', broken: false },
+        { short: 'kit', long: 'kite', vowelIdx: 1, sIpa: '/kɪt/', lIpa: '/kaɪt/', sMean: '工具包', lMean: '风筝', broken: false },
+        { short: 'bit', long: 'bite', vowelIdx: 1, sIpa: '/bɪt/', lIpa: '/baɪt/', sMean: '一点', lMean: '咬', broken: false },
         { short: 'pin', long: 'pine', vowelIdx: 1, sIpa: '/pɪn/', lIpa: '/paɪn/', sMean: '大头针', lMean: '松树', broken: false },
+        { short: 'hid', long: 'hide', vowelIdx: 1, sIpa: '/hɪd/', lIpa: '/haɪd/', sMean: '躲藏(过去)', lMean: '躲藏', broken: false },
+        { short: 'rid', long: 'ride', vowelIdx: 1, sIpa: '/rɪd/', lIpa: '/raɪd/', sMean: '摆脱', lMean: '骑车', broken: false },
         { short: 'hop', long: 'hope', vowelIdx: 1, sIpa: '/hɑp/', lIpa: '/hoʊp/', sMean: '单脚跳', lMean: '希望', broken: false },
+        { short: 'rob', long: 'robe', vowelIdx: 1, sIpa: '/rɑb/', lIpa: '/roʊb/', sMean: '抢走', lMean: '长袍', broken: false },
+        { short: 'cut', long: 'cute', vowelIdx: 1, sIpa: '/kʌt/', lIpa: '/kjuːt/', sMean: '剪开', lMean: '可爱的', broken: false },
+        { short: 'cub', long: 'cube', vowelIdx: 1, sIpa: '/kʌb/', lIpa: '/kjuːb/', sMean: '幼兽', lMean: '立方体', broken: false },
         { short: 'give', long: 'give', vowelIdx: 1, sIpa: '/ɡɪv/', lIpa: '/ɡɪv/', sMean: '视觉词特例', lMean: '给（魔法失灵！）', broken: true },
       ];
 
@@ -291,13 +300,32 @@
         { a: 'kit', aZh: '工具包', aLong: false, b: 'kite', bZh: '风筝', bLong: true },
         { a: 'tap', aZh: '轻拍', aLong: false, b: 'tape', bZh: '胶带', bLong: true },
         { a: 'bit', aZh: '一点', aLong: false, b: 'bite', bZh: '咬', bLong: true },
+        { a: 'can', aZh: '罐头', aLong: false, b: 'cane', bZh: '拐杖', bLong: true },
+        { a: 'pin', aZh: '大头针', aLong: false, b: 'pine', bZh: '松树', bLong: true },
+        { a: 'hop', aZh: '单脚跳', aLong: false, b: 'hope', bZh: '希望', bLong: true },
+        { a: 'cut', aZh: '剪开', aLong: false, b: 'cute', bZh: '可爱的', bLong: true },
+        { a: 'mad', aZh: '生气的', aLong: false, b: 'made', bZh: '制作', bLong: true },
+        { a: 'hid', aZh: '躲藏(过去)', aLong: false, b: 'hide', bZh: '躲藏', bLong: true },
+        { a: 'rob', aZh: '抢走', aLong: false, b: 'robe', bZh: '长袍', bLong: true },
+        { a: 'cub', aZh: '幼兽', aLong: false, b: 'cube', bZh: '立方体', bLong: true },
       ];
 
+      // 同步 RISE DM U1S1 & U1S2：双向混排 One Fewer Than（含 1→0 零=没有）与 One More Than！
       const TOWER_Q = [
-        { big: 7, small: 6 },
-        { big: 9, small: 8 },
-        { big: 10, small: 9 },
-        { big: 5, small: 4 },
+        { kind: 'fewer', big: 3, small: 2 },
+        { kind: 'fewer', big: 1, small: 0 }, // 重点：One fewer than 1 is 0（零=没有）
+        { kind: 'more', big: 7, small: 6 },
+        { kind: 'fewer', big: 9, small: 8 },
+        { kind: 'more', big: 9, small: 8 },
+        { kind: 'fewer', big: 5, small: 4 },
+        { kind: 'fewer', big: 6, small: 5 },
+        { kind: 'more', big: 10, small: 9 },
+        { kind: 'fewer', big: 8, small: 7 },
+        { kind: 'more', big: 5, small: 4 },
+        { kind: 'fewer', big: 4, small: 3 },
+        { kind: 'more', big: 8, small: 7 },
+        { kind: 'fewer', big: 10, small: 9 },
+        { kind: 'more', big: 6, small: 5 },
       ];
 
       const params = new URLSearchParams(location.search);
@@ -682,17 +710,36 @@
         }
       }
 
-      // ==================== Tab 3: One More Than 积木塔 ====================
+      // ==================== Tab 3: One More / One Fewer Than 双向积木塔 ====================
       function towerQuestionText(q) {
+        if (q.kind === 'fewer') {
+          if (q.small === 0) {
+            return `看一看积木塔，左边有 1 块，拿走 1 块就没有了！What is one fewer than 1？比 1 少 1 块是几呢？`;
+          }
+          return `看一看两座积木塔，${q.big} 和 ${q.small}，What is one fewer than ${q.big}？谁比 ${q.big} 少 1 块？点下面的数字让少 1 的数字站最前面！`;
+        }
         return `看一看两座积木塔，${q.big} 和 ${q.small}，谁比 ${q.small} 多 1 块？点下面的数字，让多 1 的数字站在最前面！`;
       }
 
       function towerWrongText(q) {
+        if (q.kind === 'fewer') {
+          if (q.small === 0) {
+            return `再想想哦！原来只有 1 块积木，少 1 块就一块也没有啦，“没有”就是零，0 is one fewer than 1！再选一次吧！`;
+          }
+          return `不对哦！one fewer than 是“少 1”的意思，比 ${q.big} 少 1 块的是矮 1 块的数字，谁比 ${q.big} 少 1，谁就站在句子的最前面！再选一次吧！`;
+        }
         return `不对哦！你看高出来的金色积木，one more than 是多 1 的意思，谁比 ${q.small} 高出 1 块，谁就要站在句子的最前面！再选一次吧！`;
       }
 
       function buildTowerChoices(q, seed) {
-        const base = [q.big, q.small, q.small - 1];
+        let base;
+        if (q.small === 0) {
+          base = [0, 1, 2];
+        } else if (q.kind === 'fewer') {
+          base = [q.small, q.big, q.big + 1];
+        } else {
+          base = [q.big, q.small, q.small - 1];
+        }
         const perms = [
           [base[0], base[1], base[2]],
           [base[2], base[0], base[1]],
@@ -703,6 +750,9 @@
 
       function renderTower(autoSpeak) {
         const q = TOWER_Q[tIdx];
+        const isFewer = q.kind === 'fewer';
+        const targetAns = isFewer ? q.small : q.big;
+        const refNum = isFewer ? q.big : q.small;
         if (tPick === null) {
           clearUnlockTimer();
           towerLocked = false;
@@ -716,19 +766,25 @@
             <div style="font-size:22px;font-weight:900;color:var(--eng);">${q.big}</div>
             <div id="extraGoldBlock" class="block-unit extra"></div>
             ${'<div class="block-unit"></div>'.repeat(q.small)}
-            <div style="font-size:12.5px;font-weight:800;color:var(--gold);">高出 1 块！</div>
+            <div style="font-size:12.5px;font-weight:800;color:var(--gold);">${isFewer ? '多 1 块' : '高出 1 块！'}</div>
           </div>`;
         const smallTowerHtml = `
           <div class="tower-col">
             <div style="font-size:22px;font-weight:900;color:var(--pinyin);">${q.small}</div>
-            ${'<div class="block-unit b2"></div>'.repeat(q.small)}
-            <div style="font-size:12.5px;font-weight:800;color:var(--ink-3);">矮 1 块</div>
+            ${q.small === 0
+              ? '<div style="font-size:12px;font-weight:800;color:var(--ink-3);padding:10px 8px;border:2px dashed var(--pinyin-border);border-radius:10px;">空空的<br/>0 = 没有</div>'
+              : '<div class="block-unit b2"></div>'.repeat(q.small)}
+            <div style="font-size:12.5px;font-weight:800;color:${isFewer ? 'var(--pinyin)' : 'var(--ink-3)'};">${isFewer ? '少 1 块！' : '矮 1 块'}</div>
           </div>`;
+
+        const enPhrase = isFewer ? 'one fewer than' : 'one more than';
+        const zhVerb = isFewer ? '少 1' : '多 1';
+        const enFull = `${targetAns === 0 ? 'Zero' : targetAns} is ${enPhrase} ${refNum}.`;
 
         stagePanel.innerHTML = `
           <div class="eng-stage">
             <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;">
-              <span class="badge badge-eng">RISE 数学语序：谁多 1，谁站最前面！（第 ${tIdx + 1}/${TOWER_Q.length} 关）</span>
+              <span class="badge badge-eng">RISE 数学语序：${isFewer ? '谁少 1，谁站最前面！' : '谁多 1，谁站最前面！'}（第 ${tIdx + 1}/${TOWER_Q.length} 关）</span>
               <button id="btnTowerAsk" class="btn btn-eng btn-sm" type="button">🔊 听题目</button>
             </div>
             <div class="towers-wrap">
@@ -740,10 +796,10 @@
           <div style="text-align:center;">
             <div class="eng" style="font-size:22px;font-weight:700;line-height:1.6;">
               <span id="towerBlank" style="display:inline-block;min-width:46px;border-bottom:3px solid var(--eng);color:var(--eng);">${tPick ?? '?'}</span>
-              is <b>one more than</b> ${q.small}.
+              is <b>${enPhrase}</b> ${refNum}.
             </div>
-            <div id="towerZhLine" style="font-size:13.5px;color:var(--eng);font-weight:800;margin-top:4px;">中文：${tPick ?? '___'} 比 ${q.small} 多 1。</div>
-            <p style="font-size:13.5px;color:var(--ink-2);margin:8px 0 12px;">谁比 ${q.small} 多 1？点出站最前面的数字！</p>
+            <div id="towerZhLine" style="font-size:13.5px;color:var(--eng);font-weight:800;margin-top:4px;">中文：${tPick ?? '___'} 比 ${refNum} ${zhVerb}。</div>
+            <p style="font-size:13.5px;color:var(--ink-2);margin:8px 0 12px;">谁比 ${refNum} ${zhVerb}？点出站最前面的数字！</p>
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
               ${opts.map((val) => `
                 <button class="btn btn-soft t-opt ${tPick === val ? 'ok-opt' : ''}" data-v="${val}" type="button" style="font-size:24px;min-height:60px;padding:0 6px;">${val}</button>
@@ -760,20 +816,20 @@
           btn.addEventListener('click', () => {
             if (towerLocked) return;
 
-            if (Number(btn.dataset.v) === q.big) {
+            if (Number(btn.dataset.v) === targetAns) {
               towerLocked = true;
               clearUnlockTimer();
               roundId += 1;
               const myRound = roundId;
-              tPick = q.big;
+              tPick = targetAns;
               btn.classList.remove('err-opt', 'wrong-shake');
               btn.classList.add('ok-opt');
               const blankEl = document.getElementById('towerBlank');
               const zhEl = document.getElementById('towerZhLine');
-              if (blankEl) blankEl.textContent = String(q.big);
-              if (zhEl) zhEl.textContent = `中文：${q.big} 比 ${q.small} 多 1。`;
+              if (blankEl) blankEl.textContent = String(targetAns);
+              if (zhEl) zhEl.textContent = `中文：${targetAns} 比 ${refNum} ${zhVerb}。`;
 
-              narratorText.textContent = `太棒了！${q.big} is one more than ${q.small}!`;
+              narratorText.textContent = `太棒了！${enFull}`;
               let advanced = false;
               const goNext = () => {
                 if (advanced) return;
@@ -797,14 +853,13 @@
               }, 6000);
               window.LabTTS.playSequence([
                 { text: '答对啦！', lang: 'zh' },
-                { text: `${q.big} is one more than ${q.small}.`, lang: 'en' },
+                { text: enFull, lang: 'en' },
               ]).then(() => {
                 if (!willPack && tab === 'tower' && myRound === roundId) {
                   setTimeout(goNext, 550);
                 }
               });
             } else {
-              // 点错绝不跳关：按钮抖动 + 顶部金色多1块积木闪烁发光放大 + 语序原理讲解
               window.LabSound.bounce();
               btn.classList.remove('wrong-shake');
               void btn.offsetWidth;

@@ -323,15 +323,39 @@
       };
 
       const ETYM = [
-        { ch: '林', py: 'lín', emoji: '🌲 + 🌲 → 🌲🌲', story: '两棵“木”靠在一起就是树林的“林”！左边小树收起胳膊（捺变点），才不会撞到右边好朋友！' },
-        { ch: '少', py: 'shǎo', emoji: '小 + 丿', story: '“小”字加一撇就是“少”，和“多”是一对反义词。' },
-        { ch: '左', py: 'zuǒ', emoji: '✋ + 工', story: '“左”下面有个“工”，左手拿工具帮右手！' },
+        { ch: '原', py: 'yuán', emoji: '⛰️ + 💧', story: '厂字头下藏着“白”和“小”，像山崖下泉水冒出的源头！在数学题里看到【原来】，就是还没拿走之前的数量！' },
+        { ch: '剩', py: 'shèng', emoji: '🔪 分走留下的', story: '右边立着一把立刀旁“刂”，分走或吃掉以后留下来的数量就是【还剩】！' },
+        { ch: '共', py: 'gòng', emoji: '🧺 一共有', story: '像两只手一起托举，在数学题里看到【一共】，就是把大家全都合起来数总数！' },
+        { ch: '多', py: 'duō', emoji: '夕 + 夕', story: '两个“夕”上下叠在一起，数量叠起来就变【多】啦！' },
+        { ch: '少', py: 'shǎo', emoji: '小 + 丿', story: '“小”字加一长撇就是【少】，和“多”是一对核心反义词！' },
+        { ch: '木', py: 'mù', emoji: '🌳 一棵树', story: '像一棵大树，上面是树枝，中间是树干，撇捺是稳稳扎在地里的树根！' },
+        { ch: '林', py: 'lín', emoji: '🌲 + 🌲 → 🌲🌲', story: '两棵“木”靠在一起就是树林的【林】！左边小树收起胳膊（捺变点），才不会撞到右边好朋友！' },
+        { ch: '禾', py: 'hé', emoji: '🌾 低头稻穗', story: '“木”字头顶多一平撇，像成熟低头的稻穗，就是【禾苗】的禾！' },
+        { ch: '田', py: 'tián', emoji: '⊞ 农田', story: '四四方方的大田块，横竖田埂整齐交叉，禾苗就长在【田】里！' },
+        { ch: '天', py: 'tiān', emoji: '☁️ 大 + 一', story: '“大”字头顶一横，人头顶之上广阔无边的蓝天就是【天】！' },
+        { ch: '地', py: 'dì', emoji: '🌱 土 + 也', story: '左边提土旁，脚下踩着的厚厚土地就是【地】，和“天”是反义词！' },
+        { ch: '左', py: 'zuǒ', emoji: '✋ + 工', story: '“左”下面有个“工”，左手拿工具扶稳本子！' },
         { ch: '右', py: 'yòu', emoji: '✋ + 口', story: '“右”下面有个“口”，右手拿筷子往口里送！' },
-        { ch: '合', py: 'hé', emoji: '🤝 合起来', story: '在数学题里看到“合起来”，就是把两部分加在一起！' },
-        { ch: '共', py: 'gòng', emoji: '🧺 一共有', story: '看到“一共”，就是把大家全都合起来数一数！' },
+        { ch: '合', py: 'hé', emoji: '🤝 合起来', story: '上“人”下“口”，大家凑到一起【合起来】，就是把两部分加在一起！' },
+        { ch: '来', py: 'lái', emoji: '🚶 走过来', story: '从外面走到这里叫【来】，故事里常带来“变多”！' },
+        { ch: '去', py: 'qù', emoji: '🛫 离开', story: '离开这里往外走叫【去】，故事里常对应“拿去、飞去”！' },
       ];
 
       const HUNTS = [
+        {
+          target: '原',
+          hintWord: '原来',
+          sentence: '盒子里原来有九块积木。',
+          tip: '在无拼音短句里找出：原来的【原】！',
+          wrongHint: '这个字不是原哦！原来的原有个厂字头，里面藏着白和小，再仔细找找看！',
+        },
+        {
+          target: '剩',
+          hintWord: '还剩',
+          sentence: '吃掉五个还剩七个。',
+          tip: '在无拼音短句里找出：还剩的【剩】！',
+          wrongHint: '这个字不是剩哦！还剩的剩右边立着一把立刀旁，再找找看！',
+        },
         {
           target: '共',
           hintWord: '一共',
@@ -361,11 +385,74 @@
           wrongHint: '这个字不是少哦！多少的少是小字下面加一长撇，再找找看！',
         },
         {
-          target: '剩',
-          hintWord: '还剩',
-          sentence: '吃掉五个还剩七个。',
-          tip: '在无拼音短句里找出：还剩的【剩】！',
-          wrongHint: '这个字不是剩哦！还剩的剩右边立着一把立刀旁，再找找看！',
+          target: '天',
+          hintWord: '蓝天',
+          sentence: '蓝天上飘着三朵白云。',
+          tip: '在无拼音短句里找出：蓝天的【天】！',
+          wrongHint: '这个字不是天哦！大字头顶加一横就是天，再找找看！',
+        },
+        {
+          target: '地',
+          hintWord: '草地',
+          sentence: '草地上有八只小鸟。',
+          tip: '在无拼音短句里找出：草地的【地】！',
+          wrongHint: '这个字不是地哦！草地的地左边有个土字旁，再找找看！',
+        },
+        {
+          target: '禾',
+          hintWord: '禾苗',
+          sentence: '绿绿的禾苗长高了。',
+          tip: '在无拼音短句里找出：禾苗的【禾】！',
+          wrongHint: '这个字不是禾哦！木字头顶加一平撇，像低头的稻穗，再找找看！',
+        },
+        {
+          target: '田',
+          hintWord: '田地',
+          sentence: '山脚下有四块大禾田。',
+          tip: '在无拼音短句里找出：禾田的【田】！',
+          wrongHint: '这个字不是田哦！田像四四方方的方格，里面有个十字，再找找看！',
+        },
+        {
+          target: '左',
+          hintWord: '左边',
+          sentence: '左边盘子里有五颗星。',
+          tip: '在无拼音短句里找出：左边的【左】！',
+          wrongHint: '这个字不是左哦！左字下面藏着一个“工”字，再找找看！',
+        },
+        {
+          target: '右',
+          hintWord: '右边',
+          sentence: '右边盒子藏着六颗球。',
+          tip: '在无拼音短句里找出：右边的【右】！',
+          wrongHint: '这个字不是右哦！右字下面藏着一个“口”字，再找找看！',
+        },
+        {
+          target: '合',
+          hintWord: '合起来',
+          sentence: '两部分合起来一共有十个。',
+          tip: '在无拼音短句里找出：合起来的【合】！',
+          wrongHint: '这个字不是合哦！上面一个人字头，下面一个口，再找找看！',
+        },
+        {
+          target: '来',
+          hintWord: '回来',
+          sentence: '春去花还在，人来鸟不惊。',
+          tip: '在无拼音短句里找出：人来的【来】！',
+          wrongHint: '这个字不是来哦！来字中间一根竖，左右对称像稻穗，再找找看！',
+        },
+        {
+          target: '去',
+          hintWord: '拿去',
+          sentence: '小松鼠拿去五颗核桃。',
+          tip: '在无拼音短句里找出：拿去的【去】！',
+          wrongHint: '这个字不是去哦！上面一个土，下面一个撇折点，再找找看！',
+        },
+        {
+          target: '午',
+          hintWord: '中午',
+          sentence: '锄禾日当午，汗滴禾下土。',
+          tip: '在无拼音短句里找出：日当午的【午】！',
+          wrongHint: '这个字不是午哦！干字头顶加一短撇，就像练字课写过的午字！',
         },
       ];
 
@@ -377,7 +464,7 @@
           task: '跟读 2 遍，圈出刚认的【天】和熟字【水】，数数一共有几个“鹅”字！',
           lines: [
             { id: 'poem_1', text: '鹅，鹅，鹅，', chars: [{ ch: '鹅', py: 'é' }, { ch: '，', py: '' }, { ch: '鹅', py: 'é' }, { ch: '，', py: '' }, { ch: '鹅', py: 'é' }, { ch: '，', py: '' }] },
-            { id: 'poem_2', text: '曲项向天歌。', chars: [{ ch: '曲', py: 'qǔ' }, { ch: '项', py: 'xiàng' }, { ch: '向', py: 'xiàng' }, { ch: '天', py: 'tiān' }, { ch: '歌', py: 'gē' }, { ch: '。', py: '' }] },
+            { id: 'poem_2', text: '曲项向天歌。', chars: [{ ch: '曲', py: 'qū' }, { ch: '项', py: 'xiàng' }, { ch: '向', py: 'xiàng' }, { ch: '天', py: 'tiān' }, { ch: '歌', py: 'gē' }, { ch: '。', py: '' }] },
             { id: 'poem_3', text: '白毛浮绿水，', chars: [{ ch: '白', py: 'bái' }, { ch: '毛', py: 'máo' }, { ch: '浮', py: 'fú' }, { ch: '绿', py: 'lǜ' }, { ch: '水', py: 'shuǐ' }, { ch: '，', py: '' }] },
             { id: 'poem_4', text: '红掌拨清波。', chars: [{ ch: '红', py: 'hóng' }, { ch: '掌', py: 'zhǎng' }, { ch: '拨', py: 'bō' }, { ch: '清', py: 'qīng' }, { ch: '波', py: 'bō' }, { ch: '。', py: '' }] },
           ],
@@ -391,7 +478,7 @@
 
       const params = new URLSearchParams(location.search);
       const rawSheet = params.get('sheet') || '';
-      const validSheetId = /^sheet_(0[1-9]|10)$/.test(rawSheet) ? rawSheet : '';
+      const validSheetId = (/^sheet_(0[1-9]|10)$/.test(rawSheet) || /^v3_2027_c\d+_\d+$/.test(rawSheet)) ? rawSheet : '';
       const rawMode = params.get('mode') || params.get('tab') || '';
       const VALID_MODES = ['etym', 'hunt', 'poem'];
 

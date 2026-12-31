@@ -696,7 +696,26 @@
         { a: 15, b: 3 },
         { a: 16, b: 8 },
         { a: 12, b: 6 },
+        { a: 14, b: 3 },
+        { a: 14, b: 8 },
+        { a: 15, b: 6 },
+        { a: 12, b: 5 },
+        { a: 16, b: 4 },
+        { a: 11, b: 4 },
+        { a: 17, b: 4 },
+        { a: 13, b: 5 },
+        { a: 15, b: 7 },
+        { a: 18, b: 5 },
+        { a: 12, b: 7 },
+        { a: 14, b: 5 },
       ];
+      // 每次打开随机打乱后 14 题，保留前 4 题核心辨别梯度，避免刷题单调重复
+      for (let i = PLAY_POOL.length - 1; i > 3; i--) {
+        const j = 4 + Math.floor(Math.random() * (i - 3));
+        const tmp = PLAY_POOL[i];
+        PLAY_POOL[i] = PLAY_POOL[j];
+        PLAY_POOL[j] = tmp;
+      }
 
       const validModes = ['play', 'demo', 'bug', 'custom'];
       const urlMode = params.get('mode');

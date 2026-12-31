@@ -209,9 +209,12 @@
         <button class="seg-btn" data-mode="blind" type="button">👂 听音盲测<span class="seg-extra">（去图）</span></button>
       </div>
       <div class="seg-track" id="packTrack">
-        <button class="seg-btn active" data-pack="exp" type="button">核心盲测<span class="seg-extra"> (b/m/d/p/f)</span></button>
-        <button class="seg-btn" data-pack="i" type="button">第03张<span class="seg-extra"> (i 两拼)</span></button>
-        <button class="seg-btn" data-pack="tnl" type="button">第02张<span class="seg-extra"> (t/n/l)</span></button>
+        <button class="seg-btn active" data-pack="exp" type="button">b/p/m/f<span class="seg-extra"> 去图盲测</span></button>
+        <button class="seg-btn" data-pack="i" type="button">i/o 混排<span class="seg-extra"> (b/d/m/p)</span></button>
+        <button class="seg-btn" data-pack="tnl" type="button">d/t/n/l<span class="seg-extra"> 舌尖音</span></button>
+        <button class="seg-btn" data-pack="gkh" type="button">g/k/h<span class="seg-extra"> 舌根音</span></button>
+        <button class="seg-btn" data-pack="jqx" type="button">j/q/x+ü<span class="seg-extra"> 去两点</span></button>
+        <button class="seg-btn" data-pack="mix2027" type="button">2027总检<span class="seg-extra"> (10音混排)</span></button>
       </div>
     </div>
 
@@ -259,24 +262,63 @@
           { sm: 'm', ym: 'ǎ', py: 'mǎ', char: '马', hint: '小马', sheet: null, key: null },
           { sm: 'f', ym: 'ā', py: 'fā', char: '发', hint: '出发', sheet: null, key: null },
           { sm: 'd', ym: 'à', py: 'dà', char: '大', hint: '大人', sheet: null, key: null },
+          { sm: 'p', ym: 'ò', py: 'pò', char: '破', hint: '打破', sheet: null, key: null },
+          { sm: 'f', ym: 'ó', py: 'fó', char: '佛', hint: '大佛', sheet: null, key: null },
+          { sm: 'm', ym: 'ù', py: 'mù', char: '木', hint: '木头', sheet: null, key: null },
         ],
         i: [
           { sm: 'b', ym: 'ǐ', py: 'bǐ', char: '笔', hint: '铅笔', sheet: 'sheet_03', key: 'py_1' },
           { sm: 'm', ym: 'ǐ', py: 'mǐ', char: '米', hint: '大米', sheet: 'sheet_03', key: 'py_2' },
           { sm: 'd', ym: 'ì', py: 'dì', char: '地', hint: '土地', sheet: 'sheet_03', key: 'py_3' },
           { sm: 'l', ym: 'ì', py: 'lì', char: '力', hint: '力气', sheet: 'sheet_03', key: 'py_4' },
+          { sm: 'b', ym: 'ō', py: 'bō', char: '波', hint: '清波', sheet: null, key: null },
+          { sm: 'p', ym: 'ō', py: 'pō', char: '坡', hint: '山坡', sheet: null, key: null },
+          { sm: 'm', ym: 'ō', py: 'mō', char: '摸', hint: '摸一摸', sheet: null, key: null },
+          { sm: 'f', ym: 'ǔ', py: 'fǔ', char: '斧', hint: '斧头', sheet: null, key: null },
         ],
         tnl: [
+          { sm: 'd', ym: 'à', py: 'dà', char: '大', hint: '大小', sheet: null, key: null },
           { sm: 't', ym: 'ā', py: 'tā', char: '他', hint: '他们', sheet: 'sheet_02', key: 'py_1' },
           { sm: 't', ym: 'ǔ', py: 'tǔ', char: '土', hint: '土地', sheet: 'sheet_02', key: 'py_2' },
           { sm: 'n', ym: 'á', py: 'ná', char: '拿', hint: '拿苹果', sheet: 'sheet_02', key: 'py_3' },
+          { sm: 'n', ym: 'ǎ', py: 'nǎ', char: '哪', hint: '哪里', sheet: null, key: null },
           { sm: 'l', ym: 'ā', py: 'lā', char: '拉', hint: '拉手', sheet: 'sheet_02', key: 'py_4' },
+          { sm: 'l', ym: 'è', py: 'lè', char: '乐', hint: '快乐', sheet: null, key: null },
+          { sm: 'l', ym: 'ù', py: 'lù', char: '路', hint: '马路', sheet: null, key: null },
+        ],
+        gkh: [
+          { sm: 'g', ym: 'ē', py: 'gē', char: '哥', hint: '哥哥', sheet: null, key: null },
+          { sm: 'g', ym: 'ǔ', py: 'gǔ', char: '鼓', hint: '大鼓', sheet: null, key: null },
+          { sm: 'k', ym: 'ē', py: 'kē', char: '棵', hint: '一棵树', sheet: null, key: null },
+          { sm: 'k', ym: 'ě', py: 'kě', char: '可', hint: '可爱', sheet: null, key: null },
+          { sm: 'h', ym: 'ǔ', py: 'hǔ', char: '虎', hint: '老虎', sheet: null, key: null },
+          { sm: 'h', ym: 'é', py: 'hé', char: '禾', hint: '禾苗', sheet: null, key: null },
+        ],
+        jqx: [
+          { sm: 'j', ym: 'ī', py: 'jī', char: '鸡', hint: '小鸡', sheet: null, key: null },
+          { sm: 'j', ym: 'ū', py: 'jū', char: '居', hint: '居住（ü去两点）', sheet: null, key: null },
+          { sm: 'q', ym: 'ī', py: 'qī', char: '七', hint: '数字七', sheet: null, key: null },
+          { sm: 'q', ym: 'ù', py: 'qù', char: '去', hint: '回去（ü去两点）', sheet: null, key: null },
+          { sm: 'x', ym: 'ī', py: 'xī', char: '西', hint: '西瓜', sheet: null, key: null },
+          { sm: 'x', ym: 'ū', py: 'xū', char: '须', hint: '胡须（ü去两点）', sheet: null, key: null },
+        ],
+        mix2027: [
+          { sm: 'b', ym: 'ā', py: 'bā', char: '八', hint: '数字八', sheet: null, key: null },
+          { sm: 'p', ym: 'ò', py: 'pò', char: '破', hint: '打破', sheet: null, key: null },
+          { sm: 'm', ym: 'ǐ', py: 'mǐ', char: '米', hint: '大米', sheet: null, key: null },
+          { sm: 'f', ym: 'ǔ', py: 'fǔ', char: '斧', hint: '斧头', sheet: null, key: null },
+          { sm: 'd', ym: 'à', py: 'dà', char: '大', hint: '大人', sheet: null, key: null },
+          { sm: 't', ym: 'ǔ', py: 'tǔ', char: '土', hint: '土地', sheet: null, key: null },
+          { sm: 'g', ym: 'ē', py: 'gē', char: '哥', hint: '哥哥', sheet: null, key: null },
+          { sm: 'h', ym: 'ǔ', py: 'hǔ', char: '虎', hint: '老虎', sheet: null, key: null },
+          { sm: 'q', ym: 'ù', py: 'qù', char: '去', hint: '回去', sheet: null, key: null },
+          { sm: 'x', ym: 'ī', py: 'xī', char: '西', hint: '西瓜', sheet: null, key: null },
         ],
       };
 
       const params = new URLSearchParams(location.search);
       const rawSheet = params.get('sheet') || '';
-      const isDynamicSheet = /^sheet_(0[1-9]|10)$/.test(rawSheet) && rawSheet !== 'sheet_02' && rawSheet !== 'sheet_03';
+      const isDynamicSheet = (/^sheet_(0[1-9]|10)$/.test(rawSheet) || /^v3_2027_c\d+_\d+$/.test(rawSheet)) && rawSheet !== 'sheet_02' && rawSheet !== 'sheet_03';
       let packKey = rawSheet === 'sheet_03' ? 'i' : (rawSheet === 'sheet_02' ? 'tnl' : 'exp');
       let mode = params.get('mode') === 'blind' ? 'blind' : 'slide';
       let curIdx = 0;
@@ -713,13 +755,15 @@
               sheet: rawSheet,
               key: c.id || null,
             }));
-            const sheetNum = rawSheet.replace('sheet_', '');
+            const labelText = rawSheet.startsWith('sheet_')
+              ? `第${rawSheet.replace('sheet_', '')}张`
+              : (data && data.badge ? data.badge : rawSheet);
             const smList = [...new Set(cards.map((c) => c.sm).filter(Boolean))].join('/');
             const btn = document.createElement('button');
             btn.className = 'seg-btn';
             btn.type = 'button';
             btn.dataset.pack = rawSheet;
-            btn.innerHTML = `第${escapeHtml(sheetNum)}张<span class="seg-extra"> (${escapeHtml(smList || '同步')})</span>`;
+            btn.innerHTML = `${escapeHtml(labelText)}<span class="seg-extra"> (${escapeHtml(smList || '同步')})</span>`;
             packTrack.insertBefore(btn, packTrack.firstChild);
             bindPackButtons();
             packKey = rawSheet;
