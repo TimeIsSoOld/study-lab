@@ -203,7 +203,7 @@ window.LAB_SHEET_DATA["v3_2027_c1_01"] = {
     }
   },
   "english": {
-    "title": "RISE K3134 英语数学：One Fewer Than & Zero（理解 0 = 没有 · 同步老师重点）",
+    "title": "RISE 英语数学：One Fewer Than & Zero（理解 0 = 没有 · 同步老师重点）",
     "sightPrompt": "大声读出问句与答句，并填出正确数字（注意第 3 题小数在前、大数在后！）：",
     "sightCards": [
       {

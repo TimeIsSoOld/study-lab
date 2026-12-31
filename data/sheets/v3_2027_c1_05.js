@@ -203,7 +203,7 @@ window.LAB_SHEET_DATA["v3_2027_c1_05"] = {
     }
   },
   "english": {
-    "title": "RISE K3134：Magic E (o_e & u_e) + Sight Words (or / today / many / know)",
+    "title": "RISE ：Magic E (o_e & u_e) + Sight Words (or / today / many / know)",
     "sightPrompt": "词库：or /ɔr/ · today /təˈdeɪ/ · many /ˈmɛni/ · know /noʊ/（选词填空并大声朗读）：",
     "sightCards": [
       {

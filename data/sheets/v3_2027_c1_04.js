@@ -203,7 +203,7 @@ window.LAB_SHEET_DATA["v3_2027_c1_04"] = {
     }
   },
   "english": {
-    "title": "RISE K3134：Magic E (i_e) 对比 + Writing Skills 句写小医生（大写/空格/标点）",
+    "title": "RISE ：Magic E (i_e) 对比 + Writing Skills 句写小医生（大写/空格/标点）",
     "sightPrompt": "Writing Checklist（每句藏着 1～2 处小毛病：首字母大写 / 词间距 / 句末标点，请用铅笔圈出来改对！）：",
     "sightCards": [
       {

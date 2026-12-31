@@ -203,7 +203,7 @@ window.LAB_SHEET_DATA["v3_2027_c1_03"] = {
     }
   },
   "english": {
-    "title": "RISE K3134：Magic E (a_e) 严格对比 + 卡词 sale + Sight Words 无泄题选词",
+    "title": "RISE ：Magic E (a_e) 严格对比 + 卡词 sale + Sight Words 无泄题选词",
     "sightPrompt": "词库：cold /koʊld/ · give /ɡɪv/(短音特例!) · fly /flaɪ/ · has /hæz/ ｜ 卡词复读：sale /seɪl/（选词填空，注意句中全小写）：",
     "sightCards": [
       {

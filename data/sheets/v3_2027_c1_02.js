@@ -203,7 +203,7 @@ window.LAB_SHEET_DATA["v3_2027_c1_02"] = {
     }
   },
   "english": {
-    "title": "RISE K3134 数学重点：Problem & Solution + One More vs One Fewer 双向对比",
+    "title": "RISE 数学重点：Problem & Solution + One More vs One Fewer 双向对比",
     "sightPrompt": "先朗读情境，区分 Problem（问题）与 Solution（解决），再填空：",
     "sightCards": [
       {
