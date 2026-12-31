@@ -1,5 +1,83 @@
 window.LAB_SHEETS_INDEX = [
   {
+    "id": "v3_2027_c1_06",
+    "category": "all_subject",
+    "version": "v3.0 循环版",
+    "group": "2027 第1循环（6次微练）",
+    "badge": "2027循环1 · 第6次",
+    "date": "2027-01-22",
+    "weekLabel": "2027-01 第1循环",
+    "status": "2027新版",
+    "title": "2027 第1循环第6次 · 第 1 循环综合小闯关",
+    "summary": "拼音 bā/mǐ/fǔ/gē · 识字 木/共/原/田 · 英语 —",
+    "file": "data/sheets/v3_2027_c1_06.js"
+  },
+  {
+    "id": "v3_2027_c1_05",
+    "category": "all_subject",
+    "version": "v3.0 循环版",
+    "group": "2027 第1循环（6次微练）",
+    "badge": "2027循环1 · 第5次",
+    "date": "2027-01-18",
+    "weekLabel": "2027-01 第1循环",
+    "status": "2027新版",
+    "title": "2027 第1循环第5次 · 口算渐进撤图尝试",
+    "summary": "拼音 mǎ/lù/gǔ/kě · 识字 共/剩/原 · 英语 —",
+    "file": "data/sheets/v3_2027_c1_05.js"
+  },
+  {
+    "id": "v3_2027_c1_04",
+    "category": "all_subject",
+    "version": "v3.0 循环版",
+    "group": "2027 第1循环（6次微练）",
+    "badge": "2027循环1 · 第4次",
+    "date": "2027-01-15",
+    "weekLabel": "2027-01 第1循环",
+    "status": "2027新版",
+    "title": "2027 第1循环第4次 · 12 与 5 同数异境",
+    "summary": "拼音 gē/kē/hǔ/hé · 识字 禾/午/田 · 英语 —",
+    "file": "data/sheets/v3_2027_c1_04.js"
+  },
+  {
+    "id": "v3_2027_c1_03",
+    "category": "all_subject",
+    "version": "v3.0 循环版",
+    "group": "2027 第1循环（6次微练）",
+    "badge": "2027循环1 · 第3次",
+    "date": "2027-01-11",
+    "weekLabel": "2027-01 第1循环",
+    "status": "2027新版",
+    "title": "2027 第1循环第3次 · 无提示逆向反套路",
+    "summary": "拼音 dà/tā/nǎ/lè · 识字 左/右/剩 · 英语 —",
+    "file": "data/sheets/v3_2027_c1_03.js"
+  },
+  {
+    "id": "v3_2027_c1_02",
+    "category": "all_subject",
+    "version": "v3.0 循环版",
+    "group": "2027 第1循环（6次微练）",
+    "badge": "2027循环1 · 第2次",
+    "date": "2027-01-08",
+    "weekLabel": "2027-01 第1循环",
+    "status": "2027新版",
+    "title": "2027 第1循环第2次 · 同数异境（8 与 3）",
+    "summary": "拼音 bǐ/dì/bō/mō · 识字 天/地/禾/原 · 英语 —",
+    "file": "data/sheets/v3_2027_c1_02.js"
+  },
+  {
+    "id": "v3_2027_c1_01",
+    "category": "all_subject",
+    "version": "v3.0 循环版",
+    "group": "2027 第1循环（6次微练）",
+    "badge": "2027循环1 · 第1次",
+    "date": "2027-01-04",
+    "weekLabel": "2027-01 第1循环",
+    "status": "2027新版",
+    "title": "2027 第1循环第1次 · 反套路故事建模 ①",
+    "summary": "拼音 bā/mǎ/pò/fā · 识字 木/共/多/少 · 英语 —",
+    "file": "data/sheets/v3_2027_c1_01.js"
+  },
+  {
     "id": "sheet_10",
     "category": "all_subject",
     "version": "v2.1 双周版",
@@ -63,6 +141,19 @@ window.LAB_SHEETS_INDEX = [
     "title": "全科第06张 · 舌根声母 g/k/h 两拼",
     "summary": "拼音 gē/kě/hé/hǔ · 识字 石/只/个 · 英语 hope/note/home",
     "file": "data/sheets/sheet_06.js"
+  },
+  {
+    "id": "2026-12-30_rise_dm_u1s2",
+    "category": "rise",
+    "version": "RISE专项 · DM U1S2",
+    "group": "RISE 英语专项（最新倒序）",
+    "badge": "RISE 12/30 · One Fewer Than",
+    "date": "2026-12-30",
+    "weekLabel": "2026-12-30 · DM U1S2 One Fewer Than",
+    "status": "最新 · K3数学重点",
+    "title": "RISE DM U1S2 · One Fewer Than & Problem/Solution",
+    "summary": "视觉词 fewer/less/zero/problem/solution · 5 句美音跟读（全中文对照）",
+    "file": "data/sheets/2026-12-30_rise_dm_u1s2.js"
   },
   {
     "id": "sheet_05",
